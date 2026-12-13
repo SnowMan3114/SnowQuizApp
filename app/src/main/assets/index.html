@@ -375,6 +375,584 @@ label {font-weight:bold;font-size:14px}
 <script>
 const STORAGE_KEY = "snowQuizBankV2";
 
+  
+const curriculumTopics = {
+  "Basic 6": {
+    "English": [
+      "Oral Language",
+      "Reading Comprehension",
+      "Grammar and Usage",
+      "Vocabulary Development",
+      "Writing Skills",
+      "Writing Conventions",
+      "Literature",
+      "Extensive Reading"
+    ],
+    "Mathematics": [
+      "Number and Numeration",
+      "Fractions",
+      "Decimals",
+      "Percentages",
+      "Ratio and Proportion",
+      "Algebra",
+      "Geometry",
+      "Measurement",
+      "Data Handling",
+      "Probability"
+    ],
+    "Science": [
+      "Diversity of Matter",
+      "Living and Non-Living Things",
+      "Cycles",
+      "Systems",
+      "Forces and Energy",
+      "Electricity",
+      "The Human Body",
+      "The Environment",
+      "Science and Technology"
+    ],
+    "Computing": [
+      "Introduction to Computing",
+      "Computer Hardware",
+      "Computer Software",
+      "Operating Systems",
+      "Word Processing",
+      "Presentation Software",
+      "Internet and Communication",
+      "Computer Networks",
+      "Computer Safety",
+      "Programming and Computational Thinking"
+    ],
+    "History": [
+      "Sources of History",
+      "The People of Ghana",
+      "Ancient Ghanaian States",
+      "Traditional Leadership",
+      "The Trans-Saharan Trade",
+      "The Coming of Europeans",
+      "The Trans-Atlantic Slave Trade",
+      "Colonial Rule",
+      "The Independence of Ghana",
+      "Important Historical Personalities"
+    ],
+    "Religious and Moral Education": [
+      "God and Creation",
+      "Religious Beliefs",
+      "Worship",
+      "Religious Festivals",
+      "Religious Leaders",
+      "Moral Values",
+      "The Family",
+      "Peace and Unity",
+      "Responsible Living"
+    ],
+    "Ghanaian Language": [
+      "Listening and Speaking",
+      "Reading",
+      "Writing",
+      "Grammar",
+      "Vocabulary",
+      "Proverbs and Idioms",
+      "Folktales",
+      "Oral Literature",
+      "Culture and Traditions"
+    ],
+    "French": [
+      "Greetings and Introductions",
+      "The Alphabet",
+      "Numbers",
+      "Days and Months",
+      "Family",
+      "School",
+      "Food and Drinks",
+      "Common Verbs",
+      "Simple Sentences",
+      "Reading and Writing"
+    ],
+    "Creative Arts": [
+      "Drawing and Painting",
+      "Colour",
+      "Design",
+      "Pattern Making",
+      "Modelling",
+      "Music",
+      "Dance",
+      "Drama",
+      "Creative Expression"
+    ],
+    "Physical Education": [
+      "Fundamental Movement Skills",
+      "Athletics",
+      "Games and Sports",
+      "Physical Fitness",
+      "Gymnastics",
+      "Personal Hygiene",
+      "Safety in Physical Activities"
+    ]
+  },
+
+  "Basic 7": {
+    "English Language": [
+      "Oral Language",
+      "Conversation and Discussion",
+      "Reading Comprehension",
+      "Nouns and Noun Phrases",
+      "Pronouns",
+      "Adjectives and Adverbs",
+      "Verbs and Tenses",
+      "Paragraph Writing",
+      "Narrative Writing",
+      "Descriptive Writing",
+      "Expository Writing",
+      "Letters and Emails",
+      "Literature"
+    ],
+    "Mathematics": [
+      "Number and Numeration",
+      "Fractions and Decimals",
+      "Integers",
+      "Factors and Multiples",
+      "Ratio and Proportion",
+      "Percentages",
+      "Algebraic Expressions",
+      "Linear Equations",
+      "Sets",
+      "Geometry",
+      "Angles",
+      "Mensuration",
+      "Statistics",
+      "Probability"
+    ],
+    "Science": [
+      "Diversity of Matter",
+      "Living Cells",
+      "Classification of Living Things",
+      "Ecosystems",
+      "Cycles",
+      "Life Cycles",
+      "Systems in Living Things",
+      "Human Body Systems",
+      "Force and Motion",
+      "Energy",
+      "Electricity",
+      "The Environment"
+    ],
+    "Computing": [
+      "Introduction to Computing",
+      "Computer Systems",
+      "Computer Hardware",
+      "Computer Software",
+      "Word Processing",
+      "Spreadsheet Applications",
+      "Presentation Applications",
+      "Computer Networks",
+      "Internet and Web Technologies",
+      "Digital Communication",
+      "Computational Thinking",
+      "Algorithms and Programming",
+      "Online Safety and Security"
+    ],
+    "Social Studies": [
+      "Environmental Issues",
+      "Mapping Skills",
+      "Understanding Our Natural World",
+      "Adolescent Reproductive Health",
+      "Socialisation",
+      "Population",
+      "Self-Identity",
+      "Citizenship and Human Rights",
+      "Human Resource Development",
+      "Financial and Investment Issues",
+      "Tourism",
+      "Independent Ghana"
+    ],
+    "Career Technology": [
+      "Introduction to Career Technology",
+      "Tools and Materials",
+      "Safety and First Aid",
+      "Food and Nutrition",
+      "Food Preparation",
+      "Clothing and Textiles",
+      "Design and Construction",
+      "Entrepreneurship"
+    ],
+    "Creative Arts and Design": [
+      "Visual Arts",
+      "Design Principles",
+      "Drawing and Painting",
+      "Sculpture",
+      "Textiles",
+      "Music",
+      "Dance",
+      "Drama",
+      "Creative Performance"
+    ],
+    "Religious and Moral Education": [
+      "God, His Creation and Attributes",
+      "Creation Stories",
+      "Religious Practices",
+      "Worship",
+      "Rites of Passage",
+      "Religious Festivals",
+      "Family Systems",
+      "Authority and Obedience",
+      "Moral Teachings",
+      "Personal Safety",
+      "Substance Abuse",
+      "Work and Entrepreneurship"
+    ],
+    "Ghanaian Language": [
+      "Listening and Speaking",
+      "Reading and Comprehension",
+      "Writing",
+      "Grammar",
+      "Vocabulary",
+      "Proverbs and Idioms",
+      "Oral Literature",
+      "Culture and Traditions"
+    ],
+    "French Language": [
+      "Greetings",
+      "Introducing Oneself",
+      "Family",
+      "School",
+      "Numbers",
+      "Time and Dates",
+      "Food and Drinks",
+      "Common Verbs",
+      "Sentence Construction",
+      "Reading and Writing"
+    ],
+    "Physical Education and Health": [
+      "Fundamental Movement Skills",
+      "Physical Fitness",
+      "Athletics",
+      "Games and Sports",
+      "Gymnastics",
+      "Health and Hygiene",
+      "Safety"
+    ],
+    "Arabic": [
+      "Arabic Alphabet",
+      "Pronunciation",
+      "Greetings",
+      "Numbers",
+      "Vocabulary",
+      "Simple Sentences",
+      "Reading",
+      "Writing"
+    ]
+  },
+
+  "Basic 8": {
+    "English Language": [
+      "Oral Language",
+      "Listening Comprehension",
+      "Reading Comprehension",
+      "Grammar and Sentence Structure",
+      "Vocabulary Development",
+      "Narrative Writing",
+      "Descriptive Writing",
+      "Argumentative Writing",
+      "Formal and Informal Letters",
+      "Summary Writing",
+      "Literature"
+    ],
+    "Mathematics": [
+      "Number Operations",
+      "Fractions and Decimals",
+      "Integers",
+      "Ratio and Proportion",
+      "Percentages",
+      "Algebraic Expressions",
+      "Linear Equations",
+      "Inequalities",
+      "Sequences",
+      "Geometry",
+      "Transformations",
+      "Mensuration",
+      "Statistics",
+      "Probability"
+    ],
+    "Science": [
+      "Matter and Materials",
+      "Mixtures and Separation",
+      "Living Organisms",
+      "Reproduction in Plants",
+      "Human Reproduction",
+      "Ecosystems",
+      "Cells and Tissues",
+      "Human Body Systems",
+      "Force and Motion",
+      "Energy Transformation",
+      "Electricity and Magnetism",
+      "Environmental Conservation"
+    ],
+    "Computing": [
+      "Computer Systems",
+      "Data and Information",
+      "Word Processing",
+      "Spreadsheets",
+      "Presentation Software",
+      "Computer Networks",
+      "Data Communication",
+      "Internet Services",
+      "Digital Citizenship",
+      "Algorithms",
+      "Programming",
+      "Cyber Safety"
+    ],
+    "Social Studies": [
+      "Environmental Issues",
+      "Mapping Skills",
+      "Understanding Our Natural World",
+      "The Family",
+      "Population",
+      "Adolescent Development",
+      "Self-Identity",
+      "Citizenship",
+      "Human Rights",
+      "National Development",
+      "Financial Literacy",
+      "Tourism",
+      "Ghana's Development"
+    ],
+    "Career Technology": [
+      "Design and Planning",
+      "Tools and Equipment",
+      "Materials and Processing",
+      "Food and Nutrition",
+      "Food Preservation",
+      "Clothing and Textiles",
+      "Building and Construction",
+      "Entrepreneurship",
+      "Occupational Safety"
+    ],
+    "Creative Arts and Design": [
+      "Elements of Art",
+      "Principles of Design",
+      "Drawing and Painting",
+      "Sculpture",
+      "Textile Design",
+      "Music Composition",
+      "Dance",
+      "Drama",
+      "Performance and Appreciation"
+    ],
+    "Religious and Moral Education": [
+      "God and His Attributes",
+      "Creation and the Environment",
+      "Religious Practices",
+      "Worship",
+      "Religious Festivals",
+      "Family and Community",
+      "Religious Leaders",
+      "Moral Life",
+      "Peace and Social Cohesion",
+      "Work and Economic Life"
+    ],
+    "Ghanaian Language": [
+      "Listening and Speaking",
+      "Reading Comprehension",
+      "Grammar",
+      "Writing Skills",
+      "Vocabulary",
+      "Oral Literature",
+      "Proverbs and Idioms",
+      "Culture"
+    ],
+    "French Language": [
+      "Communication",
+      "Family and Relationships",
+      "School Life",
+      "Daily Activities",
+      "Food and Health",
+      "Travel",
+      "Grammar",
+      "Reading Comprehension",
+      "Writing"
+    ],
+    "Physical Education and Health": [
+      "Physical Fitness",
+      "Athletics",
+      "Games and Sports",
+      "Movement Skills",
+      "Health Education",
+      "Personal Hygiene",
+      "Safety and Injury Prevention"
+    ],
+    "Arabic": [
+      "Arabic Alphabet and Sounds",
+      "Vocabulary Development",
+      "Grammar",
+      "Reading Comprehension",
+      "Writing",
+      "Conversation",
+      "Simple Paragraphs"
+    ]
+  },
+
+  "Basic 9": {
+    "English Language": [
+      "Oral Communication",
+      "Listening Comprehension",
+      "Reading and Interpretation",
+      "Grammar and Usage",
+      "Vocabulary",
+      "Argumentative Writing",
+      "Expository Writing",
+      "Summary Writing",
+      "Formal Letters",
+      "Reports and Speeches",
+      "Literature"
+    ],
+    "Mathematics": [
+      "Number Systems",
+      "Fractions and Percentages",
+      "Ratio and Proportion",
+      "Standard Form",
+      "Algebraic Expressions",
+      "Linear Equations",
+      "Simultaneous Equations",
+      "Sequences and Patterns",
+      "Geometry",
+      "Pythagoras' Theorem",
+      "Mensuration",
+      "Graphs",
+      "Statistics",
+      "Probability"
+    ],
+    "Science": [
+      "Matter and Its Properties",
+      "Chemical Changes",
+      "Living Organisms",
+      "Reproduction and Growth",
+      "Genetics and Inheritance",
+      "Ecology",
+      "Human Body Systems",
+      "Force and Motion",
+      "Energy",
+      "Electricity",
+      "Magnetism",
+      "Science and Technology",
+      "Environmental Sustainability"
+    ],
+    "Computing": [
+      "Computer Systems",
+      "Data Representation",
+      "Information Management",
+      "Spreadsheets and Data Analysis",
+      "Presentation Design",
+      "Computer Networks",
+      "E-Commerce",
+      "Cashless Society",
+      "Internet of Things",
+      "Algorithms",
+      "Programming",
+      "Cybersecurity",
+      "Digital Citizenship"
+    ],
+    "Social Studies": [
+      "Environmental Issues",
+      "Mapping Skills",
+      "Natural Resources",
+      "Family and Society",
+      "Population and Development",
+      "Adolescent Health",
+      "Self-Identity",
+      "Citizenship and Human Rights",
+      "Democracy and Governance",
+      "Human Resource Development",
+      "Financial and Investment Issues",
+      "Tourism",
+      "Independent Ghana",
+      "National Development"
+    ],
+    "Career Technology": [
+      "Design and Innovation",
+      "Tools and Equipment",
+      "Materials and Manufacturing",
+      "Food Preparation and Nutrition",
+      "Food Preservation",
+      "Clothing and Textiles",
+      "Building Technology",
+      "Entrepreneurship",
+      "Career Opportunities",
+      "Safety and Sustainability"
+    ],
+    "Creative Arts and Design": [
+      "Art Appreciation",
+      "Advanced Drawing and Painting",
+      "Design and Composition",
+      "Sculpture",
+      "Textile Arts",
+      "Music",
+      "Dance",
+      "Drama",
+      "Creative Projects",
+      "Performance and Evaluation"
+    ],
+    "Religious and Moral Education": [
+      "God and His Attributes",
+      "Creation and Stewardship",
+      "Religious Practices",
+      "Worship and Festivals",
+      "Family and Community",
+      "Religious Leadership",
+      "Moral Teachings",
+      "Social Responsibility",
+      "Peace and Conflict Resolution",
+      "Work and Entrepreneurship",
+      "Bribery and Corruption"
+    ],
+    "Ghanaian Language": [
+      "Listening and Speaking",
+      "Advanced Reading",
+      "Grammar and Usage",
+      "Essay Writing",
+      "Vocabulary",
+      "Oral Literature",
+      "Proverbs and Idioms",
+      "Culture and Society"
+    ],
+    "French Language": [
+      "Everyday Communication",
+      "Family and Society",
+      "Education",
+      "Health and Wellbeing",
+      "Environment",
+      "Travel and Transport",
+      "Grammar",
+      "Reading and Interpretation",
+      "Letter and Paragraph Writing"
+    ],
+    "Physical Education and Health": [
+      "Physical Fitness",
+      "Athletics",
+      "Team Sports",
+      "Individual Sports",
+      "Movement and Coordination",
+      "Health and Wellbeing",
+      "Safety",
+      "Personal Fitness Planning"
+    ],
+    "Arabic": [
+      "Reading and Pronunciation",
+      "Vocabulary",
+      "Grammar",
+      "Sentence Construction",
+      "Conversation",
+      "Reading Comprehension",
+      "Paragraph Writing",
+      "Translation"
+    ]
+  }
+};
+
+function getTopics(className, subject) {
+  return curriculumTopics[className]?.[subject] || [];
+  }
+
 const starterQuestions = [
 {
  className:"Basic 6", subject:"Computing",
