@@ -1,124 +1,693 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173b70"><title>Snow Quiz App</title>
-<link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152e">
+<title>SNOW QUIZ APP</title>
+
 <style>
-:root{--navy:#173b70;--blue:#2463a6;--gold:#f2b544;--bg:#f3f6fb;--ink:#17243a}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:22px 17px}
-header h1{margin:0;font-size:25px}header p{margin:7px 0 0;color:#e3edff}
-main{max-width:850px;margin:auto;padding:16px}.panel{background:white;border-radius:15px;padding:17px;margin:13px 0;box-shadow:0 3px 14px #1b355014}
-h2{font-size:19px;margin:0 0 13px}.muted{color:#64748b;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
-label{display:block;font-weight:600;font-size:14px;margin:10px 0 6px}
-select,input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:white}
-button{border:0;border-radius:9px;padding:12px 15px;background:var(--blue);color:white;font-weight:700;font-size:14px;cursor:pointer;margin:5px 4px 5px 0}
-button.secondary{background:#e8eef8;color:var(--navy)}button.gold{background:var(--gold);color:#33250a}
-button.danger{background:#b42318}.tabs{display:flex;flex-wrap:wrap;gap:5px}.tabs button{flex:1}
-.question{font-size:18px;font-weight:700;line-height:1.4;margin:15px 0}
-.option{display:block;padding:12px;border:1px solid #d5deeb;border-radius:9px;margin:8px 0;cursor:pointer}
-.option input{width:auto;margin-right:8px}
-.hidden{display:none!important}.pill{display:inline-block;background:#edf3ff;color:#244e87;padding:5px 9px;border-radius:20px;font-size:12px}
-.score{font-size:34px;font-weight:800;color:var(--navy)}.item{border-bottom:1px solid #e5eaf1;padding:10px 0}
-footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
-</style></head>
+:root {
+  --navy:#07152e;
+  --blue:#123d70;
+  --gold:#f5c451;
+  --white:#ffffff;
+  --light:#f2f5fa;
+  --green:#16875b;
+  --red:#c83d4b;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--light);
+  color:#17243a;
+}
+button,input,select,textarea {font:inherit}
+button {
+  border:0;
+  border-radius:10px;
+  padding:13px 17px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.hidden {display:none!important}
+.page {min-height:100vh;padding:20px}
+.primary {background:var(--gold);color:#14213a}
+.dark {background:var(--navy);color:white}
+.secondary {background:#e5edf8;color:#123d70}
+.danger {background:#c83d4b;color:white}
+.success {background:#16875b;color:white}
+.card {
+  background:white;
+  padding:20px;
+  border-radius:16px;
+  margin:15px 0;
+  box-shadow:0 4px 18px #10204012;
+}
+h1,h2,h3 {margin-top:0}
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid #ccd5e2;
+  border-radius:9px;
+  margin:7px 0 14px;
+  background:white;
+}
+label {font-weight:bold;font-size:14px}
+.muted {color:#718096;font-size:13px}
+.topbar {
+  background:var(--navy);
+  color:white;
+  padding:17px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.topbar strong {color:var(--gold)}
+.tabs {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:12px;
+  background:white;
+}
+.tabs button {white-space:nowrap;padding:10px 13px}
+.tabs button.active {background:var(--navy);color:white}
+.container {max-width:760px;margin:auto;padding:16px}
+.full {width:100%}
+
+/* WELCOME SCREEN */
+#welcome {
+  min-height:100vh;
+  background:radial-gradient(circle at top,#17477d,#07152e 65%);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px 18px;
+}
+.brand {
+  color:var(--gold);
+  font-size:clamp(27px,7vw,42px);
+  font-weight:900;
+  letter-spacing:2px;
+  margin:10px 0;
+}
+.tagline {color:#d7e6fa;letter-spacing:2px;font-size:12px}
+.monitor {
+  width:min(340px,90%);
+  margin:25px auto 20px;
+}
+.screen {
+  background:#f8fbff;
+  color:#17243a;
+  border:8px solid #b6c5d9;
+  border-radius:15px;
+  padding:17px 13px;
+  box-shadow:0 12px 30px #0006;
+  text-align:left;
+}
+.screen h3 {color:#123d70;font-size:15px}
+.sample-option {
+  background:#e8eef7;
+  padding:8px;
+  border-radius:6px;
+  margin:6px 0;
+  font-size:12px;
+}
+.monitor-neck {
+  width:35px;height:25px;background:#b6c5d9;margin:auto;
+}
+.monitor-base {
+  width:115px;height:9px;background:#b6c5d9;
+  border-radius:8px;margin:auto;
+}
+.portrait {
+  width:92px;height:92px;border-radius:50%;
+  border:4px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#244c78,#0b1a35);
+  color:var(--gold);font-size:27px;font-weight:bold;
+  margin:16px auto 10px;
+}
+.developer {font-size:13px;letter-spacing:2px;color:#f5d88e}
+.welcome-text {max-width:420px;line-height:1.6;color:#dce8f7}
+#welcome button {width:min(340px,90%);margin-top:22px;padding:17px}
+
+/* QUIZ */
+.option {
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:10px 0;
+  background:#edf2f8;
+  color:#17243a;
+  border:2px solid transparent;
+}
+.option.selected {border-color:#174f91;background:#e0edff}
+.option.correct {background:#d8f4e5;border-color:#16875b}
+.option.wrong {background:#ffe0e3;border-color:#c83d4b}
+.question-number {color:#174f91;font-weight:bold}
+.timer {font-weight:bold;color:#c83d4b}
+.review-item {border-bottom:1px solid #e3e8ef;padding:14px 0}
+.review-item p {margin:7px 0}
+</style>
+</head>
+
 <body>
-<header><h1>❄ Snow Quiz App</h1><p>Learn • Practise • Test • Improve</p></header>
-<main>
-<div class="tabs panel">
-<button onclick="showTab('student')">Student Quiz</button>
-<button class="secondary" onclick="showTab('teacher')">Teacher Corner</button>
-<button class="secondary" onclick="showTab('about')">About</button>
-</div>
 
-<section id="student">
-<div class="panel">
-<h2>Start a quiz</h2>
-<div class="grid">
-<div><label for="level">Class / Level</label><select id="level"></select></div>
-<div><label for="subject">Subject</label><select id="subject"></select></div>
-<div><label for="count">Number of questions</label><select id="count"><option>5</option><option>10</option><option>20</option></select></div>
-<div><label for="minutes">Time limit</label><select id="minutes"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="20">20 minutes</option><option value="0">No timer</option></select></div>
-</div><button class="gold" onclick="startQuiz()">Start Quiz</button>
-<p class="muted">Choose a class and subject. Your score appears immediately after submission.</p>
-</div>
-<div id="quizBox" class="panel hidden">
-<div class="grid"><div><span class="pill" id="quizMeta"></span></div><div style="text-align:right"><b id="timer"></b></div></div>
-<div id="questionArea"></div>
-<button class="secondary" onclick="prevQuestion()">Previous</button><button onclick="nextQuestion()">Next</button><button class="gold" onclick="submitQuiz()">Submit Quiz</button>
-</div>
-<div id="resultBox" class="panel hidden"></div>
-<div class="panel"><h2>Practice tip</h2><p class="muted">Read each question carefully, choose the best answer and review your corrections after the quiz.</p></div>
+<!-- WELCOME SCREEN -->
+<section id="welcome">
+  <div class="brand">SNOW QUIZ APP</div>
+  <div class="tagline">LEARN • PRACTISE • TEST • IMPROVE</div>
+
+  <div class="monitor">
+    <div class="screen">
+      <h3>SNOW QUIZ APP</h3>
+      <p><b>Sample Question</b></p>
+      <p>Which device is used to enter text into a computer?</p>
+      <div class="sample-option">A. Monitor</div>
+      <div class="sample-option">B. Keyboard</div>
+      <div class="sample-option">C. Speaker</div>
+      <div class="sample-option">D. Printer</div>
+    </div>
+    <div class="monitor-neck"></div>
+    <div class="monitor-base"></div>
+  </div>
+
+  <p class="welcome-text">
+    Welcome to Snow Quiz App. Test your knowledge, practise
+    important topics and improve your learning experience.
+  </p>
+
+  <div class="portrait">SS</div>
+  <div class="developer">DEVELOPED BY SIR SNOW</div>
+
+  <button class="primary" onclick="enterExamRoom()">
+    ENTER EXAM ROOM
+  </button>
 </section>
 
-<section id="teacher" class="hidden">
-<div class="panel">
-<h2>Teacher Corner</h2>
-<p class="muted">This starter version stores questions on this device. It does not yet use online teacher accounts or cloud sharing.</p>
-<label>Class / Level</label><select id="tLevel"></select>
-<label>Subject</label><select id="tSubject"></select>
-<label>Question</label><textarea id="tQuestion" rows="2" placeholder="Type the question"></textarea>
-<div class="grid">
-<div><label>Option A</label><input id="a"></div><div><label>Option B</label><input id="b"></div>
-<div><label>Option C</label><input id="c"></div><div><label>Option D</label><input id="d"></div>
-</div>
-<label>Correct answer</label><select id="answer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
-<button onclick="addQuestion()">Save Question</button>
-<button class="secondary" onclick="exportQuestions()">Export Questions</button>
-<label>Import questions (JSON file)</label><input type="file" id="importFile" accept=".json,application/json" onchange="importQuestions(event)">
-<p class="muted">Import format: a JSON array of question objects with level, subject, question, options (4 items), and answer (0–3).</p>
-</div>
-<div class="panel"><h2>Saved questions on this device</h2><div id="questionList"></div></div>
+<!-- MAIN APP -->
+<section id="mainApp" class="hidden">
+  <header class="topbar">
+    <strong>SNOW QUIZ APP</strong>
+    <button class="secondary" onclick="showWelcome()">Welcome</button>
+  </header>
+
+  <nav class="tabs">
+    <button id="tabExam" class="active" onclick="showSection('exam')">Exam Room</button>
+    <button id="tabTeacher" onclick="showSection('teacher')">Teacher Corner</button>
+    <button id="tabAbout" onclick="showSection('about')">About</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- EXAM ROOM -->
+    <section id="examSection">
+      <div class="card">
+        <h2>Exam Room</h2>
+        <p class="muted">Choose your class, subject and examination settings.</p>
+
+        <label for="classSelect">Select Class</label>
+        <select id="classSelect">
+          <option>Basic 6</option>
+          <option>Basic 7</option>
+          <option>Basic 8</option>
+          <option>Basic 9</option>
+        </select>
+
+        <label for="subjectSelect">Select Subject</label>
+        <select id="subjectSelect">
+          <option>Computing</option>
+          <option>Mathematics</option>
+          <option>English</option>
+          <option>Science</option>
+          <option>Social Studies</option>
+        </select>
+
+        <label for="questionCount">Number of Questions</label>
+        <select id="questionCount">
+          <option value="5">5 Questions</option>
+          <option value="10">10 Questions</option>
+          <option value="20">20 Questions</option>
+        </select>
+
+        <label for="timeSelect">Time Allowed</label>
+        <select id="timeSelect">
+          <option value="5">5 Minutes</option>
+          <option value="10">10 Minutes</option>
+          <option value="20">20 Minutes</option>
+          <option value="0">No Timer</option>
+        </select>
+
+        <button class="primary full" onclick="startQuiz()">
+          START QUIZ
+        </button>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizSection" class="hidden">
+      <div class="card">
+        <button class="secondary" onclick="leaveQuiz()">← Exit Quiz</button>
+        <h2 id="quizHeading">Quiz</h2>
+        <p id="quizDetails" class="muted"></p>
+        <div style="display:flex;justify-content:space-between;gap:10px">
+          <span id="progress" class="question-number"></span>
+          <span id="timer" class="timer"></span>
+        </div>
+        <hr>
+        <h3 id="questionText"></h3>
+        <div id="options"></div>
+        <div style="display:flex;gap:10px;margin-top:20px">
+          <button class="secondary" onclick="previousQuestion()">Previous</button>
+          <button class="dark" style="flex:1" onclick="nextQuestion()">Next</button>
+        </div>
+        <button class="success full" style="margin-top:15px" onclick="submitQuiz()">
+          SUBMIT QUIZ
+        </button>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultSection" class="hidden">
+      <div class="card">
+        <h2>Examination Results</h2>
+        <h3 id="resultName"></h3>
+        <div style="font-size:38px;font-weight:bold;color:#174f91" id="scoreText"></div>
+        <p id="percentageText"></p>
+        <p id="remarkText"></p>
+        <hr>
+        <h3>Answer Review</h3>
+        <div id="review"></div>
+        <button class="primary full" onclick="tryAgain()">TRY AGAIN</button>
+        <button class="secondary full" style="margin-top:10px" onclick="backToExam()">
+          BACK TO EXAM ROOM
+        </button>
+      </div>
+    </section>
+
+    <!-- TEACHER CORNER -->
+    <section id="teacherSection" class="hidden">
+      <div class="card">
+        <h2>Teacher Corner</h2>
+        <p class="muted">Add questions to the question bank for your learners.</p>
+
+        <label>Class</label>
+        <select id="newClass">
+          <option>Basic 6</option>
+          <option>Basic 7</option>
+          <option>Basic 8</option>
+          <option>Basic 9</option>
+        </select>
+
+        <label>Subject</label>
+        <select id="newSubject">
+          <option>Computing</option>
+          <option>Mathematics</option>
+          <option>English</option>
+          <option>Science</option>
+          <option>Social Studies</option>
+        </select>
+
+        <label>Question</label>
+        <textarea id="newQuestion" rows="3" placeholder="Type your question here"></textarea>
+
+        <label>Option A</label>
+        <input id="optionA" placeholder="Option A">
+
+        <label>Option B</label>
+        <input id="optionB" placeholder="Option B">
+
+        <label>Option C</label>
+        <input id="optionC" placeholder="Option C">
+
+        <label>Option D</label>
+        <input id="optionD" placeholder="Option D">
+
+        <label>Correct Answer</label>
+        <select id="correctAnswer">
+          <option value="0">A</option>
+          <option value="1">B</option>
+          <option value="2">C</option>
+          <option value="3">D</option>
+        </select>
+
+        <button class="success full" onclick="addQuestion()">SAVE QUESTION</button>
+      </div>
+
+      <div class="card">
+        <h3>Question Bank</h3>
+        <p id="bankCount" class="muted"></p>
+        <div id="bankList"></div>
+        <button class="secondary full" onclick="exportQuestions()">EXPORT QUESTIONS</button>
+        <label style="display:block;margin-top:15px">Import question bank (JSON)</label>
+        <input type="file" id="importFile" accept=".json,application/json">
+        <button class="secondary full" onclick="importQuestions()">IMPORT QUESTIONS</button>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="aboutSection" class="hidden">
+      <div class="card">
+        <h2>About Snow Quiz App</h2>
+        <p>
+          Snow Quiz App is an educational quiz application designed
+          to help learners practise, test their knowledge and improve
+          their academic performance.
+        </p>
+        <p><b>Classes:</b> Basic 6, Basic 7, Basic 8 and Basic 9.</p>
+        <p><b>Subjects:</b> Computing, Mathematics, English, Science and Social Studies.</p>
+        <p><b>Developer:</b> Sir Snow</p>
+        <p class="muted">Version 1.0</p>
+      </div>
+    </section>
+
+  </main>
 </section>
 
-<section id="about" class="hidden"><div class="panel"><h2>About Snow Quiz App</h2>
-<p>Snow Quiz App is a basic-school quiz and examination starter app designed for practice and classroom assessment.</p>
-<ul><li>Multiple-choice quizzes</li><li>Timed tests and automatic marking</li><li>Instant scores and answer review</li><li>Teacher question entry and JSON import/export</li><li>Works offline after the app files have been opened once in a supported browser</li></ul>
-<p class="muted">This is a first prototype. Questions are saved only in the browser on the device being used.</p></div></section>
-</main><footer>Snow Quiz App • Learning made engaging<br><strong>Developed by Sir Snow</strong></footer>
 <script>
-const levels=['Basic 1','Basic 2','Basic 3','Basic 4','Basic 5','Basic 6','Basic 7','Basic 8','JHS 1','JHS 2','JHS 3'];
-const subjects=['Computing','Mathematics','English','Science','Social Studies'];
-const starter=[
-{level:'Basic 6',subject:'Computing',question:'Which device is used to enter text into a computer?',options:['Monitor','Keyboard','Speaker','Printer'],answer:1},
-{level:'Basic 6',subject:'Computing',question:'What is the full meaning of CPU?',options:['Central Processing Unit','Computer Personal Unit','Central Print Utility','Control Program User'],answer:0},
-{level:'Basic 6',subject:'Mathematics',question:'What is 12 × 4?',options:['36','42','48','52'],answer:2},
-{level:'Basic 6',subject:'Mathematics',question:'Which fraction is equal to one half?',options:['1/3','2/4','3/4','2/3'],answer:1},
-{level:'Basic 6',subject:'English',question:'Which word is a noun?',options:['Quickly','Beautiful','Teacher','Run'],answer:2},
-{level:'Basic 6',subject:'Science',question:'Which part of a plant absorbs water from the soil?',options:['Flower','Leaf','Root','Fruit'],answer:2},
-{level:'Basic 6',subject:'Social Studies',question:'What is the smallest unit of society?',options:['School','Family','District','Nation'],answer:1},
-{level:'JHS 1',subject:'Computing',question:'Which of these is an example of an input device?',options:['Printer','Monitor','Mouse','Projector'],answer:2},
-{level:'JHS 1',subject:'Science',question:'Which process changes liquid water into water vapour?',options:['Freezing','Evaporation','Condensation','Melting'],answer:1},
-{level:'JHS 1',subject:'Mathematics',question:'What is the value of 7²?',options:['14','21','49','77'],answer:2}
+const STORAGE_KEY = "snowQuizBankV2";
+
+const starterQuestions = [
+{
+ className:"Basic 6", subject:"Computing",
+ q:"Which device is used to enter text into a computer?",
+ options:["Monitor","Keyboard","Speaker","Printer"], answer:1
+},
+{
+ className:"Basic 6", subject:"Computing",
+ q:"Which of the following is an output device?",
+ options:["Mouse","Keyboard","Monitor","Scanner"], answer:2
+},
+{
+ className:"Basic 7", subject:"Computing",
+ q:"Which part of a computer is known as its brain?",
+ options:["Monitor","CPU","Mouse","Keyboard"], answer:1
+},
+{
+ className:"Basic 8", subject:"Computing",
+ q:"Which application is mainly used for creating presentations?",
+ options:["Microsoft Word","Microsoft Excel","Microsoft PowerPoint","Paint"], answer:2
+},
+{
+ className:"Basic 9", subject:"Computing",
+ q:"What does ICT stand for?",
+ options:[
+  "Information and Communication Technology",
+  "International Computer Training",
+  "Information Control Technique",
+  "Internal Communication Tool"
+ ], answer:0
+},
+{
+ className:"Basic 6", subject:"Mathematics",
+ q:"What is 12 × 5?",
+ options:["50","55","60","65"], answer:2
+},
+{
+ className:"Basic 7", subject:"Mathematics",
+ q:"What is the value of 8²?",
+ options:["16","32","64","80"], answer:2
+},
+{
+ className:"Basic 8", subject:"Science",
+ q:"Which organ pumps blood around the human body?",
+ options:["Lungs","Heart","Kidney","Stomach"], answer:1
+},
+{
+ className:"Basic 9", subject:"Social Studies",
+ q:"What is the supreme law of Ghana?",
+ options:["A school rule","The Constitution","A newspaper","A by-law"], answer:1
+},
+{
+ className:"Basic 6", subject:"English",
+ q:"Which of these is a noun?",
+ options:["Quickly","Beautiful","Teacher","Run"], answer:2
+}
 ];
-let bank=JSON.parse(localStorage.getItem('snowQuizBank')||'null')||starter;
-let quiz=[],answers={},index=0,remaining=0,tick=null;
-function save(){localStorage.setItem('snowQuizBank',JSON.stringify(bank));renderList()}
-function fill(id,items){document.getElementById(id).innerHTML=items.map(x=>`<option>${x}</option>`).join('')}
-['level','tLevel'].forEach(id=>fill(id,levels));['subject','tSubject'].forEach(id=>fill(id,subjects));
-function showTab(tab){['student','teacher','about'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==tab));if(tab==='teacher')renderList()}
-function startQuiz(){
- const level=document.getElementById('level').value,subject=document.getElementById('subject').value;
- let pool=bank.filter(q=>q.level===level&&q.subject===subject);
- if(!pool.length){alert('There are no questions for this class and subject yet. Ask a teacher to add questions in Teacher Corner.');return}
- quiz=[...pool].sort(()=>Math.random()-.5).slice(0,+document.getElementById('count').value);
- answers={};index=0;document.getElementById('resultBox').classList.add('hidden');document.getElementById('quizBox').classList.remove('hidden');
- document.getElementById('quizMeta').textContent=`${level} • ${subject} • ${quiz.length} questions`;
- remaining=+document.getElementById('minutes').value*60;clearInterval(tick);updateTimer();
- if(remaining>0)tick=setInterval(()=>{remaining--;updateTimer();if(remaining<=0)submitQuiz()},1000);
- renderQuestion();
+
+let bank = [];
+let quiz = [];
+let answers = [];
+let currentQuestion = 0;
+let secondsLeft = 0;
+let timerInterval = null;
+let currentSettings = {};
+
+function loadBank() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    bank = saved ? JSON.parse(saved) : starterQuestions.slice();
+    if (!Array.isArray(bank)) bank = starterQuestions.slice();
+  } catch(e) {
+    bank = starterQuestions.slice();
+  }
+  saveBank();
 }
-function updateTimer(){document.getElementById('timer').textContent=remaining?`Time: ${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`:'No timer'}
-function renderQuestion(){
- const q=quiz[index];document.getElementById('questionArea').innerHTML=`<p class="muted">Question ${index+1} of ${quiz.length}</p><div class="question">${escapeHtml(q.question)}</div>`+q.options.map((o,i)=>`<label class="option"><input type="radio" name="choice" value="${i}" ${answers[index]===i?'checked':''} onchange="answers[${index}]=${i}"> ${String.fromCharCode(65+i)}. ${escapeHtml(o)}</label>`).join('');
+
+function saveBank() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(bank));
 }
-function prevQuestion(){if(index>0){index--;renderQuestion()}}
-function nextQuestion(){if(index<quiz.length-1){index++;renderQuestion()}}
-function submitQuiz(){
- if(!quiz.length)return;clearInterval(tick);let score=0;
- const review=quiz.map((q,i)=>{let ok=answers[i]===q.answer;if(ok)score++;return `<div class="item"><b>${i+1}. ${escapeHtml(q.question)}</b><p>Your answer: ${answers[i]===undefined?'Not answered':escapeHtml(q.options[answers[i]])}</p><p>Correct answer: <b>${escapeHtml(q.options[q.answer])}</b> ${ok?'✓':' '}</p></div>`}).join('');
+
+function enterExamRoom() {
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("mainApp").classList.remove("hidden");
+  showSection("exam");
+}
+
+function showWelcome() {
+  stopTimer();
+  document.getElementById("mainApp").classList.add("hidden");
+  document.getElementById("welcome").classList.remove("hidden");
+}
+
+function showSection(name) {
+  stopTimer();
+  ["exam","quiz","result","teacher","about"].forEach(s => {
+    document.getElementById(s+"Section").classList.add("hidden");
+  });
+
+  if(name === "exam") document.getElementById("examSection").classList.remove("hidden");
+  if(name === "quiz") document.getElementById("quizSection").classList.remove("hidden");
+  if(name === "result") document.getElementById("resultSection").classList.remove("hidden");
+  if(name === "teacher") document.getElementById("teacherSection").classList.remove("hidden");
+  if(name === "about") document.getElementById("aboutSection").classList.remove("hidden");
+
+  ["Exam","Teacher","About"].forEach(t => {
+    const btn = document.getElementById("tab"+t);
+    if(btn) btn.classList.toggle("active", name === t.toLowerCase());
+  });
+
+  if(name === "teacher") renderBank();
+}
+
+function startQuiz() {
+  const className = document.getElementById("classSelect").value;
+  const subject = document.getElementById("subjectSelect").value;
+  const count = Number(document.getElementById("questionCount").value);
+  const minutes = Number(document.getElementById("timeSelect").value);
+
+  const available = bank.filter(q =>
+    q.className === className && q.subject === subject
+  );
+
+  if(available.length === 0) {
+    alert("There are no questions for this class and subject yet. Please ask your teacher to add questions in Teacher Corner.");
+    return;
+  }
+
+  currentSettings = {className, subject, count, minutes};
+  quiz = shuffle(available).slice(0, count);
+  answers = new Array(quiz.length).fill(null);
+  currentQuestion = 0;
+
+  document.getElementById("quizHeading").textContent = subject + " Quiz";
+  document.getElementById("quizDetails").textContent = className + " • " + quiz.length + " Questions";
+
+  showSection("quiz");
+  renderQuestion();
+
+  secondsLeft = minutes * 60;
+  updateTimer();
+  if(minutes > 0) {
+    timerInterval = setInterval(() => {
+      secondsLeft--;
+      updateTimer();
+      if(secondsLeft <= 0) {
+        stopTimer();
+        submitQuiz();
+      }
+    }, 1000);
+  }
+}
+
+function shuffle(array) {
+  return array.slice().sort(() => Math.random() - 0.5);
+}
+
+function updateTimer() {
+  const timer = document.getElementById("timer");
+  if(currentSettings.minutes === 0) {
+    timer.textContent = "No timer";
+    return;
+  }
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  timer.textContent = "Time: " + m + ":" + String(s).padStart(2,"0");
+}
+
+function stopTimer() {
+  if(timerInterval) clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+function renderQuestion() {
+  const q = quiz[currentQuestion];
+  if(!q) return;
+
+  document.getElementById("progress").textContent =
+    "Question " + (currentQuestion+1) + " of " + quiz.length;
+
+  document.getElementById("questionText").textContent = q.q;
+  const box = document.getElementById("options");
+  box.innerHTML = "";
+
+  q.options.forEach((option,index) => {
+    const button = document.createElement("button");
+    button.className = "option" + (answers[currentQuestion] === index ? " selected" : "");
+    button.textContent = String.fromCharCode(65+index) + ". " + option;
+    button.onclick = () => {
+      answers[currentQuestion] = index;
+      renderQuestion();
+    };
+    box.appendChild(button);
+  });
+}
+
+function nextQuestion() {
+  if(currentQuestion < quiz.length-1) {
+    currentQuestion++;
+    renderQuestion();
+  } else {
+    alert("You are on the last question. You can submit your quiz.");
+  }
+}
+
+function previousQuestion() {
+  if(currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  }
+}
+
+function leaveQuiz() {
+  if(confirm("Do you want to leave this quiz? Your answers will not be submitted.")) {
+    stopTimer();
+    showSection("exam");
+  }
+}
+
+function submitQuiz() {
+  if(!quiz.length) return;
+  stopTimer();
+
+  let score = 0;
+  quiz.forEach((q,i) => {
+    if(answers[i] === Number(q.answer)) score++;
+  });
+
+  const percent = Math.round(score / quiz.length * 100);
+  document.getElementById("resultName").textContent =
+    currentSettings.className + " • " + currentSettings.subject;
+  document.getElementById("scoreText").textContent =
+    score + " / " + quiz.length;
+  document.getElementById("percentageText").textContent =
+    "Score: " + percent + "%";
+
+  let remark = percent >= 80 ? "Excellent work!" :
+               percent >= 60 ? "Very good. Keep practising!" :
+               percent >= 40 ? "Good effort. You can improve!" :
+               "Keep learning and try again!";
+  document.getElementById("remarkText").textContent = remark;
+
+  const review = document.getElementById("review");
+  review.innerHTML = "";
+
+  quiz.forEach((q,i) => {
+    const chosen = answers[i];
+    const correct = Number(q.answer);
+    const item = document.createElement("div");
+    item.className = "review-item";
+
+    const question = document.createElement("b");
+    question.textContent = (i+1) + ". " + q.q;
+    item.appendChild(question);
+
+    const yourAnswer = document.createElement("p");
+    yourAnswer.textContent = "Your answer: " +
+      (chosen === null ? "Not answered" : q.options[chosen]);
+    item.appendChild(yourAnswer);
+
+    const correctAnswer = document.createElement("p");
+    correctAnswer.textContent = "Correct answer: " + q.options[correct];
+    correctAnswer.style.color = "#16875b";
+    correctAnswer.style.fontWeight = "bold";
+    item.appendChild(correctAnswer);
+
+    review.appendChild(item);
+  });
+
+  showSection("result");
+}
+
+function tryAgain() {
+  startQuiz();
+}
+
+function backToExam() {
+  quiz = [];
+  showSection("exam");
+}
+
+function addQuestion() {
+  const q = document.getElementById("newQuestion").value.trim();
+  const options = [
+    document.getElementById("optionA").value.trim(),
+    document.getElementById("optionB").value.trim(),
+    document.getElementById("optionC").value.trim(),
+    document.getElementById("optionD").value.trim()
+  ];
+  const answer = Number(document.getElementById("correctAnswer").value);
+
+  if(!q || options.some(o => !o)) {
+    alert("Please enter the question and all four options.");
+    return;
+  }
+
+  bank.push({
+    className:document.getElementById("newClass").value,
+    subject:document.getElementById("newSubject").value,
+    q, options, answer
+  });
+
+  saveBank();
+  document.getElementById("newQuestion").value = "";
+  ["optionA","optionB","optionC","optionD"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  renderBank();
+  alert("Question saved successfully.");
+}
+
+function renderBank() {escapeHtml(q.options[answers[i]])}</p><p>Correct answer: <b>${escapeHtml(q.options[q.answer])}</b> ${ok?'✓':' '}</p></div>`}).join('');
  document.getElementById('quizBox').classList.add('hidden');let box=document.getElementById('resultBox');box.classList.remove('hidden');
  box.innerHTML=`<h2>Quiz Results</h2><div class="score">${score}/${quiz.length}</div><p>${Math.round(score/quiz.length*100)}% • ${score===quiz.length?'Excellent work!':'Keep practising. You can improve!'}</p><h3>Answer review</h3>${review}<button onclick="startQuiz()">Try Again</button>`;
  quiz=[];
