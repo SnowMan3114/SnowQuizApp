@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace 'com.snow.quizapp'
+    namespace 'com.snowquiz.app'
     compileSdk 35
 
     defaultConfig {
