@@ -1,7 +1,7 @@
 SNOW QUIZ APP - ANDROID PROJECT
 
 This is an Android Studio project wrapping the Snow Quiz App prototype in a native Android WebView container.
-Application ID: com.snowquiz.app
+Application ID: com.snow.quizapp
 Minimum Android version: Android 6.0 (API 23)
 Version: 1.0
 
