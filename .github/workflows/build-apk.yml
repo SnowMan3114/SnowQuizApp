@@ -1,6 +1,6 @@
 name: Build Snow Quiz App APK
 
-# Rebuild current app after the last-question navigation fix.
+# Rebuild the app after the Basic 9 question-bank expansion.
 
 on:
   workflow_dispatch:
