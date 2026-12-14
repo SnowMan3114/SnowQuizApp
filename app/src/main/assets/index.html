@@ -80,13 +80,14 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
   <header class="topbar"><strong>🎓 SNOW QUIZ APP</strong><button class="secondary" onclick="showWelcome()">⌂ Home</button></header>
   <nav class="tabs">
     <button id="tabExam" class="active" onclick="showSection('exam')">📝 Exam Room</button>
+    <button id="tabQuestionBank" onclick="showSection('questionBank')">📚 Question Bank</button>
     <button id="tabTeacher" onclick="showSection('teacher')">👨‍🏫 Teacher Corner</button>
     <button id="tabAbout" onclick="showSection('about')">ℹ️ About</button>
   </nav>
   <main class="container">
     <section id="examSection">
       <div class="dashboard-intro"><h2>Welcome, Learner!</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose a subject and challenge yourself today.</p></div>
-<div class="dashboard-grid"><button class="dashboard-tile tile-quiz" onclick="document.getElementById('classSelect').focus()"><span>▶️</span><b>Start a Quiz</b><small>Test your knowledge</small></button><button class="dashboard-tile tile-teacher" onclick="showSection('teacher')"><span>👨‍🏫</span><b>Teacher Corner</b><small>Add questions</small></button><button class="dashboard-tile tile-bank" onclick="showSection('teacher')"><span>📚</span><b>Question Bank</b><small>Manage questions</small></button><button class="dashboard-tile tile-results" onclick="document.getElementById('examSection').scrollIntoView({behavior:'smooth'})"><span>🏆</span><b>Quiz Results</b><small>Results after a quiz</small></button></div>
+<div class="dashboard-grid"><button class="dashboard-tile tile-quiz" onclick="document.getElementById('classSelect').focus()"><span>▶️</span><b>Start a Quiz</b><small>Test your knowledge</small></button><button class="dashboard-tile tile-teacher" onclick="showSection('teacher')"><span>👨‍🏫</span><b>Teacher Corner</b><small>Add questions</small></button><button class="dashboard-tile tile-bank" onclick="showSection('questionBank')"><span>📚</span><b>Question Bank</b><small>Browse built-in questions</small></button><button class="dashboard-tile tile-results" onclick="document.getElementById('examSection').scrollIntoView({behavior:'smooth'})"><span>🏆</span><b>Quiz Results</b><small>Results after a quiz</small></button></div>
 <div class="card">
         <h2>📝 Exam Room</h2><p class="muted">Choose your class, subject, topic and examination settings.</p>
         <label for="classSelect">Select Class</label>
@@ -98,7 +99,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <label for="timeSelect">Time Allowed</label>
         <select id="timeSelect"><option value="5">5 Minutes</option><option value="10">10 Minutes</option><option value="20">20 Minutes</option><option value="0">No Timer</option></select>
         <button class="primary full" onclick="startQuiz()">START QUIZ</button>
-        <p class="small-note">Questions must first be added in Teacher Corner or imported into the question bank.</p>
+        <p class="small-note">Choose from the built-in practice question bank, or use Teacher Corner for additional questions.</p>
       </div>
     </section>
 
@@ -135,6 +136,25 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <p id="percentageText"></p><p id="remarkText"></p><hr><h3>Answer Review</h3><div id="review"></div>
         <button class="primary full" onclick="tryAgain()">TRY AGAIN</button>
         <button class="secondary full" style="margin-top:10px" onclick="backToExam()">BACK TO EXAM ROOM</button>
+      </div>
+    </section>
+
+    <section id="questionBankSection" class="hidden">
+      <div class="card">
+        <h2>📚 Built-in Question Bank</h2>
+        <p class="muted">Browse the built-in practice questions independently of Teacher Corner.</p>
+        <p id="publicBankCount" class="question-number"></p>
+        <label for="bankClassFilter">Class</label>
+        <select id="bankClassFilter"><option>All Classes</option><option>Basic 6</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select>
+        <label for="bankSubjectFilter">Subject</label><select id="bankSubjectFilter"><option value="All Subjects">All Subjects</option></select>
+        <label for="bankTopicFilter">Topic</label><select id="bankTopicFilter"><option value="All Topics">All Topics</option></select>
+        <label for="bankSearch">Search questions</label><input id="bankSearch" placeholder="Type a word or phrase">
+      </div>
+      <div id="publicBankList"></div>
+      <div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between">
+        <button class="secondary" id="bankPrevPage" onclick="changeBankPage(-1)">Previous</button>
+        <span id="bankPageLabel" class="muted"></span>
+        <button class="secondary" id="bankNextPage" onclick="changeBankPage(1)">Next</button>
       </div>
     </section>
 
@@ -609,15 +629,16 @@ function showWelcome() {
   document.getElementById("welcome").classList.remove("hidden");
 }
 function showSection(name) {
-  ["exam","quiz","result","teacher","about"].forEach(section => {
+  ["exam","quiz","result","questionBank","teacher","about"].forEach(section => {
     const el = document.getElementById(section + "Section");
     if (el) el.classList.toggle("hidden", section !== name);
   });
-  ["Exam","Teacher","About"].forEach(tab => {
+  ["Exam","QuestionBank","Teacher","About"].forEach(tab => {
     const el = document.getElementById("tab" + tab);
     if (el) el.classList.toggle("active", tab.toLowerCase() === name);
   });
   if (name === "teacher") renderBank();
+  if (name === "questionBank") renderPublicBank();
 }
 
 function startQuiz() {
@@ -796,6 +817,57 @@ function renderBank() {
       <button class="danger" onclick="deleteQuestion(${index})">DELETE</button>
     </div>`).join("");
 }
+let publicBankPage = 0;
+const PUBLIC_BANK_PAGE_SIZE = 25;
+function refreshPublicBankTopics() {
+  const className = document.getElementById("bankClassFilter").value;
+  const subject = document.getElementById("bankSubjectFilter").value;
+  const topicSelect = document.getElementById("bankTopicFilter");
+  const previous = topicSelect.value;
+  const topics = [...new Set(bank.filter(item => item.starter &&
+    (className === "All Classes" || item.className === className) &&
+    (subject === "All Subjects" || item.subject === subject)
+  ).map(item => item.topic || "General"))].sort();
+  topicSelect.innerHTML = '<option value="All Topics">All Topics</option>' +
+    topics.map(topic => '<option value="' + escapeHtml(topic) + '">' + escapeHtml(topic) + '</option>').join("");
+  if (topics.includes(previous)) topicSelect.value = previous;
+}
+function renderPublicBank() {
+  const list = document.getElementById("publicBankList");
+  if (!list) return;
+  const className = document.getElementById("bankClassFilter").value;
+  const subject = document.getElementById("bankSubjectFilter").value;
+  const topic = document.getElementById("bankTopicFilter").value;
+  const search = document.getElementById("bankSearch").value.trim().toLowerCase();
+  const builtIn = bank.filter(item => item.starter &&
+    (className === "All Classes" || item.className === className) &&
+    (subject === "All Subjects" || item.subject === subject) &&
+    (topic === "All Topics" || (item.topic || "General") === topic) &&
+    (!search || (item.q + " " + item.options.join(" ") + " " + item.topic + " " + item.subject).toLowerCase().includes(search))
+  );
+  const totalPages = Math.max(1, Math.ceil(builtIn.length / PUBLIC_BANK_PAGE_SIZE));
+  publicBankPage = Math.min(publicBankPage, totalPages - 1);
+  const start = publicBankPage * PUBLIC_BANK_PAGE_SIZE;
+  document.getElementById("publicBankCount").textContent = builtIn.length + " built-in question(s) found";
+  document.getElementById("bankPageLabel").textContent = "Page " + (publicBankPage + 1) + " of " + totalPages;
+  document.getElementById("bankPrevPage").disabled = publicBankPage === 0;
+  document.getElementById("bankNextPage").disabled = publicBankPage >= totalPages - 1;
+  if (!builtIn.length) {
+    list.innerHTML = '<div class="card"><p class="muted">No built-in questions match these filters.</p></div>';
+    return;
+  }
+  list.innerHTML = builtIn.slice(start, start + PUBLIC_BANK_PAGE_SIZE).map((item,index) => {
+    const answerIndex = Number(item.answer);
+    return '<div class="card bank-item"><b>' + escapeHtml(item.className) + ' • ' + escapeHtml(item.subject) + ' • ' + escapeHtml(item.topic || "General") + '</b>' +
+      '<p><b>Question ' + (start + index + 1) + ':</b> ' + escapeHtml(item.q) + '</p>' +
+      '<p class="muted">A. ' + escapeHtml(item.options[0]) + '<br>B. ' + escapeHtml(item.options[1]) + '<br>C. ' + escapeHtml(item.options[2]) + '<br>D. ' + escapeHtml(item.options[3]) + '</p>' +
+      '<p class="muted">Correct answer: ' + String.fromCharCode(65 + answerIndex) + '</p></div>';
+  }).join("");
+}
+function changeBankPage(direction) {
+  publicBankPage = Math.max(0, publicBankPage + direction);
+  renderPublicBank();
+}
 function deleteQuestion(index) {
   if (confirm("Delete this question?")) {
     bank.splice(index,1);
@@ -930,6 +1002,11 @@ function escapeHtml(value) {
 
 fillSubjectSelect("subjectSelect");
 fillSubjectSelect("newSubject");
+fillSubjectSelect("bankSubjectFilter");
+document.getElementById("bankClassFilter").addEventListener("change", () => { publicBankPage=0; refreshPublicBankTopics(); renderPublicBank(); });
+document.getElementById("bankSubjectFilter").addEventListener("change", () => { publicBankPage=0; refreshPublicBankTopics(); renderPublicBank(); });
+document.getElementById("bankTopicFilter").addEventListener("change", () => { publicBankPage=0; renderPublicBank(); });
+document.getElementById("bankSearch").addEventListener("input", () => { publicBankPage=0; renderPublicBank(); });
 loadBank();
 seedStarterBank();
 seedAkuapemTwiBECE();
@@ -944,6 +1021,8 @@ document.getElementById("newSubject").addEventListener("change",loadTeacherTopic
 loadTopics();
 loadTeacherTopics();
 renderBank();
+refreshPublicBankTopics();
+renderPublicBank();
 </script>
 </body>
 </html>
