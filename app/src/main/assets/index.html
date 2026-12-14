@@ -570,31 +570,48 @@ function pdfItemsToText(items) {
   ).join("\n");
 }
 function parseDocumentQuestions(rawText) {
-  const text = String(rawText || "").replace(/\r/g,"\n").replace(/[\t ]+/g," ").replace(/\n{2,}/g,"\n").trim();
-  const readMeta = (key) => {
-    const match = text.match(new RegExp("(?:^|\\n)\\s*" + key + "\\s*:\\s*([^\\n]+)","i"));
-    return match ? match[1].trim() : "";
+  const lines = String(rawText || "").replace(/\r/g,"\n").replace(/\u00a0/g," ").split("\n").map(x=>x.trim()).filter(Boolean);
+  const readMeta = key => {
+    const line = lines.find(x => new RegExp("^" + key + "\\s*:","i").test(x));
+    return line ? line.replace(new RegExp("^" + key + "\\s*:\\s*","i"),"").trim() : "";
   };
   const className = readMeta("Class");
   const subject = readMeta("Subject");
   const topic = readMeta("Topic") || "General";
   if (!className || !subject) throw new Error("Add separate Class: and Subject: lines near the top of the document.");
-  const starts = [...text.matchAll(/(?:^|\n)\s*(?:Q\s*)?\d+[.)]\s*/g)];
   const parsed = [];
-  for (let i=0; i<starts.length; i++) {
-    const start = starts[i].index + starts[i][0].length;
-    const end = i+1<starts.length ? starts[i+1].index : text.length;
-    const block = text.slice(start,end).trim();
-    const optionMatches = [...block.matchAll(/(?:^|\n|\s)([A-D])[.)]\s*([\s\S]*?)(?=(?:\s+[A-D][.)]\s)|(?:\n\s*[A-D][.)]\s)|$)/gi)];
-    const answerMatch = block.match(/(?:Correct\s+)?(?:Answer|Ans)\s*:\s*([A-D])/i);
-    if (optionMatches.length < 4 || !answerMatch) continue;
-    const firstOption = optionMatches[0].index;
-    const questionText = block.slice(0,firstOption).trim().replace(/\s+/g," ");
-    const options = optionMatches.slice(0,4).map(m=>m[2].trim().replace(/\s+/g," "));
-    if (!questionText || options.some(x=>!x)) continue;
-    parsed.push({className,subject,topic,q:questionText,options,answer:answerMatch[1].toUpperCase().charCodeAt(0)-65});
+  let current = null;
+  function finish() {
+    if (current && current.options.length === 4 && current.options.every(x=>x) && current.answer >= 0 && current.question.trim()) {
+      parsed.push({className,subject,topic,q:current.question.trim(),options:current.options,answer:current.answer});
+    }
   }
-  return parsed;
+  for (const line of lines) {
+    if (/^(Class|Subject|Topic)\s*:/i.test(line)) continue;
+    const qStart = line.match(/^(?:Q\s*)?\d+[.)]\s*(.*)$/i);
+    if (qStart) {
+      finish();
+      current = {question:qStart[1],options:[],answer:-1};
+      continue;
+    }
+    if (!current) continue;
+    const ans = line.match(/^(?:Correct\s+)?(?:Answer|Ans)\s*:\s*([A-D])\b/i);
+    if (ans) { current.answer = ans[1].toUpperCase().charCodeAt(0)-65; continue; }
+    const opt = line.match(/^([A-D])[.)]\s*(.*)$/i);
+    if (opt) {
+      const index = opt[1].toUpperCase().charCodeAt(0)-65;
+      current.options[index] = opt[2].trim();
+      continue;
+    }
+    if (current.options.length === 0) current.question += " " + line;
+    else {
+      let last = current.options.length-1;
+      while (last >= 0 && !current.options[last]) last--;
+      if (last >= 0) current.options[last] += " " + line;
+    }
+  }
+  finish();
+  return parsed.map(normalizeQuestion).filter(Boolean);
 }
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({
