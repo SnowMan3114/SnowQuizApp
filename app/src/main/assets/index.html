@@ -370,10 +370,10 @@ const starterSets = {
 const starterAliases = {
 "Creative Arts and Design":"Creative Arts",
 "English Language":"English",
-"Ghanaian Language (Akuapem Twi)":"Ghanaian Language"
+
 };
 function seedStarterBank() {
-  if (localStorage.getItem("snowQuizStarterBankV1") === "done") return 0;
+  if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
   subjectChoices.forEach(subject => {
     const source = starterSets[starterAliases[subject] || subject];
@@ -390,7 +390,7 @@ function seedStarterBank() {
     });
   });
   if (added) saveBank();
-  localStorage.setItem("snowQuizStarterBankV1","done");
+  localStorage.setItem("snowQuizStarterBankV2","done");
   return added;
 }
 
