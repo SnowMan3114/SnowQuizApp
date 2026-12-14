@@ -1003,6 +1003,11 @@ function escapeHtml(value) {
 fillSubjectSelect("subjectSelect");
 fillSubjectSelect("newSubject");
 fillSubjectSelect("bankSubjectFilter");
+const allBankSubjectsOption = document.createElement("option");
+allBankSubjectsOption.value = "All Subjects";
+allBankSubjectsOption.textContent = "All Subjects";
+document.getElementById("bankSubjectFilter").insertBefore(allBankSubjectsOption, document.getElementById("bankSubjectFilter").firstChild);
+document.getElementById("bankSubjectFilter").value = "All Subjects";
 document.getElementById("bankClassFilter").addEventListener("change", () => { publicBankPage=0; refreshPublicBankTopics(); renderPublicBank(); });
 document.getElementById("bankSubjectFilter").addEventListener("change", () => { publicBankPage=0; refreshPublicBankTopics(); renderPublicBank(); });
 document.getElementById("bankTopicFilter").addEventListener("change", () => { publicBankPage=0; renderPublicBank(); });
