@@ -1,6 +1,6 @@
 name: Build Snow Quiz App APK
 
-# Rebuild the current app version when this workflow is updated.
+# Rebuild current app after the last-question navigation fix.
 
 on:
   workflow_dispatch:
