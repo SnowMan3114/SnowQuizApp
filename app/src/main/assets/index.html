@@ -562,12 +562,14 @@ function renderBank() {
   const list = document.getElementById("bankList");
   const count = document.getElementById("bankCount");
   if (!list || !count) return;
-  count.textContent = bank.length + " question(s) saved on this device.";
-  if (!bank.length) {
-    list.innerHTML = '<p class="muted">No saved questions yet. Add a question above or import a question bank.</p>';
+  const teacherQuestions = bank.map((item,index)=>({item,index})).filter(entry=>!entry.item.starter);
+  const starterCount = bank.filter(item=>item.starter).length;
+  count.textContent = teacherQuestions.length + " teacher-added/imported question(s) shown. " + starterCount + " built-in practice question(s) remain available for quizzes but are hidden from this list.";
+  if (!teacherQuestions.length) {
+    list.innerHTML = '<p class="muted">No teacher-added or imported questions to display yet. Built-in practice questions remain available when learners start quizzes.</p>';
     return;
   }
-  list.innerHTML = bank.map((item,index) => `
+  list.innerHTML = teacherQuestions.map(({item,index}) => `
     <div class="bank-item">
       <b>${escapeHtml(item.className)} • ${escapeHtml(item.subject)} • ${escapeHtml(item.topic || "General")}</b>
       <p>${escapeHtml(item.q)}</p>
