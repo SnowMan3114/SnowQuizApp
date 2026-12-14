@@ -316,6 +316,60 @@ function normalizeQuestion(item) {
   return {className, subject, topic:item.topic || "General", q, options:item.options.map(String), answer};
 }
 
+
+// Starter questions are introductory practice items, not a complete official syllabus bank.
+const starterSets = {
+"Computing":[
+["Which device displays computer output?","Monitor|Keyboard|Mouse|Microphone",0],["Which device is used to type text?","Scanner|Keyboard|Speaker|Projector",1],["Which device produces a paper copy?","Printer|Mouse|Monitor|Webcam",0],["Which is an input device?","Monitor|Speaker|Keyboard|Projector",2],["What does an operating system do?","Decorates the screen|Manages computer resources|Prints every file|Cleans the keyboard",1],["Which application is used to type a letter?","Calculator|Word processor|Media player|Camera",1],["Which application is useful for calculations in tables?","Spreadsheet|Browser|Music player|Camera",0],["What does a web browser do?","Opens websites|Charges batteries|Repairs monitors|Prints books",0],["Which is a safe online habit?","Share passwords|Open every link|Keep passwords private|Post your address",2],["What is an algorithm?","A screen|Step-by-step instructions|A printer|A cable",1]],
+"Mathematics":[
+["What is the place value of 7 in 4,725?","7|70|700|7,000",2],["What is 3/4 as a decimal?","0.25|0.5|0.75|1.25",2],["What is 25% of 80?","10|15|20|25",2],["Simplify 6:9.","2:3|3:2|6:3|1:3",0],["Solve x + 8 = 15.","5|6|7|8",2],["Find the perimeter of a rectangle 8 cm by 3 cm.","11 cm|16 cm|22 cm|24 cm",2],["How many degrees are in a right angle?","45|90|180|360",1],["What comes next: 2, 4, 6, 8?","9|10|11|12",1],["Find the mean of 2, 4 and 6.","3|4|5|6",1],["How many sides has a hexagon?","5|6|7|8",1]],
+"English":[
+["Which word is a noun?","Quickly|Happiness|Run|Beautiful",1],["Choose the plural of child.","Childs|Childes|Children|Childrens",2],["Which mark ends a question?","Full stop|Comma|Question mark|Colon",2],["Choose the correctly spelt word.","Beautifull|Beautiful|Beutiful|Beautifol",1],["Which is an adjective in 'the tall tree'?","The|Tall|Tree|None",1],["What is the past tense of go?","Goed|Gone|Went|Going",2],["Choose a complete sentence.","Because I was late|The blue bag|She reads every day.|Running quickly",2],["A paragraph should develop what?","One central idea|Ten unrelated ideas|No idea|Only questions",0],["Which greeting suits a formal letter?","Hey buddy|Dear Sir or Madam|What's up|Hi mate",1],["What is the opposite of generous?","Kind|Selfish|Helpful|Giving",1]],
+"Science":[
+["Which organ pumps blood?","Lungs|Heart|Stomach|Kidney",1],["Which plant part absorbs water?","Flower|Leaf|Root|Fruit",2],["What is Earth's main energy source?","Moon|Sun|Stars|Wind",1],["Which state has a fixed shape and volume?","Solid|Liquid|Gas|Vapour",0],["Which gas do plants take in for photosynthesis?","Oxygen|Carbon dioxide|Nitrogen|Hydrogen",1],["Which force pulls objects towards Earth?","Friction|Magnetism|Gravity|Electricity",2],["Which material conducts electricity well?","Rubber|Plastic|Copper|Dry wood",2],["Liquid water changing into vapour is called what?","Freezing|Melting|Evaporation|Condensation",2],["Which action protects the environment?","Dumping waste in rivers|Planting trees|Burning plastic|Cutting all trees",1],["Which sense organ is used for hearing?","Eye|Ear|Nose|Skin",1]],
+"Social Studies":[
+["What is the smallest unit of society?","Family|District|Region|Nation",0],["Which action shows good citizenship?","Destroying property|Obeying lawful rules|Littering|Avoiding community work",1],["What do maps help us to do?","Locate places|Cook food|Measure temperature|Make electricity",0],["Which is a natural resource?","Plastic chair|Crude oil|Mobile phone|Notebook",1],["Sanitation promotes what?","Dirty surroundings|Clean healthy surroundings|Noise|Traffic",1],["Which is a wise money habit?","Spend all immediately|Save part of income|Borrow for every want|Ignore a budget",1],["What is population?","People living in an area|Buildings in a town|Roads in a country|Number of rivers",0],["Which helps resolve conflict peacefully?","Dialogue|Insults|Threats|Rumours",0],["What is democracy?","Rule without citizen input|Citizen participation in governance|Rule by force|No laws",1],["Which is community development?","Building a library|Destroying a borehole|Blocking a road|Polluting a stream",0]],
+"History":[
+["History is mainly the study of what?","Past human events|Future weather|Math symbols|Space travel only",0],["Which is an oral historical source?","Interview with an elder|Calculator|Traffic light|Thermometer",0],["Which Ghanaian kingdom was known for gold and military strength?","Asante Kingdom|Roman Empire|Zulu Kingdom|Ming Dynasty",0],["Who led Ghana to independence as its first Prime Minister?","Kwame Nkrumah|Kofi Annan|Yaa Asantewaa|J. B. Danquah",0],["In which year did Ghana gain independence?","1945|1957|1960|1966",1],["What was the Trans-Saharan trade?","Trade across the Sahara|Railway building in Europe|Atlantic fishing|Space travel",0],["Which was an important historic West African trade good?","Gold|Plastic bottles|Mobile phones|Petrol engines",0],["What is an archaeological source?","An artefact from the past|A rumour|An advert|A forecast",0],["Yaa Asantewaa resisted which colonial power?","British|Portuguese|Dutch|German",0],["Why compare different historical sources?","To check evidence|To avoid facts|To change dates|To destroy records",0]],
+"Religious and Moral Education":[
+["Which value means telling the truth?","Honesty|Greed|Pride|Jealousy",0],["Prayer is commonly used for what?","Communicating with God|Buying goods|Playing games|Avoiding duties",0],["Which action shows respect?","Listening politely|Mocking people|Taking belongings|Spreading lies",0],["Forgiveness encourages what?","Revenge|Letting go of resentment|Bullying|Dishonesty",1],["Which action helps a community?","Volunteering to clean|Damaging a school|Stealing|Wasting water",0],["Why are religious festivals important?","They remember important events|They replace school|They stop work forever|They are only sports",0],["Which quality is important in a leader?","Fairness|Dishonesty|Selfishness|Cruelty",0],["What is charity?","Helping people in need|Taking others' things|Spreading rumours|Refusing help",0],["Which action promotes unity?","Respecting different beliefs|Insulting religions|Forcing agreement|Encouraging hatred",0],["Why care for the environment?","To protect life and resources|To increase pollution|To waste resources|To destroy habitats",0]],
+"Ghanaian Language":[
+["Which skill means paying attention to spoken words?","Listening|Drawing|Measuring|Running",0],["What is a proverb?","A traditional saying with a lesson|A shopping list|A road sign|An instrument",0],["What is the purpose of a greeting?","To acknowledge someone politely|To calculate|To describe a machine|To warn only",0],["What is important when reading aloud?","Clear pronunciation|Hiding words|Ignoring punctuation|Speaking without pauses",0],["What does a folktale often teach?","A moral lesson|Car repair|Weather report|Phone security",0],["How should we address an elder?","Politely|By shouting|With insults|By ignoring them",0],["Why are idioms used?","To express figurative ideas|To replace every noun|To show numbers|To stop talking",0],["What should a writer do before submitting an essay?","Revise and proofread|Remove punctuation|Ignore spelling|Delete the title",0],["What is a synonym?","A word with similar meaning|An opposite word|A punctuation mark|A sentence type",0],["Why is oral literature important?","It preserves traditions|It removes culture|It prevents speech|It records prices only",0]],
+"French":[
+["What does Bonjour mean?","Hello/Good morning|Good night|Goodbye|Thank you",0],["What does Merci mean?","Please|Thank you|Sorry|Goodbye",1],["How do you say goodbye in French?","Bonjour|Merci|Au revoir|Oui",2],["What is the French word for one?","Deux|Trois|Un|Quatre",2],["What does Oui mean?","No|Yes|Please|Maybe",1],["Which word means mother?","Père|Mère|Frère|Sœur",1],["What does livre mean?","Book|Pen|Chair|School",0],["Which French word means water?","Pain|Eau|Lait|Riz",1],["What is the French word for school?","Maison|École|Famille|Ville",1],["Which phrase means My name is...?","Je m'appelle...|Au revoir...|Merci...|À demain...",0]],
+"Creative Arts":[
+["Which art element describes lightness or darkness?","Value|Sound|Tempo|Balance",0],["Which tool is commonly used for drawing?","Pencil|Spoon|Hammer|Kettle",0],["What are traditional primary colours?","Red, yellow and blue|Green, orange and purple|Black, white and grey|Pink, brown and gold",0],["What is a pattern?","A repeated design|A loud sound|A ruler|A sports rule",0],["Which material is used for modelling?","Clay|Petrol|Smoke|Gas",0],["What is rhythm in music?","A pattern of beats|A frame|A fabric|A sculpture tool",0],["Which art uses body movement?","Dance|Reading|Typing|Carpentry",0],["What is drama?","Acting out a story|Solving sums|Growing crops|Measuring",0],["Which principle gives an artwork visual stability?","Balance|Noise|Speed|Temperature",0],["Why plan an artwork?","To organise ideas and materials|To avoid creativity|To waste materials|To copy errors",0]],
+"Physical Education":[
+["Why warm up before exercise?","Prepare the body|Replace water|Guarantee no injury|Avoid exercise",0],["Which is an athletics event?","Long jump|Chess|Reading|Painting",0],["Which item is used in football?","Ball|Paintbrush|Stethoscope|Kettle",0],["What should you do after exercise?","Cool down gradually|Stop drinking water|Ignore pain|Run faster immediately",0],["Which habit supports hygiene?","Bathing regularly|Sharing dirty towels|Avoiding handwashing|Wearing wet clothes",0],["What do team sports encourage?","Cooperation|Cheating|Selfishness|Bullying",0],["What does flexibility describe?","Range of joint movement|Memory for dates|Reading speed|Shoe size",0],["Which is a safe exercise practice?","Use safe space and follow instructions|Push others|Ignore rules|Use unsafe places",0],["Which activity improves endurance?","Brisk walking|Watching television|Sitting still|Sleeping all day",0],["What is fair play?","Respecting rules and others|Cheating|Arguing|Hurting opponents",0]],
+"Career Technology":[
+["What should you do before using a tool?","Check it is safe|Throw it down|Ignore its condition|Use it blindly",0],["Which is protective equipment?","Safety goggles|Necklace|Slippers|Toy",0],["Why wash hands before handling food?","Reduce germs|Change food colour|Make food heavier|Remove nutrients",0],["Which is a healthy food choice?","A balanced meal|Sweets only|Soft drinks only|No variety",0],["Why make a design sketch?","Plan an idea before making it|Replace all tools|Measure temperature|Advertise a song",0],["Which material is used for sewing clothes?","Fabric|Concrete|Sand|Glass",0],["What is recycling?","Processing used materials for reuse|Dumping waste in rivers|Burning everything|Hiding rubbish",0],["What does an entrepreneur do?","Organises a business|Only watches television|Avoids planning|Destroys products",0],["Why store tools properly?","Prevent damage and accidents|Make them disappear|Encourage rust|Block walkways",0],["Which practice helps preserve food?","Store it at a safe temperature|Leave it uncovered for days|Use dirty containers|Mix raw and cooked food",0]],
+"Arabic":[
+["In which direction is Arabic traditionally written?","Right to left|Left to right|Top to bottom|In circles",0],["What does Marhaban mean?","Hello/Welcome|Goodbye|Book|School",0],["Which Arabic word commonly means peace?","Salaam|Kitab|Madrasa|Qalam",0],["What does Kitab mean?","Book|Pen|Door|Water",0],["Which is a common Arabic greeting?","As-salaamu alaykum|Bonjour|Hola|Good evening in French",0],["What does Shukran mean?","Thank you|Please sit|Good night|Where",0],["Which word means school in Arabic?","Madrasa|Kitab|Bab|Maa",0],["Why learn the Arabic alphabet?","To read and write Arabic|To count only in English|To draw maps|To play sport",0],["Which skill means understanding written words?","Reading|Running|Listening only|Singing only",0],["Why is correct pronunciation important?","It communicates meaning clearly|It changes words into numbers|It removes reading|It prevents writing",0]]
+};
+const starterAliases = {
+"Creative Arts and Design":"Creative Arts",
+"Physical Education and Health":"Physical Education"
+};
+function seedStarterBank() {
+  let added = 0;
+  subjectChoices.forEach(subject => {
+    const source = starterSets[starterAliases[subject] || subject];
+    if (!source) return;
+    ["Basic 6","Basic 7","Basic 8","Basic 9"].forEach(className => {
+      const topics = getTopics(className,subject);
+      source.forEach((item,index) => {
+        const exists = bank.some(q=>q.className===className && q.subject===subject && q.q===item[0]);
+        if (!exists) {
+          bank.push({className,subject,topic:topics.length?topics[index%topics.length]:"General",q:item[0],options:item[1].split("|"),answer:item[2],starter:true});
+          added++;
+        }
+      });
+    });
+  });
+  if (added) saveBank();
+  return added;
+}
+
 function enterExamRoom() {
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("mainApp").classList.remove("hidden");
@@ -622,6 +676,7 @@ function escapeHtml(value) {
 fillSubjectSelect("subjectSelect");
 fillSubjectSelect("newSubject");
 loadBank();
+seedStarterBank();
 document.getElementById("classSelect").addEventListener("change",loadTopics);
 document.getElementById("subjectSelect").addEventListener("change",loadTopics);
 document.getElementById("newClass").addEventListener("change",loadTeacherTopics);
