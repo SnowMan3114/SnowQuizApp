@@ -601,10 +601,16 @@ async function importQuestions() {
       imported = parseDocumentQuestions(textContent);
     }
     if (!imported.length) throw new Error("No complete questions were found. Check the document format and answer lines.");
-    bank.push(...imported);
+    const fresh = imported.filter(item => !bank.some(existing =>
+      existing.className === item.className &&
+      existing.subject === item.subject &&
+      existing.topic === item.topic &&
+      existing.q.trim().toLowerCase() === item.q.trim().toLowerCase()
+    ));
+    bank.push(...fresh);
     saveBank();
     renderBank();
-    alert(imported.length + " question(s) imported. Please review the Question Bank before using them in a quiz.");
+    alert(fresh.length + " new question(s) imported. " + (imported.length-fresh.length) + " duplicate(s) skipped. Please review the Question Bank.");
   } catch (error) {
     alert("Import failed: " + (error.message || "Please check the file and try again."));
   } finally {
@@ -636,7 +642,7 @@ function parseDocumentQuestions(rawText) {
   const parsed = [];
   let current = null;
   function finish() {
-    if (current && current.options.length === 4 && current.options.every(x=>x) && current.answer >= 0 && current.question.trim()) {
+    if (current && [0,1,2,3].every(i=>typeof current.options[i] === "string" && current.options[i].trim()) && current.answer >= 0 && current.question.trim()) {
       parsed.push({className,subject,topic,q:current.question.trim(),options:current.options,answer:current.answer});
     }
   }
