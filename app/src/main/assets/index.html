@@ -334,7 +334,7 @@ function normalizeQuestion(item) {
   const q = item.q || item.question || "";
   const answer = Number(item.answer);
   if (!className || !subject || !q || !Number.isInteger(answer) || answer < 0 || answer > 3) return null;
-  return {className, subject, topic:item.topic || "General", q, options:item.options.map(String), answer};
+  return {className, subject, topic:item.topic || "General", q, options:item.options.map(String), answer, starter:item.starter === true, explanation:item.explanation || ""};
 }
 
 
@@ -372,6 +372,139 @@ const starterAliases = {
 "English Language":"English",
 
 };
+// Original Basic 9 BECE-style Akuapem Twi practice questions.
+// Each row: question, option A, option B, option C, option D, correct option index.
+const akuapemTwiBECE = {
+"Listening and Speaking":[
+["Sɛ obi bisa wo sɛ Wo ho te sɛn a, mmuae bɛn na ɛfata?","Me ho yɛ","Medaase","Kɔ fie","Ɛyɛ dua",0],
+["Asɛm a wɔka de kyerɛ obi kwan yɛ kasa bɛn?","Kasa a ɛkyerɛ kwan","Anansesɛm","Abebusɛm","Dwom",0],
+["Sɛ wopɛ sɛ woma obi kwan ma ɔkasa a, dɛn na ɛsɛ sɛ woyɛ?","Twa n’ano","Tie no yie","Kɔ so kasa","Yɛ serew",1],
+["Asɛm bɛn na ɛyɛ kyia a wɔde ma anɔpa?","Da yie","Maakye","Maadwo","Nante yie",1],
+["Sɛ worebisa obi ne din a, wobɛka sɛn?","Wo fie wɔ he?","Wo din de sɛn?","Woadidi anaa?","Wore kɔ he?",1],
+["Kasa mu dɛn na ɛboa ma nkurɔfo te wo ase?","Kasa ntɛmntɛm","Kasa pefee","Bɔ twɛn","Kasa a ɛyɛ den",1],
+["Sɛ obi reka asɛm na woante ase a, dɛn na ɛfata sɛ woyɛ?","Gyae tie","Bisa no sɛ ɔnsan nka bio","Kɔ fie","Kasa gu so",1],
+["Asɛm bɛn na ɛkyerɛ anisɔ?","Mepa wo kyɛw","Meda wo ase","Mma me","Gyae",1],
+["Sɛ wopɛ sɛ wuhu bere a obi bɛba a, wobɛbisa dɛn?","Wobɛba da bɛn?","Wo din de sɛn?","Ɛhe na wowɔ?","Hena na ɔbaa?",0],
+["Dɛn na ɛho hia wɔ baguam kasa mu?","Kasa a obiara rente","Kasa a ɛfata atiefo","Ka nsɛm a ɛnyɛ nokware","Mma obiara kwan",1]
+],
+"Advanced Reading":[
+["Sɛ worekenkan asɛm bi a, dɛn na ɛsɛ sɛ woyɛ ansa na woayi adwene titiriw?","Kenkan asɛm no nyinaa","Hwɛ krataa no kɔla","Kan nkyekyɛm a etwa to nko","Twa nsɛm no mu",0],
+["Asɛm bi mu adanse kyerɛ dɛn?","Nsɛm a ɛboa ma yɛgye asɛm no di","Nsɛm a ɛnyɛ nokware","Din a wɔde ma obi","Asɛm a wɔatwa no",0],
+["Sɛ wopɛ sɛ wuhu nea asɛm bi fa ho a, dɛn na ɛsɛ sɛ wohwehwɛ?","Asɛmti ne nsɛm atitiriw","Nkyerɛwde kɛse nko","Krataa no tenten","Nea ɔkyerɛwee no mfonini",0],
+["Nsɛm a ɛwɔ nkyekyɛm bi mu no, ɛsɛ sɛ ɛboa dɛn?","Adwene titiriw baako","Nsɛm a ɛnhyia","Asɛm foforo biara","Nsɛmfua a wɔasan aka",0],
+["Sɛ ɔkyerɛwfo de nhwɛso ma a, dɛn nti na ɔyɛ saa?","Sɛnea ɔbɛma n’adwene ada adi yie","Sɛ ɔbɛma asɛm no ayɛ tenten kwa","Sɛ ɔbɛsakra asɛmti","Sɛ ɔbɛpopa nsɛm",0],
+["Asɛm a wɔkenkan mu nsɛm a ɛkyerɛ nea ɛbɛba akyiri no yɛ dɛn?","Nsusuwii a wɔde gyina nsɛm a wɔakenkan so","Asɛm a wɔabɔ no agu","Abodin","Nkyerɛwde",0],
+["Sɛ wuhu asɛmfua a wonnim wɔ asɛm mu a, dɛn na ɛboa?","Hwɛ nsɛm a atwa ho ahyia","Gyae kenkan","Paw nkyerɛase biara","Yi asɛmfua no fi hɔ",0],
+["Dɛn ne asɛmti?","Asɛm no din anaa nea ɛfa ho","Nkyekyɛm a etwa to","Ɔkyerɛwfo no din nko","Nkyerɛwde a ɛyɛ kɛse",0],
+["Sɛ woreyɛ nsɛm a woakenkan no mua a, dɛn na ɛsɛ sɛ woyɛ?","Yi nsɛm atitiriw no ka tiawa","Kyerɛw asɛm no nyinaa bio","Fa w’ankasa asɛm foforo ka ho","Yi nsɛm atitiriw no nyinaa fi hɔ",0],
+["Dɛn na ɛkyerɛ sɛ obi ate asɛm bi ase yie?","Otumi de n’ankasa nsɛm kyerɛkyerɛ mu","Ɔkenkan no ntɛmntɛm","Ɔka asɛm no din nko","Ɔhwɛ krataa no",0]
+],
+"Grammar and Usage":[
+["Asɛmfua bɛn na ɛyɛ edin?","Pɔn","Kɔ","Ntɛm","Fɛfɛ",0],
+["Paw adeyɛ asɛm wɔ kasamu yi mu: Kofi redidi.","Kofi","re","redidi","—",2],
+["Asɛmfua bɛn na ɛkyerɛ dodow?","Baako","Pii","Ketewa","Tenten",1],
+["Paw kasamu a ɛyɛ daakye bere.","Mekɔɔ sukuu","Merekɔ sukuu","Mɛkɔ sukuu","Mekɔ sukuu da biara",2],
+["Asɛmfua bɛn na ɛyɛ nsɛmfua abien a ɛkyerɛ ade koro?","Kɛse ne ketewa","Anigye ne ahosɛpɛw","Duru ne kɔ","Didi ne nom",1],
+["Kasamu bɛn na ɛwɔ asɛmmisa?","Kofi kɔɔ fie.","Wo rekɔ he?","Mepɛ nsuo.","Ɔbaa ha.",1],
+["Paw asɛmfua a ɛkyerɛ ɔyɛfo wɔ 'Ama noa aduan' mu.","Ama","noa","aduan","mu",0],
+["Asɛmfua bɛn na ɛkyerɛ bere a adeyɛ sii dada?","Bɛ","Re","Kɔɔ","De",2],
+["Dɛn na kasamu a edi mu hia?","Adwene a edi mu","Nsɛmfua a wɔahyehyɛ kwa","Edin pii nko","Nkyerɛwde kɛse",0],
+["Paw asɛmfua a ɛkyerɛ adeyɛ wɔ 'Abofra no tu mmirika' mu.","Abofra","no","tu","mmirika",3]
+],
+"Essay Writing":[
+["Dɛn na ɛsɛ sɛ woyɛ ansa na woakyerɛw asɛm?","Hyehyɛ w’adwene","Pepa krataa no","Twa nsɛm no mu","Kyerɛw awiei no nko",0],
+["Asɛm a wɔkyerɛw fa biribi a esii ankasa ho no yɛ dɛn?","Amansan asɛm","Amanneɛbɔ","Abebusɛm","Dwom",1],
+["Nkyekyɛm a edi kan wɔ asɛm mu taa yɛ dɛn?","Nnianim","Awiei","Nsɛm a wɔasan aka","Nkyerɛwfo din",0],
+["Dɛn na ɛsɛ sɛ awiei nkyekyɛm yɛ?","Ka adwene titiriw no bom","Fi asɛm foforo ase","Bisa nsɛmmisa pii","San kyerɛw asɛm no nyinaa",0],
+["Krataa a wɔkyerɛw kɔma adamfo no yɛ krataa bɛn?","Amanyɔsɛm krataa","Ankorankoro krataa","Adwumayɛ krataa","Amanneɛbɔ",1],
+["Dɛn na ɛsɛ sɛ ɛwɔ amanneɛbɔ mu?","Nokware nsɛm a wɔahyehyɛ no yiye","Nkasaho a enni nnyinaso","Abebusɛm nko","Nsɛm a wɔde asie",0],
+["Sɛ worekyerɛw asɛm a ɛkyerɛ w’adwene a, dɛn na ɛsɛ sɛ wode boa?","Ntease ne nhwɛso","Abufuw nko","Nsɛm a ɛnyɛ nokware","Nkasaho a ɛnni nnyinaso",0],
+["Dɛn na ɛma asɛm bi yɛ nea ɛda hɔ pefee?","Nkyekyɛm ne nsɛm a ɛtoatoa so","Nsɛm a wɔabɔ mu","Nkyerɛwde a wɔapopa","Asɛmfua a wɔsan de di dwuma",0],
+["Dɛn na ɛsɛ sɛ woyɛ bere a woawie nkyerɛwee?","Kenkan na siesie mfomso","Tow krataa no","Yi asɛmti no fi hɔ","Gyae a wunnkenkan",0],
+["Asɛmti pa boa ɔkenkanfo ma ɔyɛ dɛn?","Ohu nea asɛm no fa ho","Ohu ɔkyerɛwfo no fie","Ohu krataa no bo","Ohu bere a wɔkyerɛwee",0]
+],
+"Vocabulary":[
+["Asɛmfua bɛn na ɛne 'anigye' bɔ abira?","Ahosɛpɛw"," awerɛhow","Anigyeɛ","Nkwa",1],
+["Asɛmfua bɛn na ɛkyerɛ obi a ɔkyerɛkyerɛ sukuu mu?","Odwadini","Ɔkyerɛkyerɛfo","Oduruyɛfo","Ɔkafo",1],
+["Dɛn ne nkyerɛase a ɛbɛn 'ahoɔden'?","Mmerɛwyɛ","Tumi","Sukɔm","Awɔw",1],
+["Paw asɛmfua a ɛne 'ntɛm' bɛn.","Brɛoo","Ntɛm ara","Akyiri","Dinn",1],
+["Asɛmfua bɛn na ɛkyerɛ baabi a wɔsa ayarefo?","Sukuu","Ayaresabea","Dwa","Asɔre",1],
+["Dɛn ne 'ɔpanyin' nkyerɛase?","Abofra","Onipa a wanyin","Osuani","Ɔhɔho",1],
+["Asɛmfua bɛn na ɛkyerɛ ade a wɔde kyerɛw?","Pɛnsere","Kuruwa","Kyɛnsee","Kɛntɛn",0],
+["Paw asɛmfua a ɛkyerɛ 'nokware' bɔ abira.","Nokware","Atoro","Ntease","Nokwasɛm",1],
+["Dɛn na 'ahɔho' kyerɛ?","Nkurɔfo a wɔfiri baabi foforo aba","Abusuafo nko","Akyerɛkyerɛfo","Mmofra nko",0],
+["Asɛmfua bɛn na ɛkyerɛ baabi a wɔtɔn nneɛma?","Sukuu","Dwa","Asubɔnten","Kwae",1]
+],
+"Oral Literature":[
+["Anansesɛm mu ɔsono no taa yɛ dɛn?","Abɔdeɛ a wɔde ka anansesɛm","Nnwom nnwontofo","Ahenni","Akwadaa",0],
+["Hena na ɔtaa ka anansesɛm kyerɛ mmofra?","Ɔkasafo anaa ɔpanyin","Ɔkwankyerɛfo","Ɔsraani","Ɔdwadini",0],
+["Dɛn na ɛtaa ba anansesɛm awiei?","Nkyerɛkyerɛ anaa abrabɔ mu adesua","Nsɛm a ɛnni mũ","Aguadi","Nkontaabu",0],
+["Dwom a wɔto de yɛ adwuma bom boa dɛn?","Nkitahodi ne nkabom","Ntɔkwaw","Nkasaho","Ankonamyɛ",0],
+["Dɛn ne abakɔsɛm a ano na wɔde kɔma awo ntoatoaso?","Ano abakɔsɛm","Nhwehwɛmu krataa","Amanneɛbɔ","Nnwoma a wɔtɔ",0],
+["Abebusɛm yɛ dɛn?","Asɛm tiawa a ɛwɔ nyansa mu","Kasamu a enni nkyerɛase","Din a wɔde ma abofra","Dwom tenten",0],
+["Dɛn na agoru mu dwom taa boa?","Ma agoru no kɔ so anigye mu","Ma obi nnya adwuma","Ma nkurɔfo gyae agoru","Ma obi nko ara kasa",0],
+["Dɛn na ɛma anansesɛm yɛ nea ɛyɛ anigye?","Nnipadua ne nsɛm a wɔde yɛ no","Nsɛmfua a enni ntease","Nkontaa nko","Ahyɛde pii",0],
+["Dɛn na yɛfrɛ nsɛm a wɔde kae tete nnipa ne wɔn amanne?","Amammerɛ ho abakɔsɛm","Nnwuma ho nhyehyɛe","Aguadi ho dawuru","Nkontaabu",0],
+["Dɛn na oral literature boa ma ɛkɔ so?","Amammerɛ ne nyansa a wɔde ma awo ntoatoaso","Nneɛma a wɔtɔn","Akwan a wɔfa so tu kwan","Nnwinnade a wɔyɛ",0]
+],
+"Proverbs and Idioms":[
+["Abebusɛm 'Nsa baako nkura adesoa' kyerɛ dɛn?","Nkabom ho hia","Obiara nyɛ adwuma","Adesoa nyɛ den","Nsa ho hia",0],
+["Abebusɛm 'Ti koro nkyere adesoa' kyerɛ dɛn?","Nimdeɛ nni mfaso","Mmoa a efi afoforo hɔ ho hia","Obi ntumi nnwen","Adesoa yɛ hare",1],
+["Dɛn na abebusɛm taa yɛ?","Ɛde nyansa kyerɛkyerɛ","Ɛde atoro ka asɛm","Ɛma obi yɛ basaa","Ɛkyerɛ baabi kɛkɛ",0],
+["Sɛ wɔka sɛ obi 'ani abere' a, ɛkyerɛ dɛn?","Ɔyɛ anigye","Ɔwɔ abufuw anaa n’ani yɛ den","Ɔda","Ɔretu kwan",1],
+["Abebusɛm boa kasa mu dɛn?","Ma kasa nya nyansa ne ntease","Ma kasa nyɛ tenten kwa","Ma kasa nnya adwene","Ma kasa nyɛ den sɛ wɔbɛte",0],
+["Dɛn na ɛsɛ sɛ woyɛ ansa na wode abebusɛm adi dwuma?","Te ne nkyerɛase ase","Kae ne nnyigyei nko","Paw biara","Fa di dwuma wɔ baabiara",0],
+["Sɛ wɔka sɛ obi 'nsa yɛ den' a, ɛtaa kyerɛ dɛn?","Ɔyɛ adwumaden","Ɔyɛ ɔyarefo","Ɔyɛ ɔkɔmfo","Ɔyɛ ɔkwan so kwantufo",0],
+["Abebusɛm 'Ɔdɔ nni sika' kyerɛ adwene bɛn?","Ɔdɔ som bo sen ahonyade","Sika ho hia sen biribiara","Ɔdɔ yɛ aguade","Ɔdɔ nni mfaso",0],
+["Dɛn na ɛma abebusɛm yɛ tiawa nanso ɛwɔ tumi?","Ɛde nsɛm kakraa bi kyerɛ nyansa pii","Ɛka nsɛm pii a ɛnhyia","Ɛnni nkyerɛase","Ɛyɛ asɛmmisa nko",0],
+["Sɛ obi ka sɛ 'ɔde ne ho hyɛɛ asɛm no mu' a, ɛkyerɛ dɛn?","Ɔde ne ho gyee asɛm no mu","Ɔkɔɔ fie","Ɔdae","Ɔfaa akwan foforo",0]
+],
+"Culture and Society":[
+["Dɛn na abusua kyerɛ wɔ Akan amammerɛ mu?","Nkurɔfo a wɔnam mogya anaa aware so wɔ abusuabɔ","Nkurɔfo a wɔwɔ sukuu baako mu nko","Nkurɔfo a wɔtɔn ade","Nkurɔfo a wɔte ɔman foforo mu",0],
+["Akuapemfo abusua dodow no ara fa awo ntoatoaso bɛn so?","Awo ntoatoaso a ɛfa ɛna fam","Awo ntoatoaso a ɛfa agya fam nko","Nnamfofa","Sukuu mu kuw",0],
+["Dɛn nti na yɛyɛ ayie?","De hyɛ owufo anuonyam na ɛkyekye abusuafo werɛ","Sɛ yɛbɛtɔn nneɛma","Sɛ yɛbɛyɛ agoru","Sɛ yɛbɛsesa abusua din",0],
+["Dɛn na ɛkyerɛ obu wɔ mpanyimfo anim?","Tie wɔn na kasa wɔ obu mu","Twa wɔn ano","Bɔ wɔn ahohora","Kasa dennen",0],
+["Dɛn na aware kyerɛ?","Abusuabɔ a wɔde hyɛ mmara ne amammerɛ mu den","Agorɔ a mmofra di","Dwa so aguadi","Sukuu mu adesua",0],
+["Dɛn nti na wɔyɛ abofra din to?","De ma abofra din na wɔde gye no tom wɔ abusua mu","Sɛ wɔbɛtɔn ade","Sɛ wɔbɛpaw ɔhene","Sɛ wɔbɛyɛ asɛnka",0],
+["Dɛn na amammerɛ boa ma ɛkɔ so?","Nnipa bi daakye ne wɔn nipasu","Nkasaho ne ntɔkwaw","Nneɛma a wɔsɛe","Nnwuma a wɔto",0],
+["Hena na ɔyɛ ɔmanfo amammerɛ mu ɔkandifo wɔ atetesɛm mu?","Ɔhene","Osuani","Ɔdwadini","Ɔkwankyerɛfo",0],
+["Dɛn na ɛsɛ sɛ yɛyɛ bere a yɛne amammerɛ afoforo hyia?","Bu wɔn na sua wɔn ho ade","Bɔ wɔn ahohora","Pia wɔn","Pow wɔn nyinaa",0],
+["Dɛn na abusua boa ma ɛba?","Mmoa, dɔ ne nkabom","Ntɔkwaw nko","Ankonamyɛ","Nkasaho",0]
+]
+};
+
+function seedAkuapemTwiBECE() {
+  if (localStorage.getItem("snowQuizAkuapemTwiBECEv1") === "done") return 0;
+  let added = 0;
+  Object.entries(akuapemTwiBECE).forEach(([topic, rows]) => {
+    rows.forEach((row, index) => {
+      const [q, a, b, c, d, answer] = row;
+      const exists = bank.some(item =>
+        item.className === "Basic 9" &&
+        item.subject === "Ghanaian Language (Akuapem Twi)" &&
+        item.topic === topic &&
+        item.q === q
+      );
+      if (!exists) {
+        bank.push({
+          className:"Basic 9",
+          subject:"Ghanaian Language (Akuapem Twi)",
+          topic,
+          q,
+          options:[a,b,c,d],
+          answer,
+          starter:true,
+          explanation:"Choose the option that best follows Akuapem Twi language usage and the topic being tested."
+        });
+        added++;
+      }
+    });
+  });
+  if (added) saveBank();
+  localStorage.setItem("snowQuizAkuapemTwiBECEv1","done");
+  return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -715,6 +848,7 @@ fillSubjectSelect("subjectSelect");
 fillSubjectSelect("newSubject");
 loadBank();
 seedStarterBank();
+seedAkuapemTwiBECE();
 document.getElementById("classSelect").addEventListener("change",loadTopics);
 document.getElementById("subjectSelect").addEventListener("change",loadTopics);
 document.getElementById("newClass").addEventListener("change",loadTeacherTopics);
