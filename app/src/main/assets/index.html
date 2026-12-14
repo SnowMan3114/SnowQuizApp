@@ -486,15 +486,16 @@ function seedAkuapemTwiBECE() {
         item.q === q
       );
       if (!exists) {
+        const originalOptions = [a,b,c,d];
+        const order = shuffle([0,1,2,3]);
         bank.push({
           className:"Basic 9",
           subject:"Ghanaian Language (Akuapem Twi)",
           topic,
           q,
-          options:[a,b,c,d],
-          answer,
-          starter:true,
-          explanation:"Choose the option that best follows Akuapem Twi language usage and the topic being tested."
+          options:order.map(optionIndex => originalOptions[optionIndex]),
+          answer:order.indexOf(answer),
+          starter:true
         });
         added++;
       }
