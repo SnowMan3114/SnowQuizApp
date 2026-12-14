@@ -241,11 +241,11 @@ const curriculumTopics = {
 }
 };
 
+// BECE subject selection: the Ghanaian Language option is specifically Akuapem Twi.
 const subjectChoices = [
-"Computing","Mathematics","English","Science","Social Studies","History",
-"Religious and Moral Education","Ghanaian Language","French","Creative Arts",
-"Physical Education","Career Technology","Creative Arts and Design",
-"Physical Education and Health","Arabic"
+"Arabic","Career Technology","Computing","Creative Arts and Design",
+"English Language","French","Ghanaian Language (Akuapem Twi)","Mathematics",
+"Religious and Moral Education","Science","Social Studies"
 ];
 
 let bank = [];
@@ -259,10 +259,10 @@ let currentSettings = {className:"",subject:"",topic:"All Topics",minutes:0,coun
 function getTopics(className, subject) {
   const classTopics = curriculumTopics[className] || {};
   const aliases = {
-    "English": className === "Basic 6" ? "English" : "English Language",
+    "English Language": className === "Basic 6" ? "English" : "English Language",
     "French": className === "Basic 6" ? "French" : "French Language",
-    "Creative Arts": className === "Basic 6" ? "Creative Arts" : "Creative Arts and Design",
-    "Physical Education": className === "Basic 6" ? "Physical Education" : "Physical Education and Health"
+    "Creative Arts and Design": className === "Basic 6" ? "Creative Arts" : "Creative Arts and Design",
+    "Ghanaian Language (Akuapem Twi)": "Ghanaian Language"
   };
   const key = aliases[subject] || subject;
   return classTopics[key] || [];
@@ -369,7 +369,8 @@ const starterSets = {
 };
 const starterAliases = {
 "Creative Arts and Design":"Creative Arts",
-"Physical Education and Health":"Physical Education"
+"English Language":"English",
+"Ghanaian Language (Akuapem Twi)":"Ghanaian Language"
 };
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV1") === "done") return 0;
