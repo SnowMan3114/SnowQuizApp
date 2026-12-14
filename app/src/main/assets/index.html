@@ -400,7 +400,7 @@ const akuapemTwiBECE = {
 ["Dɛn na ɛkyerɛ sɛ obi ate asɛm bi ase yie?","Otumi de n’ankasa nsɛm kyerɛkyerɛ mu","Ɔkenkan no ntɛmntɛm","Ɔka asɛm no din nko","Ɔhwɛ krataa no",0]
 ],
 "Grammar and Usage":[
-["Asɛmfua bɛn na ɛyɛ edin?","Pɔn","Kɔ","Ntɛm","Fɛfɛ",0],
+["Asɛmfua bɛn na ɛyɛ edin?","Kɔtɔ","Kɔ","Ntɛm","Fɛfɛ",0],
 ["Paw adeyɛ asɛm wɔ kasamu yi mu: Kofi redidi.","Kofi","re","redidi","—",2],
 ["Asɛmfua bɛn na ɛkyerɛ dodow?","Baako","Pii","Ketewa","Tenten",1],
 ["Paw kasamu a ɛyɛ daakye bere.","Mekɔɔ sukuu","Merekɔ sukuu","Mɛkɔ sukuu","Mekɔ sukuu da biara",2],
@@ -424,7 +424,7 @@ const akuapemTwiBECE = {
 ["Asɛmti pa boa ɔkenkanfo ma ɔyɛ dɛn?","Ohu nea asɛm no fa ho","Ohu ɔkyerɛwfo no fie","Ohu krataa no bo","Ohu bere a wɔkyerɛwee",0]
 ],
 "Vocabulary":[
-["Asɛmfua bɛn na ɛne 'anigye' bɔ abira?","Ahosɛpɛw"," awerɛhow","Anigyeɛ","Nkwa",1],
+["Asɛmfua bɛn na ɛne 'anigye' bɔ abira?","Ahosɛpɛw","Awerɛhow","Anigyeɛ","Nkwa",1],
 ["Asɛmfua bɛn na ɛkyerɛ obi a ɔkyerɛkyerɛ sukuu mu?","Odwadini","Ɔkyerɛkyerɛfo","Oduruyɛfo","Ɔkafo",1],
 ["Dɛn ne nkyerɛase a ɛbɛn 'ahoɔden'?","Mmerɛwyɛ","Tumi","Sukɔm","Awɔw",1],
 ["Paw asɛmfua a ɛne 'ntɛm' bɛn.","Brɛoo","Ntɛm ara","Akyiri","Dinn",1],
@@ -667,6 +667,12 @@ function submitQuiz() {
     correctAnswer.style.color = "#16875b";
     correctAnswer.style.fontWeight = "bold";
     item.appendChild(correctAnswer);
+    if (q.explanation) {
+      const explanation = document.createElement("p");
+      explanation.textContent = "Explanation: " + q.explanation;
+      explanation.className = "muted";
+      item.appendChild(explanation);
+    }
     review.appendChild(item);
   });
   showSection("result");
