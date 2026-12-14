@@ -351,6 +351,7 @@ const starterAliases = {
 "Physical Education and Health":"Physical Education"
 };
 function seedStarterBank() {
+  if (localStorage.getItem("snowQuizStarterBankV1") === "done") return 0;
   let added = 0;
   subjectChoices.forEach(subject => {
     const source = starterSets[starterAliases[subject] || subject];
@@ -367,6 +368,7 @@ function seedStarterBank() {
     });
   });
   if (added) saveBank();
+  localStorage.setItem("snowQuizStarterBankV1","done");
   return added;
 }
 
