@@ -109,7 +109,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <hr><h3 id="questionText"></h3><div id="options"></div>
         <div style="display:flex;gap:10px;margin-top:20px">
           <button class="secondary" onclick="previousQuestion()">Previous</button>
-          <button class="dark" style="flex:1" onclick="nextQuestion()">Next</button>
+          <button id="nextQuestionBtn" class="dark" style="flex:1" onclick="nextQuestion()">Next</button>
         </div>
         <button class="success full" style="margin-top:15px" onclick="submitQuiz()">SUBMIT QUIZ</button>
       </div>
@@ -679,6 +679,13 @@ function renderQuestion() {
   const q = quiz[currentQuestion];
   if (!q) return;
   document.getElementById("progress").textContent = "Question " + (currentQuestion + 1) + " of " + quiz.length;
+  const nextButton = document.getElementById("nextQuestionBtn");
+  if (nextButton) {
+    const isLastQuestion = currentQuestion === quiz.length - 1;
+    nextButton.textContent = isLastQuestion ? "Submit Quiz" : "Next";
+    nextButton.onclick = isLastQuestion ? submitQuiz : nextQuestion;
+    nextButton.setAttribute("aria-label", isLastQuestion ? "Submit quiz" : "Next question");
+  }
   document.getElementById("questionText").textContent = q.q;
   const box = document.getElementById("options");
   box.innerHTML = "";
@@ -692,7 +699,6 @@ function renderQuestion() {
 }
 function nextQuestion() {
   if (currentQuestion < quiz.length - 1) { currentQuestion++; renderQuestion(); }
-  else alert("You are on the last question. You can submit your quiz.");
 }
 function previousQuestion() {
   if (currentQuestion > 0) { currentQuestion--; renderQuestion(); }
