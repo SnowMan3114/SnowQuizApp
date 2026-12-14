@@ -538,7 +538,7 @@ async function importQuestions() {
         for (let p=1; p<=pdf.numPages; p++) {
           const page = await pdf.getPage(p);
           const content = await page.getTextContent();
-          pages.push(content.items.map(x=>x.str).join(" "));
+          pages.push(pdfItemsToText(content.items));
         }
         textContent = pages.join("\n");
       } else {
@@ -556,6 +556,18 @@ async function importQuestions() {
   } finally {
     input.value = "";
   }
+}
+function pdfItemsToText(items) {
+  const rows = [];
+  items.filter(item => item.str && item.str.trim()).forEach(item => {
+    const y = Math.round(item.transform ? item.transform[5] : 0);
+    let row = rows.find(entry => Math.abs(entry.y-y) <= 3);
+    if (!row) { row = {y,items:[]}; rows.push(row); }
+    row.items.push({x:item.transform ? item.transform[4] : 0,text:item.str.trim()});
+  });
+  return rows.sort((a,b)=>b.y-a.y).map(row =>
+    row.items.sort((a,b)=>a.x-b.x).map(item=>item.text).join(" ")
+  ).join("\n");
 }
 function parseDocumentQuestions(rawText) {
   const text = String(rawText || "").replace(/\r/g,"\n").replace(/[\t ]+/g," ").replace(/\n{2,}/g,"\n").trim();
