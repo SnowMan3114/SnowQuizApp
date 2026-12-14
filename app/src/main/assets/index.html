@@ -32,12 +32,9 @@ label{font-weight:bold;font-size:14px}
 #welcome{min-height:100vh;background:radial-gradient(circle at top,#17477d,#07152e 65%);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px 18px}
 .brand{color:var(--gold);font-size:clamp(27px,7vw,42px);font-weight:900;letter-spacing:2px;margin:10px 0}
 .tagline{color:#d7e6fa;letter-spacing:2px;font-size:12px}
-.monitor{width:min(340px,90%);margin:25px auto 20px}
-.screen{background:#f8fbff;color:#17243a;border:8px solid #b6c5d9;border-radius:15px;padding:17px 13px;box-shadow:0 12px 30px #0006;text-align:left}
-.screen h3{color:#123d70;font-size:15px}
-.sample-option{background:#e8eef7;padding:8px;border-radius:6px;margin:6px 0;font-size:12px}
-.monitor-neck{width:35px;height:25px;background:#b6c5d9;margin:auto}
-.monitor-base{width:115px;height:9px;background:#b6c5d9;border-radius:8px;margin:auto}
+.teacher-illustration{width:min(300px,78vw);height:310px;margin:22px auto 14px;display:flex;align-items:center;justify-content:center;position:relative;border-radius:28px;background:radial-gradient(circle at 50% 35%,#315b8b,#102b4d 68%,#0a1c35);box-shadow:0 18px 38px #0006;overflow:hidden}
+.teacher-illustration span{font-size:clamp(150px,48vw,220px);line-height:1;filter:drop-shadow(0 12px 8px #0008);transform:translateY(7px)}
+.teacher-caption{font-size:12px;color:#dce8f7;letter-spacing:1.5px;margin-top:2px}
 .portrait{width:92px;height:92px;border-radius:50%;border:4px solid var(--gold);display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#244c78,#0b1a35);color:var(--gold);font-size:27px;font-weight:bold;margin:16px auto 10px}
 .developer{font-size:13px;letter-spacing:2px;color:#f5d88e}
 .welcome-text{max-width:420px;line-height:1.6;color:#dce8f7}
@@ -71,12 +68,8 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 <section id="welcome">
   <div class="welcome-logo">🎓</div><div class="brand">SNOW QUIZ APP</div>
   <div class="tagline">LEARN • PRACTISE • EXCEL</div>
-  <div class="monitor"><div class="screen">
-    <h3>SNOW QUIZ APP</h3><p><b>Sample Question</b></p>
-    <p>Which device is used to enter text into a computer?</p>
-    <div class="sample-option">A. Monitor</div><div class="sample-option">B. Keyboard</div>
-    <div class="sample-option">C. Speaker</div><div class="sample-option">D. Printer</div>
-  </div><div class="monitor-neck"></div><div class="monitor-base"></div></div>
+  <div class="teacher-illustration" role="img" aria-label="Cartoon teacher welcoming learners"><span>👨🏾‍🏫</span></div>
+  <div class="teacher-caption">YOUR LEARNING JOURNEY STARTS HERE</div>
   <p class="welcome-text">Welcome to Snow Quiz App. Test your knowledge, practise important topics and improve your learning experience.</p>
   <div class="portrait">SS</div><div class="developer">DEVELOPED BY SIR SNOW</div>
   <button class="primary" onclick="enterExamRoom()">ENTER EXAM ROOM</button>
