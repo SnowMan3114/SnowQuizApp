@@ -50,7 +50,16 @@ label{font-weight:bold;font-size:14px}
 .review-item p{margin:7px 0}
 .bank-item{border-bottom:1px solid #e3e8ef;padding:13px 0}
 .bank-item:last-child{border-bottom:0}
+
 .small-note{font-size:12px;color:#718096;line-height:1.5}
+.modal-overlay{position:fixed;inset:0;background:rgba(4,15,35,.68);display:flex;align-items:center;justify-content:center;padding:22px;z-index:9999}
+.modal-box{width:min(420px,100%);background:#fff;border-radius:20px;padding:24px;box-shadow:0 18px 55px #0005;text-align:center}
+.modal-icon{width:58px;height:58px;border-radius:50%;margin:0 auto 14px;background:#fff2d2;color:#9a6500;display:grid;place-items:center;font-size:28px}
+.modal-box h3{color:#0b2853;margin-bottom:9px}
+.modal-box p{color:#607087;line-height:1.5;margin:0 0 22px}
+.modal-actions{display:flex;gap:12px}
+.modal-actions button{flex:1;min-height:48px}
+
 @media(max-width:420px){.page{padding:12px}.card{padding:16px}.topbar{padding:13px}}
 /* Snow Quiz visual refresh */
 body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f83);padding:17px 20px;box-shadow:0 5px 18px #07152e22}.topbar strong{font-size:19px}.tabs{background:#fff;box-shadow:0 4px 15px #07152e0c;padding:12px 16px}.tabs button{border-radius:12px;background:#edf2fa;color:#24456f}.tabs button.active{background:linear-gradient(135deg,#092653,#1760a8);color:#fff}.card{border:1px solid #e4eaf3;box-shadow:0 8px 25px #0b2a5010;border-radius:20px}h2{color:#0b2853}#welcome{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 10%,#2464ad 0,#102f64 42%,#06142f 100%)}.welcome-logo{width:116px;height:116px;border-radius:30px;border:2px solid #f5c451;background:linear-gradient(145deg,#1e69bd,#071b43);box-shadow:0 12px 32px #0006;display:grid;place-items:center;margin-bottom:14px;font-size:54px}.brand{font-size:clamp(29px,7vw,43px);text-shadow:0 3px 14px #0008;margin:4px 0}.tagline{font-weight:bold;color:#f8d77e}.portrait{background:linear-gradient(145deg,#f5c451,#fff0b6);color:#092653}#welcome button{border-radius:15px;background:linear-gradient(120deg,#ffdc76,#f3b92e);color:#092653;box-shadow:0 8px 22px #0005}.dashboard-intro{background:linear-gradient(120deg,#082452,#1760a8);color:#fff;border-radius:19px;padding:19px;margin:0 0 16px}.dashboard-intro h2{color:#fff}.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0 20px}.dashboard-tile{border:0;border-radius:16px;padding:16px 12px;min-height:100px;text-align:left;color:#fff;display:flex;flex-direction:column;gap:7px}.dashboard-tile span:first-child{font-size:27px}.tile-quiz{background:linear-gradient(135deg,#1594ee,#124db7)}.tile-teacher{background:linear-gradient(135deg,#19a56c,#08714c)}.tile-bank{background:linear-gradient(135deg,#8747e9,#4a20a5)}.tile-results{background:linear-gradient(135deg,#ffb22e,#e8790b)}.primary{background:linear-gradient(120deg,#ffda70,#f0b72d);color:#10264a}.success{background:linear-gradient(120deg,#19a56c,#08714c)}.dark{background:linear-gradient(120deg,#0a2855,#174d8d)}@media(max-width:420px){.dashboard-grid{gap:9px}.dashboard-tile{min-height:94px}}
@@ -112,6 +121,18 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <button class="success full" style="margin-top:15px" onclick="submitQuiz()">SUBMIT QUIZ</button>
       </div>
     </section>
+
+    <div id="leaveQuizModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="leaveQuizTitle">
+      <div class="modal-box">
+        <div class="modal-icon">?</div>
+        <h3 id="leaveQuizTitle">Leave this quiz?</h3>
+        <p>Your answers will not be submitted. Are you sure you want to return to the Exam Room?</p>
+        <div class="modal-actions">
+          <button class="secondary" onclick="closeLeaveQuizModal()">CANCEL</button>
+          <button class="danger" onclick="confirmLeaveQuiz()">EXIT QUIZ</button>
+        </div>
+      </div>
+    </div>
 
     <section id="resultSection" class="hidden">
       <div class="card">
@@ -473,11 +494,17 @@ function previousQuestion() {
   if (currentQuestion > 0) { currentQuestion--; renderQuestion(); }
 }
 function leaveQuiz() {
-  if (confirm("Do you want to leave this quiz? Your answers will not be submitted.")) {
-    stopTimer();
-    quiz = [];
-    showSection("exam");
-  }
+  document.getElementById("leaveQuizModal").classList.remove("hidden");
+}
+function closeLeaveQuizModal() {
+  document.getElementById("leaveQuizModal").classList.add("hidden");
+}
+function confirmLeaveQuiz() {
+  closeLeaveQuizModal();
+  stopTimer();
+  quiz = [];
+  answers = [];
+  showSection("exam");
 }
 function submitQuiz() {
   if (!quiz.length) return;
