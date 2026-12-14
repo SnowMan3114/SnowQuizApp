@@ -52,12 +52,14 @@ label{font-weight:bold;font-size:14px}
 .bank-item:last-child{border-bottom:0}
 .small-note{font-size:12px;color:#718096;line-height:1.5}
 @media(max-width:420px){.page{padding:12px}.card{padding:16px}.topbar{padding:13px}}
+/* Snow Quiz visual refresh */
+body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f83);padding:17px 20px;box-shadow:0 5px 18px #07152e22}.topbar strong{font-size:19px}.tabs{background:#fff;box-shadow:0 4px 15px #07152e0c;padding:12px 16px}.tabs button{border-radius:12px;background:#edf2fa;color:#24456f}.tabs button.active{background:linear-gradient(135deg,#092653,#1760a8);color:#fff}.card{border:1px solid #e4eaf3;box-shadow:0 8px 25px #0b2a5010;border-radius:20px}h2{color:#0b2853}#welcome{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 10%,#2464ad 0,#102f64 42%,#06142f 100%)}.welcome-logo{width:116px;height:116px;border-radius:30px;border:2px solid #f5c451;background:linear-gradient(145deg,#1e69bd,#071b43);box-shadow:0 12px 32px #0006;display:grid;place-items:center;margin-bottom:14px;font-size:54px}.brand{font-size:clamp(29px,7vw,43px);text-shadow:0 3px 14px #0008;margin:4px 0}.tagline{font-weight:bold;color:#f8d77e}.portrait{background:linear-gradient(145deg,#f5c451,#fff0b6);color:#092653}#welcome button{border-radius:15px;background:linear-gradient(120deg,#ffdc76,#f3b92e);color:#092653;box-shadow:0 8px 22px #0005}.dashboard-intro{background:linear-gradient(120deg,#082452,#1760a8);color:#fff;border-radius:19px;padding:19px;margin:0 0 16px}.dashboard-intro h2{color:#fff}.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0 20px}.dashboard-tile{border:0;border-radius:16px;padding:16px 12px;min-height:100px;text-align:left;color:#fff;display:flex;flex-direction:column;gap:7px}.dashboard-tile span:first-child{font-size:27px}.tile-quiz{background:linear-gradient(135deg,#1594ee,#124db7)}.tile-teacher{background:linear-gradient(135deg,#19a56c,#08714c)}.tile-bank{background:linear-gradient(135deg,#8747e9,#4a20a5)}.tile-results{background:linear-gradient(135deg,#ffb22e,#e8790b)}.primary{background:linear-gradient(120deg,#ffda70,#f0b72d);color:#10264a}.success{background:linear-gradient(120deg,#19a56c,#08714c)}.dark{background:linear-gradient(120deg,#0a2855,#174d8d)}@media(max-width:420px){.dashboard-grid{gap:9px}.dashboard-tile{min-height:94px}}
 </style>
 </head>
 <body>
 <section id="welcome">
-  <div class="brand">SNOW QUIZ APP</div>
-  <div class="tagline">LEARN • PRACTISE • TEST • IMPROVE</div>
+  <div class="welcome-logo">🎓</div><div class="brand">SNOW QUIZ APP</div>
+  <div class="tagline">LEARN • PRACTISE • EXCEL</div>
   <div class="monitor"><div class="screen">
     <h3>SNOW QUIZ APP</h3><p><b>Sample Question</b></p>
     <p>Which device is used to enter text into a computer?</p>
@@ -70,16 +72,18 @@ label{font-weight:bold;font-size:14px}
 </section>
 
 <section id="mainApp" class="hidden">
-  <header class="topbar"><strong>SNOW QUIZ APP</strong><button class="secondary" onclick="showWelcome()">Welcome</button></header>
+  <header class="topbar"><strong>🎓 SNOW QUIZ APP</strong><button class="secondary" onclick="showWelcome()">⌂ Home</button></header>
   <nav class="tabs">
-    <button id="tabExam" class="active" onclick="showSection('exam')">Exam Room</button>
-    <button id="tabTeacher" onclick="showSection('teacher')">Teacher Corner</button>
-    <button id="tabAbout" onclick="showSection('about')">About</button>
+    <button id="tabExam" class="active" onclick="showSection('exam')">📝 Exam Room</button>
+    <button id="tabTeacher" onclick="showSection('teacher')">👨‍🏫 Teacher Corner</button>
+    <button id="tabAbout" onclick="showSection('about')">ℹ️ About</button>
   </nav>
   <main class="container">
     <section id="examSection">
-      <div class="card">
-        <h2>Exam Room</h2><p class="muted">Choose your class, subject, topic and examination settings.</p>
+      <div class="dashboard-intro"><h2>Welcome, Learner!</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose a subject and challenge yourself today.</p></div>
+<div class="dashboard-grid"><button class="dashboard-tile tile-quiz" onclick="document.getElementById('classSelect').focus()"><span>▶️</span><b>Start a Quiz</b><small>Test your knowledge</small></button><button class="dashboard-tile tile-teacher" onclick="showSection('teacher')"><span>👨‍🏫</span><b>Teacher Corner</b><small>Add questions</small></button><button class="dashboard-tile tile-bank" onclick="showSection('teacher')"><span>📚</span><b>Question Bank</b><small>Manage questions</small></button><button class="dashboard-tile tile-results" onclick="document.getElementById('examSection').scrollIntoView({behavior:'smooth'})"><span>🏆</span><b>Quiz Results</b><small>Results after a quiz</small></button></div>
+<div class="card">
+        <h2>📝 Exam Room</h2><p class="muted">Choose your class, subject, topic and examination settings.</p>
         <label for="classSelect">Select Class</label>
         <select id="classSelect"><option>Basic 6</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select>
         <label for="subjectSelect">Select Subject</label><select id="subjectSelect"></select>
