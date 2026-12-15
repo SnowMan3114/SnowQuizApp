@@ -3001,6 +3001,27 @@ function seedStarterBank() {
   return added;
 }
 
+function handleAndroidBack() {
+  stopTimer();
+  if (typeof quiz !== "undefined") quiz = [];
+  if (typeof answers !== "undefined") answers = [];
+  const mainApp = document.getElementById("mainApp");
+  if (mainApp && !mainApp.classList.contains("hidden")) {
+    const visible = ["quiz","result","questionBank","teacher","about"].find(name => {
+      const section = document.getElementById(name + "Section");
+      return section && !section.classList.contains("hidden");
+    });
+    if (visible) {
+      showSection("exam");
+    } else {
+      showWelcome();
+    }
+    return;
+  }
+  // Keep the app at its welcome/home screen instead of closing it.
+  showWelcome();
+}
+
 function enterExamRoom() {
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("mainApp").classList.remove("hidden");
