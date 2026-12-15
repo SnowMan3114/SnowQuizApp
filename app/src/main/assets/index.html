@@ -3546,6 +3546,8 @@ function createStudentProfile() {
   if (existingProfile) {
     if (!firstSetup) { alert("A profile with that name already exists. Please select it from the list."); return; }
     activeStudentProfileId = existingProfile.id;
+    existingProfile.avatar = selectedStudentPhoto ? "" : selectedStudentAvatar;
+    existingProfile.photo = selectedStudentPhoto;
     saveStudentProfiles();
     localStorage.setItem(accountProfileKey(session.uid), existingProfile.id);
     alert("Welcome, " + existingProfile.name + "! Your profile is ready. Let us enter the Exam Room.");
