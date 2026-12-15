@@ -121,6 +121,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 .auth-panel input,.auth-panel select{margin-bottom:10px}.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .auth-status{font-size:12px;line-height:1.5;color:#52647a;min-height:18px;margin:8px 0}
 .auth-user{font-size:13px;color:#17603f;font-weight:700;margin:8px 0}
+.bece-hero{margin:16px auto 0;max-width:760px;padding:30px 22px 25px;text-align:center;color:#fff;border-radius:24px;background:radial-gradient(circle at 50% 0,#3877b8 0,#123b70 48%,#07152e 100%);box-shadow:0 14px 34px #07152e30;overflow:hidden;position:relative}.bece-emblem{width:72px;height:72px;margin:0 auto 14px;border:1px solid #f5c45188;border-radius:22px;display:grid;place-items:center;font-size:38px;background:#ffffff12}.bece-kicker{font-size:10px;letter-spacing:2px;color:#f5d77e;font-weight:800}.bece-hero h1{font-size:clamp(27px,7vw,40px);line-height:1.08;letter-spacing:1px;margin:13px 0}.bece-hero h1 span{color:#f5c451}.bece-hero>p{max-width:430px;margin:0 auto;color:#dce9fa;font-size:14px;line-height:1.55}.bece-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:23px auto 0;max-width:420px}.bece-stats div{padding:12px 5px;border:1px solid #ffffff2b;border-radius:13px;background:#ffffff10}.bece-stats strong{display:block;font-size:25px;color:#f5c451}.bece-stats small{display:block;font-size:9px;letter-spacing:1px;color:#e2edfa;margin-top:3px}.bece-entry-card{max-width:760px;margin:14px auto 24px;border:1px solid #dce6f2;box-shadow:0 8px 25px #10204012}.bece-section-label{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#16875b}.bece-entry-card h2{margin:8px 0}.bece-rules{padding:15px 16px;margin:17px 0;background:#f3f7fc;border:1px solid #e1eaf5;border-radius:14px}.bece-rules h3{font-size:15px;margin:0 0 9px;color:#123d70}.bece-rules ul{padding-left:20px;margin:0;color:#52647a;font-size:13px;line-height:1.8}.bece-begin{padding:16px;font-size:15px;letter-spacing:.4px;box-shadow:0 5px 14px #16875b30}
 </style>
 <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -193,9 +194,36 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <label for="timeSelect">Time Allowed</label>
         <select id="timeSelect"><option value="5">5 Minutes</option><option value="10">10 Minutes</option><option value="20">20 Minutes</option><option value="60">60 Minutes</option><option value="0">No Timer</option></select>
         <button class="primary full" onclick="startQuiz()">START QUIZ</button>
-        <button class="success full" style="margin-top:10px" onclick="startQuiz('bece')">🎓 START BECE EXAM MODE</button>
-        <p class="small-note">BECE Exam Mode simulates a 40-question, 60-minute Basic 9 practice paper using questions from all topics. You need at least 40 questions in the selected subject.</p>
+        <button class="success full" style="margin-top:10px" onclick="openBECEExam()">🎓 OPEN BECE EXAM MODE</button>
         <p class="small-note">Choose from the built-in practice question bank, or use Teacher Corner for additional questions.</p>
+      </div>
+    </section>
+
+    <section id="beceSection" class="hidden">
+      <div class="bece-hero">
+        <div class="bece-emblem">🎓</div>
+        <div class="bece-kicker">SNOW QUIZ APP • EXAMINATION CENTRE</div>
+        <h1>BECE PRACTICE<br><span>EXAMINATION</span></h1>
+        <p>Prepare with confidence. Focus, manage your time and give every question your best effort.</p>
+        <div class="bece-stats">
+          <div><strong>40</strong><small>QUESTIONS</small></div>
+          <div><strong>60</strong><small>MINUTES</small></div>
+          <div><strong>9</strong><small>BASIC CLASS</small></div>
+        </div>
+      </div>
+      <div class="card bece-entry-card">
+        <div class="bece-section-label">YOUR EXAMINATION</div>
+        <h2>Ready to begin?</h2>
+        <p class="muted">Choose your subject. The practice paper will cover all available topics in that subject.</p>
+        <label for="beceSubjectSelect">Select examination subject</label>
+        <select id="beceSubjectSelect"></select>
+        <div class="bece-rules">
+          <h3>📋 Examination guidelines</h3>
+          <ul><li>Answer all 40 multiple-choice questions.</li><li>You have 60 minutes to complete the paper.</li><li>Your answers are submitted automatically when time runs out.</li><li>Choose carefully. You can review questions before submitting.</li></ul>
+        </div>
+        <button class="success full bece-begin" onclick="beginBECEExam()">BEGIN EXAMINATION&nbsp; →</button>
+        <button class="secondary full" style="margin-top:10px" onclick="showSection('exam')">← BACK TO EXAM ROOM</button>
+        <p class="muted" style="text-align:center;margin:13px 0 0">Practice mode • Results are saved on this device</p>
       </div>
     </section>
 
@@ -3231,7 +3259,7 @@ function showSection(name) {
     showWelcome();
     return;
   }
-  ["exam","quiz","result","performance","questionBank","teacher","about"].forEach(section => {
+  ["exam","bece","quiz","result","performance","questionBank","teacher","about"].forEach(section => {
     const el = document.getElementById(section + "Section");
     if (el) el.classList.toggle("hidden", section !== name);
   });
@@ -3244,6 +3272,25 @@ function showSection(name) {
   if (name === "performance") renderPerformanceDashboard();
 }
 
+function openBECEExam() {
+  document.getElementById("classSelect").value = "Basic 9";
+  const source = document.getElementById("subjectSelect");
+  const target = document.getElementById("beceSubjectSelect");
+  target.innerHTML = source.innerHTML;
+  target.value = source.value || source.options[0]?.value || "";
+  showSection("bece");
+}
+function beginBECEExam() {
+  const chosen = document.getElementById("beceSubjectSelect").value;
+  if (!chosen) { alert("Please select an examination subject."); return; }
+  document.getElementById("classSelect").value = "Basic 9";
+  document.getElementById("subjectSelect").value = chosen;
+  document.getElementById("topicSelect").value = "All Topics";
+  document.getElementById("questionCount").value = "40";
+  document.getElementById("timeSelect").value = "60";
+  startQuiz("bece");
+}
+
 function startQuiz(mode = "practice") {
   stopTimer();
   if (mode === "bece") {
@@ -3253,7 +3300,6 @@ function startQuiz(mode = "practice") {
     document.getElementById("timeSelect").value = "60";
     const subject = document.getElementById("subjectSelect").value;
     if (!subject) { alert("Please select a subject first."); return; }
-    if (!confirm("BECE PRACTICE EXAM\n\nClass: Basic 9\nQuestions: 40 multiple-choice questions\nTime: 60 minutes\nTopics: All topics\n\nYour answers will be marked automatically when you submit or when time runs out.\n\nAre you ready to begin?")) return;
   }
   const className = document.getElementById("classSelect").value;
   const subject = document.getElementById("subjectSelect").value;
