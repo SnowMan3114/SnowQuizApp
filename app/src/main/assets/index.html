@@ -1575,6 +1575,35 @@ function seedBasic8Computing() {
 }
 
 
+
+function repairBasic8MathInequalities() {
+  const fixes = {
+    "x + 3 > 7": ["5",["4","3","2"]],
+    "x - 2 < 4": ["3",["6","7","8"]],
+    "2x > 10": ["6",["5","4","3"]],
+    "x + 5 ≥ 9": ["4",["3","2","1"]],
+    "3x < 18": ["5",["6","7","8"]],
+    "x - 4 ≥ 2": ["7",["5","4","3"]],
+    "2x ≤ 12": ["5",["7","8","9"]],
+    "x + 1 > 8": ["9",["7","6","5"]],
+    "4x ≥ 16": ["4",["3","2","1"]],
+    "x - 3 < 5": ["6",["8","9","10"]]
+  };
+  let changed = false;
+  Object.entries(fixes).forEach(([expr,[correct,wrong]]) => {
+    const item = bank.find(x => x.className === "Basic 8" && x.subject === "Mathematics" && x.topic === "Inequalities" && x.q === `Which value satisfies ${expr}?`);
+    if (item) {
+      const opts = [correct,...wrong], order = shuffle([0,1,2,3]);
+      item.options = order.map(i => opts[i]);
+      item.answer = order.indexOf(0);
+      item.q = `Which of these values satisfies ${expr}?`;
+      changed = true;
+    }
+  });
+  if (changed) saveBank();
+  return changed;
+}
+
 function seedBasic8Mathematics() {
   if (localStorage.getItem("snowQuizBasic8MathematicsBECEv1") === "done") return 0;
   const data = {};
@@ -3348,6 +3377,7 @@ seedPEHealthBECE();
 seedArabicBECE();
 seedBasic8Computing();
 seedBasic8Mathematics();
+repairBasic8MathInequalities();
 seedBasic8Science();
 seedBasic8EnglishLanguage();
 seedBasic8SocialStudies();
