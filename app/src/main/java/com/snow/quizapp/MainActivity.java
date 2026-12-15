@@ -279,11 +279,25 @@ public class MainActivity extends Activity {
 
     private String friendlyAuthError(Exception error) {
         String message = error == null ? "" : String.valueOf(error.getMessage());
-        if (message.contains("password")) return "The email or password is incorrect.";
-        if (message.contains("already in use")) return "This email already has an account. Please sign in.";
-        if (message.contains("badly formatted")) return "Please enter a valid email address.";
-        if (message.contains("network")) return "Network unavailable. Connect to the internet and try again.";
-        return "Unable to complete sign-in. Check your details and internet connection.";
+        String lower = message.toLowerCase(java.util.Locale.ROOT);
+        if (lower.contains("invalid_login_credentials") ||
+                lower.contains("invalid-credential") ||
+                lower.contains("wrong-password") ||
+                lower.contains("user-not-found") ||
+                lower.contains("invalid password") ||
+                lower.contains("password is invalid") ||
+                lower.contains("email address is badly formatted")) {
+            return "Email or password is incorrect. Please check your details and try again.";
+        }
+        if (lower.contains("already in use") || lower.contains("email-already-in-use"))
+            return "This email already has an account. Please sign in.";
+        if (lower.contains("badly formatted") || lower.contains("invalid email"))
+            return "Please enter a valid email address.";
+        if (lower.contains("network"))
+            return "Network unavailable. Connect to the internet and try again.";
+        if (lower.contains("password") && lower.contains("credential"))
+            return "Email or password is incorrect. Please check your details and try again.";
+        return "Unable to sign in. Check your email, password and internet connection.";
     }
 
     private class ReportPrinter {
