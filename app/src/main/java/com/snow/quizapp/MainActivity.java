@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.print.PrintAttributes;
 import android.print.PrintManager;
 import android.webkit.JavascriptInterface;
-import android.webkit.PrintDocumentAdapter;
+import android.print.PrintDocumentAdapter;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -27,6 +27,8 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.content.SharedPreferences;
 import org.json.JSONObject;
+import java.util.HashMap;
+import java.util.Map;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -224,14 +226,12 @@ public class MainActivity extends Activity {
                 .addOnSuccessListener(authResult -> {
                     FirebaseUser user = authResult.getUser();
                     if (user == null) { send(callback, error("Account was created but could not be loaded.")); return; }
-                    JSONObject profile = new JSONObject();
-                    try {
-                        profile.put("uid", user.getUid());
-                        profile.put("email", user.getEmail());
-                        profile.put("role", "student");
-                        profile.put("createdAt", System.currentTimeMillis());
-                    } catch (Exception ignored) { }
-                    firestore.collection("users").document(user.getUid()).set(profile.toMap())
+                    Map<String, Object> profile = new HashMap<>();
+                    profile.put("uid", user.getUid());
+                    profile.put("email", user.getEmail() == null ? "" : user.getEmail());
+                    profile.put("role", "student");
+                    profile.put("createdAt", System.currentTimeMillis());
+                    firestore.collection("users").document(user.getUid()).set(profile)
                         .addOnSuccessListener(unused -> {
                             authPrefs.edit().putString("role", "student").apply();
                             try {
