@@ -2487,6 +2487,119 @@ function seedBasic8CreativeArts(){
  }));
  if(added)saveBank();localStorage.setItem("snowQuizBasic8CreativeArtsBECEv1","done");return added;
 }
+
+function seedBasic8FrenchLanguage(){
+ if(localStorage.getItem("snowQuizBasic8FrenchLanguageBECEv1")==="done")return 0;
+ const sets={
+"Communication":[
+["What does « Bonjour » mean?","Good morning / Hello","Good night","Goodbye","Thank you"],
+["How do you say « Thank you » in French?","Merci","Pardon","Bonsoir","Au revoir"],
+["Which expression means « How are you? »","Comment ça va ?","Quel âge as-tu ?","Où vas-tu ?","Comment tu t'appelles ?"],
+["Choose the correct reply to « Comment tu t'appelles ? »","Je m'appelle Ama.","J'ai douze ans.","Je vais à l'école.","Il est midi."],
+["What does « Au revoir » mean?","Goodbye","Welcome","Please","Good evening"],
+["Which expression is a polite request?","S'il vous plaît","Jamais","Hier","Demain"],
+["What does « Excusez-moi » mean?","Excuse me","See you tomorrow","Good appetite","I am hungry"],
+["Which is a greeting in the evening?","Bonsoir","Bonjour","Bonne nuit only","À bientôt"],
+["What does « Je ne comprends pas » mean?","I do not understand","I am happy","I am late","I am hungry"],
+["Which response means « I am fine »?","Je vais bien.","Je suis malade.","Je m'appelle Kofi.","Je suis en retard."]],
+"Family and Relationships":[
+["What is « la mère » in English?","Mother","Father","Brother","Sister"],
+["What does « le père » mean?","Father","Mother","Uncle","Grandmother"],
+["Which word means « sister »?","La sœur","Le frère","Le cousin","Le père"],
+["What is « le frère »?","Brother","Sister","Mother","Aunt"],
+["How do you say « my family » in French?","Ma famille","Mon école","Ma maison","Mon ami"],
+["What does « les parents » mean?","Parents","Children","Friends","Neighbours"],
+["Which word means « grandmother »?","Grand-mère","Grand-père","Tante","Cousine"],
+["What is « un ami »?","A male friend","A teacher","A brother","A father"],
+["Choose the correct phrase for « I have two brothers ».","J'ai deux frères.","Je suis deux frères.","J'ai deux sœur.","Je deux frères."],
+["What does « les enfants » mean?","The children","The parents","The teachers","The neighbours"]],
+"School Life":[
+["What is « l'école »?","School","Hospital","Market","Church"],
+["What does « un livre » mean?","A book","A pen","A desk","A bag"],
+["Which word means « teacher »?","Professeur","Élève","Cahier","Tableau"],
+["What is « un stylo »?","A pen","A ruler","A chair","A book"],
+["What does « la classe » mean?","Classroom / class","Library only","Playground","Office"],
+["Which phrase means « I am a student »?","Je suis élève.","Je suis professeur.","J'ai un livre.","Je vais dormir."],
+["What is « un cahier »?","An exercise book","A school bag","A pencil","A desk"],
+["Which word means « library »?","Bibliothèque","Boulangerie","Boucherie","Gare"],
+["What does « écouter » mean?","To listen","To write","To read","To run"],
+["Choose the correct phrase for « Open your book ».","Ouvre ton livre.","Ferme la porte.","Écris ton nom.","Lève la main."]],
+"Daily Activities":[
+["What does « se lever » mean?","To get up","To go to bed","To eat","To study"],
+["What is « prendre le petit déjeuner »?","To have breakfast","To take a bus","To wash clothes","To go shopping"],
+["Which verb means « to go »?","Aller","Faire","Lire","Écrire"],
+["What does « dormir » mean?","To sleep","To walk","To speak","To cook"],
+["How do you say « I go to school »?","Je vais à l'école.","Je suis à la maison.","Je mange du pain.","Je lis un livre."],
+["What does « le matin » mean?","Morning","Afternoon","Evening","Night"],
+["Which phrase means « every day »?","Chaque jour","La semaine dernière","L'année prochaine","À minuit"],
+["What is « se laver »?","To wash oneself","To get dressed","To run","To write"],
+["What does « rentrer à la maison » mean?","To return home","To leave school","To buy food","To visit a friend"],
+["Choose the correct phrase for « I do my homework ».","Je fais mes devoirs.","Je joue au football.","Je prends le bus.","Je vais au marché."]],
+"Food and Health":[
+["What does « le pain » mean?","Bread","Rice","Fish","Milk"],
+["What is « l'eau »?","Water","Juice","Bread","Meat"],
+["Which word means « an apple »?","Une pomme","Une banane","Une orange","Une carotte"],
+["What does « le lait » mean?","Milk","Meat","Salt","Sugar"],
+["Which phrase means « I am hungry »?","J'ai faim.","J'ai soif.","J'ai froid.","J'ai chaud."],
+["What does « J'ai soif » mean?","I am thirsty","I am hungry","I am tired","I am happy"],
+["Which food is « le poisson »?","Fish","Chicken","Bread","Egg"],
+["What does « les légumes » mean?","Vegetables","Fruits","Drinks","Desserts"],
+["Which expression means « I am ill »?","Je suis malade.","Je suis content.","Je suis en classe.","Je suis prêt."],
+["What is « un médecin »?","A doctor","A teacher","A farmer","A driver"]],
+"Travel":[
+["What does « la gare » mean?","Train station","Hospital","School","Market"],
+["Which word means « a bus »?","Un autobus","Un avion","Un bateau","Un vélo"],
+["What is « l'aéroport »?","Airport","Bus stop","Railway station","Hotel"],
+["What does « voyager » mean?","To travel","To eat","To sleep","To write"],
+["Which phrase means « Where is the station? »","Où est la gare ?","Combien ça coûte ?","Comment allez-vous ?","Quelle heure est-il ?"],
+["What is « un billet »?","A ticket","A suitcase","A passport","A map"],
+["Which word means « road »?","La route","La rivière","La chambre","La fenêtre"],
+["What does « à gauche » mean?","To the left","To the right","Straight ahead","Behind"],
+["What does « à droite » mean?","To the right","To the left","Underneath","Far away"],
+["Which phrase means « I travel by bus »?","Je voyage en autobus.","Je mange du riz.","Je lis un journal.","Je dors à l'hôtel."]],
+"Grammar":[
+["Which article is masculine singular?","Le","La","Les","Des"],
+["Which article is feminine singular?","La","Le","Les","Des"],
+["What is the plural of « un livre »?","Des livres","Une livres","Le livre","Du livre"],
+["Choose the correct form: « Nous __ français. »","parlons","parle","parlez","parlent"],
+["Choose the correct form: « Elle __ une pomme. »","mange","manges","mangeons","mangent"],
+["Which pronoun means « we »?","Nous","Vous","Ils","Elle"],
+["What is the feminine form of « petit »?","Petite","Petits","Petites only for masculine plural","PetiteS"],
+["Choose the correct sentence.","Je suis étudiant.","Je es étudiant.","Je sont étudiant.","Je être étudiant."],
+["Which word is a preposition?","Dans","Manger","Rapide","Maison"],
+["What is the negative form of « Je parle »?","Je ne parle pas.","Je pas parle.","Je ne pas parle.","Je parle ne pas."]],
+"Reading Comprehension":[
+["In a French passage, what does « aujourd'hui » mean?","Today","Yesterday","Tomorrow","Last week"],
+["What does « demain » mean?","Tomorrow","Yesterday","Today","Last month"],
+["If a text says « Marie a quinze ans », how old is Marie?","15","5","10","20"],
+["What does « Il habite à Accra » mean?","He lives in Accra.","He works in Accra.","He travels from Accra.","He studies French in Paris."],
+["Which question asks for someone's age?","Quel âge as-tu ?","Où habites-tu ?","Comment t'appelles-tu ?","Quelle heure est-il ?"],
+["What does « fermé » mean on a shop sign?","Closed","Open","For sale","Welcome"],
+["If a notice says « Entrée gratuite », what does it mean?","Free entry","No entry","Exit only","Ticket required"],
+["What does « lundi » mean?","Monday","Tuesday","Friday","Sunday"],
+["Which word signals a reason?","Parce que","Mais","Ou","Et"],
+["What does « Il pleut » mean?","It is raining.","It is snowing.","It is windy.","It is sunny."]],
+"Writing":[
+["Which phrase is a suitable opening for an informal French letter?","Cher ami,","Veuillez agréer, Monsieur,","Sortie de secours","Défense d'entrer"],
+["What does « Cordialement » mean?","Kind regards","Good morning","I am hungry","See you yesterday"],
+["Which phrase means « My name is Ama »?","Je m'appelle Ama.","J'ai Ama.","Je suis appelle Ama.","Mon nom avoir Ama."],
+["How do you write « I live in Ghana »?","J'habite au Ghana.","Je vais Ghana.","Je suis Ghana.","J'ai Ghana."],
+["Which is the correct French word for « and »?","Et","Mais","Ou","Car"],
+["What does « mais » mean?","But","And","Or","Because"],
+["Which phrase means « I like music »?","J'aime la musique.","Je suis musique.","J'ai musique.","Je vais musique."],
+["What should a short description include?","Clear details about the person or thing","Only unrelated words","No punctuation","A list of random numbers"],
+["Which punctuation mark ends a question in French?","?","! only",",",". only"],
+["Which phrase means « See you soon »?","À bientôt","Au revoir hier","Bonne nuit matin","Merci beaucoup only"]]
+ };
+ let added=0;
+ Object.entries(sets).forEach(([topic,rows])=>rows.forEach(([q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="French Language"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"French Language",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ }));
+ if(added)saveBank();localStorage.setItem("snowQuizBasic8FrenchLanguageBECEv1","done");return added;
+}
 function seedCareerTechBECE() {
   if (localStorage.getItem("snowQuizCareerTechBECEv1") === "done") return 0;
   let added = 0;
@@ -3049,6 +3162,7 @@ seedBasic8RME();
 seedBasic8CareerTechnology();
 seedBasic8PEHealth();
 seedBasic8CreativeArts();
+seedBasic8FrenchLanguage();
 document.getElementById("classSelect").addEventListener("change",loadTopics);
 document.getElementById("subjectSelect").addEventListener("change",loadTopics);
 document.getElementById("newClass").addEventListener("change",loadTeacherTopics);
