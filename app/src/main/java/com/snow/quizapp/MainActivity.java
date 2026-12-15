@@ -165,7 +165,7 @@ public class MainActivity extends Activity {
         private JSONObject sessionJson(FirebaseUser user, String role, boolean offline) throws Exception {
             JSONObject session = new JSONObject();
             session.put("uid", user.getUid());
-            session.put("email", user.getEmail() == null ? "" : user.getEmail());
+            session.put("email", authPrefs.getString("loginDisplay", user.getEmail() == null ? "" : user.getEmail()));
             session.put("role", role);
             session.put("offline", offline);
             return session;
@@ -210,7 +210,7 @@ public class MainActivity extends Activity {
                                 send(callback, error("This account is not registered as a " + requestedRole + "."));
                                 return;
                             }
-                            authPrefs.edit().putString("role", actualRole).apply();
+                            authPrefs.edit().putString("role", actualRole).putString("loginDisplay", "student".equals(actualRole) ? loginId.trim() : user.getEmail()).apply();
                             try {
                                 JSONObject out = new JSONObject();
                                 out.put("ok", true);
@@ -250,7 +250,7 @@ public class MainActivity extends Activity {
                     profile.put("createdAt", System.currentTimeMillis());
                     firestore.collection("users").document(user.getUid()).set(profile)
                         .addOnSuccessListener(unused -> {
-                            authPrefs.edit().putString("role", role).apply();
+                            authPrefs.edit().putString("role", role).putString("loginDisplay", "student".equals(role) ? username : user.getEmail()).apply();
                             try {
                                 JSONObject out = new JSONObject();
                                 out.put("ok", true);
@@ -270,7 +270,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void signOut(String callback) {
             firebaseAuth.signOut();
-            authPrefs.edit().remove("role").apply();
+            authPrefs.edit().remove("role").remove("loginDisplay").apply();
             JSONObject out = new JSONObject();
             try { out.put("ok", true); out.put("message", "Signed out."); } catch (Exception ignored) { }
             send(callback, out);
