@@ -3216,6 +3216,7 @@ function enterExamRoom() {
   if (!window.snowAuthSession || !window.snowAuthSession.uid) { showLoginScreen(); setAuthStatus("Please sign in to enter the Exam Room."); return; }
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("accountTypeScreen").classList.add("hidden");
   document.getElementById("profileScreen").classList.add("hidden");
   document.getElementById("teacherProfileScreen").classList.add("hidden");
   document.getElementById("studentWelcomeScreen").classList.add("hidden");
@@ -3240,6 +3241,7 @@ function teacherProfileKey(uid) { return "snowQuizTeacherProfileV1:" + uid; }
 function showTeacherProfileScreen() {
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("accountTypeScreen").classList.add("hidden");
   document.getElementById("profileScreen").classList.add("hidden");
   document.getElementById("studentWelcomeScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.add("hidden");
@@ -3301,6 +3303,7 @@ function createTeacherProfile() {
 function showStudentProfileScreen() {
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("accountTypeScreen").classList.add("hidden");
   document.getElementById("studentWelcomeScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.add("hidden");
   document.getElementById("profileScreen").classList.remove("hidden");
@@ -3324,6 +3327,7 @@ let selectedAccountRole = "student";
 function showAccountTypeScreen() {
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("accountTypeScreen").classList.add("hidden");
   document.getElementById("accountTypeScreen").classList.remove("hidden");
   document.getElementById("profileScreen").classList.add("hidden");
   document.getElementById("studentWelcomeScreen").classList.add("hidden");
@@ -3365,6 +3369,7 @@ function showWelcome() {
   stopTimer();
   document.getElementById("mainApp").classList.add("hidden");
   document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("accountTypeScreen").classList.add("hidden");
   document.getElementById("profileScreen").classList.add("hidden");
   document.getElementById("teacherProfileScreen").classList.add("hidden");
   document.getElementById("studentWelcomeScreen").classList.add("hidden");
