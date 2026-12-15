@@ -113,10 +113,12 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <label for="subjectSelect">Select Subject</label><select id="subjectSelect"></select>
         <label for="topicSelect">Select Topic</label><select id="topicSelect"><option value="All Topics">All Topics</option></select>
         <label for="questionCount">Number of Questions</label>
-        <select id="questionCount"><option value="5">5 Questions</option><option value="10">10 Questions</option><option value="20">20 Questions</option></select>
+        <select id="questionCount"><option value="5">5 Questions</option><option value="10">10 Questions</option><option value="20">20 Questions</option><option value="40">40 Questions</option></select>
         <label for="timeSelect">Time Allowed</label>
-        <select id="timeSelect"><option value="5">5 Minutes</option><option value="10">10 Minutes</option><option value="20">20 Minutes</option><option value="0">No Timer</option></select>
+        <select id="timeSelect"><option value="5">5 Minutes</option><option value="10">10 Minutes</option><option value="20">20 Minutes</option><option value="60">60 Minutes</option><option value="0">No Timer</option></select>
         <button class="primary full" onclick="startQuiz()">START QUIZ</button>
+        <button class="success full" style="margin-top:10px" onclick="startQuiz('bece')">🎓 START BECE EXAM MODE</button>
+        <p class="small-note">BECE Exam Mode simulates a 40-question, 60-minute Basic 9 practice paper using questions from all topics. You need at least 40 questions in the selected subject.</p>
         <p class="small-note">Choose from the built-in practice question bank, or use Teacher Corner for additional questions.</p>
       </div>
     </section>
@@ -310,7 +312,7 @@ let answers = [];
 let currentQuestion = 0;
 let secondsLeft = 0;
 let timerInterval = null;
-let currentSettings = {className:"",subject:"",topic:"All Topics",minutes:0,count:5};
+let currentSettings = {className:"",subject:"",topic:"All Topics",minutes:0,count:5,mode:"practice"};
 
 function getTopics(className, subject) {
   const classTopics = curriculumTopics[className] || {};
@@ -3045,18 +3047,31 @@ function showSection(name) {
   if (name === "questionBank") renderPublicBank();
 }
 
-function startQuiz() {
+function startQuiz(mode = "practice") {
   stopTimer();
+  if (mode === "bece") {
+    document.getElementById("classSelect").value = "Basic 9";
+    document.getElementById("topicSelect").value = "All Topics";
+    document.getElementById("questionCount").value = "40";
+    document.getElementById("timeSelect").value = "60";
+    const subject = document.getElementById("subjectSelect").value;
+    if (!subject) { alert("Please select a subject first."); return; }
+    if (!confirm("BECE PRACTICE EXAM\n\nClass: Basic 9\nQuestions: 40 multiple-choice questions\nTime: 60 minutes\nTopics: All topics\n\nYour answers will be marked automatically when you submit or when time runs out.\n\nAre you ready to begin?")) return;
+  }
   const className = document.getElementById("classSelect").value;
   const subject = document.getElementById("subjectSelect").value;
-  const selectedTopic = document.getElementById("topicSelect").value;
-  const count = Number(document.getElementById("questionCount").value);
-  const minutes = Number(document.getElementById("timeSelect").value);
+  const selectedTopic = mode === "bece" ? "All Topics" : document.getElementById("topicSelect").value;
+  const count = mode === "bece" ? 40 : Number(document.getElementById("questionCount").value);
+  const minutes = mode === "bece" ? 60 : Number(document.getElementById("timeSelect").value);
   const available = bank.filter(item =>
     item.className === className &&
     item.subject === subject &&
     (selectedTopic === "All Topics" || item.topic === selectedTopic)
   );
+  if (mode === "bece" && available.length < 40) {
+    alert("This subject currently has only " + available.length + " question(s) for Basic 9. BECE Exam Mode needs at least 40 questions. Please add more questions in Teacher Corner.");
+    return;
+  }
   if (!available.length) {
     alert("There are no questions for this class, subject and topic yet. Please add or import questions in Teacher Corner.");
     return;
@@ -3064,8 +3079,8 @@ function startQuiz() {
   quiz = shuffle(available).slice(0, Math.min(count, available.length));
   answers = new Array(quiz.length).fill(null);
   currentQuestion = 0;
-  currentSettings = {className,subject,topic:selectedTopic,minutes,count};
-  document.getElementById("quizHeading").textContent = className + " Quiz";
+  currentSettings = {className,subject,topic:selectedTopic,minutes,count,mode};
+  document.getElementById("quizHeading").textContent = mode === "bece" ? "BECE Practice Examination" : className + " Quiz";
   document.getElementById("quizDetails").textContent = subject + " • " + (selectedTopic === "All Topics" ? "All Topics" : selectedTopic) + " • " + quiz.length + " question(s)";
   renderQuestion();
   showSection("quiz");
@@ -3149,7 +3164,7 @@ function submitQuiz() {
   let score = 0;
   quiz.forEach((q,i) => { if (answers[i] === Number(q.answer)) score++; });
   const percent = Math.round(score / quiz.length * 100);
-  document.getElementById("resultName").textContent = currentSettings.className + " • " + currentSettings.subject + " • " + currentSettings.topic;
+  document.getElementById("resultName").textContent = (currentSettings.mode === "bece" ? "BECE Practice Exam • " : "") + currentSettings.className + " • " + currentSettings.subject + " • " + currentSettings.topic;
   document.getElementById("scoreText").textContent = score + " / " + quiz.length;
   document.getElementById("percentageText").textContent = "Score: " + percent + "%";
   const remark = percent >= 80 ? "Excellent work!" : percent >= 60 ? "Very good. Keep practising!" : percent >= 40 ? "Good effort. You can improve!" : "Keep learning and try again!";
@@ -3180,7 +3195,7 @@ function submitQuiz() {
   });
   showSection("result");
 }
-function tryAgain() { startQuiz(); }
+function tryAgain() { startQuiz(currentSettings.mode || "practice"); }
 function backToExam() { quiz = []; showSection("exam"); }
 
 function addQuestion() {
