@@ -3234,7 +3234,14 @@ function finishStudentProfileSetup() {
   localStorage.setItem(accountProfileKey(session.uid), profile.id);
   enterExamRoom();
 }
+function clearLoginFields() {
+  const email = document.getElementById("authEmail");
+  const password = document.getElementById("authPassword");
+  if (email) email.value = "";
+  if (password) password.value = "";
+}
 function showLoginScreen() {
+  clearLoginFields();
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("profileScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.add("hidden");
