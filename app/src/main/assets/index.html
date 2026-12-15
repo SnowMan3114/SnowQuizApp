@@ -181,7 +181,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
   </nav>
   <main class="container">
     <section id="examSection">
-      <div class="dashboard-intro"><h2>Welcome, Learner!</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose a subject and challenge yourself today.</p></div>
+      <div class="dashboard-intro"><h2 id="examWelcomeName">Welcome, Learner!</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose a subject and challenge yourself today.</p></div>
 <div class="dashboard-grid"><button class="dashboard-tile tile-quiz" onclick="document.getElementById('classSelect').focus()"><span>▶️</span><b>Start a Quiz</b><small>Test your knowledge</small></button><button class="dashboard-tile tile-teacher" onclick="showSection('teacher')"><span>👨‍🏫</span><b>Teacher Corner</b><small>Add questions</small></button><button class="dashboard-tile tile-bank" onclick="showSection('questionBank')"><span>📚</span><b>Question Bank</b><small>Browse built-in questions</small></button><button class="dashboard-tile tile-results" onclick="showSection('performance')"><span>🏆</span><b>Performance</b><small>Track your progress</small></button></div>
 <div class="card">
         <h2>📝 Exam Room</h2><p class="muted">Choose your class, subject, topic and examination settings.</p>
@@ -3458,8 +3458,11 @@ function renderStudentProfiles() {
   if (!select) return;
   select.innerHTML = studentProfiles.map(p => '<option value="' + escapeHtml(p.id) + '">' + escapeHtml(p.name) + '</option>').join("");
   select.value = activeStudentProfileId;
+  const activeProfile = getActiveStudentProfile();
   const notice = document.getElementById("profileNotice");
-  if (notice) notice.textContent = "Active learner: " + getActiveStudentProfile().name + ". Results will be saved to this profile.";
+  if (notice) notice.textContent = "Active learner: " + activeProfile.name + ". Results will be saved to this profile.";
+  const welcomeName = document.getElementById("examWelcomeName");
+  if (welcomeName) welcomeName.textContent = "Welcome, " + activeProfile.name + "!";
 }
 function selectStudentProfile(id) {
   if (!studentProfiles.some(p => p.id === id)) return;
