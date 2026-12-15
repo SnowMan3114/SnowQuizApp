@@ -1606,6 +1606,288 @@ function seedBasic8Mathematics() {
   return added;
 }
 
+
+function seedBasic8Science() {
+  if(localStorage.getItem("snowQuizBasic8ScienceBECEv1")==="done")return 0;
+  const data={
+"Matter and Materials":[
+["Which state of matter has a fixed shape and fixed volume?","Solid","Liquid","Gas","Plasma"],
+["What happens to most materials when they are heated?","They expand","They disappear","They lose all mass","They become magnetic"],
+["Which instrument is used to measure temperature?","Thermometer","Barometer","Ammeter","Rain gauge"],
+["Which property describes how easily a material can be scratched?","Hardness","Solubility","Transparency","Elasticity"],
+["Which material is a good conductor of heat?","Copper","Wood","Plastic","Rubber"],
+["What is melting?","Change from solid to liquid","Change from liquid to gas","Change from gas to liquid","Change from liquid to solid"],
+["Which material is usually transparent?","Clear glass","Cardboard","Wood","Clay"],
+["What is the mass of an object measured with?","A balance","A stopwatch","A ruler","A thermometer"],
+["Which of these is a natural material?","Cotton","Nylon","Plastic","Glass fibre"],
+["Which change is usually reversible?","Melting ice","Burning paper","Rusting iron","Cooking an egg"]],
+"Mixtures and Separation":[
+["What is a mixture?","Two or more substances physically combined","A new element","A single pure substance only","A substance that cannot be separated"],
+["Which method separates sand from water?","Filtration","Magnetism","Evaporation only","Sieving air"],
+["How can salt be recovered from salt solution?","Evaporation","Filtration","Magnetic separation","Decanting oil"],
+["Which method separates iron filings from sand?","Using a magnet","Using a sieve only","Freezing","Distillation"],
+["What is the solvent in salt water?","Water","Salt","Air","Sand"],
+["A substance that dissolves in a solvent is called the…","solute","residue","filter","sediment"],
+["Which mixture can be separated using a separating funnel?","Oil and water","Salt and water","Sugar and water","Sand and iron filings"],
+["What remains on filter paper after filtering muddy water?","Residue","Filtrate","Solvent vapour","Pure water"],
+["Which method is suitable for separating different coloured dyes?","Chromatography","Sieving","Magnetism","Hand picking"],
+["Why is clean water obtained by distillation?","Water evaporates and condenses separately","Dirt changes into water","Salt becomes magnetic","All substances freeze"]],
+"Living Organisms":[
+["Which feature is common to all living organisms?","They carry out life processes","They all fly","They all make their own food","They all live on land"],
+["Which life process involves taking in food?","Nutrition","Excretion","Respiration","Sensitivity"],
+["What is the basic structural unit of living things?","Cell","Tissue","Organ","System"],
+["Which organism is a producer?","Green plant","Goat","Mushroom","Lion"],
+["Which group includes organisms without a backbone?","Invertebrates","Mammals","Birds","Reptiles"],
+["What is the function of roots in most plants?","Absorb water and mineral salts","Make seeds","Pollinate flowers","Produce fruits"],
+["Which instrument helps us observe tiny cells?","Microscope","Telescope","Periscope","Binoculars"],
+["Which organism decomposes dead plants and animals?","Fungus","Grass","Goat","Eagle"],
+["Which animal is a mammal?","Bat","Tilapia","Lizard","Butterfly"],
+["Why do living things reproduce?","To produce offspring","To avoid all movement","To stop growing","To make soil"]],
+"Reproduction in Plants":[
+["Which flower part produces pollen?","Anther","Stigma","Ovary","Sepal"],
+["Which part of a flower receives pollen?","Stigma","Anther","Petal","Filament"],
+["What is pollination?","Transfer of pollen to a stigma","Fusion of soil and water","Growth of roots","Formation of leaves"],
+["Which agent can pollinate flowers?","Wind","Plastic","Glass","Concrete"],
+["After fertilisation, the ovule usually develops into a…","seed","petal","root hair","stamen"],
+["Which part of a plant develops into a fruit?","Ovary","Anther","Stigma","Sepal"],
+["What is the male reproductive part of a flower called?","Stamen","Pistil","Sepal","Petal"],
+["Which feature helps wind-pollinated plants?","Light pollen produced in large quantities","Large scented flowers only","Heavy sticky pollen","Bright petals only"],
+["What is germination?","Growth of a seed into a seedling","Drying of a leaf","Transfer of pollen","Formation of fruit"],
+["Which condition is needed for most seeds to germinate?","Water","Bright light only","Fertiliser only","Wind"]],
+"Human Reproduction":[
+["Which organ produces sperm cells?","Testes","Ovaries","Uterus","Bladder"],
+["Which organ produces egg cells?","Ovaries","Testes","Kidneys","Lungs"],
+["Where does a baby normally develop before birth?","Uterus","Stomach","Liver","Lung"],
+["What is fertilisation?","Fusion of male and female sex cells","Release of sweat","Digestion of food","Growth of bones"],
+["Which tube carries an egg from an ovary?","Oviduct","Urethra","Trachea","Food pipe"],
+["What is puberty?","Period when a child develops towards sexual maturity","The ageing process in old age","The first day of school","A type of illness"],
+["Which change may occur during puberty in boys?","Voice becomes deeper","All teeth fall out","Height stops immediately","Hair disappears"],
+["Which practice supports reproductive health?","Maintaining personal hygiene","Sharing unclean needles","Ignoring infections","Taking unknown medicines"],
+["What is menstruation?","Monthly shedding of the uterine lining","Release of sperm","Digestion of food","Growth of hair"],
+["Which health worker can provide reliable reproductive health information?","Qualified health professional","Untrained rumour source","Unknown online stranger","Street advertisement"]],
+"Ecosystems":[
+["What is an ecosystem?","Living things interacting with each other and their environment","Only the animals in a zoo","Only the soil in a field","A group of buildings"],
+["Which organism is a producer in a food chain?","Green plant","Grasshopper","Frog","Snake"],
+["What is a food chain?","A sequence showing who eats whom","A list of market prices","A type of transport","A group of rocks"],
+["Which is a decomposer?","Bacteria","Hawk","Grass","Antelope"],
+["What is a habitat?","The place where an organism lives","The food an animal eats","The age of an organism","The sound an animal makes"],
+["Which is an example of a predator?","Hawk hunting a mouse","Grass absorbing sunlight","Mushroom breaking down wood","Cow eating grass"],
+["What may happen if many trees are removed from a habitat?","Some organisms lose shelter and food","All animals become producers","Rain stops permanently","All soil becomes fertile"],
+["Which relationship benefits both organisms?","Mutualism","Parasitism","Predation","Competition"],
+["What is biodiversity?","Variety of living organisms","Amount of rainfall only","Number of roads","Types of buildings"],
+["Why should habitats be conserved?","To protect species and ecological balance","To remove all plants","To increase pollution","To prevent all natural change"]],
+"Cells and Tissues":[
+["Which cell structure controls most cell activities?","Nucleus","Cell wall","Vacuole","Cytoplasm"],
+["Which structure is found in plant cells but not animal cells?","Cell wall","Cell membrane","Cytoplasm","Nucleus"],
+["What is the function of the cell membrane?","Controls movement of substances in and out","Makes the cell green","Stores genetic information only","Produces sound"],
+["Which organelle carries out photosynthesis?","Chloroplast","Mitochondrion","Nucleus","Ribosome"],
+["What is a tissue?","A group of similar cells working together","A group of unrelated planets","A single organ system","A type of mineral"],
+["Which organelle releases energy during respiration?","Mitochondrion","Cell wall","Chloroplast","Vacuole"],
+["What is cytoplasm?","Jelly-like material where many cell activities occur","The hard outer layer of bone","The fluid in the stomach only","The green pigment in leaves"],
+["Which cell is adapted to carry oxygen?","Red blood cell","Nerve cell","Root hair cell","Sperm cell"],
+["What is an organ?","A structure made of different tissues working together","A single atom","A group of habitats","A type of blood cell"],
+["Which part of a plant cell often stores cell sap?","Vacuole","Nucleus","Cell membrane","Chloroplast"]],
+"Human Body Systems":[
+["Which system transports blood around the body?","Circulatory system","Digestive system","Skeletal system","Nervous system"],
+["Which organ pumps blood?","Heart","Lung","Kidney","Stomach"],
+["Where does most absorption of digested food occur?","Small intestine","Oesophagus","Mouth","Large intestine"],
+["Which system helps the body take in oxygen?","Respiratory system","Skeletal system","Muscular system","Reproductive system"],
+["What is the main function of the kidneys?","Filter wastes from the blood","Pump blood","Digest starch","Produce bile"],
+["Which organs protect the brain?","Skull","Ribs","Pelvis","Spine only"],
+["Which system coordinates quick responses to stimuli?","Nervous system","Digestive system","Urinary system","Reproductive system"],
+["What is the function of red blood cells?","Transport oxygen","Fight every bone fracture","Digest proteins","Produce urine"],
+["Which organ produces bile?","Liver","Heart","Lung","Kidney"],
+["Why do muscles work with bones?","To produce body movement","To digest all food","To filter blood","To make hormones only"]],
+"Force and Motion":[
+["What is a force?","A push or a pull","A type of light","A unit of time","A form of food"],
+["Which instrument measures force?","Spring balance","Thermometer","Measuring cylinder","Stopwatch"],
+["What is the SI unit of force?","Newton","Joule","Watt","Metre"],
+["What can friction do?","Oppose motion between surfaces","Remove gravity","Create mass","Stop all energy transfer"],
+["Which force pulls objects towards Earth?","Gravity","Magnetism only","Friction","Upthrust only"],
+["What is speed?","Distance travelled per unit time","Time divided by mass","Force multiplied by area","Distance multiplied by time"],
+["A car travels 100 m in 10 s. What is its average speed?","10 m/s","1000 m/s","90 m/s","0.1 m/s"],
+["Which surface usually produces greater friction?","Rough surface","Smooth polished ice","Oiled glass","Wet tile"],
+["What happens when balanced forces act on a stationary object?","It remains stationary","It must speed up","It must change direction","Its mass doubles"],
+["Which simple machine is a seesaw?","Lever","Pulley","Screw","Wedge"]],
+"Energy Transformation":[
+["What is energy?","The ability to do work","The amount of space occupied","The force of gravity only","The speed of sound"],
+["Which energy is stored in a stretched rubber band?","Elastic potential energy","Sound energy","Light energy","Nuclear energy"],
+["A glowing bulb changes electrical energy mainly into…","Light and heat","Sound only","Chemical energy only","Wind energy"],
+["Which device changes chemical energy in fuel into movement and heat?","Car engine","Mirror","Thermometer","Ruler"],
+["What is renewable energy?","Energy from sources naturally replenished","Energy that can never be used","Energy stored only in coal","Energy from plastic waste only"],
+["Which is a renewable energy source?","Sunlight","Coal","Petroleum","Natural gas"],
+["What is the main energy change in a solar panel?","Light to electrical","Sound to heat","Chemical to sound","Electrical to light only"],
+["Which practice conserves electrical energy?","Switching off unused lights","Leaving appliances on","Opening a refrigerator often","Using damaged cables"],
+["What energy does a moving bicycle possess?","Kinetic energy","Chemical energy only","Nuclear energy","Elastic energy only"],
+["Which energy transformation occurs in a loudspeaker?","Electrical to sound","Sound to chemical","Heat to nuclear","Light to gravitational"]],
+"Electricity and Magnetism":[
+["What is an electric circuit?","A complete path through which current can flow","A broken wire","A type of battery only","A magnetic material"],
+["Which material is a good electrical conductor?","Copper","Rubber","Dry wood","Plastic"],
+["What is the function of a switch?","To open or close a circuit","To store all the current","To create electricity from nothing","To measure temperature"],
+["Which instrument measures electric current?","Ammeter","Voltmeter","Thermometer","Barometer"],
+["What is the unit of electric current?","Ampere","Volt","Ohm","Watt"],
+["Which pole of a magnet attracts a north pole?","South pole","North pole","Both repel","Neither pole"],
+["What happens when like magnetic poles are brought together?","They repel","They attract","They disappear","They become non-magnetic"],
+["Which object is attracted by a magnet?","Iron nail","Plastic ruler","Glass cup","Wooden stick"],
+["What is an electromagnet?","A magnet produced by electric current","A permanent plastic magnet","A battery without wires","A natural stone only"],
+["How can an electromagnet be made stronger?","Increase the current or coil turns","Remove the iron core and all coils","Disconnect the battery","Use a plastic core only"]],
+"Environmental Conservation":[
+["What is environmental conservation?","Protecting and wisely using natural resources","Using resources without limits","Dumping waste into rivers","Cutting down every tree"],
+["Which practice helps prevent soil erosion?","Planting trees and ground cover","Removing all vegetation","Burning every field","Leaving soil bare"],
+["What does recycling mean?","Processing used materials for reuse","Throwing all waste into drains","Burning plastics openly","Mixing all waste with food"],
+["Which activity pollutes water?","Discharging untreated waste into rivers","Protecting river banks","Treating sewage","Collecting litter"],
+["What is deforestation?","Large-scale removal of trees","Planting new forests","Protecting wildlife","Cleaning a beach"],
+["Which action reduces plastic pollution?","Using reusable bags","Throwing bags into gutters","Burning plastics in open spaces","Dumping plastics in streams"],
+["Why are wetlands important?","They support wildlife and help regulate water","They have no ecological value","They create all plastic waste","They prevent every flood"],
+["What is composting?","Turning organic waste into useful manure","Mixing glass with metal","Burning electronic waste","Pouring oil into soil"],
+["Which source contributes to air pollution?","Smoke from burning fuels","Planting trees","Using solar energy","Walking short distances"],
+["What is a sustainable resource practice?","Using resources so future generations can also benefit","Using everything immediately","Preventing all conservation","Wasting clean water"]]
+  };
+  let added=0;
+  Object.entries(data).forEach(([topic,rows])=>rows.forEach(([q,correct,w1,w2,w3])=>{
+    if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Science"&&x.topic===topic&&x.q===q)){
+      const opts=[correct,w1,w2,w3],order=shuffle([0,1,2,3]);
+      bank.push({className:"Basic 8",subject:"Science",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+    }
+  }));
+  if(added)saveBank();localStorage.setItem("snowQuizBasic8ScienceBECEv1","done");return added;
+}
+
+function seedBasic8EnglishLanguage() {
+  if(localStorage.getItem("snowQuizBasic8EnglishLanguageBECEv1")==="done")return 0;
+  const data={
+"Oral Language":[
+["Which expression is a polite way to ask someone to repeat a statement?","Please, could you say that again?","You are talking nonsense.","Keep quiet now.","I will not listen."],
+["What should a good speaker do when addressing an audience?","Speak clearly and maintain suitable eye contact","Turn away throughout","Speak too quickly","Mumble every sentence"],
+["Which is an example of a greeting?","Good morning","Because of","Under the table","Very quickly"],
+["What is the purpose of taking turns in a discussion?","To allow everyone to contribute","To silence other speakers","To make the discussion longer only","To avoid listening"],
+["Which response shows active listening?","I understand your point; please continue.","I refuse to hear you.","Stop speaking immediately.","Your idea is useless."],
+["What is a formal way to disagree?","I see your point, but I have a different view.","You are foolish.","That is rubbish.","I do not care."],
+["Which feature helps make speech understandable?","Clear pronunciation","Unnecessary shouting","Speaking with food in the mouth","Ignoring pauses"],
+["What should you do before giving a speech?","Organise the main points","Avoid knowing the topic","Speak without a purpose","Memorise unrelated words"],
+["Which is a suitable closing expression for a speech?","Thank you for listening.","Once upon a time.","Where is my book?","Good morning yesterday."],
+["Why is tone important in oral communication?","It helps convey meaning and attitude","It changes written spelling","It replaces all words","It prevents listening"]],
+"Listening Comprehension":[
+["What should a listener do first when listening to instructions?","Pay attention to the speaker","Interrupt repeatedly","Ignore key details","Start a different task"],
+["Which detail is most important when listening to an announcement about a meeting?","Date, time and venue","Speaker's clothing","Colour of the wall","Listener's favourite food"],
+["What is the main idea of a passage?","The central point the passage communicates","A minor example only","The last word","The title's font"],
+["What does listening for specific information involve?","Identifying required facts such as names or dates","Guessing every sentence","Ignoring numbers","Repeating unrelated details"],
+["If a speaker says 'the road was slippery because it rained', what caused the road to be slippery?","Rain","Strong sunshine","Dust","Traffic lights"],
+["What is an inference?","A conclusion drawn from clues","A copied heading","A punctuation mark","A spelling rule"],
+["Which action shows respectful listening?","Waiting until the speaker finishes","Talking over the speaker","Laughing at every answer","Walking away without reason"],
+["Why may a listener take notes?","To remember important information","To avoid understanding","To change the speaker's message","To distract others"],
+["What should you do if an instruction is unclear?","Ask a relevant question politely","Pretend to understand","Ignore the instruction","Blame another listener"],
+["Which statement is a fact?","Accra is the capital of Ghana.","Accra is the most beautiful city.","Everyone loves Accra.","Accra is boring."]],
+"Reading Comprehension":[
+["What is skimming?","Reading quickly to get the general idea","Reading every word aloud","Looking up every spelling","Copying a passage"],
+["What is scanning?","Searching a text for specific information","Reading only the first paragraph","Writing a summary","Predicting the ending"],
+["What is the purpose of a topic sentence?","To state the main idea of a paragraph","To list every punctuation mark","To end a whole book","To introduce a speaker"],
+["What does context help a reader do?","Work out the meaning of unfamiliar words","Change the author's name","Ignore sentence meaning","Count pages"],
+["Which text feature helps locate information quickly?","Heading","Page colour only","Paper thickness","Book cover price"],
+["What is a summary?","A brief statement of the main points","A copy of every sentence","A list of unrelated words","A personal argument"],
+["What is the author's purpose in an instructional text?","To explain how to do something","To entertain with a poem only","To describe a character's feelings only","To advertise a holiday only"],
+["Which clue may reveal a character's feelings?","The character's words and actions","The page number","The book's price","The font size"],
+["What is a supporting detail?","Information that explains or proves the main idea","A title unrelated to the paragraph","A random punctuation mark","The author's address"],
+["Why should readers distinguish fact from opinion?","To judge information accurately","To make every opinion a fact","To avoid understanding","To remove all evidence"]],
+"Grammar and Sentence Structure":[
+["Which sentence is grammatically correct?","She goes to school every day.","She go to school every day.","She going school every day.","She gone to school every day."],
+["Identify the subject in: 'The diligent pupils completed the task.'","The diligent pupils","completed","the task","diligent"],
+["Which is a compound sentence?","Ama cooked, and Kofi washed the dishes.","Ama cooked dinner.","After the rain stopped.","Cooking dinner carefully."],
+["Choose the correct pronoun: 'The teacher gave the books to Kojo and __.'","me","I","my","mine"],
+["Which word is an adverb in 'The athlete ran quickly'?","quickly","athlete","ran","the"],
+["Choose the correct past tense of 'teach'.","taught","teached","teaching","teaches"],
+["Which sentence uses an apostrophe correctly?","The girl's bag is blue.","The girls bag is blue.","The girls' bag is blue (one girl).","The girl,s bag is blue."],
+["Which is a conjunction?","although","beautiful","slowly","teacher"],
+["Choose the correct article: 'She bought __ umbrella.'","an","a","the a","some an"],
+["Which sentence is in the passive voice?","The window was broken by the boy.","The boy broke the window.","The boy is breaking the window.","The boy breaks windows."]],
+"Vocabulary Development":[
+["Which word is closest in meaning to 'reluctant'?","Unwilling","Eager","Certain","Cheerful"],
+["Which word is an antonym of 'generous'?","Stingy","Kind","Giving","Helpful"],
+["What does 'consequence' mean?","A result of an action","A type of greeting","A person’s name","A question mark"],
+["Choose the correctly spelt word.","Environment","Enviroment","Environmant","Envirornment"],
+["What does the prefix 'un-' usually mean?","Not or opposite of","Before","Again","Across"],
+["Which word is a synonym of 'rapid'?","Swift","Weak","Late","Silent"],
+["What does 'observe' mean?","Watch carefully","Forget completely","Destroy quickly","Speak loudly"],
+["Which word best completes: 'The evidence was __ and easy to understand.'","clear","clearly","clearness","clearing"],
+["What does the suffix '-less' mean in 'careless'?","Without","Full of","Able to","Before"],
+["Which word is most suitable for a formal report?","Approximately","Kinda","Gonna","Stuff"]],
+"Narrative Writing":[
+["What is the main purpose of a narrative?","To tell a story","To give only instructions","To list prices","To report measurements only"],
+["Which element introduces the setting and characters?","Exposition","Climax","Resolution","Appendix"],
+["What is the climax of a story?","The point of greatest tension","The list of characters","The title page","The final punctuation"],
+["Which tense is commonly used to tell a past event?","Simple past","Simple future","Present continuous only","Past perfect continuous only"],
+["What is dialogue?","Conversation between characters","A description of weather only","A list of headings","A summary of facts"],
+["Why is a sequence of events important?","It helps the story make sense","It removes the characters","It replaces the setting","It prevents a conclusion"],
+["Which phrase signals a change in time?","Later that evening","Because of","In the middle of","Under the table"],
+["What is the resolution?","The part where the main problem is settled","The opening greeting","The story's title","A random description"],
+["Which point of view uses 'I' as the narrator?","First person","Second person","Third person","Omniscient only"],
+["Which detail helps create a vivid setting?","Sounds, sights and other sensory details","A list of unrelated numbers","Only the page count","The author's phone model"]],
+"Descriptive Writing":[
+["What is the purpose of descriptive writing?","To create a clear picture using words","To give mathematical proof","To list instructions only","To debate two opinions"],
+["Which sense is used in 'The soup smelled spicy'?","Smell","Hearing","Sight","Touch"],
+["Which phrase uses a simile?","As bright as the sun","The angry wind shouted","The classroom is a zoo","Time is a thief"],
+["Which word is the most vivid adjective?","Glittering","Nice","Good","Fine"],
+["What is personification?","Giving human qualities to non-human things","Comparing using 'like' only","Repeating a vowel sound","Listing events in time"],
+["Which sentence appeals to hearing?","The bell rang sharply.","The mango tasted sweet.","The cloth felt rough.","The flower looked red."],
+["Why should a writer organise descriptive details?","To help the reader follow the picture","To confuse the reader","To remove all sensory words","To avoid paragraphs"],
+["Which phrase creates a clear visual image?","A narrow golden path","Very good place","Something somewhere","A nice thing"],
+["What is the effect of using precise nouns?","They make descriptions more specific","They remove meaning","They make every sentence a question","They replace verbs"],
+["Which is a suitable opening for a description of a market?","The market buzzed with colour and activity.","I will explain how to solve an equation.","First, switch on the computer.","In conclusion, I disagree."]],
+"Argumentative Writing":[
+["What is the purpose of argumentative writing?","To present a position supported by reasons","To tell an imaginary story only","To list ingredients","To describe a person only"],
+["What is a thesis statement?","The writer's main position or claim","A list of page numbers","The final punctuation mark","A character's dialogue"],
+["Which is the strongest support for an argument?","Relevant evidence and reliable facts","An unsupported rumour","An insult","An unrelated story"],
+["What is a counterargument?","An opposing point of view","The title of an essay","A spelling error","The writer's signature"],
+["Which phrase introduces a contrasting point?","However","For example","Firstly","In addition"],
+["Why should a writer address opposing views fairly?","To make the argument balanced and convincing","To hide all evidence","To attack readers","To avoid a conclusion"],
+["Which is an opinion?","School uniforms improve discipline.","Ghana is in West Africa.","A week has seven days.","Water freezes at about 0°C under standard pressure."],
+["What should a conclusion do?","Restate the position and summarise key reasons","Introduce many unrelated claims","Add a new story","Repeat the title only"],
+["Which sentence is a clear claim?","Schools should provide safe drinking water.","Water is in a cup.","The cup is blue.","I saw a cup yesterday."],
+["What makes a source credible?","Its expertise, evidence and reliability","Its number of emojis","Its bright colours","Its anonymous rumours"]],
+"Formal and Informal Letters":[
+["Which salutation is suitable for a formal letter to an unknown recipient?","Dear Sir or Madam","Hi buddy","Hello pal","What's up"],
+["Which closing is commonly used with 'Dear Sir or Madam'?","Yours faithfully","See you","Cheers mate","Later"],
+["What is the purpose of the address in a formal letter?","To show where the sender or recipient can be contacted","To decorate the page","To replace the subject","To identify the paper size"],
+["Which tone is suitable for a formal complaint?","Polite and respectful","Rude and insulting","Overly playful","Threatening"],
+["Which feature is common in an informal letter?","Friendly conversational language","Strict legal wording only","No greeting","No paragraphs"],
+["Where is the date usually placed in a formal letter?","Near the sender's address","Inside the signature","After the final paragraph only","At the bottom of every page"],
+["What should the subject line of a formal email do?","Briefly state the purpose","Tell a long story","Replace the greeting","Contain unrelated jokes"],
+["Which expression is appropriate when requesting help formally?","I would be grateful if you could assist.","Do this now, okay?","You must obey me.","I don't care what you think."],
+["What is the main body of a letter used for?","Communicating the message","Showing the page number only","Writing the envelope address","Replacing the signature"],
+["Why should a letter be proofread?","To correct errors and improve clarity","To make it longer","To remove its purpose","To hide the writer's message"]],
+"Summary Writing":[
+["What is the purpose of a summary?","To present the main ideas briefly","To copy every sentence","To add unrelated opinions","To introduce new characters"],
+["Which detail should usually be left out of a summary?","Minor examples that do not support the main idea","The central argument","The main event","The key conclusion"],
+["What should a good summary use?","Clear and concise language","Unnecessary repetition","Long unrelated quotations","Slang in every sentence"],
+["Should a summary preserve the original meaning?","Yes","No, it should reverse the meaning","Only the title matters","It should add invented facts"],
+["Which is the best way to begin summarising a passage?","Identify its main idea","Count the commas only","Copy the last line","Choose the longest sentence"],
+["Why use your own words in a summary?","To show understanding and avoid unnecessary copying","To change the facts","To make the passage confusing","To add personal attacks"],
+["Which word signals a result?","Therefore","Meanwhile","Although","Before"],
+["What is paraphrasing?","Restating information in different words without changing its meaning","Copying a passage exactly","Removing every key idea","Writing an unrelated story"],
+["A summary should generally be…","shorter than the original","longer than the original","the same length always","made only of questions"],
+["Which item is essential in a summary of an event?","The important actions and outcome","Every minor decoration","The writer's unrelated preference","All repeated examples"]],
+"Literature":[
+["Who is the person who tells a story?","Narrator","Audience","Publisher","Illustrator"],
+["What is a theme in literature?","A central idea explored in a work","The book's price","The author's home address","A punctuation mark"],
+["What is a character?","A person or figure in a literary work","The place where a book is printed","The chapter number","The reader's desk"],
+["What is a setting?","The time and place of a story","The list of questions","The writer's handwriting","The moral only"],
+["Which is a metaphor?","The classroom was a beehive.","He ran like the wind.","She is as brave as a lion.","The bell rang loudly."],
+["What is a proverb?","A short traditional saying expressing wisdom","A long scientific formula","A character's full biography","A type of stage curtain"],
+["What is conflict in a story?","A struggle between opposing forces","The list of illustrations","The book's publication date","The number of pages"],
+["What is a stanza?","A group of lines in a poem","A character in a play","A chapter heading","A type of novel cover"],
+["What is dramatic dialogue?","Speech exchanged between characters in a play","The author's bibliography","A list of stage lights","A summary of a poem"],
+["What is the moral of a story?","The lesson it teaches","The setting's weather","The narrator's age","The title's spelling"]]
+  };
+  let added=0;
+  Object.entries(data).forEach(([topic,rows])=>rows.forEach(([q,correct,w1,w2,w3])=>{
+    if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="English Language"&&x.topic===topic&&x.q===q)){
+      const opts=[correct,w1,w2,w3],order=shuffle([0,1,2,3]);
+      bank.push({className:"Basic 8",subject:"English Language",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+    }
+  }));
+  if(added)saveBank();localStorage.setItem("snowQuizBasic8EnglishLanguageBECEv1","done");return added;
+}
+
 function seedCareerTechBECE() {
   if (localStorage.getItem("snowQuizCareerTechBECEv1") === "done") return 0;
   let added = 0;
@@ -2161,6 +2443,8 @@ seedPEHealthBECE();
 seedArabicBECE();
 seedBasic8Computing();
 seedBasic8Mathematics();
+seedBasic8Science();
+seedBasic8EnglishLanguage();
 document.getElementById("classSelect").addEventListener("change",loadTopics);
 document.getElementById("subjectSelect").addEventListener("change",loadTopics);
 document.getElementById("newClass").addEventListener("change",loadTeacherTopics);
