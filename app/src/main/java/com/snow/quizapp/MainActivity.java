@@ -218,10 +218,13 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void registerStudent(String email, String password, String callback) {
-            if (email == null || password == null || email.trim().isEmpty() || password.length() < 6) {
-                send(callback, error("Enter a valid email and a password of at least 6 characters.")); return;
+        public void registerAccount(String email, String password, String requestedRole, String callback) {
+            if (email == null || password == null || requestedRole == null ||
+                    email.trim().isEmpty() || password.length() < 6 ||
+                    (!"student".equals(requestedRole) && !"teacher".equals(requestedRole))) {
+                send(callback, error("Enter a valid email, choose Student or Teacher, and use a password of at least 6 characters.")); return;
             }
+            final String role = requestedRole;
             firebaseAuth.createUserWithEmailAndPassword(email.trim(), password)
                 .addOnSuccessListener(authResult -> {
                     FirebaseUser user = authResult.getUser();
@@ -229,22 +232,22 @@ public class MainActivity extends Activity {
                     Map<String, Object> profile = new HashMap<>();
                     profile.put("uid", user.getUid());
                     profile.put("email", user.getEmail() == null ? "" : user.getEmail());
-                    profile.put("role", "student");
+                    profile.put("role", role);
                     profile.put("createdAt", System.currentTimeMillis());
                     firestore.collection("users").document(user.getUid()).set(profile)
                         .addOnSuccessListener(unused -> {
-                            authPrefs.edit().putString("role", "student").apply();
+                            authPrefs.edit().putString("role", role).apply();
                             try {
                                 JSONObject out = new JSONObject();
                                 out.put("ok", true);
-                                out.put("message", "Student account created successfully.");
-                                out.put("session", sessionJson(user, "student", false));
+                                out.put("message", (role.equals("teacher") ? "Teacher" : "Student") + " account created successfully.");
+                                out.put("session", sessionJson(user, role, false));
                                 send(callback, out);
                             } catch (Exception e) { send(callback, error("Account created. Please sign in again.")); }
                         })
                         .addOnFailureListener(e -> {
                             firebaseAuth.signOut();
-                            send(callback, error("Account was created, but its profile could not be saved. Contact the administrator."));
+                            send(callback, error("Account was created, but its profile could not be saved. Please contact support."));
                         });
                 })
                 .addOnFailureListener(e -> send(callback, error(friendlyAuthError(e))));
