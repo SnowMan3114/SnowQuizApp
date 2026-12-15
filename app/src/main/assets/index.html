@@ -159,6 +159,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <button id="togglePasswordBtn" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" onclick="togglePasswordVisibility()">👁</button>
     </div>
     <button class="dark full" type="button" onclick="signInAccount()">SIGN IN</button>
+    <button class="secondary full" style="margin-top:8px" type="button" onclick="forgotPassword()">FORGOT YOUR PASSWORD?</button>
     <button class="secondary full" style="margin-top:10px" type="button" onclick="showCreateAccountScreen()">CREATE NEW ACCOUNT</button>
     <p class="auth-status" id="authStatus" aria-live="polite">Internet is needed for first-time registration and sign-in.</p>
     <p class="auth-user hidden" id="authUser"></p>
@@ -4373,6 +4374,32 @@ function togglePasswordVisibility() {
   button.setAttribute("aria-label",show?"Hide password":"Show password");
   button.setAttribute("aria-pressed",show?"true":"false");
 }
+function forgotPassword() {
+  const role = document.getElementById("authRole")?.value || selectedAccountRole || "student";
+  const status = document.getElementById("authStatus");
+  if (role === "student") {
+    setAuthStatus("Student accounts use usernames and do not have an email inbox for automatic password reset. Please ask your teacher to help you reset your account password.", true);
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    setAuthStatus("Enter your teacher account email address first, then tap Forgot Your Password again.", true);
+    document.getElementById("authEmail").focus();
+    return;
+  }
+  if (!window.SnowFirebase || !window.SnowFirebase.sendPasswordReset) {
+    setAuthStatus("Password reset is unavailable right now. Please try again later.", true);
+    return;
+  }
+  setAuthStatus("Sending password reset email...");
+  window.SnowFirebase.sendPasswordReset(email, "handlePasswordResetResult");
+}
+function handlePasswordResetResult(raw) {
+  let result = raw;
+  try { if (typeof raw === "string") result = JSON.parse(raw); } catch (_) {}
+  setAuthStatus(result?.message || "Unable to send the password reset email. Please try again.", !result?.ok);
+}
+
 function signInAccount() {
   if(!window.SnowFirebase){setAuthStatus("Firebase is not available. Please update the app configuration.",true);return;}
   const email=document.getElementById("authEmail").value.trim();
