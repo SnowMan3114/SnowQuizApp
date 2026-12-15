@@ -2691,6 +2691,108 @@ function seedBasic8Arabic(){
  }));
  if(added)saveBank();localStorage.setItem("snowQuizBasic8ArabicBECEv1","done");return added;
 }
+
+function seedBasic8GhanaianLanguage(){
+ if(localStorage.getItem("snowQuizBasic8GhanaianLanguageBECEv1")==="done")return 0;
+ const sets={
+"Listening and Speaking":[
+["In Akuapem Twi, what is a polite response to 'Maakye'?","Yaa agya","Da yie","Medaase","Nante yie"],
+["What does 'Medaase' mean?","Thank you","Good morning","Good night","Welcome"],
+["Which expression is used to ask someone's name in Twi?","Wo din de sɛn?","Wo ho te sɛn?","Ɛhe na wokɔ?","Ɛyɛ bere bɛn?"],
+["What does 'Wo ho te sɛn?' mean?","How are you?","What is your name?","Where are you going?","How old are you?"],
+["Which is a respectful way to address an elderly person?","Use an appropriate respectful title","Shout at the person","Use insulting words","Ignore the person"],
+["What does 'Da yie' mean?","Good night / sleep well","Good morning","Thank you","Welcome"],
+["Which expression means 'Please'?","Mepa wo kyɛw","Medaase","Da yie","Yɛfrɛ no"],
+["What is an appropriate response to 'Medaase'?","Yoo / ɛnyɛ hwee","Da yie","Maakye","Kafra"],
+["Which skill helps a speaker communicate clearly?","Speaking audibly and clearly","Mumbling","Interrupting constantly","Speaking with the back turned"],
+["Why should a listener wait for a speaker to finish?","To understand the message and show respect","To prevent communication","To make the speaker confused","To avoid listening"]],
+"Reading Comprehension":[
+["What does 'ɔbarima' mean in English?","Man","Woman","Child","Mother"],
+["What does 'ɔbaa' mean?","Woman","Man","Father","Teacher"],
+["What does 'abofra' mean?","Child","Elder","Farmer","Friend"],
+["What does 'nsuo' mean?","Water","Fire","Food","House"],
+["What does 'aduane' mean?","Food","Water","Book","Road"],
+["What does 'ɔkyerɛkyerɛfoɔ' mean?","Teacher","Doctor","Farmer","Driver"],
+["What does 'sukuu' mean?","School","Market","Hospital","River"],
+["If a passage says 'Kofi kɔɔ sukuu', what did Kofi do?","He went to school.","He went to the farm.","He bought food.","He went to sleep."],
+["What does 'abusua' mean?","Family","Market","River","Book"],
+["What does 'adwuma' mean?","Work","Water","Food","Night"]],
+"Grammar":[
+["Which word is a personal pronoun meaning 'I' in Twi?","Me","Wo","Ɔno","Yɛn"],
+["Which word means 'you' (singular) in Twi?","Wo","Me","Yɛn","Wɔn"],
+["Which pronoun means 'we' in Twi?","Yɛn","Me","Wo","Ɔno"],
+["What is the plural pronoun for 'they' in Twi?","Wɔn","Me","Wo","Ɔno"],
+["Which word means 'he/she' in Twi?","Ɔno","Yɛn","Me","Wɔn"],
+["In the sentence 'Kofi redidi', what is Kofi?","The subject","The verb","The object","The adjective"],
+["Which word expresses an action?","Verb","Noun","Pronoun","Article"],
+["What is a noun?","A word naming a person, place, thing or idea","A word showing only an action","A punctuation mark","A joining sound"],
+["Why is word order important in a sentence?","It helps communicate the intended meaning","It removes meaning","It replaces pronunciation","It makes every sentence a question"],
+["Which punctuation mark ends a statement?","Full stop","Question mark","Comma only","Colon only"]],
+"Writing Skills":[
+["What should a good paragraph contain?","Related sentences about one main idea","Unrelated words","Only numbers","One punctuation mark"],
+["Why should a writer plan before writing?","To organise ideas clearly","To make the work confusing","To avoid a topic","To remove the conclusion"],
+["Which punctuation mark is used at the end of a question?","Question mark","Full stop","Comma","Apostrophe"],
+["What is the purpose of a title?","To show what the writing is about","To replace every sentence","To show the writer's age","To end a paragraph"],
+["Why should writing be revised?","To improve clarity and correct errors","To add unrelated ideas","To remove all punctuation","To make it unreadable"],
+["Which is important in a formal letter?","Respectful language","Insults","Unclear abbreviations","Threats"],
+["What should a story have?","Characters and events","Only a list of prices","Only random letters","No sequence"],
+["What is a conclusion?","The ending that brings the writing to a close","The first word only","The title","A list of unrelated names"],
+["Why should a writer use paragraphs?","To group related ideas","To hide the message","To avoid sentence structure","To make every line unrelated"],
+["What should be checked before submitting writing?","Spelling, grammar and punctuation","Only the colour of the paper","The writer's height","The weather"]],
+"Vocabulary":[
+["What is the Twi word 'ɔkɔtɔ' in English?","Crab","Fish","Goat","Bird"],
+["What does 'dua' mean?","Tree","Stone","Water","Fire"],
+["What does 'ɔpono' mean?","Door","Window","Chair","Book"],
+["What does 'pon' mean?","Table","River","Shoe","Food"],
+["What does 'ɔkraman' mean?","Dog","Cat","Cow","Sheep"],
+["What does 'ɔkɔre' mean?","Friend","Enemy","Teacher","Stranger"],
+["What does 'ɔsram' mean?","Moon / month","Sun","Rain","Wind"],
+["What does 'owia' mean?","Sun","Moon","Star","Cloud"],
+["What does 'nsoromma' mean?","Star","River","Tree","House"],
+["What does 'ɔman' mean?","Nation / country","Book","Food","Market"]],
+"Oral Literature":[
+["What is oral literature?","Stories, songs and sayings passed on by word of mouth","Only printed textbooks","A written timetable","A scientific instrument"],
+["Who commonly tells traditional folktales?","Elders and storytellers","Only visitors","Only young children","Only traders"],
+["What is the purpose of a folktale?","To entertain and teach lessons","To give weather reports only","To list market prices","To explain road signs"],
+["What is a traditional song used for?","Entertainment, teaching or ceremonies","Replacing all communication","Measuring land","Building houses"],
+["What is a character in a folktale?","A person or animal that takes part in the story","The title only","The audience's chair","The story's page number"],
+["Why are stories passed from one generation to another?","To preserve knowledge and cultural values","To forget traditions","To prevent learning","To remove language"],
+["What is a narrator?","The person who tells a story","The person who sells books","The person who builds a stage","The person who paints a wall"],
+["Which animal often appears as a clever character in Akan folktales?","Ananse","Elephant only","Horse only","Camel only"],
+["What lesson may a folktale teach?","Wisdom and good behaviour","How to damage property","How to cheat friends","How to waste resources"],
+["Why should oral stories be recorded or preserved?","To protect cultural heritage","To stop people speaking","To erase local languages","To remove community history"]],
+"Proverbs and Idioms":[
+["What is a proverb?","A short traditional saying that expresses wisdom","A long shopping list","A person's full name","A type of greeting only"],
+["What does the proverb 'Obi nnim a, obi kyere' teach?","One who does not know can be taught by another","Nobody can learn","Knowledge should be hidden","Teaching is useless"],
+["What is the purpose of an idiom?","To express an idea whose meaning may differ from the literal words","To give exact measurements","To list names","To replace all nouns"],
+["Why should proverbs be used appropriately?","Their meaning must fit the situation","They should be used randomly","They have no meaning","They replace every sentence"],
+["What can a proverb communicate?","Advice or moral wisdom","Only a person's address","A mathematical answer","A weather forecast"],
+["What does 'Nsa baako nkura adesoa' teach?","Cooperation makes difficult tasks easier","One person must do everything","Teamwork is harmful","People should avoid helping"],
+["Which is a good way to understand an unfamiliar idiom?","Consider its context and traditional meaning","Translate every word literally only","Ignore the sentence","Guess from its spelling"],
+["Why are proverbs important in Akan culture?","They preserve wisdom and cultural values","They replace all laws","They prevent communication","They have no educational use"],
+["What is figurative language?","Language that communicates beyond literal meaning","Only scientific measurements","A list of dates","A type of handwriting"],
+["What should a speaker consider before using a proverb?","The audience and the situation","The colour of the room only","The length of the paper","The price of a book"]],
+"Culture":[
+["What is culture?","The way of life of a group of people","Only the clothes people wear","Only a country's roads","A type of weather"],
+["Which is an example of cultural heritage?","Traditional music and festivals","Plastic waste","Traffic congestion","A bank statement"],
+["Why are traditional festivals celebrated?","To remember history and strengthen community identity","To destroy traditions","To prevent unity","To avoid community life"],
+["What is a traditional naming ceremony used for?","Welcoming and naming a child into the community","Selecting a school building","Starting a football match","Opening a market"],
+["Why should traditional customs be respected?","They may carry important cultural meanings","All customs are meaningless","Respect prevents learning","Customs should be mocked"],
+["What is a chief's role in many Ghanaian traditional communities?","Providing traditional leadership","Managing every private business","Replacing all national courts","Controlling the weather"],
+["Which instrument is commonly used in Akan traditional music?","Atumpan drum","Electric calculator","Thermometer","Microscope"],
+["Why is the extended family important in many Ghanaian communities?","It provides wider support and shared responsibilities","It prevents cooperation","It removes family ties","It discourages care"],
+["What is a traditional occupation?","Work historically practised within a community","A modern mobile application","A school examination","A weather condition"],
+["How can young people help preserve culture?","Learn and respectfully practise positive traditions","Mock local languages","Destroy cultural objects","Refuse to learn history"]]
+ };
+ let added=0;
+ Object.entries(sets).forEach(([topic,rows])=>rows.forEach(([q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Ghanaian Language (Akuapem Twi)"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Ghanaian Language (Akuapem Twi)",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ }));
+ if(added)saveBank();localStorage.setItem("snowQuizBasic8GhanaianLanguageBECEv1","done");return added;
+}
 function seedCareerTechBECE() {
   if (localStorage.getItem("snowQuizCareerTechBECEv1") === "done") return 0;
   let added = 0;
@@ -3255,6 +3357,7 @@ seedBasic8PEHealth();
 seedBasic8CreativeArts();
 seedBasic8FrenchLanguage();
 seedBasic8Arabic();
+seedBasic8GhanaianLanguage();
 document.getElementById("classSelect").addEventListener("change",loadTopics);
 document.getElementById("subjectSelect").addEventListener("change",loadTopics);
 document.getElementById("newClass").addEventListener("change",loadTeacherTopics);
