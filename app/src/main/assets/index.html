@@ -170,7 +170,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <button class="dark full" type="button" onclick="createStudentProfile()">＋ CREATE STUDENT PROFILE</button>
         <p id="profileNotice" class="small-note" aria-live="polite">Choose a profile before starting a quiz.</p>
       </div>
-<button class="primary full hidden" id="profileContinueBtn" type="button" onclick="finishStudentProfileSetup()">CONTINUE TO EXAM ROOM</button><button class="secondary full" type="button" onclick="showWelcome()">BACK TO HOME</button></div></section><section id="teacherProfileScreen" class="hidden" style="min-height:100vh;background:linear-gradient(145deg,#edf5ff,#ffffff);padding:28px 16px;color:#17345c"><div style="max-width:520px;margin:0 auto"><div style="text-align:center;font-size:48px">👨‍🏫</div><h1 style="text-align:center;margin:8px 0;color:#12396d">Create Your Teacher Profile</h1><p style="text-align:center;color:#52647a">Set up your teacher name before entering Teacher Corner.</p><div class="card"><div class="profile-picture-picker"><p><strong>Choose a profile picture</strong></p><div id="teacherAvatarChoices" class="avatar-choices"><button type="button" onclick="selectProfileAvatar('👩🏽‍🏫','teacher')">👩🏽‍🏫</button><button type="button" onclick="selectProfileAvatar('👨🏽‍🏫','teacher')">👨🏽‍🏫</button><button type="button" onclick="selectProfileAvatar('🧑🏽‍🏫','teacher')">🧑🏽‍🏫</button><button type="button" onclick="selectProfileAvatar('🎓','teacher')">🎓</button><button type="button" onclick="selectProfileAvatar('📖','teacher')">📖</button><button type="button" onclick="selectProfileAvatar('⭐','teacher')">⭐</button></div><label for="teacherProfilePhoto">Or upload your own picture</label><input id="teacherProfilePhoto" type="file" accept="image/*" onchange="handleProfilePhoto(event,'teacher')"><div id="teacherProfilePicturePreview" class="profile-picture-preview">👨🏽‍🏫</div></div><label for="newTeacherName">Teacher name</label><input id="newTeacherName" type="text" maxlength="60" placeholder="Enter your name"><button class="primary full" type="button" onclick="createTeacherProfile()">CREATE TEACHER PROFILE</button></div><button class="secondary full" type="button" onclick="showWelcome()">BACK TO HOME</button></div></section><section id="mainApp" class="hidden">
+<button class="primary full hidden" id="profileContinueBtn" type="button" onclick="finishStudentProfileSetup()">CONTINUE TO EXAM ROOM</button><button class="secondary full" type="button" onclick="showWelcome()">BACK TO HOME</button></div></section><section id="teacherProfileScreen" class="hidden" style="min-height:100vh;background:linear-gradient(145deg,#edf5ff,#ffffff);padding:28px 16px;color:#17345c"><div style="max-width:520px;margin:0 auto"><div style="text-align:center;font-size:48px">👨‍🏫</div><h1 style="text-align:center;margin:8px 0;color:#12396d">Create Your Teacher Profile</h1><p style="text-align:center;color:#52647a">Set up your teacher name before entering Teacher Corner.</p><div class="card"><div class="profile-picture-picker"><p><strong>Choose a profile picture</strong></p><div id="teacherAvatarChoices" class="avatar-choices"><button type="button" onclick="selectProfileAvatar('👩🏽‍🏫','teacher')">👩🏽‍🏫</button><button type="button" onclick="selectProfileAvatar('👨🏽‍🏫','teacher')">👨🏽‍🏫</button><button type="button" onclick="selectProfileAvatar('🧑🏽‍🏫','teacher')">🧑🏽‍🏫</button><button type="button" onclick="selectProfileAvatar('🎓','teacher')">🎓</button><button type="button" onclick="selectProfileAvatar('📖','teacher')">📖</button><button type="button" onclick="selectProfileAvatar('⭐','teacher')">⭐</button></div><label for="teacherProfilePhoto">Or upload your own picture</label><input id="teacherProfilePhoto" type="file" accept="image/*" onchange="handleProfilePhoto(event,'teacher')"><div id="teacherProfilePicturePreview" class="profile-picture-preview">👨🏽‍🏫</div></div><label for="newTeacherName">Teacher name</label><input id="newTeacherName" type="text" maxlength="60" placeholder="Enter your name"><button class="primary full" type="button" onclick="createTeacherProfile()">CREATE TEACHER PROFILE</button></div><button class="secondary full" type="button" onclick="showWelcome()">BACK TO HOME</button></div></section><section id="studentWelcomeScreen" class="hidden" style="min-height:100vh;background:linear-gradient(145deg,#0b2c55,#1766a5);padding:36px 18px;color:#fff;display:flex;align-items:center;justify-content:center"><div style="width:100%;max-width:520px;text-align:center"><div style="font-size:64px;margin-bottom:14px">🎓</div><p style="letter-spacing:3px;font-weight:700;color:#cce6ff">SNOW QUIZ APP</p><h1 id="studentWelcomeTitle" style="font-size:clamp(30px,7vw,44px);margin:12px 0">Welcome!</h1><p style="font-size:17px;line-height:1.6;color:#e3f1ff">Your learning journey continues here. Get ready to learn, practise, test and improve.</p><div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:20px;margin:28px 0"><div style="font-size:28px">📘 ✨ 🏆</div><p style="margin:10px 0 0;color:#eaf5ff">Your profile and learning progress are ready.</p></div><button class="primary full" style="background:#fff;color:#12396d;font-weight:800;padding:16px" type="button" onclick="enterExamRoom()">ENTER EXAM ROOM</button><button class="secondary full" style="margin-top:12px;border-color:#d9ecff;color:#fff;background:transparent" type="button" onclick="showWelcome()">BACK TO HOME</button></div></section><section id="mainApp" class="hidden">
   <header class="topbar"><strong>🎓 SNOW QUIZ APP</strong><button class="secondary" onclick="showWelcome()">⌂ Home</button></header>
   <nav class="tabs">
     <button id="tabExam" class="active" onclick="showSection('exam')">📝 Exam Room</button>
@@ -181,7 +181,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
   </nav>
   <main class="container">
     <section id="examSection">
-      <div class="dashboard-intro"><h2 id="examWelcomeName">Welcome, Learner!</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose a subject and challenge yourself today.</p></div>
+      <div class="dashboard-intro"><h2>Exam Room</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose a subject and challenge yourself today.</p></div>
 <div class="dashboard-grid"><button class="dashboard-tile tile-quiz" onclick="document.getElementById('classSelect').focus()"><span>▶️</span><b>Start a Quiz</b><small>Test your knowledge</small></button><button class="dashboard-tile tile-teacher" onclick="showSection('teacher')"><span>👨‍🏫</span><b>Teacher Corner</b><small>Add questions</small></button><button class="dashboard-tile tile-bank" onclick="showSection('questionBank')"><span>📚</span><b>Question Bank</b><small>Browse built-in questions</small></button><button class="dashboard-tile tile-results" onclick="showSection('performance')"><span>🏆</span><b>Performance</b><small>Track your progress</small></button></div>
 <div class="card">
         <h2>📝 Exam Room</h2><p class="muted">Choose your class, subject, topic and examination settings.</p>
@@ -3201,12 +3201,24 @@ function handleAndroidBack() {
   showWelcome();
 }
 
+function showStudentWelcome(session) {
+  const active = getActiveStudentProfile();
+  const title = document.getElementById("studentWelcomeTitle");
+  if (title) title.textContent = "Welcome, " + (active && active.name ? active.name : "Learner") + "!";
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("profileScreen").classList.add("hidden");
+  document.getElementById("teacherProfileScreen").classList.add("hidden");
+  document.getElementById("mainApp").classList.add("hidden");
+  document.getElementById("studentWelcomeScreen").classList.remove("hidden");
+}
 function enterExamRoom() {
   if (!window.snowAuthSession || !window.snowAuthSession.uid) { showLoginScreen(); setAuthStatus("Please sign in to enter the Exam Room."); return; }
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("loginScreen").classList.add("hidden");
   document.getElementById("profileScreen").classList.add("hidden");
   document.getElementById("teacherProfileScreen").classList.add("hidden");
+  document.getElementById("studentWelcomeScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.remove("hidden");
   showSection("exam");
 }
@@ -3218,6 +3230,7 @@ function routeAfterLogin(session) {
     if (!savedProfileId || !studentProfiles.some(p => p.id === savedProfileId)) { showStudentProfileScreen(); return; }
     activeStudentProfileId = savedProfileId;
     saveStudentProfiles();
+    showStudentWelcome(session); return;
   } else if (session.role === "teacher") {
     if (!localStorage.getItem(teacherProfileKey(session.uid))) { showTeacherProfileScreen(); return; }
   }
@@ -3228,6 +3241,7 @@ function showTeacherProfileScreen() {
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("loginScreen").classList.add("hidden");
   document.getElementById("profileScreen").classList.add("hidden");
+  document.getElementById("studentWelcomeScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.add("hidden");
   document.getElementById("teacherProfileScreen").classList.remove("hidden");
 }
@@ -3287,6 +3301,7 @@ function createTeacherProfile() {
 function showStudentProfileScreen() {
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("studentWelcomeScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.add("hidden");
   document.getElementById("profileScreen").classList.remove("hidden");
   const btn = document.getElementById("profileContinueBtn");
@@ -3297,7 +3312,7 @@ function finishStudentProfileSetup() {
   if (!session || session.role !== "student") return;
   const profile = getActiveStudentProfile();
   localStorage.setItem(accountProfileKey(session.uid), profile.id);
-  enterExamRoom();
+  showStudentWelcome(session);
 }
 function clearLoginFields() {
   const email = document.getElementById("authEmail");
@@ -3324,6 +3339,7 @@ function showWelcome() {
   document.getElementById("loginScreen").classList.add("hidden");
   document.getElementById("profileScreen").classList.add("hidden");
   document.getElementById("teacherProfileScreen").classList.add("hidden");
+  document.getElementById("studentWelcomeScreen").classList.add("hidden");
   document.getElementById("welcome").classList.remove("hidden");
 }
 function showSection(name) {
