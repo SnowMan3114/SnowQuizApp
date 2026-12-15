@@ -104,6 +104,16 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 .performance-history-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .performance-score{font-weight:800;color:#174f91;white-space:nowrap}
 @media(max-width:380px){.question-nav-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+.attendance-status{min-width:125px;padding:9px;margin:0;border:1px solid #d5dfeb;border-radius:9px;background:#fff}
+.attendance-table{width:100%;border-collapse:collapse;min-width:430px}
+.attendance-table th,.attendance-table td{padding:10px 8px;border-bottom:1px solid #e5ebf3;text-align:left;font-size:13px}
+.attendance-table th{color:#29486f;background:#f5f8fc}
+.attendance-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.attendance-summary>div{padding:12px;border-radius:13px;background:#f1f6fd;text-align:center}
+.attendance-summary strong{display:block;font-size:22px;color:#123f83}
+.attendance-summary span{font-size:11px;color:#65768c}
+@media(max-width:380px){.attendance-summary{gap:5px}.attendance-summary>div{padding:10px 5px}}
 .achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:12px}.achievement-badge{border:1px solid #dbe4f0;border-radius:13px;padding:13px 10px;text-align:center;background:#f8fbff;min-height:112px}.achievement-badge.locked{opacity:.58;filter:grayscale(.8)}.achievement-badge .badge-icon{font-size:27px;display:block;margin-bottom:6px}.achievement-badge strong{display:block;font-size:13px;color:#17345d}.achievement-badge small{display:block;color:#64748b;font-size:11px;margin-top:5px}.achievement-status{display:inline-block;margin-top:7px;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:700;background:#dcfce7;color:#166534}.achievement-badge.locked .achievement-status{background:#e5e7eb;color:#64748b}
 </style>
 <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
@@ -254,6 +264,24 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     </section>
 
     <section id="teacherSection" class="hidden">
+      <div class="card">
+        <h2>📅 Student Attendance Management</h2>
+        <p class="muted">Record daily attendance for your student profiles and review monthly attendance summaries. Records are saved on this device.</p>
+        <label for="attendanceDate">Attendance date</label>
+        <input id="attendanceDate" type="date">
+        <div id="attendanceDailySummary" class="attendance-summary"></div>
+        <div id="attendanceRegister" style="overflow-x:auto"></div>
+        <button class="success full" type="button" style="margin-top:12px" onclick="saveDailyAttendance()">💾 SAVE DAILY ATTENDANCE</button>
+        <p id="attendanceNotice" class="small-note" aria-live="polite">Choose a status for each learner, then save.</p>
+      </div>
+      <div class="card">
+        <h2>📊 Monthly Attendance Report</h2>
+        <label for="attendanceMonth">Select month</label>
+        <input id="attendanceMonth" type="month">
+        <div id="attendanceMonthlySummary" class="attendance-summary"></div>
+        <div id="attendanceMonthlyTable" style="overflow-x:auto"></div>
+        <button class="secondary full" type="button" style="margin-top:12px" onclick="exportAttendanceCSV()">⬇ EXPORT MONTHLY ATTENDANCE CSV</button>
+      </div>
       <div class="card">
         <h2>👩🏽‍🏫 Class Performance Overview</h2>
         <p class="muted">Review quiz progress for every student profile saved on this device.</p>
@@ -3135,7 +3163,7 @@ function showSection(name) {
     const el = document.getElementById("tab" + tab);
     if (el) el.classList.toggle("active", tab.toLowerCase() === name);
   });
-  if (name === "teacher") { renderBank(); renderTeacherProgress(); }
+  if (name === "teacher") { renderBank(); renderTeacherProgress(); initAttendance(); }
   if (name === "questionBank") renderPublicBank();
   if (name === "performance") renderPerformanceDashboard();
 }
@@ -3558,6 +3586,91 @@ function exportTeacherProgressCSV() {
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
+}
+
+
+const ATTENDANCE_STORAGE_KEY = "snowQuizAttendanceV1";
+let attendanceRecords = [];
+let attendanceDraft = {};
+function localDateString(date = new Date()) {
+  return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+}
+function loadAttendanceRecords() {
+  try {
+    const saved=JSON.parse(localStorage.getItem(ATTENDANCE_STORAGE_KEY)||"[]");
+    attendanceRecords=Array.isArray(saved)?saved.filter(r=>r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&typeof r.studentId==="string"&&["Present","Absent","Late"].includes(r.status)):[];
+  } catch(error) { attendanceRecords=[]; }
+}
+function saveAttendanceRecords() {
+  try { localStorage.setItem(ATTENDANCE_STORAGE_KEY,JSON.stringify(attendanceRecords)); return true; }
+  catch(error) { return false; }
+}
+function initAttendance() {
+  const dateInput=document.getElementById("attendanceDate"), monthInput=document.getElementById("attendanceMonth");
+  if(dateInput&&!dateInput.value) dateInput.value=localDateString();
+  if(monthInput&&!monthInput.value) monthInput.value=localDateString().slice(0,7);
+  if(dateInput) dateInput.onchange=renderDailyAttendance;
+  if(monthInput) monthInput.onchange=renderMonthlyAttendance;
+  loadAttendanceRecords(); renderDailyAttendance(); renderMonthlyAttendance();
+}
+function renderDailyAttendance() {
+  const dateInput=document.getElementById("attendanceDate"), table=document.getElementById("attendanceRegister"), summary=document.getElementById("attendanceDailySummary");
+  if(!dateInput||!table||!summary) return;
+  const date=dateInput.value||localDateString(), day=attendanceRecords.filter(r=>r.date===date);
+  attendanceDraft={};
+  studentProfiles.forEach(p=>{const saved=day.find(r=>r.studentId===p.id);attendanceDraft[p.id]=saved?saved.status:"";});
+  const counts=["Present","Absent","Late"].map(status=>day.filter(r=>r.status===status).length);
+  summary.innerHTML=[["✓",counts[0],"Present"],["✕",counts[1],"Absent"],["◷",counts[2],"Late"]].map(x=>'<div><strong>'+x[1]+'</strong><span>'+x[0]+' '+x[2]+'</span></div>').join("");
+  if(!studentProfiles.length){table.innerHTML='<p class="muted">Create student profiles in the Exam Room before recording attendance.</p>';return;}
+  const rows=studentProfiles.map(p=>{
+    const options=[["","Not marked"],["Present","Present"],["Absent","Absent"],["Late","Late"]].map(o=>'<option value="'+o[0]+'" '+(attendanceDraft[p.id]===o[0]?"selected":"")+'>'+o[1]+'</option>').join("");
+    return '<tr><td>'+escapeHtml(p.name)+'</td><td><select class="attendance-status" aria-label="Attendance for '+escapeHtml(p.name)+'" onchange="setAttendanceDraft(\''+escapeHtml(p.id)+'\',this.value)">'+options+'</select></td></tr>';
+  }).join("");
+  table.innerHTML='<table class="attendance-table"><thead><tr><th>Student</th><th>Attendance status</th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
+function setAttendanceDraft(id,status) {
+  if(!studentProfiles.some(p=>p.id===id)) return;
+  if(["","Present","Absent","Late"].includes(status)) attendanceDraft[id]=status;
+}
+function saveDailyAttendance() {
+  const input=document.getElementById("attendanceDate"), date=input?input.value:"";
+  if(!date){alert("Please choose an attendance date.");return;}
+  if(!studentProfiles.length){alert("Create student profiles before recording attendance.");return;}
+  const missing=studentProfiles.filter(p=>!attendanceDraft[p.id]);
+  if(missing.length){alert("Please choose Present, Absent or Late for every student before saving. "+missing.length+" student(s) are not marked.");return;}
+  const previous=attendanceRecords.slice();
+  attendanceRecords=attendanceRecords.filter(r=>r.date!==date);
+  studentProfiles.forEach(p=>attendanceRecords.push({date,studentId:p.id,studentName:p.name,status:attendanceDraft[p.id],updatedAt:Date.now()}));
+  if(!saveAttendanceRecords()){attendanceRecords=previous;alert("Attendance could not be saved. Please check available device storage.");return;}
+  const notice=document.getElementById("attendanceNotice");
+  if(notice) notice.textContent="Attendance saved for "+new Date(date+"T12:00:00").toLocaleDateString()+".";
+  renderDailyAttendance();renderMonthlyAttendance();
+}
+function getMonthlyAttendanceRows(month) {
+  return studentProfiles.map(p=>{
+    const records=attendanceRecords.filter(r=>r.studentId===p.id&&r.date.startsWith(month));
+    const present=records.filter(r=>r.status==="Present").length,late=records.filter(r=>r.status==="Late").length,absent=records.filter(r=>r.status==="Absent").length,total=records.length;
+    return {profile:p,present,late,absent,total,percentage:total?Math.round((present+late)/total*100):null};
+  });
+}
+function renderMonthlyAttendance() {
+  const input=document.getElementById("attendanceMonth"),summary=document.getElementById("attendanceMonthlySummary"),table=document.getElementById("attendanceMonthlyTable");
+  if(!input||!summary||!table)return;
+  const month=input.value||localDateString().slice(0,7),rows=getMonthlyAttendanceRows(month);
+  const present=rows.reduce((n,r)=>n+r.present,0),late=rows.reduce((n,r)=>n+r.late,0),absent=rows.reduce((n,r)=>n+r.absent,0),total=rows.reduce((n,r)=>n+r.total,0);
+  summary.innerHTML=[["✓",present,"Present"],["◷",late,"Late"],["✕",absent,"Absent"]].map(x=>'<div><strong>'+x[1]+'</strong><span>'+x[0]+' '+x[2]+'</span></div>').join("");
+  if(!rows.length){table.innerHTML='<p class="muted">No student profiles available.</p>';return;}
+  const body=rows.map(r=>'<tr><td>'+escapeHtml(r.profile.name)+'</td><td>'+r.present+'</td><td>'+r.late+'</td><td>'+r.absent+'</td><td>'+r.total+'</td><td>'+(r.percentage===null?"—":r.percentage+"%")+'</td></tr>').join("");
+  table.innerHTML='<table class="attendance-table"><thead><tr><th>Student</th><th>Present</th><th>Late</th><th>Absent</th><th>Days marked</th><th>Attendance</th></tr></thead><tbody>'+body+'</tbody></table><p class="small-note">Class attendance rate: '+(total?Math.round((present+late)/total*100):0)+'% (Present and Late count as attended).</p>';
+}
+function exportAttendanceCSV() {
+  const input=document.getElementById("attendanceMonth"),month=input&&input.value?input.value:localDateString().slice(0,7);
+  const records=attendanceRecords.filter(r=>r.date.startsWith(month));
+  if(!records.length){alert("There are no attendance records for this month to export.");return;}
+  const quote=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"',lines=[["Date","Student","Status"]];
+  records.sort((a,b)=>a.date.localeCompare(b.date)||a.studentName.localeCompare(b.studentName)).forEach(r=>lines.push([r.date,r.studentName,r.status]));
+  const csv=lines.map(row=>row.map(quote).join(",")).join("\r\n"),blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download="snow-quiz-attendance-"+month+".csv";document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
 }
 
 function renderBank() {
