@@ -90,6 +90,19 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 .question-nav-btn.answered{background:#e6f7ef;border-color:#8bd3b1;color:#087448}
 .question-nav-btn.current{background:#174f91;border-color:#174f91;color:#fff;box-shadow:0 0 0 2px #c9dcf5}
 .question-nav-btn:focus{outline:3px solid #f3c969;outline-offset:2px}
+.performance-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.performance-metric{padding:16px;border-radius:16px;background:linear-gradient(145deg,#f5f8fe,#eaf1fb);border:1px solid #dce6f4}
+.performance-metric strong{display:block;font-size:27px;color:#123f83;margin-bottom:4px}
+.performance-metric span{font-size:12px;color:#63758d}
+.performance-subject{padding:13px 0;border-bottom:1px solid #e7edf5}
+.performance-subject:last-child{border-bottom:0}
+.performance-subject-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:#193b66}
+.performance-track{height:9px;border-radius:20px;background:#e8edf5;overflow:hidden;margin-top:8px}
+.performance-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#16875b,#35b77e)}
+.performance-history-item{padding:13px 0;border-bottom:1px solid #e7edf5}
+.performance-history-item:last-child{border-bottom:0}
+.performance-history-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.performance-score{font-weight:800;color:#174f91;white-space:nowrap}
 @media(max-width:380px){.question-nav-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
@@ -111,6 +124,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
   <header class="topbar"><strong>🎓 SNOW QUIZ APP</strong><button class="secondary" onclick="showWelcome()">⌂ Home</button></header>
   <nav class="tabs">
     <button id="tabExam" class="active" onclick="showSection('exam')">📝 Exam Room</button>
+    <button id="tabPerformance" onclick="showSection('performance')">🏆 Performance</button>
     <button id="tabQuestionBank" onclick="showSection('questionBank')">📚 Question Bank</button>
     <button id="tabTeacher" onclick="showSection('teacher')">👨‍🏫 Teacher Corner</button>
     <button id="tabAbout" onclick="showSection('about')">ℹ️ About</button>
@@ -118,7 +132,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
   <main class="container">
     <section id="examSection">
       <div class="dashboard-intro"><h2>Welcome, Learner!</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose a subject and challenge yourself today.</p></div>
-<div class="dashboard-grid"><button class="dashboard-tile tile-quiz" onclick="document.getElementById('classSelect').focus()"><span>▶️</span><b>Start a Quiz</b><small>Test your knowledge</small></button><button class="dashboard-tile tile-teacher" onclick="showSection('teacher')"><span>👨‍🏫</span><b>Teacher Corner</b><small>Add questions</small></button><button class="dashboard-tile tile-bank" onclick="showSection('questionBank')"><span>📚</span><b>Question Bank</b><small>Browse built-in questions</small></button><button class="dashboard-tile tile-results" onclick="document.getElementById('examSection').scrollIntoView({behavior:'smooth'})"><span>🏆</span><b>Quiz Results</b><small>Results after a quiz</small></button></div>
+<div class="dashboard-grid"><button class="dashboard-tile tile-quiz" onclick="document.getElementById('classSelect').focus()"><span>▶️</span><b>Start a Quiz</b><small>Test your knowledge</small></button><button class="dashboard-tile tile-teacher" onclick="showSection('teacher')"><span>👨‍🏫</span><b>Teacher Corner</b><small>Add questions</small></button><button class="dashboard-tile tile-bank" onclick="showSection('questionBank')"><span>📚</span><b>Question Bank</b><small>Browse built-in questions</small></button><button class="dashboard-tile tile-results" onclick="showSection('performance')"><span>🏆</span><b>Performance</b><small>Track your progress</small></button></div>
 <div class="card">
         <h2>📝 Exam Room</h2><p class="muted">Choose your class, subject, topic and examination settings.</p>
         <label for="classSelect">Select Class</label>
@@ -175,10 +189,30 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <div class="card">
         <h2>Examination Results</h2><h3 id="resultName"></h3>
         <div style="font-size:38px;font-weight:bold;color:#174f91" id="scoreText"></div>
-        <p id="percentageText"></p><p id="remarkText"></p><hr><h3>Answer Review</h3><div id="review"></div>
+        <p id="percentageText"></p><p id="remarkText"></p><p id="saveStatusText" class="small-note" aria-live="polite"></p><hr><h3>Answer Review</h3><div id="review"></div>
         <button class="primary full" onclick="tryAgain()">TRY AGAIN</button>
         <button class="secondary full" style="margin-top:10px" onclick="backToExam()">BACK TO EXAM ROOM</button>
       </div>
+    </section>
+
+    <section id="performanceSection" class="hidden">
+      <div class="dashboard-intro">
+        <h2>🏆 Student Performance</h2>
+        <div>Your quiz progress, saved on this device.</div>
+        <p style="margin:9px 0 0;color:#dceaff;font-size:13px">Results are stored locally. No account or internet connection is needed.</p>
+      </div>
+      <div id="performanceSummary" class="performance-metrics"></div>
+      <div class="card">
+        <h3>📈 Subject Progress</h3>
+        <p class="muted">Average score for each subject based on completed quizzes.</p>
+        <div id="subjectPerformance"><p class="muted">Complete a quiz to see your subject progress.</p></div>
+      </div>
+      <div class="card">
+        <h3>🕘 Quiz History</h3>
+        <p class="muted">Your most recent completed quizzes appear here.</p>
+        <div id="quizHistory"><p class="muted">No quiz results saved yet.</p></div>
+      </div>
+      <button class="dark full" onclick="showSection('exam')">← BACK TO EXAM ROOM</button>
     </section>
 
     <section id="questionBankSection" class="hidden">
@@ -334,6 +368,8 @@ let answers = [];
 let currentQuestion = 0;
 let secondsLeft = 0;
 let timerInterval = null;
+let quizSubmitted = false;
+const RESULTS_STORAGE_KEY = "snowQuizResultsV1";
 let currentSettings = {className:"",subject:"",topic:"All Topics",minutes:0,count:5,mode:"practice"};
 
 function getTopics(className, subject) {
@@ -3031,7 +3067,7 @@ function handleAndroidBack() {
   if (typeof answers !== "undefined") answers = [];
   const mainApp = document.getElementById("mainApp");
   if (mainApp && !mainApp.classList.contains("hidden")) {
-    const visible = ["quiz","result","questionBank","teacher","about"].find(name => {
+    const visible = ["quiz","result","performance","questionBank","teacher","about"].find(name => {
       const section = document.getElementById(name + "Section");
       return section && !section.classList.contains("hidden");
     });
@@ -3057,16 +3093,17 @@ function showWelcome() {
   document.getElementById("welcome").classList.remove("hidden");
 }
 function showSection(name) {
-  ["exam","quiz","result","questionBank","teacher","about"].forEach(section => {
+  ["exam","quiz","result","performance","questionBank","teacher","about"].forEach(section => {
     const el = document.getElementById(section + "Section");
     if (el) el.classList.toggle("hidden", section !== name);
   });
-  ["Exam","QuestionBank","Teacher","About"].forEach(tab => {
+  ["Exam","Performance","QuestionBank","Teacher","About"].forEach(tab => {
     const el = document.getElementById("tab" + tab);
     if (el) el.classList.toggle("active", tab.toLowerCase() === name);
   });
   if (name === "teacher") renderBank();
   if (name === "questionBank") renderPublicBank();
+  if (name === "performance") renderPerformanceDashboard();
 }
 
 function startQuiz(mode = "practice") {
@@ -3099,6 +3136,7 @@ function startQuiz(mode = "practice") {
     return;
   }
   quiz = shuffle(available).slice(0, Math.min(count, available.length));
+  quizSubmitted = false;
   answers = new Array(quiz.length).fill(null);
   currentQuestion = 0;
   currentSettings = {className,subject,topic:selectedTopic,minutes,count,mode};
@@ -3201,12 +3239,89 @@ function confirmLeaveQuiz() {
   answers = [];
   showSection("exam");
 }
+function loadQuizResults() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(RESULTS_STORAGE_KEY) || "[]");
+    return Array.isArray(stored) ? stored.filter(item =>
+      item && Number.isFinite(Number(item.timestamp)) &&
+      Number.isFinite(Number(item.percent)) &&
+      typeof item.subject === "string"
+    ) : [];
+  } catch (error) {
+    return [];
+  }
+}
+function saveQuizResult(record) {
+  try {
+    const results = loadQuizResults();
+    results.unshift(record);
+    localStorage.setItem(RESULTS_STORAGE_KEY, JSON.stringify(results.slice(0,100)));
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+function renderPerformanceDashboard() {
+  const results = loadQuizResults();
+  const summary = document.getElementById("performanceSummary");
+  const subjectBox = document.getElementById("subjectPerformance");
+  const historyBox = document.getElementById("quizHistory");
+  if (!summary || !subjectBox || !historyBox) return;
+  const total = results.length;
+  const average = total ? Math.round(results.reduce((sum,item)=>sum+Number(item.percent),0)/total) : 0;
+  const best = total ? Math.max(...results.map(item=>Number(item.percent))) : 0;
+  const subjects = new Set(results.map(item=>item.subject)).size;
+  summary.innerHTML = [
+    ["📝",total,"Quizzes completed"],
+    ["📊",total ? average+"%" : "—","Average score"],
+    ["⭐",total ? best+"%" : "—","Best score"],
+    ["📚",subjects,"Subjects practised"]
+  ].map(item=>'<div class="performance-metric"><strong>'+escapeHtml(item[1])+'</strong><span>'+item[0]+' '+item[2]+'</span></div>').join("");
+  if (!total) {
+    subjectBox.innerHTML = '<p class="muted">No subject progress yet. Start a quiz and your results will be saved here automatically.</p>';
+    historyBox.innerHTML = '<p class="muted">No quiz results saved yet.</p>';
+    return;
+  }
+  const grouped = {};
+  results.forEach(item => {
+    const key = item.subject || "Unknown subject";
+    if (!grouped[key]) grouped[key] = {attempts:0,total:0,best:0};
+    grouped[key].attempts++;
+    grouped[key].total += Number(item.percent);
+    grouped[key].best = Math.max(grouped[key].best,Number(item.percent));
+  });
+  subjectBox.innerHTML = Object.entries(grouped)
+    .map(([subject,data])=>({subject,...data,average:Math.round(data.total/data.attempts)}))
+    .sort((a,b)=>b.average-a.average)
+    .map(item=>'<div class="performance-subject"><div class="performance-subject-head"><span>'+escapeHtml(item.subject)+'</span><span>'+item.average+'% average · '+item.attempts+' quiz(es)</span></div><div class="performance-track"><div class="performance-fill" style="width:'+Math.max(0,Math.min(100,item.average))+'%"></div></div><p class="muted" style="margin:5px 0 0">Best score: '+item.best+'%</p></div>').join("");
+  historyBox.innerHTML = results.slice(0,15).map(item=>{
+    const date = new Date(Number(item.timestamp));
+    const dateText = Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleString();
+    const examType = item.mode === "bece" ? "BECE Practice Exam" : "Practice Quiz";
+    return '<div class="performance-history-item"><div class="performance-history-head"><div><b>'+escapeHtml(item.subject)+'</b><div class="muted">'+escapeHtml(item.className)+' · '+escapeHtml(item.topic)+' · '+examType+'</div><div class="muted">'+escapeHtml(dateText)+'</div></div><div class="performance-score">'+Number(item.score)+'/'+Number(item.total)+'<br>'+Number(item.percent)+'%</div></div></div>';
+  }).join("");
+}
+
 function submitQuiz() {
-  if (!quiz.length) return;
+  if (!quiz.length || quizSubmitted) return;
+  quizSubmitted = true;
   stopTimer();
   let score = 0;
   quiz.forEach((q,i) => { if (answers[i] === Number(q.answer)) score++; });
   const percent = Math.round(score / quiz.length * 100);
+  const saved = saveQuizResult({
+    timestamp:Date.now(),
+    className:currentSettings.className,
+    subject:currentSettings.subject,
+    topic:currentSettings.topic,
+    mode:currentSettings.mode,
+    score,
+    total:quiz.length,
+    percent
+  });
+  document.getElementById("saveStatusText").textContent = saved
+    ? "✓ Result saved on this device. View it in Performance."
+    : "This result could not be saved. Please check available device storage.";
   document.getElementById("resultName").textContent = (currentSettings.mode === "bece" ? "BECE Practice Exam • " : "") + currentSettings.className + " • " + currentSettings.subject + " • " + currentSettings.topic;
   document.getElementById("scoreText").textContent = score + " / " + quiz.length;
   document.getElementById("percentageText").textContent = "Score: " + percent + "%";
@@ -3236,6 +3351,7 @@ function submitQuiz() {
     }
     review.appendChild(item);
   });
+  renderPerformanceDashboard();
   showSection("result");
 }
 function tryAgain() { startQuiz(currentSettings.mode || "practice"); }
