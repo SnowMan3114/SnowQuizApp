@@ -255,6 +255,17 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 
     <section id="teacherSection" class="hidden">
       <div class="card">
+        <h2>👩🏽‍🏫 Class Performance Overview</h2>
+        <p class="muted">Review quiz progress for every student profile saved on this device.</p>
+        <div id="teacherProgressSummary" class="performance-metrics"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
+          <button class="secondary" type="button" onclick="renderTeacherProgress()">↻ REFRESH</button>
+          <button class="success" type="button" onclick="exportTeacherProgressCSV()">⬇ EXPORT CSV</button>
+        </div>
+        <div id="teacherProgressTable" style="overflow-x:auto"><p class="muted">No student progress available yet.</p></div>
+        <p class="small-note">Only results saved on this device are included. Results remain separated by student profile.</p>
+      </div>
+      <div class="card">
         <h2>Teacher Corner</h2><p class="muted">Add questions to the question bank for your learners.</p>
         <label for="newClass">Class</label><select id="newClass"><option>Basic 6</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select>
         <label for="newSubject">Subject</label><select id="newSubject"></select>
@@ -3124,7 +3135,7 @@ function showSection(name) {
     const el = document.getElementById("tab" + tab);
     if (el) el.classList.toggle("active", tab.toLowerCase() === name);
   });
-  if (name === "teacher") renderBank();
+  if (name === "teacher") { renderBank(); renderTeacherProgress(); }
   if (name === "questionBank") renderPublicBank();
   if (name === "performance") renderPerformanceDashboard();
 }
@@ -3492,6 +3503,63 @@ function addQuestion() {
   renderBank();
   alert("Question saved successfully.");
 }
+
+function getTeacherProgressRows() {
+  const allResults = loadQuizResults();
+  return studentProfiles.map(profile => {
+    const results = allResults.filter(x => (x.profileId || "default-learner") === profile.id);
+    const total = results.length;
+    const average = total ? Math.round(results.reduce((n,x) => n + Number(x.percent),0) / total) : 0;
+    const best = total ? Math.max(...results.map(x => Number(x.percent))) : 0;
+    const subjects = new Set(results.map(x => x.subject)).size;
+    const latest = total ? new Date(Number(results[0].timestamp)) : null;
+    return {profile,total,average,best,subjects,latest};
+  });
+}
+function renderTeacherProgress() {
+  const summary = document.getElementById("teacherProgressSummary");
+  const table = document.getElementById("teacherProgressTable");
+  if (!summary || !table) return;
+  const rows = getTeacherProgressRows();
+  const active = rows.filter(x => x.total > 0);
+  const attempts = active.reduce((n,x) => n + x.total,0);
+  const average = attempts ? Math.round(active.reduce((n,x) => n + x.average*x.total,0)/attempts) : 0;
+  summary.innerHTML = [
+    ["👥",studentProfiles.length,"Student profiles"],
+    ["📝",attempts,"Quizzes completed"],
+    ["📊",active.length ? average+"%" : "—","Overall average"]
+  ].map(x => '<div class="performance-metric"><strong>'+escapeHtml(x[1])+'</strong><span>'+x[0]+' '+x[2]+'</span></div>').join("");
+  if (!rows.length) {
+    table.innerHTML = '<p class="muted">No student profiles have been created yet.</p>';
+    return;
+  }
+  const body = rows.map(x => {
+    const latestText = x.latest && !Number.isNaN(x.latest.getTime()) ? x.latest.toLocaleDateString() : "—";
+    return '<tr><td>'+escapeHtml(x.profile.name)+'</td><td>'+x.total+'</td><td>'+(x.total?x.average+"%":"—")+'</td><td>'+(x.total?x.best+"%":"—")+'</td><td>'+x.subjects+'</td><td>'+latestText+'</td></tr>';
+  }).join("");
+  table.innerHTML = '<table style="width:100%;border-collapse:collapse;min-width:560px"><thead><tr><th style="text-align:left;padding:9px;border-bottom:2px solid #dce5f0">Student</th><th style="padding:9px;border-bottom:2px solid #dce5f0">Quizzes</th><th style="padding:9px;border-bottom:2px solid #dce5f0">Average</th><th style="padding:9px;border-bottom:2px solid #dce5f0">Best</th><th style="padding:9px;border-bottom:2px solid #dce5f0">Subjects</th><th style="padding:9px;border-bottom:2px solid #dce5f0">Last activity</th></tr></thead><tbody>'+body+'</tbody></table>';
+}
+function exportTeacherProgressCSV() {
+  const rows = getTeacherProgressRows();
+  if (!rows.length) { alert("There are no student profiles to export."); return; }
+  const quote = value => '"'+String(value == null ? "" : value).replace(/"/g,'""')+'"';
+  const lines = [["Student","Quizzes completed","Average score (%)","Best score (%)","Subjects practised","Last activity"]];
+  rows.forEach(x => lines.push([
+    x.profile.name,x.total,x.total?x.average:"",x.total?x.best:"",x.subjects,
+    x.latest && !Number.isNaN(x.latest.getTime()) ? x.latest.toLocaleString() : ""
+  ]));
+  const csv = lines.map(row => row.map(quote).join(",")).join("\r\n");
+  const blob = new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "snow-quiz-class-progress.csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
 function renderBank() {
   const list = document.getElementById("bankList");
   const count = document.getElementById("bankCount");
