@@ -209,11 +209,13 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null) {
-            webView.evaluateJavascript("if (typeof handleAndroidBack === 'function') { handleAndroidBack(); }", null);
-        } else {
-            super.onBackPressed();
-        }
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("Exit Snow Quiz App")
+                .setMessage("Do you want to exit?")
+                .setPositiveButton("Yes", (dialog, which) -> finish())
+                .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
+                .setCancelable(true)
+                .show();
     }
 
     @Override
