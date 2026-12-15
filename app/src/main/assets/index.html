@@ -170,7 +170,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <button class="dark full" type="button" onclick="createStudentProfile()">＋ CREATE STUDENT PROFILE</button>
         <p id="profileNotice" class="small-note" aria-live="polite">Choose a profile before starting a quiz.</p>
       </div>
-<button class="primary full hidden" id="profileContinueBtn" type="button" onclick="finishStudentProfileSetup()">CONTINUE TO EXAM ROOM</button><button class="secondary full" type="button" onclick="showWelcome()">BACK TO HOME</button></div></section><section id="mainApp" class="hidden">
+<button class="primary full hidden" id="profileContinueBtn" type="button" onclick="finishStudentProfileSetup()">CONTINUE TO EXAM ROOM</button><button class="secondary full" type="button" onclick="showWelcome()">BACK TO HOME</button></div></section><section id="teacherProfileScreen" class="hidden" style="min-height:100vh;background:linear-gradient(145deg,#edf5ff,#ffffff);padding:28px 16px;color:#17345c"><div style="max-width:520px;margin:0 auto"><div style="text-align:center;font-size:48px">👨‍🏫</div><h1 style="text-align:center;margin:8px 0;color:#12396d">Create Your Teacher Profile</h1><p style="text-align:center;color:#52647a">Set up your teacher name before entering Teacher Corner.</p><div class="card"><label for="newTeacherName">Teacher name</label><input id="newTeacherName" type="text" maxlength="60" placeholder="Enter your name"><button class="primary full" type="button" onclick="createTeacherProfile()">CREATE TEACHER PROFILE</button></div><button class="secondary full" type="button" onclick="showWelcome()">BACK TO HOME</button></div></section><section id="mainApp" class="hidden">
   <header class="topbar"><strong>🎓 SNOW QUIZ APP</strong><button class="secondary" onclick="showWelcome()">⌂ Home</button></header>
   <nav class="tabs">
     <button id="tabExam" class="active" onclick="showSection('exam')">📝 Exam Room</button>
@@ -3206,6 +3206,7 @@ function enterExamRoom() {
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("loginScreen").classList.add("hidden");
   document.getElementById("profileScreen").classList.add("hidden");
+  document.getElementById("teacherProfileScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.remove("hidden");
   showSection("exam");
 }
@@ -3217,8 +3218,29 @@ function routeAfterLogin(session) {
     if (!savedProfileId || !studentProfiles.some(p => p.id === savedProfileId)) { showStudentProfileScreen(); return; }
     activeStudentProfileId = savedProfileId;
     saveStudentProfiles();
+  } else if (session.role === "teacher") {
+    if (!localStorage.getItem(teacherProfileKey(session.uid))) { showTeacherProfileScreen(); return; }
   }
   enterExamRoom();
+}
+function teacherProfileKey(uid) { return "snowQuizTeacherProfileV1:" + uid; }
+function showTeacherProfileScreen() {
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("profileScreen").classList.add("hidden");
+  document.getElementById("mainApp").classList.add("hidden");
+  document.getElementById("teacherProfileScreen").classList.remove("hidden");
+}
+function createTeacherProfile() {
+  const input = document.getElementById("newTeacherName");
+  const name = input ? input.value.trim().replace(/\s+/g," ") : "";
+  const session = window.snowAuthSession;
+  if (!session || session.role !== "teacher") { alert("Please sign in with a teacher account."); return; }
+  if (!name) { alert("Please enter your name."); return; }
+  localStorage.setItem(teacherProfileKey(session.uid), name);
+  if (input) input.value = "";
+  enterExamRoom();
+  showSection("teacher");
 }
 function showStudentProfileScreen() {
   document.getElementById("welcome").classList.add("hidden");
@@ -3259,6 +3281,7 @@ function showWelcome() {
   document.getElementById("mainApp").classList.add("hidden");
   document.getElementById("loginScreen").classList.add("hidden");
   document.getElementById("profileScreen").classList.add("hidden");
+  document.getElementById("teacherProfileScreen").classList.add("hidden");
   document.getElementById("welcome").classList.remove("hidden");
 }
 function showSection(name) {
