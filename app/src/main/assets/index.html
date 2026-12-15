@@ -151,7 +151,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <input id="authPassword" type="password" autocomplete="current-password" placeholder="Enter your password">
     <div class="auth-actions">
       <button class="dark" type="button" onclick="signInAccount()">SIGN IN</button>
-      <button class="secondary" id="registerAccountBtn" type="button" onclick="registerStudentAccount()">CREATE STUDENT ACCOUNT</button>
+      <button class="secondary" id="registerAccountBtn" type="button" onclick="registerAccount()">CREATE ACCOUNT</button>
     </div>
     <p class="auth-status" id="authStatus" aria-live="polite">Internet is needed for first-time registration and sign-in.</p>
     <p class="auth-user hidden" id="authUser"></p>
@@ -4003,15 +4003,15 @@ function signInAccount() {
   setAuthStatus("Signing in...");
   window.SnowFirebase.signIn(email,password,role,"handleFirebaseAuthResult");
 }
-function registerStudentAccount() {
+function registerAccount() {
   if(!window.SnowFirebase){setAuthStatus("Firebase is not available. Please update the app configuration.",true);return;}
-  if(document.getElementById("authRole").value!=="student"){setAuthStatus("Only student self-registration is available. Teacher accounts must be approved by the app administrator.",true);return;}
   const email=document.getElementById("authEmail").value.trim();
   const password=document.getElementById("authPassword").value;
+  const role=document.getElementById("authRole").value;
   if(!email||!password){setAuthStatus("Enter your email and a password.",true);return;}
   if(password.length<6){setAuthStatus("Use a password with at least 6 characters.",true);return;}
-  setAuthStatus("Creating your student account...");
-  window.SnowFirebase.registerStudent(email,password,"handleFirebaseAuthResult");
+  setAuthStatus("Creating your unique "+role+" account...");
+  window.SnowFirebase.registerAccount(email,password,role,"handleFirebaseAuthResult");
 }
 function handleFirebaseSignOutResult(raw) {
   let result;try{result=JSON.parse(raw);}catch(e){result={ok:false};}
