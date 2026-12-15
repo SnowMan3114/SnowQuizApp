@@ -104,6 +104,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 .performance-history-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .performance-score{font-weight:800;color:#174f91;white-space:nowrap}
 @media(max-width:380px){.question-nav-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:12px}.achievement-badge{border:1px solid #dbe4f0;border-radius:13px;padding:13px 10px;text-align:center;background:#f8fbff;min-height:112px}.achievement-badge.locked{opacity:.58;filter:grayscale(.8)}.achievement-badge .badge-icon{font-size:27px;display:block;margin-bottom:6px}.achievement-badge strong{display:block;font-size:13px;color:#17345d}.achievement-badge small{display:block;color:#64748b;font-size:11px;margin-top:5px}.achievement-status{display:inline-block;margin-top:7px;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:700;background:#dcfce7;color:#166534}.achievement-badge.locked .achievement-status{background:#e5e7eb;color:#64748b}
 </style>
 <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -201,7 +202,8 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <div>Your quiz progress, saved on this device.</div>
         <p style="margin:9px 0 0;color:#dceaff;font-size:13px">Results are stored locally. No account or internet connection is needed.</p>
       </div>
-      <div id="performanceSummary" class="performance-metrics"></div>
+      <div id="performanceSummary" class="performance-metrics">
+      <div class="card"><h3>🏅 Achievement Badges</h3><p class="muted">Earn badges by practising, improving and completing exams.</p><div id="achievementBadges" class="achievement-grid"></div></div></div>
       <div class="card">
         <h3>📈 Subject Progress</h3>
         <p class="muted">Average score for each subject based on completed quizzes.</p>
@@ -3262,46 +3264,18 @@ function saveQuizResult(record) {
   }
 }
 function renderPerformanceDashboard() {
-  const results = loadQuizResults();
-  const summary = document.getElementById("performanceSummary");
-  const subjectBox = document.getElementById("subjectPerformance");
-  const historyBox = document.getElementById("quizHistory");
-  if (!summary || !subjectBox || !historyBox) return;
-  const total = results.length;
-  const average = total ? Math.round(results.reduce((sum,item)=>sum+Number(item.percent),0)/total) : 0;
-  const best = total ? Math.max(...results.map(item=>Number(item.percent))) : 0;
-  const subjects = new Set(results.map(item=>item.subject)).size;
-  summary.innerHTML = [
-    ["📝",total,"Quizzes completed"],
-    ["📊",total ? average+"%" : "—","Average score"],
-    ["⭐",total ? best+"%" : "—","Best score"],
-    ["📚",subjects,"Subjects practised"]
-  ].map(item=>'<div class="performance-metric"><strong>'+escapeHtml(item[1])+'</strong><span>'+item[0]+' '+item[2]+'</span></div>').join("");
-  if (!total) {
-    subjectBox.innerHTML = '<p class="muted">No subject progress yet. Start a quiz and your results will be saved here automatically.</p>';
-    historyBox.innerHTML = '<p class="muted">No quiz results saved yet.</p>';
-    return;
-  }
-  const grouped = {};
-  results.forEach(item => {
-    const key = item.subject || "Unknown subject";
-    if (!grouped[key]) grouped[key] = {attempts:0,total:0,best:0};
-    grouped[key].attempts++;
-    grouped[key].total += Number(item.percent);
-    grouped[key].best = Math.max(grouped[key].best,Number(item.percent));
-  });
-  subjectBox.innerHTML = Object.entries(grouped)
-    .map(([subject,data])=>({subject,...data,average:Math.round(data.total/data.attempts)}))
-    .sort((a,b)=>b.average-a.average)
-    .map(item=>'<div class="performance-subject"><div class="performance-subject-head"><span>'+escapeHtml(item.subject)+'</span><span>'+item.average+'% average · '+item.attempts+' quiz(es)</span></div><div class="performance-track"><div class="performance-fill" style="width:'+Math.max(0,Math.min(100,item.average))+'%"></div></div><p class="muted" style="margin:5px 0 0">Best score: '+item.best+'%</p></div>').join("");
-  historyBox.innerHTML = results.slice(0,15).map(item=>{
-    const date = new Date(Number(item.timestamp));
-    const dateText = Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleString();
-    const examType = item.mode === "bece" ? "BECE Practice Exam" : "Practice Quiz";
-    return '<div class="performance-history-item"><div class="performance-history-head"><div><b>'+escapeHtml(item.subject)+'</b><div class="muted">'+escapeHtml(item.className)+' · '+escapeHtml(item.topic)+' · '+examType+'</div><div class="muted">'+escapeHtml(dateText)+'</div></div><div class="performance-score">'+Number(item.score)+'/'+Number(item.total)+'<br>'+Number(item.percent)+'%</div></div></div>';
-  }).join("");
+ const results=loadQuizResults(), summary=document.getElementById("performanceSummary"), subjectBox=document.getElementById("subjectPerformance"), historyBox=document.getElementById("quizHistory"), badgeBox=document.getElementById("achievementBadges");
+ if(!summary||!subjectBox||!historyBox||!badgeBox)return;
+ const total=results.length, average=total?Math.round(results.reduce((n,x)=>n+Number(x.percent),0)/total):0, best=total?Math.max(...results.map(x=>Number(x.percent))):0, subjects=new Set(results.map(x=>x.subject)).size;
+ summary.innerHTML=[["📝",total,"Quizzes completed"],["📊",total?average+"%":"—","Average score"],["⭐",total?best+"%":"—","Best score"],["📚",subjects,"Subjects practised"]].map(x=>'<div class="performance-metric"><strong>'+escapeHtml(x[1])+'</strong><span>'+x[0]+' '+x[2]+'</span></div>').join("");
+ const bece=results.some(x=>x.mode==="bece");
+ const badges=[{i:"🌱",n:"First Step",d:"Complete your first quiz.",e:total>=1,p:Math.min(total,1)+"/1 quiz"},{i:"📘",n:"Getting Started",d:"Complete 5 quizzes.",e:total>=5,p:Math.min(total,5)+"/5 quizzes"},{i:"🔥",n:"Practice Champion",d:"Complete 10 quizzes.",e:total>=10,p:Math.min(total,10)+"/10 quizzes"},{i:"⭐",n:"High Achiever",d:"Score at least 80%.",e:best>=80,p:best+"% best score"},{i:"💯",n:"Perfect Score",d:"Earn 100% in a quiz.",e:best>=100,p:best+"% best score"},{i:"📚",n:"Curious Learner",d:"Practise 3 subjects.",e:subjects>=3,p:Math.min(subjects,3)+"/3 subjects"},{i:"🎓",n:"BECE Ready",d:"Complete a BECE practice exam.",e:bece,p:bece?"Exam completed":"Not yet completed"}];
+ badgeBox.innerHTML=badges.map(x=>'<div class="achievement-badge '+(x.e?"earned":"locked")+'"><span class="badge-icon">'+x.i+'</span><strong>'+x.n+'</strong><small>'+x.d+'</small><span class="achievement-status">'+(x.e?"✓ Unlocked":"🔒 Locked")+'</span><small>'+x.p+'</small></div>').join("");
+ if(!total){subjectBox.innerHTML='<p class="muted">No subject progress yet. Start a quiz and your results will be saved here automatically.</p>';historyBox.innerHTML='<p class="muted">No quiz results saved yet.</p>';return;}
+ const grouped={}; results.forEach(x=>{const k=x.subject||"Unknown subject";if(!grouped[k])grouped[k]={attempts:0,total:0,best:0};grouped[k].attempts++;grouped[k].total+=Number(x.percent);grouped[k].best=Math.max(grouped[k].best,Number(x.percent));});
+ subjectBox.innerHTML=Object.entries(grouped).map(([subject,d])=>({subject,...d,average:Math.round(d.total/d.attempts)})).sort((x,y)=>y.average-x.average).map(x=>'<div class="performance-subject"><div class="performance-subject-head"><span>'+escapeHtml(x.subject)+'</span><span>'+x.average+'% average · '+x.attempts+' quiz(es)</span></div><div class="performance-track"><div class="performance-fill" style="width:'+Math.max(0,Math.min(100,x.average))+'%"></div></div><p class="muted" style="margin:5px 0 0">Best score: '+x.best+'%</p></div>').join("");
+ historyBox.innerHTML=results.slice(0,15).map(x=>{const d=new Date(Number(x.timestamp)),dt=Number.isNaN(d.getTime())?"Date unavailable":d.toLocaleString(),type=x.mode==="bece"?"BECE Practice Exam":"Practice Quiz";return '<div class="performance-history-item"><div class="performance-history-head"><div><b>'+escapeHtml(x.subject)+'</b><div class="muted">'+escapeHtml(x.className)+' · '+escapeHtml(x.topic)+' · '+type+'</div><div class="muted">'+escapeHtml(dt)+'</div></div><div class="performance-score">'+Number(x.score)+'/'+Number(x.total)+'<br>'+Number(x.percent)+'%</div></div></div>';}).join("");
 }
-
 function submitQuiz() {
   if (!quiz.length || quizSubmitted) return;
   quizSubmitted = true;
