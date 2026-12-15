@@ -181,13 +181,24 @@ public class MainActivity extends Activity {
             catch (Exception e) { return ""; }
         }
 
+        private String studentAuthEmail(String value) {
+            if (value == null) return null;
+            String id = value.trim().toLowerCase(java.util.Locale.ROOT);
+            // Allow existing student accounts to keep signing in with their old email address.
+            if (id.contains("@")) return id.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$") ? id : null;
+            if (!id.matches("^[a-z0-9._]{3,20}$")) return null;
+            return id + "@students.snowquiz.app";
+        }
+
         @JavascriptInterface
-        public void signIn(String email, String password, String requestedRole, String callback) {
-            if (email == null || password == null || requestedRole == null ||
+        public void signIn(String loginId, String password, String requestedRole, String callback) {
+            if (loginId == null || password == null || requestedRole == null ||
                     (!"student".equals(requestedRole) && !"teacher".equals(requestedRole))) {
                 send(callback, error("Please enter valid sign-in details.")); return;
             }
-            firebaseAuth.signInWithEmailAndPassword(email.trim(), password)
+            String authEmail = "student".equals(requestedRole) ? studentAuthEmail(loginId) : loginId.trim();
+            if (authEmail == null) { send(callback, error("Enter a username (3–20 letters, numbers, dots or underscores) and password.")); return; }
+            firebaseAuth.signInWithEmailAndPassword(authEmail, password)
                 .addOnSuccessListener(authResult -> {
                     FirebaseUser user = authResult.getUser();
                     if (user == null) { send(callback, error("Unable to read account.")); return; }
@@ -217,14 +228,17 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void registerAccount(String email, String password, String requestedRole, String callback) {
-            if (email == null || password == null || requestedRole == null ||
-                    email.trim().isEmpty() || password.length() < 6 ||
+        public void registerAccount(String loginId, String password, String requestedRole, String callback) {
+            if (loginId == null || password == null || requestedRole == null ||
+                    loginId.trim().isEmpty() || password.length() < 6 ||
                     (!"student".equals(requestedRole) && !"teacher".equals(requestedRole))) {
-                send(callback, error("Enter a valid email, choose Student or Teacher, and use a password of at least 6 characters.")); return;
+                send(callback, error("Complete the account details and use a password of at least 6 characters.")); return;
             }
             final String role = requestedRole;
-            firebaseAuth.createUserWithEmailAndPassword(email.trim(), password)
+            final String username = "student".equals(role) ? loginId.trim().toLowerCase(java.util.Locale.ROOT) : "";
+            final String authEmail = "student".equals(role) ? studentAuthEmail(loginId) : loginId.trim();
+            if (authEmail == null) { send(callback, error("Choose a username with 3–20 letters, numbers, dots or underscores.")); return; }
+            firebaseAuth.createUserWithEmailAndPassword(authEmail, password)
                 .addOnSuccessListener(authResult -> {
                     FirebaseUser user = authResult.getUser();
                     if (user == null) { send(callback, error("Account was created but could not be loaded.")); return; }
@@ -232,6 +246,7 @@ public class MainActivity extends Activity {
                     profile.put("uid", user.getUid());
                     profile.put("email", user.getEmail() == null ? "" : user.getEmail());
                     profile.put("role", role);
+                    if ("student".equals(role)) profile.put("username", username);
                     profile.put("createdAt", System.currentTimeMillis());
                     firestore.collection("users").document(user.getUid()).set(profile)
                         .addOnSuccessListener(unused -> {
