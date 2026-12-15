@@ -25,6 +25,11 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.content.SharedPreferences;
+import org.json.JSONObject;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class MainActivity extends Activity {
     private static final int FILE_CHOOSER_REQUEST = 1001;
@@ -33,6 +38,9 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> filePathCallback;
     private WebView webView;
     private WebView reportWebView;
+    private FirebaseAuth firebaseAuth;
+    private FirebaseFirestore firestore;
+    private SharedPreferences authPrefs;
     private View loadingOverlay;
     private boolean pageLoaded = false;
     private boolean minimumTimePassed = false;
@@ -65,7 +73,11 @@ public class MainActivity extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(true);
+        firebaseAuth = FirebaseAuth.getInstance();
+        firestore = FirebaseFirestore.getInstance();
+        authPrefs = getSharedPreferences("snow_quiz_auth", MODE_PRIVATE);
         webView.addJavascriptInterface(new ReportPrinter(), "SnowQuizPrinter");
+        webView.addJavascriptInterface(new FirebaseBridge(), "SnowFirebase");
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -137,6 +149,140 @@ public class MainActivity extends Activity {
         webView.loadUrl("file:///android_asset/index.html");
     }
 
+
+
+    private class FirebaseBridge {
+        private void send(String callback, JSONObject result) {
+            if (callback == null || !callback.matches("[A-Za-z_$][A-Za-z0-9_$]*")) return;
+            final String payload = JSONObject.quote(result.toString());
+            runOnUiThread(() -> {
+                if (webView != null) webView.evaluateJavascript(
+                        "window." + callback + " && window." + callback + "(" + payload + ")", null);
+            });
+        }
+
+        private JSONObject sessionJson(FirebaseUser user, String role, boolean offline) throws Exception {
+            JSONObject session = new JSONObject();
+            session.put("uid", user.getUid());
+            session.put("email", user.getEmail() == null ? "" : user.getEmail());
+            session.put("role", role);
+            session.put("offline", offline);
+            return session;
+        }
+
+        @JavascriptInterface
+        public String getSession() {
+            FirebaseUser user = firebaseAuth.getCurrentUser();
+            if (user == null) return "";
+            String role = authPrefs.getString("role", "");
+            if (!"student".equals(role) && !"teacher".equals(role)) return "";
+            try { return sessionJson(user, role, !isNetworkAvailable()).toString(); }
+            catch (Exception e) { return ""; }
+        }
+
+        @JavascriptInterface
+        public void signIn(String email, String password, String requestedRole, String callback) {
+            if (email == null || password == null || requestedRole == null ||
+                    (!"student".equals(requestedRole) && !"teacher".equals(requestedRole))) {
+                send(callback, error("Please enter valid sign-in details.")); return;
+            }
+            firebaseAuth.signInWithEmailAndPassword(email.trim(), password)
+                .addOnSuccessListener(authResult -> {
+                    FirebaseUser user = authResult.getUser();
+                    if (user == null) { send(callback, error("Unable to read account.")); return; }
+                    firestore.collection("users").document(user.getUid()).get()
+                        .addOnSuccessListener(snapshot -> {
+                            String actualRole = snapshot.getString("role");
+                            if (!requestedRole.equals(actualRole)) {
+                                firebaseAuth.signOut();
+                                send(callback, error("This account is not registered as a " + requestedRole + "."));
+                                return;
+                            }
+                            authPrefs.edit().putString("role", actualRole).apply();
+                            try {
+                                JSONObject out = new JSONObject();
+                                out.put("ok", true);
+                                out.put("message", "Signed in successfully.");
+                                out.put("session", sessionJson(user, actualRole, false));
+                                send(callback, out);
+                            } catch (Exception e) { send(callback, error("Could not prepare account session.")); }
+                        })
+                        .addOnFailureListener(e -> {
+                            firebaseAuth.signOut();
+                            send(callback, error("Could not verify account role. Connect to the internet and try again."));
+                        });
+                })
+                .addOnFailureListener(e -> send(callback, error(friendlyAuthError(e))));
+        }
+
+        @JavascriptInterface
+        public void registerStudent(String email, String password, String callback) {
+            if (email == null || password == null || email.trim().isEmpty() || password.length() < 6) {
+                send(callback, error("Enter a valid email and a password of at least 6 characters.")); return;
+            }
+            firebaseAuth.createUserWithEmailAndPassword(email.trim(), password)
+                .addOnSuccessListener(authResult -> {
+                    FirebaseUser user = authResult.getUser();
+                    if (user == null) { send(callback, error("Account was created but could not be loaded.")); return; }
+                    JSONObject profile = new JSONObject();
+                    try {
+                        profile.put("uid", user.getUid());
+                        profile.put("email", user.getEmail());
+                        profile.put("role", "student");
+                        profile.put("createdAt", System.currentTimeMillis());
+                    } catch (Exception ignored) { }
+                    firestore.collection("users").document(user.getUid()).set(profile.toMap())
+                        .addOnSuccessListener(unused -> {
+                            authPrefs.edit().putString("role", "student").apply();
+                            try {
+                                JSONObject out = new JSONObject();
+                                out.put("ok", true);
+                                out.put("message", "Student account created successfully.");
+                                out.put("session", sessionJson(user, "student", false));
+                                send(callback, out);
+                            } catch (Exception e) { send(callback, error("Account created. Please sign in again.")); }
+                        })
+                        .addOnFailureListener(e -> {
+                            firebaseAuth.signOut();
+                            send(callback, error("Account was created, but its profile could not be saved. Contact the administrator."));
+                        });
+                })
+                .addOnFailureListener(e -> send(callback, error(friendlyAuthError(e))));
+        }
+
+        @JavascriptInterface
+        public void signOut(String callback) {
+            firebaseAuth.signOut();
+            authPrefs.edit().remove("role").apply();
+            JSONObject out = new JSONObject();
+            try { out.put("ok", true); out.put("message", "Signed out."); } catch (Exception ignored) { }
+            send(callback, out);
+        }
+
+        private JSONObject error(String message) {
+            JSONObject out = new JSONObject();
+            try { out.put("ok", false); out.put("message", message); } catch (Exception ignored) { }
+            return out;
+        }
+    }
+
+    private boolean isNetworkAvailable() {
+        try {
+            android.net.ConnectivityManager cm =
+                    (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            android.net.NetworkInfo info = cm == null ? null : cm.getActiveNetworkInfo();
+            return info != null && info.isConnected();
+        } catch (Exception e) { return false; }
+    }
+
+    private String friendlyAuthError(Exception error) {
+        String message = error == null ? "" : String.valueOf(error.getMessage());
+        if (message.contains("password")) return "The email or password is incorrect.";
+        if (message.contains("already in use")) return "This email already has an account. Please sign in.";
+        if (message.contains("badly formatted")) return "Please enter a valid email address.";
+        if (message.contains("network")) return "Network unavailable. Connect to the internet and try again.";
+        return "Unable to complete sign-in. Check your details and internet connection.";
+    }
 
     private class ReportPrinter {
         @JavascriptInterface

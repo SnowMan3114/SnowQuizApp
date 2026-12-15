@@ -115,6 +115,12 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 .attendance-summary span{font-size:11px;color:#65768c}
 @media(max-width:380px){.attendance-summary{gap:5px}.attendance-summary>div{padding:10px 5px}}
 .achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:12px}.achievement-badge{border:1px solid #dbe4f0;border-radius:13px;padding:13px 10px;text-align:center;background:#f8fbff;min-height:112px}.achievement-badge.locked{opacity:.58;filter:grayscale(.8)}.achievement-badge .badge-icon{font-size:27px;display:block;margin-bottom:6px}.achievement-badge strong{display:block;font-size:13px;color:#17345d}.achievement-badge small{display:block;color:#64748b;font-size:11px;margin-top:5px}.achievement-status{display:inline-block;margin-top:7px;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:700;background:#dcfce7;color:#166534}.achievement-badge.locked .achievement-status{background:#e5e7eb;color:#64748b}
+
+.auth-panel{width:min(420px,94%);margin:20px auto 10px;padding:20px;background:#fff;color:#17243a;border-radius:18px;box-shadow:0 10px 28px #0004;text-align:left}
+.auth-panel h3{color:#0b2853;margin:0 0 8px}.auth-panel label{display:block;text-align:left;color:#24456f}
+.auth-panel input,.auth-panel select{margin-bottom:10px}.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.auth-status{font-size:12px;line-height:1.5;color:#52647a;min-height:18px;margin:8px 0}
+.auth-user{font-size:13px;color:#17603f;font-weight:700;margin:8px 0}
 </style>
 <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -128,7 +134,26 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
   <div class="teacher-caption">YOUR LEARNING JOURNEY STARTS HERE</div>
   <p class="welcome-text">Welcome to Snow Quiz App. Test your knowledge, practise important topics and improve your learning experience.</p>
   <div class="portrait"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCACBAGQDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAgMAAQQFBv/EADYQAAICAQIEBAMFBwUAAAAAAAECABEDEiEEMUFRIjJhcQUTgRQ0QlKxBiQzcpGhwRUjQ0TR/8QAGgEAAgMBAQAAAAAAAAAAAAAAAQIAAwUEBv/EACMRAAICAgICAgMBAAAAAAAAAAABAhEDEiExBEETMiJSYVH/2gAMAwEAAhEDEQA/AMgxy9BjtIlgCctl4oLKKmO0iTTJYRallI3NR5bG5BveAEuW+Lwbc7h7FaGsgv6ShgUnwv0uJOfIuQquIsBtGtxWMgasGRNtzViaPiPSLTOHyMcpNNIaOHSgS9wcnDpfhYVADq62jWPSVfeaCT7sz264aDbhsYWzkEzsmk+E3GUDzMo6RDQLQo3JCMklEssa68u8savywg57S/mHTymBqbmwFsPwyjkZfwRnzPSC2QHpJqTYZgPzUDVXpA4ixkVAaPMx/CC8QPeYsxP2vOb2UhfbaSCWwy5NCZUHhG0ZqUr3nNHH8PjILaj6lec1px/DZMevyr6zotj0iMFBtaB/WWDrUETLk4zhXfwZVu47C3nB6EGdnjTd6sz/ADccXHdBkQSsInaxBDGdjkk6MtA6TJDsyQkGhx2/tJrXqI4LtL0Cee2N7URqWCzJU06B2k0L2EO5NQML6eFLjoCROe37yrOSFORvFR61OqFFUBsek4mf91zPg3Gk2Lkh7LI17AyfDMhB3JUcjc0v8Lv4QxXzhh4oH2hjgJ1034Rz3mU5uPK+EsWuyxEttssqKJi4HMlqcex5sw5fWdTBjGg6iNRAv9IjJxDLjCs2q+s0cNuherJ2/pLMeXWWzObycW2PWJRFAiVqUYtfIdzGMpINjnFPj0IoYFgOkbJnuScWZy8WftHPy/F1VyuPGzqOvK5Jr+djTb5R+gknT8q/YPwv9DpWa2lgw/oIDkjksyLNOi7lgwASTVCVqa/LQ9TCk30Qdj3M85+0eXVxK58PIDST3o8/8Ts58zEaQaHWcj4zi08Pw+QeVl0n35y6GPXlkj+Tox8O68RbFbYDkTHM+oaPsignbUrsDOSDkxPeO/pzjF+IcRjunNxhtq4ZryZDizDDi1O5IoE2bM9JwuA4OGTGxtlG/v1nC/Zu24rJnZdVALZ9Z6QsOd7RMn+IVMAr6ROaP1gWb2MzZcq77iIgmVl8UkjZ8YNEyR6FOuWrcwS4uLyMfmV22lEw44LW2gSbDL7naVdmzK7wMhyLTIocdRyP0lojF5/Ob7SsuBeK+D5cTsqkE6SxqjzEvPZphf1mLKjtlxsfFiQ2UPInvGfJZiX5UcFbXIRkBBXY9xBXh8nFZtGFCx79B7mdH4pwj5uNbJw6jS9ClPWdHhuFXh8AxY9z+I/mMrpnR8blwyvhONcGBsK0dB8Td2/8nQBNd/8AMxcLhK8U7VVrQ/rzm1ex3jpVwUZlUuC1KMNLqa6EGos8BhO4dq94Ssr2UNgGtu8LkYHBFabA/wBOw9RfqTJDDeskXT+h2/gJNnUTvcnIQSauRWtiOsPQRiNq5yw4NgcxzicRrMb6iMcaMgcddjCBlutqRE4gA5FcxHExZHjsQoMPshThUyCgL5xmEHJk367xbDxb85r4dFxlDd3zqWPo0WqiDlxhMy1+WoLDau/OMzsGzCuQEBlDCmH95WZ+R3IiKAqhQAAKqQ3dSwtULJoczI3OSysBrvlJKJJJqSCyAhvFTbAxCOV4ooe20eyi+0z5yE4vCRW+0UYcDpyj02mlvEtd5lyDxH6GaVNrcIQVNpvzGxlDzj3gO/y8yk+V9j79IR2btvGIuxmNF+eC4JWuQ5w8gC5CF1V0vpE/MXWNJ3ANkwtZZgC1iMaDT7Ix/wBz2EuoI3dpeQ6UY9a2inBP7MtdwTcEEaWJ/rIljCO9ROZiuIqWgE9l48hZAypYO9nrJFnIhN5Mmk9B6SQEsfUy8cKbE3Yj9ZrrtymP4nthBvlIgse3Ie0enkEQja8St3EcpsQBA4rH8zCwPQRXD5TnwAmtQ8Le80t5a6Tn8JePiGXo+/1EZAXZoXh3bNpU7mGqNiY6gbG02JjUOvI2DDyojqQxrbnLLND5PRhwHUCT1MvM41qgO/mIlYWUglTsDUE2cgfqenpEfZw5PswxYBs7TPxa5MnyseIC2N+apobcbTFmVH49GNlkFLZ2Hr7xUIzUnD48agZBrfqZJYx4/wDke2khBQfQzH8U/gH2P6SSSBkHg+7J/KP0mtOR9pJIoxbeUTn/APZT+cySRkA6uHzr7GDxPmMkksO9dmHhfuf0P6mNPlX3/wASSSv2cWT7MLoJgyfe295JJIlbM2b+KZJJIAn/2Q==" alt="Sir Snow" class="sir-snow-avatar"></div><div class="developer">DEVELOPED BY SIR SNOW</div>
-  <button class="primary" onclick="enterExamRoom()">ENTER EXAM ROOM</button>
+
+  <div class="auth-panel" id="accountPanel">
+    <h3>🔐 Account Login</h3>
+    <p class="small-note">Sign in to your Snow Quiz account. Previously signed-in users can continue using saved learning data offline on this device.</p>
+    <label for="authRole">Account type</label>
+    <select id="authRole"><option value="student">Student</option><option value="teacher">Teacher</option></select>
+    <label for="authEmail">Email address</label>
+    <input id="authEmail" type="email" autocomplete="username" placeholder="Enter your email">
+    <label for="authPassword">Password</label>
+    <input id="authPassword" type="password" autocomplete="current-password" placeholder="Enter your password">
+    <div class="auth-actions">
+      <button class="dark" type="button" onclick="signInAccount()">SIGN IN</button>
+      <button class="secondary" id="registerAccountBtn" type="button" onclick="registerStudentAccount()">CREATE STUDENT ACCOUNT</button>
+    </div>
+    <p class="auth-status" id="authStatus" aria-live="polite">Internet is needed for first-time registration and sign-in.</p>
+    <p class="auth-user hidden" id="authUser"></p>
+    <button class="secondary full hidden" id="signOutBtn" type="button" onclick="signOutAccount()">SIGN OUT</button>
+  </div>
+
+  <button class="primary" id="enterExamBtn" onclick="enterExamRoom()" disabled>ENTER EXAM ROOM</button>
 </section>
 
 <section id="mainApp" class="hidden">
@@ -3145,6 +3170,10 @@ function handleAndroidBack() {
 }
 
 function enterExamRoom() {
+  if (!window.snowAuthSession || !window.snowAuthSession.uid) {
+    setAuthStatus("Please sign in before entering the Exam Room.");
+    return;
+  }
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("mainApp").classList.remove("hidden");
   showSection("exam");
@@ -3155,6 +3184,11 @@ function showWelcome() {
   document.getElementById("welcome").classList.remove("hidden");
 }
 function showSection(name) {
+  if (name === "teacher" && (!window.snowAuthSession || window.snowAuthSession.role !== "teacher")) {
+    alert("Teacher access is restricted. Please sign in with an approved teacher account.");
+    showWelcome();
+    return;
+  }
   ["exam","quiz","result","performance","questionBank","teacher","about"].forEach(section => {
     const el = document.getElementById(section + "Section");
     if (el) el.classList.toggle("hidden", section !== name);
@@ -3925,6 +3959,68 @@ loadTeacherTopics();
 renderBank();
 refreshPublicBankTopics();
 renderPublicBank();
+
+/* Firebase account bridge: native Android handles credentials and Firestore role checks. */
+window.snowAuthSession = null;
+function setAuthStatus(message, isError=false) {
+  const el=document.getElementById("authStatus");
+  if(el){el.textContent=message;el.style.color=isError?"#b42332":"#52647a";}
+}
+function updateAuthUI(session) {
+  window.snowAuthSession=session||null;
+  const enter=document.getElementById("enterExamBtn"), user=document.getElementById("authUser");
+  const register=document.getElementById("registerAccountBtn"), signout=document.getElementById("signOutBtn");
+  if(enter) enter.disabled=!session;
+  if(user){user.textContent=session?("Signed in: "+(session.email||"Account")+" ("+session.role+")"+(session.offline?" · Offline mode": "")):"";user.classList.toggle("hidden",!session);}
+  if(register) register.classList.toggle("hidden",!!session);
+  if(signout) signout.classList.toggle("hidden",!session);
+  if(session) setAuthStatus(session.offline?"Offline access is active. Your saved data remains on this device.":"Account is signed in.");
+}
+function authCallback(callbackName) {
+  return function(raw) {
+    let result;
+    try{result=JSON.parse(raw);}catch(e){result={ok:false,message:"Unexpected response from Android."};}
+    if(result.ok){updateAuthUI(result.session||null);setAuthStatus(result.message||"Done.");}
+    else setAuthStatus(result.message||"Sign-in failed. Check your details and internet connection.",true);
+  };
+}
+function signInAccount() {
+  if(!window.SnowFirebase){setAuthStatus("Firebase is not available. Please update the app configuration.",true);return;}
+  const email=document.getElementById("authEmail").value.trim();
+  const password=document.getElementById("authPassword").value;
+  const role=document.getElementById("authRole").value;
+  if(!email||!password){setAuthStatus("Enter your email and password.",true);return;}
+  setAuthStatus("Signing in...");
+  window.SnowFirebase.signIn(email,password,role,authCallback("signIn"));
+}
+function registerStudentAccount() {
+  if(!window.SnowFirebase){setAuthStatus("Firebase is not available. Please update the app configuration.",true);return;}
+  if(document.getElementById("authRole").value!=="student"){setAuthStatus("Only student self-registration is available. Teacher accounts must be approved by the app administrator.",true);return;}
+  const email=document.getElementById("authEmail").value.trim();
+  const password=document.getElementById("authPassword").value;
+  if(!email||!password){setAuthStatus("Enter your email and a password.",true);return;}
+  if(password.length<6){setAuthStatus("Use a password with at least 6 characters.",true);return;}
+  setAuthStatus("Creating your student account...");
+  window.SnowFirebase.registerStudent(email,password,authCallback("register"));
+}
+function signOutAccount() {
+  if(window.SnowFirebase) window.SnowFirebase.signOut(function(raw){
+    let result;try{result=JSON.parse(raw);}catch(e){result={ok:false};}
+    if(result.ok){updateAuthUI(null);setAuthStatus("You have signed out.");showWelcome();}
+    else setAuthStatus(result.message||"Could not sign out.",true);
+  });
+}
+function restoreAccountSession() {
+  if(!window.SnowFirebase){setAuthStatus("Firebase setup is incomplete. Please contact the app administrator.",true);return;}
+  try{
+    const raw=window.SnowFirebase.getSession();
+    const session=raw?JSON.parse(raw):null;
+    if(session){updateAuthUI(session);setAuthStatus(session.offline?"Offline access is active.":"Welcome back.");}
+    else setAuthStatus("Sign in or create a student account to continue.");
+  }catch(e){setAuthStatus("Unable to restore account session.",true);}
+}
+restoreAccountSession();
+
 </script>
 </body>
 </html>
