@@ -4001,12 +4001,13 @@ function registerStudentAccount() {
   setAuthStatus("Creating your student account...");
   window.SnowFirebase.registerStudent(email,password,"handleFirebaseAuthResult");
 }
+function handleFirebaseSignOutResult(raw) {
+  let result;try{result=JSON.parse(raw);}catch(e){result={ok:false};}
+  if(result.ok){updateAuthUI(null);setAuthStatus("You have signed out.");showWelcome();}
+  else setAuthStatus(result.message||"Could not sign out.",true);
+}
 function signOutAccount() {
-  if(window.SnowFirebase) window.SnowFirebase.signOut(function(raw){
-    let result;try{result=JSON.parse(raw);}catch(e){result={ok:false};}
-    if(result.ok){updateAuthUI(null);setAuthStatus("You have signed out.");showWelcome();}
-    else setAuthStatus(result.message||"Could not sign out.",true);
-  });
+  if(window.SnowFirebase) window.SnowFirebase.signOut("handleFirebaseSignOutResult");
 }
 function restoreAccountSession() {
   if(!window.SnowFirebase){setAuthStatus("Firebase setup is incomplete. Please contact the app administrator.",true);return;}
