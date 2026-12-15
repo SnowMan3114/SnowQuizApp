@@ -216,6 +216,12 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <div id="performanceSummary" class="performance-metrics">
       <div class="card"><h3>🏅 Achievement Badges</h3><p class="muted">Earn badges by practising, improving and completing exams.</p><div id="achievementBadges" class="achievement-grid"></div></div></div>
       <div class="card">
+        <h3>📄 Student Report Card</h3>
+        <p class="muted">Create a printable report for the selected learner, including scores, subject progress, quiz history and earned badges.</p>
+        <button class="success full" type="button" onclick="exportStudentReport()">📄 GENERATE STUDENT REPORT (PDF)</button>
+        <p class="small-note">On Android, choose “Save as PDF” in the print screen to save or share the report.</p>
+      </div>
+      <div class="card">
         <h3>📈 Subject Progress</h3>
         <p class="muted">Average score for each subject based on completed quizzes.</p>
         <div id="subjectPerformance"><p class="muted">Complete a quiz to see your subject progress.</p></div>
@@ -3357,6 +3363,59 @@ function renderPerformanceDashboard() {
  subjectBox.innerHTML=Object.entries(grouped).map(([subject,d])=>({subject,...d,average:Math.round(d.total/d.attempts)})).sort((x,y)=>y.average-x.average).map(x=>'<div class="performance-subject"><div class="performance-subject-head"><span>'+escapeHtml(x.subject)+'</span><span>'+x.average+'% average · '+x.attempts+' quiz(es)</span></div><div class="performance-track"><div class="performance-fill" style="width:'+Math.max(0,Math.min(100,x.average))+'%"></div></div><p class="muted" style="margin:5px 0 0">Best score: '+x.best+'%</p></div>').join("");
  historyBox.innerHTML=results.slice(0,15).map(x=>{const d=new Date(Number(x.timestamp)),dt=Number.isNaN(d.getTime())?"Date unavailable":d.toLocaleString(),type=x.mode==="bece"?"BECE Practice Exam":"Practice Quiz";return '<div class="performance-history-item"><div class="performance-history-head"><div><b>'+escapeHtml(x.subject)+'</b><div class="muted">'+escapeHtml(x.className)+' · '+escapeHtml(x.topic)+' · '+type+'</div><div class="muted">'+escapeHtml(dt)+'</div></div><div class="performance-score">'+Number(x.score)+'/'+Number(x.total)+'<br>'+Number(x.percent)+'%</div></div></div>';}).join("");
 }
+
+function exportStudentReport() {
+  const profile = getActiveStudentProfile();
+  const results = loadQuizResults().filter(x => (x.profileId || "default-learner") === profile.id);
+  if (!results.length) {
+    alert("There are no quiz results for " + profile.name + " yet. Complete a quiz first.");
+    return;
+  }
+  const total = results.length;
+  const average = Math.round(results.reduce((n,x) => n + Number(x.percent),0) / total);
+  const best = Math.max(...results.map(x => Number(x.percent)));
+  const subjects = new Set(results.map(x => x.subject)).size;
+  const grouped = {};
+  results.forEach(x => {
+    const key = x.subject || "Unknown subject";
+    if (!grouped[key]) grouped[key] = {attempts:0,sum:0,best:0};
+    grouped[key].attempts++;
+    grouped[key].sum += Number(x.percent);
+    grouped[key].best = Math.max(grouped[key].best,Number(x.percent));
+  });
+  const subjectRows = Object.entries(grouped).sort((a,b) => b[1].sum/b[1].attempts - a[1].sum/a[1].attempts).map(([name,d]) =>
+    '<tr><td>'+escapeHtml(name)+'</td><td>'+d.attempts+'</td><td>'+Math.round(d.sum/d.attempts)+'%</td><td>'+d.best+'%</td></tr>'
+  ).join("");
+  const bece = results.some(x => x.mode === "bece");
+  const badges = [
+    ["First Step",total>=1],["Getting Started",total>=5],["Practice Champion",total>=10],
+    ["High Achiever",best>=80],["Perfect Score",best>=100],["Curious Learner",subjects>=3],["BECE Ready",bece]
+  ];
+  const badgeRows = badges.map(x => '<li class="'+(x[1]?'earned':'locked')+'">'+(x[1]?'✓ ':'○ ')+x[0]+'</li>').join("");
+  const historyRows = results.slice(0,30).map(x => {
+    const date = new Date(Number(x.timestamp));
+    const when = Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleDateString();
+    return '<tr><td>'+escapeHtml(when)+'</td><td>'+escapeHtml(x.className||"")+'</td><td>'+escapeHtml(x.subject||"")+'</td><td>'+escapeHtml(x.topic||"")+'</td><td>'+(x.mode==="bece"?"BECE Exam":"Practice")+'</td><td>'+Number(x.score)+'/'+Number(x.total)+'</td><td>'+Number(x.percent)+'%</td></tr>';
+  }).join("");
+  const latestClass = results[0].className || "Not specified";
+  const reportHtml = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Report - '+escapeHtml(profile.name)+'</title><style>'+
+    'body{font-family:Arial,sans-serif;color:#17243a;margin:28px;line-height:1.45}h1{color:#174b83;margin-bottom:4px}.subtitle{color:#52647a;margin-top:0}.meta,.metrics{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.meta span,.metric{background:#f0f5fb;padding:10px 14px;border-radius:8px}.metric{flex:1;min-width:110px}.metric b{display:block;font-size:22px;color:#174b83}h2{color:#174b83;border-bottom:2px solid #e2eaf3;padding-bottom:6px;margin-top:26px}table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}th,td{border:1px solid #d6deea;padding:8px;text-align:left}th{background:#edf3fa}.earned{color:#14733e}.locked{color:#8792a2}.footer{margin-top:32px;border-top:1px solid #d6deea;padding-top:12px;color:#64748b;font-size:11px}@media print{body{margin:14mm}.no-print{display:none}tr{break-inside:avoid}h2{break-after:avoid}}'+
+    '</style></head><body><h1>SNOW QUIZ APP</h1><p class="subtitle">STUDENT PERFORMANCE REPORT</p><div class="meta"><span><b>Student:</b> '+escapeHtml(profile.name)+'</span><span><b>Class:</b> '+escapeHtml(latestClass)+'</span><span><b>Report date:</b> '+escapeHtml(new Date().toLocaleDateString())+'</span></div>'+
+    '<div class="metrics"><div class="metric"><b>'+total+'</b>Quizzes completed</div><div class="metric"><b>'+average+'%</b>Average score</div><div class="metric"><b>'+best+'%</b>Best score</div><div class="metric"><b>'+subjects+'</b>Subjects practised</div></div>'+
+    '<h2>Subject Performance</h2><table><thead><tr><th>Subject</th><th>Quizzes</th><th>Average</th><th>Best</th></tr></thead><tbody>'+subjectRows+'</tbody></table>'+
+    '<h2>Achievement Badges</h2><ul>'+badgeRows+'</ul>'+
+    '<h2>Quiz History</h2><table><thead><tr><th>Date</th><th>Class</th><th>Subject</th><th>Topic</th><th>Type</th><th>Score</th><th>Percent</th></tr></thead><tbody>'+historyRows+'</tbody></table>'+
+    '<p class="footer">Generated by Snow Quiz App. This report reflects quiz results saved on this device for the selected student profile.</p></body></html>';
+  if (window.SnowQuizPrinter && typeof window.SnowQuizPrinter.printReport === "function") {
+    window.SnowQuizPrinter.printReport(reportHtml);
+  } else {
+    const preview = window.open("", "_blank");
+    if (!preview) { alert("The report preview was blocked. Please allow pop-ups and try again."); return; }
+    preview.document.open(); preview.document.write(reportHtml); preview.document.close();
+    preview.onload = () => preview.print();
+  }
+}
+
 function submitQuiz() {
   if (!quiz.length || quizSubmitted) return;
   quizSubmitted = true;

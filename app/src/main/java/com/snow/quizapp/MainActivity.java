@@ -1,6 +1,10 @@
 package com.snow.quizapp;
 
 import android.app.Activity;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.PrintDocumentAdapter;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -28,6 +32,7 @@ public class MainActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private ValueCallback<Uri[]> filePathCallback;
     private WebView webView;
+    private WebView reportWebView;
     private View loadingOverlay;
     private boolean pageLoaded = false;
     private boolean minimumTimePassed = false;
@@ -60,6 +65,7 @@ public class MainActivity extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(true);
+        webView.addJavascriptInterface(new ReportPrinter(), "SnowQuizPrinter");
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -129,6 +135,42 @@ public class MainActivity extends Activity {
             }
         });
         webView.loadUrl("file:///android_asset/index.html");
+    }
+
+
+    private class ReportPrinter {
+        @JavascriptInterface
+        public void printReport(String reportHtml) {
+            if (reportHtml == null || reportHtml.length() > 500000) return;
+            runOnUiThread(() -> {
+                try {
+                    if (reportWebView != null) {
+                        reportWebView.destroy();
+                    }
+                    reportWebView = new WebView(MainActivity.this);
+                    reportWebView.getSettings().setJavaScriptEnabled(false);
+                    reportWebView.setWebViewClient(new WebViewClient() {
+                        @Override
+                        public void onPageFinished(WebView view, String url) {
+                            PrintManager printManager = (PrintManager) getSystemService(PRINT_SERVICE);
+                            if (printManager == null) return;
+                            PrintDocumentAdapter adapter = view.createPrintDocumentAdapter("SnowQuizStudentReport");
+                            PrintAttributes attributes = new PrintAttributes.Builder()
+                                    .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                                    .setResolution(new PrintAttributes.Resolution("snowquiz", "Snow Quiz", 300, 300))
+                                    .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+                                    .build();
+                            printManager.print("Snow Quiz Student Report", adapter, attributes);
+                        }
+                    });
+                    reportWebView.loadDataWithBaseURL("file:///android_asset/", reportHtml,
+                            "text/html", "UTF-8", null);
+                } catch (Exception e) {
+                    android.widget.Toast.makeText(MainActivity.this,
+                            "Unable to prepare the report for printing.", android.widget.Toast.LENGTH_LONG).show();
+                }
+            });
+        }
     }
 
     private View createLoadingOverlay() {
@@ -239,6 +281,7 @@ public class MainActivity extends Activity {
             filePathCallback = null;
         }
         if (webView != null) webView.destroy();
+        if (reportWebView != null) reportWebView.destroy();
         super.onDestroy();
     }
 }
