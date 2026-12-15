@@ -2374,6 +2374,119 @@ function seedBasic8PEHealth(){
  }));
  if(added)saveBank();localStorage.setItem("snowQuizBasic8PEHealthBECEv1","done");return added;
 }
+
+function seedBasic8CreativeArts(){
+ if(localStorage.getItem("snowQuizBasic8CreativeArtsBECEv1")==="done")return 0;
+ const sets={
+"Elements of Art":[
+["Which element of art refers to the lightness or darkness of a colour?","Value","Texture","Space","Form"],
+["Which element is a mark made by a moving point?","Line","Tone","Pattern","Balance"],
+["What is texture in art?","The surface quality of an object","The size of a frame","The price of paint","The weight of a drawing"],
+["Which element refers to the area around, within or between objects?","Space","Colour","Line","Shape"],
+["Which element has height and width but no depth?","Shape","Form","Texture","Value"],
+["What is form in art?","An object with three-dimensional qualities","A flat outline only","A colour name","A repeated sound"],
+["Which are the primary colours in traditional painting?","Red, yellow and blue","Green, orange and purple","Black, white and grey","Pink, brown and gold"],
+["What is colour intensity?","The brightness or dullness of a colour","The weight of a brush","The size of paper","The length of a line"],
+["Which element can suggest movement and direction?","Line","Frame","Glue","Canvas"],
+["Why are elements of art important?","They are basic building blocks used to create artworks","They replace creative ideas","They are only used in sculpture","They determine the price of art"]],
+"Principles of Design":[
+["What is balance in design?","The distribution of visual weight","The use of only one colour","The size of a brush","The cost of materials"],
+["What is contrast?","A noticeable difference between elements","Repeating one shape only","Making every part identical","Removing all colour"],
+["What does emphasis do in a design?","Draws attention to an important area","Hides the main subject","Makes every part equally unimportant","Removes focal points"],
+["What is rhythm in visual art?","A sense of movement created by repeated elements","A type of glue","The thickness of paper","A painting tool"],
+["What is proportion?","The size relationship between parts","The colour of a frame","The number of artists","The price of an artwork"],
+["What does unity mean in design?","The parts work together as a whole","Every part is unrelated","Only one shape is allowed","All colours must be dark"],
+["What is pattern?","A repeated arrangement of elements","A single accidental mark","A blank space","A type of sculpture tool"],
+["Which principle creates a focal point?","Emphasis","Texture","Measurement","Perspective only"],
+["Why is variety used in design?","To create interest and avoid monotony","To make all parts identical","To remove visual interest","To hide the subject"],
+["What is movement in design?","The path that guides the viewer's eye","The physical movement of the paper","The weight of a frame","The number of colours"]],
+"Drawing and Painting":[
+["Which tool is commonly used for sketching?","Pencil","Spanner","Spoon","Hammer"],
+["What is shading used for in drawing?","To show light, dark and form","To remove outlines only","To measure paper","To glue materials"],
+["Which paint is commonly diluted with water?","Watercolour","Oil paint","Enamel paint","Automotive paint"],
+["What is a still life drawing?","A drawing of arranged non-moving objects","A drawing of a running race","A map of a country","A portrait of a crowd"],
+["What is perspective in drawing?","A way to show depth on a flat surface","A method of mixing glue","A type of paper folding","A musical rhythm"],
+["Which pencil grade is generally softer and darker?","6B","6H","9H","2H"],
+["What is a wash in watercolour painting?","A thin layer of diluted paint","A method of washing brushes only","A thick block of clay","A type of charcoal"],
+["Why should an artist observe the subject carefully?","To represent shapes and proportions accurately","To avoid seeing details","To copy unrelated objects","To remove all creativity"],
+["What is a horizon line in perspective drawing?","The eye-level line where sky and land appear to meet","The edge of a pencil","The border of a canvas","The shadow under a table"],
+["Why should brushes be cleaned after painting?","To keep them usable and prevent colour contamination","To make bristles hard","To waste paint","To damage the handle"]],
+"Sculpture":[
+["What is sculpture?","Three-dimensional art","A type of paragraph","A flat map only","A musical scale"],
+["Which material can be modelled by hand?","Clay","Glass sheet only","Paper clip only","Concrete block only"],
+["What is carving?","Removing material to create a form","Adding paint to a wall only","Joining paper with glue","Printing a photograph"],
+["Which tool may be used to shape clay?","Modelling tool","Compass only","Stapler","Calculator"],
+["What is casting?","Pouring material into a mould to form an object","Drawing with charcoal","Weaving cloth","Writing a poem"],
+["What is an armature?","A supporting framework inside a sculpture","A type of paint","A finished photograph","A musical instrument"],
+["Why should a clay sculpture dry evenly?","To reduce cracking","To make it dissolve","To change it into paper","To remove its shape"],
+["Which process joins pieces of clay?","Scoring and slipping","Photocopying","Typing","Sanding metal only"],
+["What is relief sculpture?","Sculpture that projects from a flat background","A drawing with no depth","A flat photograph","A type of dance"],
+["Why is safety important when sculpting?","Tools and materials can cause injury if mishandled","All tools are harmless","Safety prevents creativity","It removes the need for care"]],
+"Textile Design":[
+["What is a textile?","A material made from fibres or yarns","A metal tool","A clay pot","A paper receipt"],
+["Which process makes fabric by interlacing yarns at right angles?","Weaving","Carving","Casting","Moulding"],
+["What is tie-dye?","A method of colouring fabric by tying sections before dyeing","A method of cutting wood","A type of pottery","A printing of text"],
+["What is batik?","A fabric decoration method using wax-resist dyeing","A metal casting method","A form of stone carving","A type of pencil drawing"],
+["Which tool is used to apply dye to fabric?","Dye brush","Hacksaw","Chisel","Spanner"],
+["What is a motif in textile design?","A repeated decorative unit","A sewing machine motor","A fabric measurement only","A type of needle"],
+["Why should dyes be handled carefully?","Some can irritate skin or stain surfaces","They are always safe to drink","They cannot affect clothing","They replace water"],
+["What is embroidery?","Decorating fabric with needle and thread","Cutting wood with a saw","Painting a wall","Modelling clay"],
+["Which fibre is obtained from the cotton plant?","Cotton","Wool","Silk","Nylon"],
+["Why is a design repeat important in fabric printing?","It creates a continuous pattern","It removes all motifs","It changes cloth into paper","It prevents colour use"]],
+"Music Composition":[
+["What is rhythm in music?","The pattern of sounds and silences in time","The loudness of a single note only","The colour of an instrument","The size of a stage"],
+["What is melody?","A sequence of musical notes forming a tune","A group of costumes","The speed of a dancer only","The shape of a drum"],
+["What does tempo describe?","The speed of music","The height of a singer","The colour of a score","The number of instruments only"],
+["What is dynamics in music?","Variation in loudness","The order of lyrics only","The type of stage","The shape of a note"],
+["Which symbol represents silence in music?","Rest","Clef","Bar line","Sharp"],
+["What is a musical scale?","A sequence of notes arranged by pitch","A tool for measuring weight","A dance costume","A type of drum skin"],
+["What is a chorus in a song?","A section that is often repeated","The opening of a book","A stage curtain","A type of sculpture"],
+["Which instrument belongs to the percussion family?","Drum","Flute","Violin","Trumpet"],
+["What is a composer?","A person who creates music","A person who only sells tickets","A stage decorator","A sports referee"],
+["Why should a composition have structure?","It helps organise musical ideas","It removes all creativity","It makes every note identical","It prevents performance"]],
+"Dance":[
+["What is dance?","Movement of the body, often arranged rhythmically","A type of painting","A written report","A cooking method"],
+["What is choreography?","Planning and arranging dance movements","Repairing musical instruments","Writing a map","Mixing paint"],
+["Why is rhythm important in dance?","It helps dancers coordinate movement with music","It prevents timing","It removes expression","It replaces practice"],
+["What is a formation in dance?","The arrangement of dancers in space","The colour of costumes only","The title of a song","The number of spectators"],
+["Which is important before dancing vigorously?","Warm-up","Skipping all preparation","Wearing unsafe footwear","Ignoring the floor"],
+["What can traditional dance communicate?","Cultural values and stories","Only mathematical formulas","Weather forecasts","Business accounts"],
+["What is a gesture in dance?","A movement that can communicate meaning","A type of drum","A stage light","A costume label"],
+["Why should dancers practise coordination?","To perform movements smoothly together","To avoid listening to music","To increase collisions","To forget sequences"],
+["What is a dance sequence?","A planned order of movements","A list of paint colours","A type of building plan","A musical instrument"],
+["Why should dancers respect cultural dances?","They preserve heritage and community identity","They have no cultural meaning","They should be mocked","They must all be identical"]],
+"Drama":[
+["What is drama?","A story presented through action and dialogue","A type of building material","A painting technique only","A sports event"],
+["Who is a playwright?","A person who writes plays","A person who sells costumes only","A theatre cleaner","A sports coach"],
+["What is a script?","The written text of a play","The stage floor","A musical instrument","A ticket"],
+["What is dialogue?","Words spoken by characters","A lighting instrument","A type of costume","A stage curtain"],
+["What is a stage direction?","An instruction about movement or performance","A character's salary","A ticket price","A type of audience"],
+["What is improvisation?","Creating action or dialogue without a fully prepared script","Reading a fixed text only","Building a theatre","Painting scenery"],
+["Why is voice projection important?","It helps the audience hear the performer","It makes speech unclear","It replaces acting","It prevents expression"],
+["What is a prop?","An object used by performers on stage","A theatre building","A type of audience","A written review"],
+["What is a character in drama?","A person represented in the play","A stage light","The play's ticket","A musical scale"],
+["Why should actors rehearse?","To improve timing, confidence and coordination","To avoid learning lines","To confuse the audience","To remove teamwork"]],
+"Performance and Appreciation":[
+["What is art appreciation?","Understanding and responding to artworks","Destroying artworks","Copying prices","Ignoring creative work"],
+["What should a reviewer consider when discussing an artwork?","Its elements, techniques and meaning","Only its market price","The artist's clothing only","The frame's weight"],
+["What is constructive criticism?","Feedback that helps improve work respectfully","Insults without explanation","A rumour about an artist","Damage to an artwork"],
+["Why is an audience important in performance?","They receive and respond to the presentation","They create every costume","They replace performers","They control the script"],
+["What is stage presence?","The way a performer engages an audience","The number of chairs","The size of a ticket","The colour of the wall"],
+["Why should performers prepare before a show?","To ensure readiness and quality","To avoid knowing their roles","To ignore equipment","To create confusion"],
+["What is an exhibition?","A public display of artworks","A private examination","A type of musical note","A sports training session"],
+["How should viewers behave at an exhibition?","Respect the artworks and follow display rules","Touch every artwork without permission","Write on the displays","Make noise deliberately"],
+["What is collaboration in creative arts?","Working together to create or perform","Refusing to share ideas","Copying secretly","Avoiding communication"],
+["Why should local art forms be preserved?","They express cultural identity and heritage","They have no value","They prevent creativity","They should be forgotten"]]
+ };
+ let added=0;
+ Object.entries(sets).forEach(([topic,rows])=>rows.forEach(([q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Creative Arts and Design"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Creative Arts and Design",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ }));
+ if(added)saveBank();localStorage.setItem("snowQuizBasic8CreativeArtsBECEv1","done");return added;
+}
 function seedCareerTechBECE() {
   if (localStorage.getItem("snowQuizCareerTechBECEv1") === "done") return 0;
   let added = 0;
@@ -2935,6 +3048,7 @@ seedBasic8SocialStudies();
 seedBasic8RME();
 seedBasic8CareerTechnology();
 seedBasic8PEHealth();
+seedBasic8CreativeArts();
 document.getElementById("classSelect").addEventListener("change",loadTopics);
 document.getElementById("subjectSelect").addEventListener("change",loadTopics);
 document.getElementById("newClass").addEventListener("change",loadTeacherTopics);
