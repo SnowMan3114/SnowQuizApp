@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "964728969052",
+    "project_id": "snow-quiz-app",
+    "storage_bucket": "snow-quiz-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:964728969052:android:0e8aec12fa3b57e3081399",
+        "android_client_info": {
+          "package_name": "com.snow.quizapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCxOxgxyNW8WRfvFTlatrOMSFg7CnN8HyI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
