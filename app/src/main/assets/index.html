@@ -3981,9 +3981,8 @@ function setAuthStatus(message, isError=false) {
 }
 function updateAuthUI(session) {
   window.snowAuthSession=session||null;
-  const enter=document.getElementById("enterExamBtn"), user=document.getElementById("authUser");
+  const user=document.getElementById("authUser");
   const register=document.getElementById("registerAccountBtn"), signout=document.getElementById("signOutBtn");
-  if(enter) enter.disabled=!session;
   if(user){user.textContent=session?("Signed in: "+(session.email||"Account")+" ("+session.role+")"+(session.offline?" · Offline mode": "")):"";user.classList.toggle("hidden",!session);}
   if(register) register.classList.toggle("hidden",!!session);
   if(signout) signout.classList.toggle("hidden",!session);
