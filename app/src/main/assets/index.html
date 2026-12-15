@@ -3324,6 +3324,8 @@ function showLoginScreen() {
   clearLoginFields();
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("profileScreen").classList.add("hidden");
+  document.getElementById("studentWelcomeScreen").classList.add("hidden");
+  document.getElementById("teacherProfileScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.add("hidden");
   document.getElementById("loginScreen").classList.remove("hidden");
   restoreAccountSession();
@@ -3586,7 +3588,7 @@ function createStudentProfile() {
   if (firstSetup) {
     localStorage.setItem(accountProfileKey(session.uid), id);
     alert("Welcome, " + name + "! Your profile is ready.");
-    enterExamRoom();
+    showStudentWelcome(session);
     return;
   }
   alert("Student profile created. " + name + " is now selected.");
