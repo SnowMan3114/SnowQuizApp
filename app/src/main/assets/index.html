@@ -3417,9 +3417,17 @@ function selectStudentProfile(id) {
 function createStudentProfile() {
   const input = document.getElementById("newStudentName");
   const name = input ? input.value.trim().replace(/\s+/g," ") : "";
+  const session = window.snowAuthSession;
+  const firstSetup = !!(session && session.role === "student" && !localStorage.getItem(accountProfileKey(session.uid)));
   if (!name) { alert("Please enter the student's name."); return; }
-  if (studentProfiles.some(p => p.name.toLowerCase() === name.toLowerCase())) {
-    alert("A profile with that name already exists. Please select it from the list.");
+  const existingProfile = studentProfiles.find(p => p.name.toLowerCase() === name.toLowerCase());
+  if (existingProfile) {
+    if (!firstSetup) { alert("A profile with that name already exists. Please select it from the list."); return; }
+    activeStudentProfileId = existingProfile.id;
+    saveStudentProfiles();
+    localStorage.setItem(accountProfileKey(session.uid), existingProfile.id);
+    alert("Welcome, " + existingProfile.name + "! Your profile is ready. Let us enter the Exam Room.");
+    enterExamRoom();
     return;
   }
   const id = "student-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,7);
@@ -3435,6 +3443,12 @@ function createStudentProfile() {
   if (input) input.value = "";
   renderStudentProfiles();
   renderPerformanceDashboard();
+  if (firstSetup) {
+    localStorage.setItem(accountProfileKey(session.uid), id);
+    alert("Welcome, " + name + "! Your profile is ready. Let us enter the Exam Room.");
+    enterExamRoom();
+    return;
+  }
   alert("Student profile created. " + name + " is now selected.");
 }
 
