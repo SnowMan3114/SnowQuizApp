@@ -21,8 +21,14 @@ service cloud.firestore {
     }
 
     match /students/{studentId}/{document=**} {
-      allow read, write: if isTeacher()
-        || (signedIn() && resource != null && resource.data.ownerUid == request.auth.uid);
+      allow create: if isTeacher()
+        || (signedIn() && request.resource.data.ownerUid == request.auth.uid);
+      allow read: if isTeacher()
+        || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow update: if isTeacher()
+        || (signedIn() && resource.data.ownerUid == request.auth.uid
+            && request.resource.data.ownerUid == request.auth.uid);
+      allow delete: if isTeacher();
     }
 
     match /quizResults/{resultId} {

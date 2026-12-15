@@ -3976,13 +3976,11 @@ function updateAuthUI(session) {
   if(signout) signout.classList.toggle("hidden",!session);
   if(session) setAuthStatus(session.offline?"Offline access is active. Your saved data remains on this device.":"Account is signed in.");
 }
-function authCallback(callbackName) {
-  return function(raw) {
-    let result;
-    try{result=JSON.parse(raw);}catch(e){result={ok:false,message:"Unexpected response from Android."};}
-    if(result.ok){updateAuthUI(result.session||null);setAuthStatus(result.message||"Done.");}
-    else setAuthStatus(result.message||"Sign-in failed. Check your details and internet connection.",true);
-  };
+function handleFirebaseAuthResult(raw) {
+  let result;
+  try{result=JSON.parse(raw);}catch(e){result={ok:false,message:"Unexpected response from Android."};}
+  if(result.ok){updateAuthUI(result.session||null);setAuthStatus(result.message||"Done.");}
+  else setAuthStatus(result.message||"Sign-in failed. Check your details and internet connection.",true);
 }
 function signInAccount() {
   if(!window.SnowFirebase){setAuthStatus("Firebase is not available. Please update the app configuration.",true);return;}
@@ -3991,7 +3989,7 @@ function signInAccount() {
   const role=document.getElementById("authRole").value;
   if(!email||!password){setAuthStatus("Enter your email and password.",true);return;}
   setAuthStatus("Signing in...");
-  window.SnowFirebase.signIn(email,password,role,authCallback("signIn"));
+  window.SnowFirebase.signIn(email,password,role,"handleFirebaseAuthResult");
 }
 function registerStudentAccount() {
   if(!window.SnowFirebase){setAuthStatus("Firebase is not available. Please update the app configuration.",true);return;}
@@ -4001,7 +3999,7 @@ function registerStudentAccount() {
   if(!email||!password){setAuthStatus("Enter your email and a password.",true);return;}
   if(password.length<6){setAuthStatus("Use a password with at least 6 characters.",true);return;}
   setAuthStatus("Creating your student account...");
-  window.SnowFirebase.registerStudent(email,password,authCallback("register"));
+  window.SnowFirebase.registerStudent(email,password,"handleFirebaseAuthResult");
 }
 function signOutAccount() {
   if(window.SnowFirebase) window.SnowFirebase.signOut(function(raw){
