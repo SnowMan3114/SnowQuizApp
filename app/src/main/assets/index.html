@@ -132,6 +132,16 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
   </nav>
   <main class="container">
     <section id="examSection">
+      <div class="card student-profile-card">
+        <h2>👤 Student Profile</h2>
+        <p class="muted">Create a profile for each learner. Quiz results and achievements are saved separately for the selected learner on this device.</p>
+        <label for="studentProfileSelect">Choose learner</label>
+        <select id="studentProfileSelect" onchange="selectStudentProfile(this.value)"></select>
+        <label for="newStudentName">Add a learner</label>
+        <input id="newStudentName" type="text" maxlength="40" placeholder="Enter student's name">
+        <button class="dark full" type="button" onclick="createStudentProfile()">＋ CREATE STUDENT PROFILE</button>
+        <p id="profileNotice" class="small-note" aria-live="polite">Choose a profile before starting a quiz.</p>
+      </div>
       <div class="dashboard-intro"><h2>Welcome, Learner!</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose a subject and challenge yourself today.</p></div>
 <div class="dashboard-grid"><button class="dashboard-tile tile-quiz" onclick="document.getElementById('classSelect').focus()"><span>▶️</span><b>Start a Quiz</b><small>Test your knowledge</small></button><button class="dashboard-tile tile-teacher" onclick="showSection('teacher')"><span>👨‍🏫</span><b>Teacher Corner</b><small>Add questions</small></button><button class="dashboard-tile tile-bank" onclick="showSection('questionBank')"><span>📚</span><b>Question Bank</b><small>Browse built-in questions</small></button><button class="dashboard-tile tile-results" onclick="showSection('performance')"><span>🏆</span><b>Performance</b><small>Track your progress</small></button></div>
 <div class="card">
@@ -199,6 +209,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <section id="performanceSection" class="hidden">
       <div class="dashboard-intro">
         <h2>🏆 Student Performance</h2>
+        <div id="performanceProfileName">Learner individual progress</div>
         <div>Your quiz progress, saved on this device.</div>
         <p style="margin:9px 0 0;color:#dceaff;font-size:13px">Results are stored locally. No account or internet connection is needed.</p>
       </div>
@@ -372,6 +383,10 @@ let secondsLeft = 0;
 let timerInterval = null;
 let quizSubmitted = false;
 const RESULTS_STORAGE_KEY = "snowQuizResultsV1";
+const STUDENT_PROFILES_KEY = "snowQuizProfilesV1";
+const ACTIVE_PROFILE_KEY = "snowQuizActiveProfileV1";
+let studentProfiles = [];
+let activeStudentProfileId = "";
 let currentSettings = {className:"",subject:"",topic:"All Topics",minutes:0,count:5,mode:"practice"};
 
 function getTopics(className, subject) {
@@ -3241,6 +3256,67 @@ function confirmLeaveQuiz() {
   answers = [];
   showSection("exam");
 }
+
+function loadStudentProfiles() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STUDENT_PROFILES_KEY) || "[]");
+    studentProfiles = Array.isArray(saved) ? saved.filter(p => p && typeof p.id === "string" && typeof p.name === "string") : [];
+  } catch (error) { studentProfiles = []; }
+  if (!studentProfiles.length) studentProfiles = [{id:"default-learner",name:"Learner",createdAt:Date.now()}];
+  activeStudentProfileId = localStorage.getItem(ACTIVE_PROFILE_KEY) || studentProfiles[0].id;
+  if (!studentProfiles.some(p => p.id === activeStudentProfileId)) activeStudentProfileId = studentProfiles[0].id;
+  saveStudentProfiles();
+  renderStudentProfiles();
+}
+function saveStudentProfiles() {
+  try {
+    localStorage.setItem(STUDENT_PROFILES_KEY, JSON.stringify(studentProfiles));
+    localStorage.setItem(ACTIVE_PROFILE_KEY, activeStudentProfileId);
+    return true;
+  } catch (error) { return false; }
+}
+function getActiveStudentProfile() {
+  return studentProfiles.find(p => p.id === activeStudentProfileId) || studentProfiles[0] || {id:"default-learner",name:"Learner"};
+}
+function renderStudentProfiles() {
+  const select = document.getElementById("studentProfileSelect");
+  if (!select) return;
+  select.innerHTML = studentProfiles.map(p => '<option value="' + escapeHtml(p.id) + '">' + escapeHtml(p.name) + '</option>').join("");
+  select.value = activeStudentProfileId;
+  const notice = document.getElementById("profileNotice");
+  if (notice) notice.textContent = "Active learner: " + getActiveStudentProfile().name + ". Results will be saved to this profile.";
+}
+function selectStudentProfile(id) {
+  if (!studentProfiles.some(p => p.id === id)) return;
+  activeStudentProfileId = id;
+  saveStudentProfiles();
+  renderStudentProfiles();
+  renderPerformanceDashboard();
+}
+function createStudentProfile() {
+  const input = document.getElementById("newStudentName");
+  const name = input ? input.value.trim().replace(/\s+/g," ") : "";
+  if (!name) { alert("Please enter the student's name."); return; }
+  if (studentProfiles.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+    alert("A profile with that name already exists. Please select it from the list.");
+    return;
+  }
+  const id = "student-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,7);
+  studentProfiles.push({id,name,createdAt:Date.now()});
+  activeStudentProfileId = id;
+  if (!saveStudentProfiles()) {
+    studentProfiles.pop();
+    activeStudentProfileId = studentProfiles[0].id;
+    alert("The profile could not be saved. Please check available device storage.");
+    renderStudentProfiles();
+    return;
+  }
+  if (input) input.value = "";
+  renderStudentProfiles();
+  renderPerformanceDashboard();
+  alert("Student profile created. " + name + " is now selected.");
+}
+
 function loadQuizResults() {
   try {
     const stored = JSON.parse(localStorage.getItem(RESULTS_STORAGE_KEY) || "[]");
@@ -3264,7 +3340,12 @@ function saveQuizResult(record) {
   }
 }
 function renderPerformanceDashboard() {
- const results=loadQuizResults(), summary=document.getElementById("performanceSummary"), subjectBox=document.getElementById("subjectPerformance"), historyBox=document.getElementById("quizHistory"), badgeBox=document.getElementById("achievementBadges");
+ const profile = getActiveStudentProfile();
+ const allResults = loadQuizResults();
+ const results = allResults.filter(x => (x.profileId || "default-learner") === profile.id);
+ const profileHeading = document.getElementById("performanceProfileName");
+ if (profileHeading) profileHeading.textContent = "Progress for " + profile.name;
+ const summary=document.getElementById("performanceSummary"), subjectBox=document.getElementById("subjectPerformance"), historyBox=document.getElementById("quizHistory"), badgeBox=document.getElementById("achievementBadges");
  if(!summary||!subjectBox||!historyBox||!badgeBox)return;
  const total=results.length, average=total?Math.round(results.reduce((n,x)=>n+Number(x.percent),0)/total):0, best=total?Math.max(...results.map(x=>Number(x.percent))):0, subjects=new Set(results.map(x=>x.subject)).size;
  summary.innerHTML=[["📝",total,"Quizzes completed"],["📊",total?average+"%":"—","Average score"],["⭐",total?best+"%":"—","Best score"],["📚",subjects,"Subjects practised"]].map(x=>'<div class="performance-metric"><strong>'+escapeHtml(x[1])+'</strong><span>'+x[0]+' '+x[2]+'</span></div>').join("");
@@ -3283,7 +3364,10 @@ function submitQuiz() {
   let score = 0;
   quiz.forEach((q,i) => { if (answers[i] === Number(q.answer)) score++; });
   const percent = Math.round(score / quiz.length * 100);
+  const activeProfile = getActiveStudentProfile();
   const saved = saveQuizResult({
+    profileId:activeProfile.id,
+    profileName:activeProfile.name,
     timestamp:Date.now(),
     className:currentSettings.className,
     subject:currentSettings.subject,
@@ -3564,6 +3648,7 @@ document.getElementById("bankClassFilter").addEventListener("change", () => { pu
 document.getElementById("bankSubjectFilter").addEventListener("change", () => { publicBankPage=0; refreshPublicBankTopics(); renderPublicBank(); });
 document.getElementById("bankTopicFilter").addEventListener("change", () => { publicBankPage=0; renderPublicBank(); });
 document.getElementById("bankSearch").addEventListener("input", () => { publicBankPage=0; renderPublicBank(); });
+loadStudentProfiles();
 loadBank();
 seedStarterBank();
 seedAkuapemTwiBECE();
