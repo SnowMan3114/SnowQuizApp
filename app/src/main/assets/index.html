@@ -2171,6 +2171,209 @@ function seedBasic8RME(){
  if(added)saveBank();localStorage.setItem("snowQuizBasic8RMEBECEv1","done");return added;
 }
 
+
+function seedBasic8CareerTechnology(){
+ if(localStorage.getItem("snowQuizBasic8CareerTechnologyBECEv1")==="done")return 0;
+ const sets={
+"Design and Planning":[
+["What is the first useful step when solving a design problem?","Identify the need or problem","Buy materials immediately","Start production without a plan","Ignore the user"],
+["What is a design brief?","A short statement of the problem and requirements","A finished product","A list of shop prices only","A safety helmet"],
+["Why are sketches used in design?","To communicate ideas visually","To replace all measurements","To hide design problems","To avoid planning"],
+["What is a prototype?","An early model used to test a design","A final sales receipt","A raw material","A completed building only"],
+["Which factor should guide the choice of a design?","User needs and purpose","Colour alone","The designer's mood only","The most expensive material"],
+["What is evaluation in design?","Checking how well a solution meets requirements","Decorating a finished drawing","Buying more tools","Ignoring user feedback"],
+["Why should dimensions be included in a drawing?","To communicate accurate sizes","To make the drawing colourful","To hide the shape","To replace the title"],
+["Which drawing shows an object in three dimensions?","Isometric drawing","A simple list","A bar chart","A timetable"],
+["What is innovation?","Introducing a useful new idea or improvement","Copying without thought","Avoiding all change","Damaging a product"],
+["Why should a design be tested?","To identify faults and improve performance","To increase faults","To avoid feedback","To skip safety checks"]],
+"Tools and Equipment":[
+["Which tool is used to drive nails into wood?","Hammer","Pliers","Try square","File"],
+["Which tool is used to measure length accurately?","Tape measure","Paint brush","Chisel","Screwdriver"],
+["What is a screwdriver used for?","Tightening or loosening screws","Cutting cloth","Measuring angles","Smoothing wood"],
+["Which tool is used to cut wood by hand?","Hand saw","Spanner","Mallet only","Soldering iron"],
+["What is the purpose of a try square?","Checking and marking right angles","Cutting metal","Holding hot food","Driving screws"],
+["Which equipment protects the eyes during workshop tasks?","Safety goggles","Apron only","Sandals","Loose scarf"],
+["Why should tools be cleaned after use?","To keep them safe and in good condition","To make them blunt","To cause rust","To lose small parts"],
+["What should be done with a damaged tool?","Report it and stop using it","Continue using it carelessly","Hide it in a drawer","Lend it to a child"],
+["Which tool grips and bends wire?","Pliers","Ruler","Paint roller","Spade"],
+["Why should tools be stored properly?","To prevent damage and accidents","To make them difficult to find","To expose sharp edges","To mix them with waste"]],
+"Materials and Processing":[
+["Which material comes from trees?","Timber","Glass","Aluminium","Concrete"],
+["Which property makes rubber useful for tyres?","Elasticity and grip","Transparency","Brittleness","Solubility"],
+["What is recycling?","Processing used materials into useful products","Throwing materials into drains","Burning every material","Mixing all waste"],
+["Which material is a good electrical insulator?","Rubber","Copper","Aluminium","Iron"],
+["What is the purpose of sanding wood?","To smooth its surface","To make it wet","To weaken every joint","To measure its weight"],
+["Which process joins two metal pieces using heat and filler metal?","Brazing","Weaving","Casting only","Carving"],
+["What is a raw material?","A basic material used to make a product","A finished advertisement","A sales receipt","A safety sign"],
+["Which property describes resistance to breaking under impact?","Toughness","Transparency","Colour","Solubility"],
+["Why should materials be selected carefully?","Different materials have different properties and uses","All materials behave identically","Cost is never relevant","Safety does not matter"],
+["Which process shapes molten material in a mould?","Casting","Sewing","Painting","Weaving"]],
+"Food and Nutrition":[
+["Which nutrient is the body's main source of energy?","Carbohydrate","Vitamin C","Water","Mineral salts"],
+["Which nutrient helps growth and repair of body tissues?","Protein","Sugar only","Water only","Fibre only"],
+["Which food is a good source of vitamin C?","Orange","White sugar","Cooking oil","Salt"],
+["Why is a balanced diet important?","It supplies nutrients in suitable amounts","It contains only one food group","It prevents the need for water","It replaces sleep"],
+["Which practice prevents contamination during food preparation?","Washing hands with soap","Using dirty utensils","Leaving food uncovered","Handling food with unwashed hands"],
+["What is the purpose of food labels?","To provide information about ingredients and nutrition","To decorate the package only","To replace safe storage","To hide expiry dates"],
+["Which nutrient helps build and repair muscles?","Protein","Fibre","Water","Salt"],
+["Why should fruits and vegetables be washed before eating?","To remove dirt and reduce contamination","To add harmful chemicals","To remove all nutrients","To make them spoil faster"],
+["Which food group is a major source of calcium?","Milk and dairy products","Soft drinks","Cooking oil","Sweets"],
+["What is food hygiene?","Practices that keep food safe and clean","Eating without washing hands","Storing raw and cooked food together","Using dirty water"]],
+"Food Preservation":[
+["Why is food preserved?","To slow spoilage and extend shelf life","To make food spoil faster","To remove all nutrients","To increase contamination"],
+["Which method removes moisture from food?","Drying","Freezing only","Washing","Peeling"],
+["How does refrigeration help preserve food?","It slows the growth of many microorganisms","It sterilises all food permanently","It increases room temperature","It adds preservatives automatically"],
+["Which method uses salt to preserve some foods?","Salting","Boiling briefly only","Grinding","Sieving"],
+["What is pasteurisation?","Heating food to reduce harmful microorganisms","Freezing food into ice","Adding sand to food","Leaving food in sunlight"],
+["Why should preserved food be stored in clean containers?","To prevent contamination","To attract insects","To increase moisture","To cause mould"],
+["Which food is commonly preserved by smoking?","Fish","Fresh lettuce only","Milk in an open bowl","Sliced watermelon"],
+["What is fermentation?","A process in which microorganisms change food substances","A method of measuring mass","A way of freezing metal","A type of packaging"],
+["Why should swollen or leaking food cans be avoided?","They may indicate spoilage or contamination","They always contain fresher food","They are easier to open","They have extra nutrients"],
+["Which is a safe practice when storing leftovers?","Cool and refrigerate them promptly","Leave them uncovered overnight","Store them beside chemicals","Mix them with raw meat"]],
+"Clothing and Textiles":[
+["Which tool is used to cut fabric?","Fabric scissors","Hammer","Spanner","Saw"],
+["What is a pattern in garment making?","A template used to cut fabric pieces","A finished button","A sewing machine motor","A washing label"],
+["Which stitch is commonly used to temporarily hold fabric pieces?","Tacking stitch","Chain link","Brick bond","Casting"],
+["Why should body measurements be accurate before sewing?","To help the garment fit properly","To waste fabric","To make seams uneven","To avoid planning"],
+["Which fibre comes from sheep?","Wool","Cotton","Nylon","Polyester"],
+["What is the function of a sewing machine needle?","To carry thread through fabric","To measure cloth","To cut buttons","To press seams"],
+["Why should pins be kept in a pin cushion?","To prevent loss and accidental injury","To make them blunt","To mix them with food","To leave them on the floor"],
+["What is hemming?","Finishing a fabric edge by folding and stitching","Cutting a hole in cloth","Dyeing a button","Measuring a sleeve"],
+["Which tool is used to press seams flat?","Iron","Pliers","Chisel","Spade"],
+["Why should fabric care labels be followed?","They give guidance on washing and care","They show the garment's price only","They replace sewing","They are only decoration"]],
+"Building and Construction":[
+["Which material is commonly used to bind blocks in masonry?","Cement mortar","Cooking oil","Cotton thread","Paper glue"],
+["What is the purpose of a foundation?","To transfer the building load safely to the ground","To decorate the roof","To paint the walls","To hold window curtains"],
+["Which tool checks whether a surface is horizontal?","Spirit level","Hacksaw","Pliers","Paint brush"],
+["What is a brick bond?","The arrangement of bricks in a wall","A type of roof paint","A plumbing tap","A window lock"],
+["Why is personal protective equipment important on a building site?","It reduces the risk of injury","It replaces training","It makes hazards disappear","It allows unsafe work"],
+["Which material is commonly used for roofing sheets?","Aluminium","Cotton","Paper","Rubber band"],
+["What does a building plan show?","The layout and details of a proposed building","The owner's favourite food","The weather forecast only","A list of school subjects"],
+["Why should construction measurements be checked?","To ensure accuracy and proper fitting","To increase material waste","To avoid following the plan","To make walls uneven"],
+["Which tool is used to spread mortar?","Trowel","Screwdriver","Scissors","Compass"],
+["What should workers do before digging near existing services?","Check for underground pipes and cables","Dig without checking","Ignore warning signs","Use bare hands"]],
+"Entrepreneurship":[
+["Who is an entrepreneur?","A person who organises a business and takes calculated risks","A person who avoids all work","A customer only","A person who never plans"],
+["What is a business opportunity?","A need or demand that a business can serve","A guaranteed profit","A personal holiday","A broken tool"],
+["Why is a business plan useful?","It guides goals, costs and operations","It guarantees success","It removes all risks","It replaces customer service"],
+["What is profit?","The amount left when costs are subtracted from revenue","All money borrowed","The total number of workers","The price of one tool"],
+["Why should a business keep records?","To track income, expenses and performance","To hide transactions","To forget debts","To avoid planning"],
+["What is customer service?","Assisting customers respectfully and effectively","Ignoring customer concerns","Selling unsafe products","Giving false information"],
+["Which is an example of start-up capital?","Money used to begin a business","A customer's complaint","A finished product only","A business slogan"],
+["Why should entrepreneurs study the market?","To understand customers and competitors","To avoid knowing customer needs","To copy rumours","To guarantee no competition"],
+["What is a risk in business?","A possibility of loss or an unfavourable outcome","A guaranteed reward","A type of receipt","A fixed salary"],
+["Which behaviour supports business success?","Honesty and consistent quality","Cheating customers","Ignoring safety","Misusing funds"]],
+"Occupational Safety":[
+["What is a workplace hazard?","Anything that can cause harm","A completed task","A safe procedure","A clean uniform"],
+["What should be done first when a hazard is noticed?","Warn others and report it according to procedure","Ignore it","Hide it","Invite others to touch it"],
+["Which sign usually warns of danger?","A warning symbol","A decorative logo","A price label","A school badge"],
+["Why should walkways be kept clear?","To prevent trips and falls","To store tools","To block exits","To hide waste"],
+["What should be worn when handling dusty materials?","Suitable respiratory protection","Open sandals","Loose jewellery","No protective equipment"],
+["Why is good ventilation important in a workshop?","It helps remove fumes and improve air quality","It increases harmful vapours","It replaces all safety rules","It prevents the need for supervision"],
+["What is an emergency exit for?","Leaving a building safely during an emergency","Storing equipment","Displaying finished work","Receiving deliveries"],
+["How should electrical equipment be treated?","Keep it dry and report damaged cables","Use it with wet hands","Pull it by the cord","Overload every socket"],
+["Why should first-aid supplies be available?","To provide prompt initial care when needed","To replace all medical services","To encourage unsafe work","To store food"],
+["What is a safe lifting practice?","Bend the knees and keep the load close","Twist while lifting a heavy load","Lift beyond one's ability","Carry loads that block vision"]]
+ };
+ let added=0;
+ Object.entries(sets).forEach(([topic,rows])=>rows.forEach(([q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Career Technology"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Career Technology",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ }));
+ if(added)saveBank();localStorage.setItem("snowQuizBasic8CareerTechnologyBECEv1","done");return added;
+}
+function seedBasic8PEHealth(){
+ if(localStorage.getItem("snowQuizBasic8PEHealthBECEv1")==="done")return 0;
+ const sets={
+"Physical Fitness":[
+["What is physical fitness?","The ability to perform daily activities effectively","The ability to avoid all movement","Only the ability to lift heavy objects","A type of diet"],
+["Which activity mainly improves cardiovascular endurance?","Jogging","Sitting still","Reading","Drawing"],
+["What is flexibility?","The ability of joints to move through a range of motion","The ability to hold one's breath forever","The ability to lift the heaviest object","The speed of reading"],
+["Which exercise can improve muscular strength?","Resistance training","Watching television","Sleeping","Playing a board game"],
+["Why is warming up important?","It prepares the body for activity","It guarantees no injury","It replaces training","It stops the heart rate"],
+["Which is a component of fitness?","Endurance","Dishonesty","Height of a building","Handwriting"],
+["What does a cool-down help the body do?","Gradually return towards resting condition","Start exercise suddenly","Stop breathing","Increase injury risk"],
+["Which test may measure flexibility?","Sit-and-reach test","Spelling test","Long jump only","Reading test"],
+["Why should exercise be regular and appropriate?","To improve fitness safely over time","To cause exhaustion every day","To avoid rest","To ignore individual ability"],
+["Which is a healthy habit for fitness?","Combining activity with adequate rest","Avoiding water","Never warming up","Exercising through severe pain"]],
+"Athletics":[
+["Which event is a sprint?","100-metre race","Marathon","Shot put","High jump"],
+["Which event involves throwing a heavy metal ball?","Shot put","Long jump","Relay","Hurdles"],
+["What is a relay race?","A race in which team members pass a baton","A race with no finish line","A jumping event","A throwing event"],
+["Which skill is important in long jump?","Take-off","Serving","Dribbling","Passing"],
+["What is the purpose of a starting command?","To organise a fair start","To choose the winner","To stop the race permanently","To measure the track"],
+["Which event involves jumping over barriers while running?","Hurdles","Discus","Javelin","Marathon"],
+["What should athletes do before a race?","Warm up properly","Eat a very heavy meal immediately","Ignore instructions","Start before the signal"],
+["Which item is used in relay races?","Baton","Racket","Goalpost","Net"],
+["What is endurance in distance running?","Ability to sustain effort over time","Ability to jump once","Ability to throw accurately","Ability to stop quickly"],
+["Why should athletes follow competition rules?","To promote safety and fairness","To gain unfair advantage","To disrupt other competitors","To ignore officials"]],
+"Games and Sports":[
+["What is the main aim of fair play?","Respect rules, opponents and officials","Win by any means","Intimidate opponents","Ignore the rules"],
+["Which skill is used to move a ball to a teammate in football?","Passing","Serving","Bowling","Striking a shuttle"],
+["How many players from one team are on the field in standard association football?","11","5","7","9"],
+["Which sport uses a racket and shuttlecock?","Badminton","Football","Basketball","Handball"],
+["What is teamwork?","Players cooperating towards a shared goal","One player refusing to cooperate","Ignoring team plans","Blaming teammates"],
+["Which official usually controls a football match?","Referee","Goalkeeper","Captain only","Spectator"],
+["What is dribbling in basketball?","Bouncing the ball while moving","Kicking the ball","Throwing a javelin","Serving a shuttle"],
+["Why should sports equipment be checked?","To make sure it is safe to use","To make it more expensive","To hide defects","To delay every game"],
+["Which action shows sportsmanship?","Congratulating opponents respectfully","Insulting officials","Cheating","Refusing to accept rules"],
+["What should players do when an official makes a decision?","Respond respectfully and follow the rules","Threaten the official","Stop the game by force","Encourage spectators to fight"]],
+"Movement Skills":[
+["What is locomotor movement?","Movement that takes the body from one place to another","Movement while staying in one spot only","A type of nutrition","A breathing exercise"],
+["Which is a locomotor skill?","Skipping","Twisting in place","Bending","Stretching"],
+["Which is a non-locomotor movement?","Bending","Running","Hopping forward","Galloping"],
+["What is balance?","Maintaining control of body position","Moving as fast as possible","Throwing an object","Holding a musical instrument"],
+["Which movement involves taking off and landing on one foot?","Hopping","Rolling a ball","Bending","Turning the head"],
+["Why is coordination important in sport?","It helps body parts work together smoothly","It prevents all movement","It replaces strength","It removes the need for practice"],
+["Which activity can improve balance?","Standing on one foot safely","Sitting all day","Reading silently","Drinking water"],
+["What is agility?","Ability to change direction quickly and under control","Ability to sleep longer","Ability to lift a heavy object only","Ability to remain still"],
+["Which skill is used to receive a moving ball?","Catching","Kicking only","Sprinting","Jumping"],
+["Why should movement skills be practised with control?","To improve performance and reduce injury risk","To encourage collisions","To ignore space","To avoid learning"]],
+"Health Education":[
+["What is a balanced diet?","A diet containing different nutrients in suitable amounts","A diet of only sugary foods","A diet without water","A diet of one food only"],
+["Why is drinking safe water important?","It prevents dehydration and supports body functions","It causes all infections","It replaces meals","It removes the need for hygiene"],
+["Which behaviour helps prevent communicable diseases?","Regular handwashing with soap","Sharing used needles","Ignoring symptoms","Drinking unsafe water"],
+["What is a communicable disease?","A disease that can spread from one person or source to another","A broken bone only","A condition caused only by age","A type of sport"],
+["Why is adequate sleep important?","It supports recovery, growth and concentration","It prevents learning","It replaces physical activity","It causes dehydration"],
+["Which food group is a source of dietary fibre?","Whole grains and vegetables","Cooking oil only","Table salt","Soft drinks"],
+["What is first aid?","Immediate basic help given to an injured or ill person","A replacement for all hospital care","A sports competition","A type of medicine to take without advice"],
+["Which is a healthy way to manage stress?","Talk to a trusted person and use relaxation strategies","Use harmful substances","Avoid all support","Ignore sleep"],
+["Why should medicines be used according to professional directions?","To reduce the risk of harm and misuse","To make them work faster by taking extra","To share prescriptions freely","To avoid checking labels"],
+["What is personal wellbeing?","A person's overall physical, mental and social health","Physical strength only","The amount of money owned","A person's height"]],
+"Personal Hygiene":[
+["Why should hands be washed before eating?","To remove germs and reduce illness risk","To make food sweeter","To replace cooking","To remove all nutrients"],
+["How often should teeth generally be brushed?","At least twice daily","Once a week","Only after sweets","Only before visiting a dentist"],
+["Which practice helps maintain clean skin?","Bathing regularly with clean water","Sharing dirty towels","Wearing damp clothes for days","Avoiding handwashing"],
+["Why should fingernails be kept clean and short?","Dirt and germs can collect under them","They stop all infections automatically","They improve eyesight","They replace handwashing"],
+["Which item should not be shared for personal hygiene?","Toothbrush","Soap kept in a clean shared dispenser","Clean water","Handwashing basin"],
+["Why should clothes be washed regularly?","To remove dirt, sweat and germs","To make them heavier","To spread infections","To damage fabric"],
+["What should be done after using the toilet?","Wash hands thoroughly with soap and water","Touch food immediately","Wipe hands on dirty clothes","Skip hygiene"],
+["Why is menstrual hygiene important?","It supports comfort, dignity and health","It is unnecessary","It replaces nutrition","It prevents all illnesses"],
+["Which practice helps prevent foot infections?","Keep feet clean and dry","Wear wet socks continuously","Share unclean footwear","Ignore cuts"],
+["Why should hair be kept clean?","To maintain scalp hygiene","To prevent all diseases","To replace bathing","To avoid drinking water"]],
+"Safety and Injury Prevention":[
+["What should be done before starting physical activity?","Warm up","Ignore the playing area","Wear unsafe footwear","Skip instructions"],
+["Why should sports areas be checked?","To identify hazards such as holes or slippery surfaces","To find a place to litter","To avoid playing fairly","To make the surface uneven"],
+["What should a player do after a suspected serious injury?","Stop activity and seek appropriate help","Continue playing regardless","Hide the injury","Force the injured person to move"],
+["Which footwear is suitable for many running activities?","Properly fitted sports shoes","Loose slippers","Bare feet on rough ground","High-heeled shoes"],
+["Why should athletes drink water during activity?","To replace fluids lost through sweating","To increase dehydration","To stop all sweating","To replace every meal"],
+["What is the safest response to lightning during outdoor sport?","Stop play and seek a safe sheltered place","Continue under a tall tree","Hold metal equipment in an open field","Stand in water"],
+["Why should equipment be used correctly?","Incorrect use can cause injury","Any use is equally safe","Instructions are unnecessary","Damaged equipment is better"],
+["What is a common cause of sports injuries?","Poor technique or inadequate preparation","Following safety rules","Using suitable equipment","Warming up"],
+["Why should players respect personal space?","To reduce collisions and accidental injuries","To block every movement","To create arguments","To avoid teamwork"],
+["When should a person return to sport after an injury?","When appropriately assessed and ready","Immediately despite pain","Whenever teammates demand","Without following medical guidance"]]
+ };
+ let added=0;
+ Object.entries(sets).forEach(([topic,rows])=>rows.forEach(([q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Physical Education and Health"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Physical Education and Health",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ }));
+ if(added)saveBank();localStorage.setItem("snowQuizBasic8PEHealthBECEv1","done");return added;
+}
 function seedCareerTechBECE() {
   if (localStorage.getItem("snowQuizCareerTechBECEv1") === "done") return 0;
   let added = 0;
@@ -2730,6 +2933,8 @@ seedBasic8Science();
 seedBasic8EnglishLanguage();
 seedBasic8SocialStudies();
 seedBasic8RME();
+seedBasic8CareerTechnology();
+seedBasic8PEHealth();
 document.getElementById("classSelect").addEventListener("change",loadTopics);
 document.getElementById("subjectSelect").addEventListener("change",loadTopics);
 document.getElementById("newClass").addEventListener("change",loadTeacherTopics);
