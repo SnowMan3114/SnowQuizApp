@@ -2046,6 +2046,131 @@ function seedBasic8SocialStudies() {
  if(added)saveBank();localStorage.setItem("snowQuizBasic8SocialStudiesBECEv1","done");return added;
 }
 
+
+function seedBasic8RME(){
+ if(localStorage.getItem("snowQuizBasic8RMEBECEv1")==="done")return 0;
+ const sets={
+"God and His Attributes":[
+["Which attribute describes God as having unlimited power?","Omnipotent","Omniscient","Omnipresent","Mortal"],
+["What does omniscient mean?","All-knowing","All-powerful","Present everywhere","Created by humans"],
+["Which attribute means God is present everywhere?","Omnipresent","Omniscient","Omnipotent","Temporary"],
+["Which attribute describes God as loving?","Loving","Unfair","Careless","Dishonest"],
+["Why do believers pray?","To communicate with God","To replace all work","To impress only their friends","To avoid responsibility"],
+["Which action shows respect for God?","Living according to good moral teachings","Mocking worshippers","Destroying sacred places","Encouraging dishonesty"],
+["What does faith mean in religion?","Trust and confidence in God","Fear of every person","Refusal to learn","Ownership of property"],
+["Which quality is associated with a just God?","Fairness","Cruelty","Jealousy","Dishonesty"],
+["Why do religious people give thanks?","To express gratitude","To demand rewards only","To avoid helping others","To show pride"],
+["Which statement best describes worship?","Showing reverence and devotion to God","A competition for wealth","A form of punishment","A business transaction"]],
+"Creation and the Environment":[
+["What responsibility do many religions teach about creation?","Care for the environment","Waste natural resources","Pollute rivers","Destroy wildlife"],
+["Which action shows good stewardship?","Planting and protecting trees","Dumping refuse in streams","Hunting protected species","Burning forests"],
+["Why should people conserve water?","It is essential for life and can be limited","It has no value","It cannot be polluted","It is never needed"],
+["Which practice protects soil?","Planting cover crops","Removing all vegetation","Uncontrolled burning","Dumping chemicals"],
+["What is stewardship?","Responsible care and management of what is entrusted to us","Using everything selfishly","Destroying shared resources","Avoiding all duties"],
+["Which action helps protect wildlife?","Respecting protected habitats","Trading endangered animals","Destroying nesting places","Polluting wetlands"],
+["Why is cleanliness important?","It supports health and a safe environment","It increases disease","It blocks drains","It wastes resources"],
+["Which is a responsible way to dispose of waste?","Sort and dispose of it properly","Throw it into a river","Leave it on the road","Burn plastics anywhere"],
+["How can a community reduce environmental harm?","Organise clean-up and education activities","Encourage littering","Destroy public bins","Pollute water sources"],
+["Why should future generations be considered?","They also need a healthy environment","They do not need natural resources","They cannot be affected by pollution","They should inherit damaged land"]],
+"Religious Practices":[
+["What is a religious practice?","An action performed as part of religious belief","A random sports activity","A business contract","A type of map"],
+["Why do believers observe religious practices?","To express and strengthen their faith","To avoid all moral duties","To compete for wealth","To insult other religions"],
+["Which practice is common in many religions?","Prayer","Vandalism","Fraud","Bullying"],
+["What is fasting in religion?","Voluntarily abstaining from food or certain activities for a period","Eating continuously","Avoiding all sleep","Refusing to work forever"],
+["What is charity?","Giving help to people in need","Taking from the poor","Damaging public property","Spreading rumours"],
+["Why is pilgrimage important to some believers?","It is a journey to a place of religious significance","It is a school punishment","It is a market transaction","It is a sports contest"],
+["Which attitude should guide religious practice?","Sincerity","Pride","Hatred","Dishonesty"],
+["What is a sacred text?","A writing regarded as holy by a religious community","A shopping list","A newspaper advert","A travel ticket"],
+["Which action shows respect during worship?","Following the place's rules and behaving respectfully","Making unnecessary noise","Interrupting others deliberately","Damaging religious items"],
+["Why should religious practices not be forced on others?","People deserve freedom of belief and conscience","Force always creates genuine faith","It removes respect","It encourages discrimination"]],
+"Worship":[
+["What is worship?","Showing reverence and devotion to God","A form of trade","A school competition","A political campaign"],
+["Which may be used in worship?","Prayer","Fraud","Bullying","Vandalism"],
+["Why do people worship together?","To express shared faith and strengthen community","To create conflict","To avoid helping one another","To compete for possessions"],
+["What is a place of worship?","A place where a religious community gathers for worship","A shopping centre only","A sports field only","A factory"],
+["Which behaviour is appropriate during worship?","Respectful participation","Deliberate disruption","Mocking others","Damaging property"],
+["What is praise in worship?","Expressing admiration and honour to God","Insulting worshippers","Demanding money","Spreading gossip"],
+["Why is reflection useful in worship?","It helps believers consider their actions and beliefs","It prevents moral growth","It replaces all learning","It encourages dishonesty"],
+["Which item may be used in Christian worship?","Bible","Qur'an as the Christian holy book","School report","Driving licence"],
+["Which item is central to Islamic worship?","Qur'an","A sports trophy","A market receipt","A novel"],
+["What can communal worship promote?","Unity and mutual support","Hatred","Dishonesty","Disrespect"]],
+"Religious Festivals":[
+["Why are religious festivals celebrated?","To remember important events and express faith","To destroy cultural heritage","To avoid community life","To encourage waste"],
+["Which festival is celebrated by Muslims at the end of Ramadan?","Eid al-Fitr","Christmas","Easter","Hogbetsotso"],
+["Which Christian festival celebrates the resurrection of Jesus?","Easter","Christmas","Eid al-Adha","Homowo"],
+["What does Christmas commemorate for Christians?","The birth of Jesus Christ","The migration of Moses","The end of Ramadan","The harvest of millet"],
+["Which value can festivals promote?","Unity","Hatred","Selfishness","Discrimination"],
+["How can festivals benefit local economies?","They attract visitors and support traders","They stop all business","They destroy every craft","They prevent transport"],
+["What should people do during festivals?","Respect cultural and religious differences","Force everyone to participate","Disrupt public peace","Damage public property"],
+["Why are traditional festivals important?","They preserve history and cultural identity","They erase all traditions","They prevent community cooperation","They have no meaning"],
+["Which activity may be part of a religious festival?","Prayer and sharing with others","Vandalising buildings","Spreading false stories","Polluting water"],
+["How should visitors behave at a festival?","Respect local customs and rules","Mock local practices","Litter public places","Ignore safety guidance"]],
+"Family and Community":[
+["What is a family?","People related by birth, marriage or adoption","A group of unrelated objects","Only people in one office","A sports competition"],
+["Which value strengthens family life?","Love and mutual respect","Dishonesty","Neglect","Cruelty"],
+["What is a community?","People living or working together in an area","One person living alone","Only members of one family","A group of buildings without people"],
+["Which action helps a neighbour?","Offering appropriate help when needed","Spreading rumours","Damaging property","Ignoring emergencies"],
+["Why are family responsibilities important?","They help members support one another","They encourage neglect","They create unfairness","They prevent cooperation"],
+["Which practice promotes peaceful community living?","Dialogue and tolerance","Insults and threats","Discrimination","Vandalism"],
+["What is an extended family?","Relatives beyond the nuclear family","Only parents and their children","A group of classmates","A sports club"],
+["Why should children respect elders and others?","It promotes good relationships and social harmony","It gives elders permission to abuse others","It prevents children from learning","It removes individual rights"],
+["Which is a community service?","Taking part in a sanitation exercise","Littering streets","Damaging a public tap","Blocking drains"],
+["How can families teach moral values?","Through guidance and good examples","By encouraging dishonesty","By rewarding bullying","By avoiding communication"]],
+"Religious Leaders":[
+["What is one responsibility of a religious leader?","Guiding members in faith and moral conduct","Encouraging violence","Promoting dishonesty","Destroying community property"],
+["Which quality should a religious leader demonstrate?","Integrity","Corruption","Cruelty","Selfishness"],
+["Why should religious leaders serve their communities?","To support spiritual and social wellbeing","To create division","To exploit vulnerable people","To avoid accountability"],
+["What is counselling?","Offering guidance to help someone consider a problem","Spreading private information","Making threats","Giving false promises"],
+["Which action shows responsible leadership?","Treating people fairly","Favouring dishonesty","Misusing donations","Encouraging hatred"],
+["Why should religious leaders respect other faiths?","To promote peaceful coexistence","To force conversion","To encourage discrimination","To prevent dialogue"],
+["What is a sermon or religious teaching intended to do?","Explain beliefs and encourage moral living","Sell unrelated goods","Replace all laws","Promote rumours"],
+["Which practice builds trust in a religious leader?","Honesty and accountability","Secret misuse of funds","Favouritism","False claims"],
+["How can a religious leader help during conflict?","Encourage dialogue and reconciliation","Spread accusations","Promote revenge","Ignore safety"],
+["Why should leaders be good role models?","People may learn from their conduct","Leaders never influence others","It removes community values","It encourages misconduct"]],
+"Moral Life":[
+["What is honesty?","Telling the truth and acting sincerely","Taking what belongs to others","Cheating in examinations","Hiding every mistake"],
+["Which action shows respect?","Listening when another person speaks","Insulting people","Destroying belongings","Ignoring safety"],
+["What is integrity?","Doing what is right even when no one is watching","Changing the truth for benefit","Blaming others always","Breaking promises"],
+["Why is forgiveness important?","It can help restore relationships","It encourages repeated harm without boundaries","It removes all responsibility","It promotes revenge"],
+["Which is an example of responsibility?","Completing an assigned duty","Blaming others for every task","Ignoring agreed rules","Damaging shared items"],
+["What is empathy?","Understanding and considering another person's feelings","Laughing at suffering","Ignoring others","Forcing personal opinions"],
+["Which action is fair?","Giving people equal consideration under the rules","Favouring friends unfairly","Changing rules secretly","Excluding people without reason"],
+["What is a consequence?","A result of an action or decision","A type of greeting","A person's uniform","A religious building"],
+["Why should promises be kept?","It builds trust","It encourages dishonesty","It prevents friendship","It rewards cheating"],
+["Which response to a mistake is responsible?","Admit it and try to correct it","Blame an innocent person","Hide evidence","Repeat it deliberately"]],
+"Peace and Social Cohesion":[
+["What is peace?","A condition of harmony and absence of violence","A state of constant conflict","A refusal to communicate","A form of punishment"],
+["What is tolerance?","Respecting differences among people","Forcing everyone to agree","Mocking other beliefs","Rejecting all neighbours"],
+["Which method can resolve disagreement peacefully?","Dialogue","Threats","Vandalism","Rumour spreading"],
+["What is reconciliation?","Restoring friendly relations after disagreement","Increasing hostility","Avoiding every solution","Punishing innocent people"],
+["Why is cooperation important?","It helps people achieve shared goals","It prevents teamwork","It creates unnecessary conflict","It encourages selfishness"],
+["Which action promotes social cohesion?","Working together across differences","Discriminating against others","Spreading hate speech","Refusing all dialogue"],
+["What is mediation?","A neutral person helps disputing parties reach agreement","One party threatens the other","A rumour is repeated","A conflict is ignored forever"],
+["Why should rumours be checked before sharing?","False information can create mistrust and conflict","Rumours are always accurate","Sharing rumours builds evidence","It prevents communication"],
+["Which value supports peaceful coexistence?","Mutual respect","Intolerance","Dishonesty","Revenge"],
+["How can schools promote peace?","Teach respect, dialogue and fair conflict resolution","Encourage bullying","Reward fighting","Ignore discrimination"]],
+"Work and Economic Life":[
+["Why is work important?","It provides goods, services and income","It has no social value","It always causes conflict","It prevents skill development"],
+["What is an occupation?","A person's job or regular work","A holiday destination","A religious festival","A type of map"],
+["Which quality is important in a worker?","Punctuality","Dishonesty","Carelessness","Unreliability"],
+["What is entrepreneurship?","Identifying opportunities and organising a business","Avoiding all planning","Destroying products","Refusing to serve customers"],
+["Why should workers act honestly?","It builds trust and supports fair business","It encourages fraud","It harms customers","It prevents teamwork"],
+["What is saving?","Keeping some income for future needs","Spending everything immediately","Borrowing without planning","Hiding stolen money"],
+["Which is a responsible work habit?","Following safety rules","Ignoring hazards","Wasting materials","Disrespecting customers"],
+["Why is vocational training useful?","It develops practical skills for employment","It prevents people from learning","It removes the need for practice","It guarantees success without effort"],
+["What is fair trade?","Trade based on fair treatment and reasonable conditions","Cheating buyers","Hiding product defects","Refusing to pay workers"],
+["How can work serve the community?","By providing useful goods and services","By creating avoidable pollution","By exploiting customers","By damaging public property"]]
+ };
+ let added=0;
+ Object.entries(sets).forEach(([topic,rows])=>rows.forEach(([q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Religious and Moral Education"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Religious and Moral Education",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ }));
+ if(added)saveBank();localStorage.setItem("snowQuizBasic8RMEBECEv1","done");return added;
+}
+
 function seedCareerTechBECE() {
   if (localStorage.getItem("snowQuizCareerTechBECEv1") === "done") return 0;
   let added = 0;
@@ -2604,6 +2729,7 @@ seedBasic8Mathematics();
 seedBasic8Science();
 seedBasic8EnglishLanguage();
 seedBasic8SocialStudies();
+seedBasic8RME();
 document.getElementById("classSelect").addEventListener("change",loadTopics);
 document.getElementById("subjectSelect").addEventListener("change",loadTopics);
 document.getElementById("newClass").addEventListener("change",loadTeacherTopics);
