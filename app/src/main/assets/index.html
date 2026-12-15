@@ -143,7 +143,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 
 <section id="accountTypeScreen" class="hidden" style="min-height:100vh;background:radial-gradient(circle at top,#2464ad 0,#102f64 42%,#06142f 100%);padding:28px 16px;color:white"><div style="max-width:480px;margin:0 auto;text-align:center"><button class="secondary" type="button" onclick="showWelcome()" style="display:block">← BACK</button><div class="welcome-logo" style="margin:24px auto 14px">👥</div><div class="brand">ACCOUNT TYPE</div><p class="welcome-text" style="margin:0 auto 22px">Choose the type of account you want to use.</p><button class="primary full" type="button" style="margin:9px 0;padding:18px" onclick="chooseAccountType('student')">🎓 STUDENT</button><button class="secondary full" type="button" style="margin:9px 0;padding:18px" onclick="chooseAccountType('teacher')">👩🏽‍🏫 TEACHER</button></div></section>\n\n<section id="loginScreen" class="hidden" style="min-height:100vh;background:radial-gradient(circle at top,#2464ad 0,#102f64 42%,#06142f 100%);padding:28px 16px;color:white"><div style="max-width:480px;margin:0 auto"><button class="secondary" type="button" onclick="showAccountTypeScreen()">← CHANGE ACCOUNT TYPE</button><div class="welcome-logo" style="margin:24px auto 14px">🔐</div><div class="brand" id="accountAccessTitle" style="text-align:center">STUDENT ACCOUNT</div><p class="welcome-text" id="accountAccessDescription" style="text-align:center;margin:0 auto 18px">Sign in or create your student account.</p>
   <div class="auth-panel" id="accountPanel">
-    <h3>Choose how to continue</h3>
+    <h3>Sign in to your account</h3>
     <p class="small-note">Previously signed-in users can continue using saved learning data offline on this device.</p>
     <select id="authRole" class="hidden" aria-hidden="true"><option value="student">Student</option><option value="teacher">Teacher</option></select>
     <label for="authEmail">Email address</label>
@@ -153,14 +153,28 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <input id="authPassword" type="password" autocomplete="current-password" placeholder="Enter your password">
       <button id="togglePasswordBtn" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" onclick="togglePasswordVisibility()">👁</button>
     </div>
-    <div class="auth-actions">
-      <button class="dark" type="button" onclick="signInAccount()">SIGN IN TO ACCOUNT</button>
-      <button class="secondary" id="registerAccountBtn" type="button" onclick="registerAccount()">CREATE NEW ACCOUNT</button>
-    </div>
+    <button class="dark full" type="button" onclick="signInAccount()">SIGN IN</button>
+    <button class="secondary full" style="margin-top:10px" type="button" onclick="showCreateAccountScreen()">CREATE NEW ACCOUNT</button>
     <p class="auth-status" id="authStatus" aria-live="polite">Internet is needed for first-time registration and sign-in.</p>
     <p class="auth-user hidden" id="authUser"></p>
     <button class="primary full" type="button" onclick="continueToExamRoom()">CONTINUE TO EXAM ROOM</button>
     <button class="secondary full hidden" id="signOutBtn" type="button" onclick="signOutAccount()">SIGN OUT</button>
+  </div>
+  <div class="auth-panel hidden" id="createAccountPanel">
+    <h3>Create a new account</h3>
+    <p class="small-note">Enter your email address and create a password for your account.</p>
+    <label for="registerEmail">Email address</label>
+    <input id="registerEmail" type="email" autocomplete="email" placeholder="Enter your email">
+    <label for="registerPassword">Create password</label>
+    <div class="password-field">
+      <input id="registerPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+      <button id="toggleRegisterPasswordBtn" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" onclick="toggleRegisterPasswordVisibility()">👁</button>
+    </div>
+    <label for="confirmRegisterPassword">Confirm password</label>
+    <input id="confirmRegisterPassword" type="password" autocomplete="new-password" placeholder="Enter your password again">
+    <button class="dark full" style="margin-top:12px" type="button" onclick="registerAccount()">CREATE ACCOUNT</button>
+    <button class="secondary full" style="margin-top:10px" type="button" onclick="showSignInScreen()">← BACK TO SIGN IN</button>
+    <p class="auth-status" id="registerStatus" aria-live="polite">You need an internet connection to create an account.</p>
   </div>
 </div></section>
 <section id="profileScreen" class="hidden" style="min-height:100vh;background:linear-gradient(145deg,#edf5ff,#ffffff);padding:28px 16px;color:#17345c"><div style="max-width:520px;margin:0 auto"><div style="text-align:center;font-size:48px">👤</div><h1 style="text-align:center;margin:8px 0;color:#12396d">Create Your Student Profile</h1><p style="text-align:center;color:#52647a">Welcome to Snow Quiz App! Create your profile first. After that, you can enter the Exam Room.</p>      <div class="card student-profile-card">
@@ -3334,6 +3348,37 @@ function finishStudentProfileSetup() {
   localStorage.setItem(accountProfileKey(session.uid), profile.id);
   showStudentWelcome(session);
 }
+function showSignInScreen() {
+  document.getElementById("createAccountPanel").classList.add("hidden");
+  document.getElementById("accountPanel").classList.remove("hidden");
+  document.getElementById("authEmail").value="";
+  document.getElementById("authPassword").value="";
+}
+function showCreateAccountScreen() {
+  if(window.snowAuthSession && window.snowAuthSession.uid) {
+    appAlert("You are already signed in. Sign out before creating another account.","Account already signed in");
+    return;
+  }
+  document.getElementById("accountPanel").classList.add("hidden");
+  document.getElementById("createAccountPanel").classList.remove("hidden");
+  document.getElementById("registerEmail").value=document.getElementById("authEmail").value.trim();
+  document.getElementById("registerPassword").value="";
+  document.getElementById("confirmRegisterPassword").value="";
+  setRegisterStatus("You need an internet connection to create an account.");
+}
+function setRegisterStatus(message,isError=false) {
+  const el=document.getElementById("registerStatus");
+  if(el){el.textContent=message;el.style.color=isError?"#b42332":"#52647a";}
+}
+function toggleRegisterPasswordVisibility() {
+  const p=document.getElementById("registerPassword"), c=document.getElementById("confirmRegisterPassword"), b=document.getElementById("toggleRegisterPasswordBtn");
+  if(!p||!c||!b) return;
+  const show=p.type==="password";
+  p.type=show?"text":"password"; c.type=show?"text":"password";
+  b.textContent=show?"🙈":"👁";
+  b.setAttribute("aria-label",show?"Hide password":"Show password");
+  b.setAttribute("aria-pressed",show?"true":"false");
+}
 function clearLoginFields() {
   const email = document.getElementById("authEmail");
   const password = document.getElementById("authPassword");
@@ -4278,12 +4323,16 @@ function handleFirebaseAuthResult(raw) {
   if(result.ok){
     updateAuthUI(result.session||null);
     setAuthStatus("Sign In Success");
+    setRegisterStatus("Account created successfully.");
+    document.getElementById("createAccountPanel").classList.add("hidden");
+    document.getElementById("accountPanel").classList.remove("hidden");
     appAlert("Sign In Success","Welcome");
     if(document.getElementById("loginScreen")&&!document.getElementById("loginScreen").classList.contains("hidden"))routeAfterLogin(result.session||null);
   } else {
     const message=result.message||"Email or password is incorrect. Please check your details and try again.";
     setAuthStatus(message,true);
-    appAlert(message,"Sign In Failed");
+    setRegisterStatus(message,true);
+    appAlert(message,"Sign In / Registration Failed");
   }
 }
 function togglePasswordVisibility() {
@@ -4306,13 +4355,15 @@ function signInAccount() {
   window.SnowFirebase.signIn(email,password,role,"handleFirebaseAuthResult");
 }
 function registerAccount() {
-  if(!window.SnowFirebase){setAuthStatus("Firebase is not available. Please update the app configuration.",true);return;}
-  const email=document.getElementById("authEmail").value.trim();
-  const password=document.getElementById("authPassword").value;
+  if(!window.SnowFirebase){setRegisterStatus("Firebase is not available. Please update the app configuration.",true);return;}
+  const email=document.getElementById("registerEmail").value.trim();
+  const password=document.getElementById("registerPassword").value;
+  const confirmPassword=document.getElementById("confirmRegisterPassword").value;
   const role=document.getElementById("authRole").value;
-  if(!email||!password){setAuthStatus("Enter your email and a password.",true);return;}
-  if(password.length<6){setAuthStatus("Use a password with at least 6 characters.",true);return;}
-  setAuthStatus("Creating your unique "+role+" account...");
+  if(!email||!password||!confirmPassword){setRegisterStatus("Please complete all the fields.",true);return;}
+  if(password.length<6){setRegisterStatus("Use a password with at least 6 characters.",true);return;}
+  if(password!==confirmPassword){setRegisterStatus("The passwords do not match. Please check and try again.",true);return;}
+  setRegisterStatus("Creating your "+role+" account...");
   window.SnowFirebase.registerAccount(email,password,role,"handleFirebaseAuthResult");
 }
 function handleFirebaseSignOutResult(raw) {
