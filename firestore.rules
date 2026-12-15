@@ -12,7 +12,7 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.auth.uid == userId
         && request.resource.data.uid == userId
-        && request.resource.data.role == 'student';
+        && request.resource.data.role in ['student', 'teacher'];
       allow read: if signedIn() && (request.auth.uid == userId || isTeacher());
       allow update: if signedIn() && request.auth.uid == userId
         && request.resource.data.role == resource.data.role
