@@ -63,6 +63,39 @@ public class MainActivity extends Activity {
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
+            public boolean shouldOverrideUrlLoading(WebView view, android.webkit.WebResourceRequest request) {
+                return handleExternalLink(request.getUrl());
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return handleExternalLink(Uri.parse(url));
+            }
+
+            private boolean handleExternalLink(Uri uri) {
+                String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
+                if ("http".equals(scheme) || "https".equals(scheme) ||
+                        "tel".equals(scheme) || "mailto".equals(scheme)) {
+                    try {
+                        Intent intent;
+                        if ("mailto".equals(scheme)) {
+                            intent = new Intent(Intent.ACTION_SENDTO, uri);
+                        } else {
+                            intent = new Intent(Intent.ACTION_VIEW, uri);
+                        }
+                        startActivity(intent);
+                    } catch (Exception e) {
+                        try {
+                            Intent browser = new Intent(Intent.ACTION_VIEW, uri);
+                            startActivity(browser);
+                        } catch (Exception ignored) { }
+                    }
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
             public void onPageFinished(WebView view, String url) {
                 pageLoaded = true;
                 hideLoadingIfReady();
@@ -171,6 +204,15 @@ public class MainActivity extends Activity {
             loadingOverlay.animate().alpha(0f).setDuration(250).withEndAction(() -> {
                 if (loadingOverlay != null) loadingOverlay.setVisibility(View.GONE);
             }).start();
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView != null) {
+            webView.evaluateJavascript("if (typeof handleAndroidBack === 'function') { handleAndroidBack(); }", null);
+        } else {
+            super.onBackPressed();
         }
     }
 
