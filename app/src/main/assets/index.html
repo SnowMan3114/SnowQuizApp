@@ -1888,6 +1888,164 @@ function seedBasic8EnglishLanguage() {
   if(added)saveBank();localStorage.setItem("snowQuizBasic8EnglishLanguageBECEv1","done");return added;
 }
 
+
+function seedBasic8SocialStudies() {
+ if(localStorage.getItem("snowQuizBasic8SocialStudiesBECEv1")==="done")return 0;
+ const data={
+"Environmental Issues":[
+["Which human activity contributes directly to deforestation?","Uncontrolled logging","Tree planting","Creating forest reserves","Agroforestry"],
+["What is one effect of improper waste disposal?","Blocked drains and flooding","Cleaner rivers","Improved soil everywhere","More wildlife habitats"],
+["Which gas is a major greenhouse gas released by burning fossil fuels?","Carbon dioxide","Oxygen","Helium","Neon"],
+["What is soil erosion?","Removal of topsoil by water or wind","Formation of clouds","Growth of forests","Collection of rainfall"],
+["Which practice helps reduce air pollution?","Using cleaner energy sources","Burning rubbish openly","Burning tyres","Leaving vehicle engines running"],
+["What is desertification?","Land becoming increasingly dry and less productive","Land becoming a lake","Planting trees in a desert","Formation of fertile soil"],
+["Which is a likely effect of water pollution?","Death of aquatic organisms","Increase in safe drinking water","Improved fish health","Removal of all disease"],
+["What is noise pollution?","Unwanted or excessive sound","Clean drinking water","Soil nutrients","Fresh air"],
+["Which action helps control flooding in towns?","Keeping drains clear","Dumping refuse in gutters","Building on waterways","Removing vegetation"],
+["Why should communities protect forests?","Forests support biodiversity and regulate the environment","Forests have no useful role","Trees increase all forms of pollution","Forests prevent all rainfall"]],
+"Mapping Skills":[
+["What does a map scale show?","The relationship between map distance and ground distance","The direction of rainfall","The height of every building","The age of a map"],
+["Which instrument is used to find direction?","Compass","Thermometer","Rain gauge","Stopwatch"],
+["What does a map key explain?","The meaning of symbols used on the map","The price of the map","The mapmaker's age","The paper size"],
+["Which direction is opposite to east?","West","North","South","North-east"],
+["What are contour lines used to show?","Height and shape of land","Population languages","Road names only","Rainfall dates"],
+["If 1 cm represents 2 km, what ground distance does 4 cm represent?","8 km","2 km","4 km","6 km"],
+["Which feature is usually represented by a blue line on a physical map?","River","Main road","Railway","Boundary fence"],
+["What is a grid reference used for?","Locating places on a map","Measuring temperature","Predicting elections","Counting rainfall"],
+["What does a map symbol represent?","A real feature or place","A random decoration","The map's price","The author's signature"],
+["Why is a north arrow useful?","It helps the reader identify direction","It shows population size","It measures distance","It gives the map title"]],
+"Understanding Our Natural World":[
+["Which natural process causes day and night?","Earth's rotation","Earth's revolution around the Sun","The Moon's rotation only","Ocean tides"],
+["What causes the seasons on Earth?","Earth's tilted axis as it revolves around the Sun","Changes in the Moon's colour","Daily cloud movement","Earth stopping its rotation"],
+["Which layer of the Earth is the outer solid surface?","Crust","Outer core","Inner core","Lower mantle"],
+["What is weather?","The condition of the atmosphere at a place and time","The average climate over centuries","The shape of a mountain","The movement of continents only"],
+["Which instrument measures rainfall?","Rain gauge","Barometer","Thermometer","Wind vane"],
+["What is climate?","Long-term average weather conditions of a place","Weather at one moment","A single thunderstorm","The direction of a river"],
+["Which natural event is caused by movement in the Earth's crust?","Earthquake","Eclipse","Rainbow","Dew formation"],
+["What is the water cycle process in which water vapour cools to form droplets?","Condensation","Evaporation","Infiltration","Transpiration"],
+["Which resource is renewable when properly managed?","Sunlight","Coal","Petroleum","Natural gas"],
+["What is a natural resource?","A useful material or feature obtained from nature","A manufactured plastic toy","A school timetable","A bank account"]],
+"The Family":[
+["What is a family?","A group of people related by birth, marriage or adoption","People who share a classroom only","A group of strangers at a bus stop","Members of one sports team only"],
+["Which is a responsibility of parents or guardians?","Providing care and guidance","Preventing children from learning","Ignoring children's safety","Avoiding all communication"],
+["Why is communication important in a family?","It helps members understand one another","It creates problems in every case","It removes all responsibilities","It prevents cooperation"],
+["Which action promotes unity at home?","Sharing duties fairly","Insulting family members","Refusing to listen","Hiding important information"],
+["What is an extended family?","A family that includes relatives beyond parents and children","Only one person living alone","Only classmates","A group of neighbours with no relation"],
+["Which is a responsibility of children at home?","Helping with age-appropriate chores","Making every family decision","Ignoring household rules","Refusing to respect others"],
+["What is family conflict?","A disagreement among family members","A family celebration","A shared meal","A school examination"],
+["Which is a peaceful way to resolve family disagreement?","Listening and discussing calmly","Using threats","Spreading rumours","Refusing to communicate"],
+["Why should family members respect one another?","To support dignity and peaceful relationships","To encourage bullying","To stop cooperation","To create unfairness"],
+["Which institution can support families facing serious difficulties?","Appropriate social welfare services","An unverified rumour group","A dishonest trader","A random online account"]],
+"Population":[
+["What is population?","The number of people living in an area","The number of houses only","The amount of rainfall","The number of rivers"],
+["What is population density?","Number of people per unit area","Number of schools per teacher","Number of cars per road","Amount of land per farm only"],
+["Which factor may cause people to move from rural to urban areas?","Search for jobs and services","Lack of any transport","A desire to avoid all services","The absence of towns"],
+["What is migration?","Movement of people from one place to another","Increase in rainfall","Growth of crops","Change in temperature"],
+["What is a census?","An official count of a population","A weather forecast","A market survey of prices only","A school sports event"],
+["Which may be a challenge of rapid urban population growth?","Pressure on housing and sanitation","Too many empty services","No demand for transport","Automatic reduction in waste"],
+["What is emigration?","Leaving one's country to live elsewhere","Entering a country to live","Moving between rooms","Travelling to school daily"],
+["What is immigration?","Entering a country to live","Leaving one's country permanently","Moving from one street to another","Going on a short walk"],
+["Which factor can influence population distribution?","Availability of water and jobs","Colour of people's clothes","Names of streets only","The number of television channels"],
+["Why is population data useful to planners?","It helps plan schools, hospitals and other services","It replaces all public services","It prevents development","It determines people's hobbies"]],
+"Adolescent Development":[
+["Adolescence is generally the period between…","childhood and adulthood","infancy and toddlerhood","middle age and old age","retirement and old age"],
+["Which change may occur during adolescence?","Rapid physical growth","Loss of all learning ability","Permanent inability to communicate","Immediate ageing"],
+["Why do adolescents need balanced nutrition?","To support growth and good health","To prevent all physical activity","To replace sleep","To avoid drinking water"],
+["Which behaviour supports emotional wellbeing?","Talking to a trusted adult when worried","Keeping every problem secret","Bullying others","Avoiding all supportive relationships"],
+["What is peer pressure?","Influence from people of a similar age group","A type of school uniform","A weather condition","A form of exercise"],
+["Which is a positive response to negative peer pressure?","Politely refusing and seeking support if needed","Agreeing to every demand","Breaking rules to impress friends","Hiding unsafe behaviour"],
+["Why is personal hygiene important during adolescence?","It helps maintain cleanliness and prevent some infections","It stops all growth","It replaces healthy food","It removes the need for sleep"],
+["Which is a healthy way to manage stress?","Exercise, rest and talk to a trusted person","Use harmful substances","Avoid everyone forever","Ignore all responsibilities"],
+["What is self-esteem?","The way a person values and regards themselves","A person's height only","The amount of money owned","A person's school uniform"],
+["Why should adolescents make informed decisions?","To consider consequences and protect their wellbeing","To follow every rumour","To avoid asking for reliable advice","To impress everyone"]],
+"Self-Identity":[
+["What is self-identity?","A person's understanding of who they are","A person's home address only","A list of examination scores","A type of map"],
+["Which can influence a person's identity?","Family, culture, experiences and interests","Only the weather","Only the colour of a building","The price of food only"],
+["What is a personal strength?","A quality or skill a person does well","A weakness in every subject","A rumour about a friend","A type of punishment"],
+["Why is self-awareness important?","It helps people understand their abilities and areas to improve","It prevents learning","It makes others decide everything","It removes personal responsibility"],
+["Which action shows respect for diversity?","Accepting that people may have different backgrounds","Mocking other cultures","Excluding people unfairly","Forcing everyone to think alike"],
+["What is a personal value?","A belief about what is important and right","A person's shoe size","A school building","A type of transport"],
+["Which is an example of a positive personal goal?","Improving reading skills through regular practice","Avoiding every challenge","Refusing feedback","Copying another person's work"],
+["Why should people avoid harmful stereotypes?","They unfairly judge people based on group assumptions","They always describe individuals accurately","They improve equality automatically","They replace evidence"],
+["What is self-confidence?","Belief in one's ability to attempt tasks","Thinking one never makes mistakes","Refusing to learn","Depending on praise only"],
+["Which habit supports personal development?","Reflecting on progress and learning from mistakes","Blaming others for everything","Ignoring advice","Giving up after one difficulty"]],
+"Citizenship":[
+["Who is a citizen?","A legally recognised member of a country","Any visitor for one day","Only a government minister","A person who owns a car"],
+["Which is a civic responsibility?","Obeying the laws of the country","Destroying public property","Refusing to respect others","Avoiding all community duties"],
+["Which right allows citizens to express their views lawfully?","Freedom of expression","Right to damage property","Right to ignore every law","Right to threaten others"],
+["Why should citizens pay lawful taxes?","To support public services and development","To stop schools from operating","To prevent road construction","To reward tax evasion"],
+["Which action shows responsible citizenship?","Taking part in community clean-up exercises","Littering public spaces","Damaging streetlights","Spreading false information"],
+["What is patriotism?","Love and commitment to one's country","Disrespect for national symbols","Refusal to help the community","Dislike of all citizens"],
+["Which institution makes laws in Ghana?","Parliament","A private shop","A sports club","A family meeting"],
+["What is the rule of law?","Everyone is subject to the law","Only ordinary citizens obey laws","Leaders are above all laws","Laws apply only on weekdays"],
+["Which is a national symbol of Ghana?","The national flag","A private company logo","A football club badge","A market sign"],
+["Why should citizens protect public property?","It belongs to the community and serves public needs","It belongs to nobody","It should be destroyed after use","It has no value"]],
+"Human Rights":[
+["What are human rights?","Basic freedoms and protections every person is entitled to","Privileges only for wealthy people","Rewards given only to adults","Rules for sports competitions"],
+["Which document contains fundamental human rights provisions in Ghana?","The 1992 Constitution","A shopping receipt","A school exercise book","A private diary"],
+["Which right protects a person's ability to learn?","Right to education","Right to vandalise property","Right to threaten others","Right to avoid all duties"],
+["What does equality before the law mean?","The law should apply fairly to everyone","Only rich people receive legal protection","Some people are always above the law","Laws apply only to visitors"],
+["Which action violates another person's dignity?","Bullying and humiliating them","Listening respectfully","Treating people fairly","Protecting privacy"],
+["What is discrimination?","Unfair treatment based on personal or group characteristics","Fair access to opportunities","Respectful disagreement","Equal protection"],
+["Why do rights come with responsibilities?","People should respect the rights of others","Rights allow harm to others","Responsibilities remove all freedoms","Only children have duties"],
+["Which institution can help protect human rights in Ghana?","Commission on Human Rights and Administrative Justice","A private betting group","A market association only","A football supporters club"],
+["What should someone do if their rights are violated?","Seek help through appropriate lawful channels","Retaliate with violence","Spread unverified accusations","Destroy public property"],
+["Which is an example of freedom of association?","Joining a lawful group voluntarily","Forcing others to join a group","Preventing all meetings","Threatening people who disagree"]],
+"National Development":[
+["What is national development?","Improvement in the wellbeing and living conditions of a country's people","Increase in private arguments","Destruction of public facilities","A change in national colours"],
+["Which is an example of social infrastructure?","Hospital","Gold ornament","Private toy","Personal mobile phone"],
+["Why is education important for national development?","It builds knowledge and skills","It prevents innovation","It reduces all productivity","It replaces healthcare"],
+["Which activity supports economic development?","Creating productive jobs","Destroying factories","Wasting resources","Avoiding skills training"],
+["What is infrastructure?","Basic facilities and systems needed by society","A person's favourite food","A type of festival","A private opinion"],
+["Which is a way citizens can support development?","Paying lawful taxes and protecting public property","Vandalising roads","Dumping waste in drains","Avoiding community work"],
+["Why is good governance important?","It promotes accountability and effective public service","It encourages corruption","It removes public participation","It prevents transparency"],
+["What is sustainable development?","Meeting present needs without harming future generations' ability to meet theirs","Using all resources immediately","Stopping all economic activity","Ignoring environmental effects"],
+["Which resource can support Ghana's industrial development?","Skilled human resources","Uncontrolled waste","Damaged equipment","Untrained labour only"],
+["Why should development projects involve communities?","Local people can help identify needs and priorities","Communities have no useful knowledge","It prevents accountability","It guarantees no challenges"]],
+"Financial Literacy":[
+["What is a budget?","A plan for income and expenditure","A list of holidays","A type of bank card","A receipt for every purchase"],
+["What is saving?","Keeping part of income for future use","Spending all income immediately","Borrowing without a plan","Giving away all money"],
+["Which is a need rather than a want?","Basic food","A luxury game console","Designer accessories","A second television for entertainment"],
+["What is interest on savings?","Money paid by a financial institution for keeping savings","A fee for losing a book","A tax on every conversation","The price of a meal"],
+["Why should people compare prices before buying?","To make informed spending decisions","To waste more money","To avoid checking quality","To ignore their budget"],
+["What is a responsible borrowing practice?","Borrow only when necessary and understand repayment terms","Borrow without checking interest","Ignore repayment dates","Share bank passwords"],
+["Which is a safe way to protect mobile money?","Keep PINs and verification codes private","Share the PIN with strangers","Write the PIN on a public wall","Send codes to unknown callers"],
+["What is an opportunity cost?","The next best alternative given up when making a choice","The total amount of rainfall","A free gift with no choice","A bank's opening time"],
+["Which record helps a person track spending?","A simple expense record","A weather chart","A family photograph","A map legend"],
+["Why is an emergency fund useful?","It helps meet unexpected expenses","It encourages unnecessary spending","It replaces all income","It guarantees wealth"]],
+"Tourism":[
+["What is tourism?","Travel for leisure, business or other purposes outside one's usual environment","Daily work inside one's home","Only the movement of goods","The study of maps only"],
+["Which Ghanaian site is a major historical tourist attraction?","Cape Coast Castle","A private classroom","A local bus stop","A household kitchen"],
+["How can tourism benefit local communities?","By creating jobs and income","By removing every local business","By preventing cultural exchange","By stopping visitors from spending"],
+["What is eco-tourism?","Responsible tourism that conserves nature and benefits local people","Tourism that destroys habitats","Travel that ignores communities","A type of factory work"],
+["Which behaviour is appropriate at a heritage site?","Respecting site rules and cultural objects","Writing on historic walls","Removing artefacts","Littering the grounds"],
+["Which natural attraction in Ghana is known for its canopy walkway?","Kakum National Park","Tema Harbour","Independence Square","A market centre"],
+["Why should cultural festivals be preserved?","They maintain heritage and can attract visitors","They prevent cultural learning","They have no community value","They remove local identity"],
+["Which service is important to tourists?","Safe accommodation and reliable transport","Unmarked unsafe roads","False information","Unclean food handling"],
+["What is a tourist attraction?","A place or feature that visitors find interesting","A private bank account","A household chore","A school timetable"],
+["How can tourism harm the environment if poorly managed?","Through littering and damage to habitats","By protecting all wildlife automatically","By cleaning every river","By reducing all traffic"]],
+"Ghana's Development":[
+["Which city is the capital of Ghana?","Accra","Kumasi","Tamale","Cape Coast"],
+["What is one role of agriculture in Ghana's development?","Providing food and raw materials","Stopping all trade","Reducing employment in every sector","Replacing education"],
+["Why is industrialisation important?","It adds value to raw materials and creates jobs","It prevents production","It removes all technology","It stops exports"],
+["Which institution is responsible for Ghana's monetary policy?","Bank of Ghana","Ghana Education Service","Electoral Commission","National Sports Authority"],
+["What is a major benefit of international trade?","Exchange of goods and services between countries","Ending all cooperation","Preventing specialisation","Stopping local production"],
+["Which practice supports responsible use of Ghana's mineral resources?","Mining with environmental safeguards","Polluting rivers with mine waste","Ignoring land reclamation","Mining without safety rules"],
+["What is decentralisation?","Giving local authorities responsibilities to manage local affairs","Removing all local government","Concentrating every decision in one household","Ending community participation"],
+["Why is technical and vocational education valuable?","It develops practical skills for work and enterprise","It prevents people from learning trades","It removes the need for safety","It teaches no useful skills"],
+["Which sector provides services such as banking and transport?","Service sector","Primary sector only","Mining sector only","Subsistence farming only"],
+["How can citizens contribute to Ghana's future?","Develop skills, obey laws and participate responsibly","Damage public facilities","Avoid learning new skills","Spread false information"]]
+ };
+ let added=0;
+ Object.entries(data).forEach(([topic,rows])=>rows.forEach(([q,correct,w1,w2,w3])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Social Studies"&&x.topic===topic&&x.q===q)){
+   const opts=[correct,w1,w2,w3],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Social Studies",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ }));
+ if(added)saveBank();localStorage.setItem("snowQuizBasic8SocialStudiesBECEv1","done");return added;
+}
+
 function seedCareerTechBECE() {
   if (localStorage.getItem("snowQuizCareerTechBECEv1") === "done") return 0;
   let added = 0;
@@ -2445,6 +2603,7 @@ seedBasic8Computing();
 seedBasic8Mathematics();
 seedBasic8Science();
 seedBasic8EnglishLanguage();
+seedBasic8SocialStudies();
 document.getElementById("classSelect").addEventListener("change",loadTopics);
 document.getElementById("subjectSelect").addEventListener("change",loadTopics);
 document.getElementById("newClass").addEventListener("change",loadTeacherTopics);
