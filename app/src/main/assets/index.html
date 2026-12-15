@@ -141,7 +141,9 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 </section>
 
 
-<section id="accountTypeScreen" class="hidden" style="min-height:100vh;background:radial-gradient(circle at top,#2464ad 0,#102f64 42%,#06142f 100%);padding:28px 16px;color:white"><div style="max-width:480px;margin:0 auto;text-align:center"><button class="secondary" type="button" onclick="showWelcome()" style="display:block">← BACK</button><div class="welcome-logo" style="margin:24px auto 14px">👥</div><div class="brand">ACCOUNT TYPE</div><p class="welcome-text" style="margin:0 auto 22px">Choose the type of account you want to use.</p><button class="primary full" type="button" style="margin:9px 0;padding:18px" onclick="chooseAccountType('student')">🎓 STUDENT</button><button class="secondary full" type="button" style="margin:9px 0;padding:18px" onclick="chooseAccountType('teacher')">👩🏽‍🏫 TEACHER</button></div></section>\n\n<section id="loginScreen" class="hidden" style="min-height:100vh;background:radial-gradient(circle at top,#2464ad 0,#102f64 42%,#06142f 100%);padding:28px 16px;color:white"><div style="max-width:480px;margin:0 auto"><button class="secondary" type="button" onclick="showAccountTypeScreen()">← CHANGE ACCOUNT TYPE</button><div class="welcome-logo" style="margin:24px auto 14px">🔐</div><div class="brand" id="accountAccessTitle" style="text-align:center">STUDENT ACCOUNT</div><p class="welcome-text" id="accountAccessDescription" style="text-align:center;margin:0 auto 18px">Sign in or create your student account.</p>
+<section id="accountTypeScreen" class="hidden" style="min-height:100vh;background:radial-gradient(circle at top,#2464ad 0,#102f64 42%,#06142f 100%);padding:28px 16px;color:white"><div style="max-width:480px;margin:0 auto;text-align:center"><button class="secondary" type="button" onclick="showWelcome()" style="display:block">← BACK</button><div class="welcome-logo" style="margin:24px auto 14px">👥</div><div class="brand">ACCOUNT TYPE</div><p class="welcome-text" style="margin:0 auto 22px">Choose the type of account you want to use.</p><button class="primary full" type="button" style="margin:9px 0;padding:18px" onclick="chooseAccountType('student')">🎓 STUDENT</button><button class="secondary full" type="button" style="margin:9px 0;padding:18px" onclick="chooseAccountType('teacher')">👩🏽‍🏫 TEACHER</button></div></section>
+
+<section id="loginScreen" class="hidden" style="min-height:100vh;background:radial-gradient(circle at top,#2464ad 0,#102f64 42%,#06142f 100%);padding:28px 16px;color:white"><div style="max-width:480px;margin:0 auto"><button class="secondary" type="button" onclick="showAccountTypeScreen()">← CHANGE ACCOUNT TYPE</button><div class="welcome-logo" style="margin:24px auto 14px">🔐</div><div class="brand" id="accountAccessTitle" style="text-align:center">STUDENT ACCOUNT</div><p class="welcome-text" id="accountAccessDescription" style="text-align:center;margin:0 auto 18px">Sign in or create your student account.</p>
   <div class="auth-panel" id="accountPanel">
     <h3>Sign in to your account</h3>
     <p class="small-note">Previously signed-in users can continue using saved learning data offline on this device.</p>
@@ -188,8 +190,8 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <p id="profileNotice" class="small-note" aria-live="polite">Choose a profile before starting a quiz.</p>
       </div>
 <button class="primary full hidden" id="profileContinueBtn" type="button" onclick="finishStudentProfileSetup()">CONTINUE TO EXAM ROOM</button><button class="secondary full" type="button" onclick="showWelcome()">BACK TO HOME</button></div></section><section id="teacherProfileScreen" class="hidden" style="min-height:100vh;background:linear-gradient(145deg,#edf5ff,#ffffff);padding:28px 16px;color:#17345c"><div style="max-width:520px;margin:0 auto"><div style="text-align:center;font-size:48px">👨‍🏫</div><h1 style="text-align:center;margin:8px 0;color:#12396d">Create Your Teacher Profile</h1><p style="text-align:center;color:#52647a">Set up your teacher name before entering Teacher Corner.</p><div class="card"><div class="profile-picture-picker"><p><strong>Choose a profile picture</strong></p><div id="teacherAvatarChoices" class="avatar-choices"><button type="button" onclick="selectProfileAvatar('👩🏽‍🏫','teacher')">👩🏽‍🏫</button><button type="button" onclick="selectProfileAvatar('👨🏽‍🏫','teacher')">👨🏽‍🏫</button><button type="button" onclick="selectProfileAvatar('🧑🏽‍🏫','teacher')">🧑🏽‍🏫</button><button type="button" onclick="selectProfileAvatar('🎓','teacher')">🎓</button><button type="button" onclick="selectProfileAvatar('📖','teacher')">📖</button><button type="button" onclick="selectProfileAvatar('⭐','teacher')">⭐</button></div><label for="teacherProfilePhoto">Or upload your own picture</label><input id="teacherProfilePhoto" type="file" accept="image/*" onchange="handleProfilePhoto(event,'teacher')"><div id="teacherProfilePicturePreview" class="profile-picture-preview">👨🏽‍🏫</div></div><label for="newTeacherName">Teacher name</label><input id="newTeacherName" type="text" maxlength="60" placeholder="Enter your name"><button class="primary full" type="button" onclick="createTeacherProfile()">CREATE TEACHER PROFILE</button></div><button class="secondary full" type="button" onclick="showWelcome()">BACK TO HOME</button></div></section><section id="studentWelcomeScreen" class="hidden" style="min-height:100vh;background:linear-gradient(145deg,#0b2c55,#1766a5);padding:36px 18px;color:#fff;display:flex;align-items:center;justify-content:center"><div style="width:100%;max-width:520px;text-align:center"><div style="font-size:64px;margin-bottom:14px">🎓</div><p style="letter-spacing:3px;font-weight:700;color:#cce6ff">SNOW QUIZ APP</p><h1 id="studentWelcomeTitle" style="font-size:clamp(30px,7vw,44px);margin:12px 0">Welcome!</h1><p style="font-size:17px;line-height:1.6;color:#e3f1ff">Your learning journey continues here. Get ready to learn, practise, test and improve.</p><div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:20px;margin:28px 0"><div style="font-size:28px">📘 ✨ 🏆</div><p style="margin:10px 0 0;color:#eaf5ff">Your profile and learning progress are ready.</p></div><button class="primary full" style="background:#fff;color:#12396d;font-weight:800;padding:16px" type="button" onclick="enterExamRoom()">ENTER EXAM ROOM</button><button class="secondary full" style="margin-top:12px;border-color:#d9ecff;color:#fff;background:transparent" type="button" onclick="showWelcome()">BACK TO HOME</button></div></section><section id="mainApp" class="hidden">
-  <header class="topbar"><strong>🎓 SNOW QUIZ APP</strong><button class="secondary" onclick="showWelcome()">⌂ Home</button></header>
-  <nav class="tabs">
+  <header class="topbar"><strong>🎓 SNOW QUIZ APP</strong><button class="secondary" onclick="showSection('home')">⌂ Home</button></header>
+  <nav class="tabs" id="mainTabs">
     <button id="tabExam" class="active" onclick="showSection('exam')">📝 Exam Room</button>
     <button id="tabPerformance" onclick="showSection('performance')">🏆 Performance</button>
     <button id="tabQuestionBank" onclick="showSection('questionBank')">📚 Question Bank</button>
@@ -197,9 +199,17 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <button id="tabAbout" onclick="showSection('about')">ℹ️ About</button>
   </nav>
   <main class="container">
+    <section id="homeSection">
+      <div class="dashboard-intro"><h2>SNOW QUIZ APP</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose where you would like to go.</p></div>
+      <div class="dashboard-grid">
+        <button class="dashboard-tile tile-quiz" onclick="showSection('exam')"><span>▶️</span><b>Start a Quiz</b><small>Go to Exam Room</small></button>
+        <button class="dashboard-tile tile-teacher" onclick="showSection('teacher')"><span>👨‍🏫</span><b>Teacher Corner</b><small>Add and manage questions</small></button>
+        <button class="dashboard-tile tile-bank" onclick="showSection('questionBank')"><span>📚</span><b>Question Bank</b><small>Browse available questions</small></button>
+        <button class="dashboard-tile tile-results" onclick="showSection('performance')"><span>🏆</span><b>Performance</b><small>Track learning progress</small></button>
+      </div>
+    </section>
     <section id="examSection">
       <div class="dashboard-intro"><h2>Exam Room</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose a subject and challenge yourself today.</p></div>
-<div class="dashboard-grid"><button class="dashboard-tile tile-quiz" onclick="document.getElementById('classSelect').focus()"><span>▶️</span><b>Start a Quiz</b><small>Test your knowledge</small></button><button class="dashboard-tile tile-teacher" onclick="showSection('teacher')"><span>👨‍🏫</span><b>Teacher Corner</b><small>Add questions</small></button><button class="dashboard-tile tile-bank" onclick="showSection('questionBank')"><span>📚</span><b>Question Bank</b><small>Browse built-in questions</small></button><button class="dashboard-tile tile-results" onclick="showSection('performance')"><span>🏆</span><b>Performance</b><small>Track your progress</small></button></div>
 <div class="card">
         <h2>📝 Exam Room</h2><p class="muted">Choose your class, subject, topic and examination settings.</p>
         <label for="classSelect">Select Class</label>
@@ -3252,7 +3262,7 @@ function enterExamRoom() {
   document.getElementById("teacherProfileScreen").classList.add("hidden");
   document.getElementById("studentWelcomeScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.remove("hidden");
-  showSection("exam");
+  showSection("home");
 }
 function accountProfileKey(uid) { return "snowQuizAccountProfileV1:" + uid; }
 function routeAfterLogin(session) {
@@ -3439,14 +3449,16 @@ function showWelcome() {
 }
 function showSection(name) {
   if (name === "teacher" && (!window.snowAuthSession || window.snowAuthSession.role !== "teacher")) {
-    alert("Teacher access is restricted. Please sign in with an approved teacher account.");
+    alert("Teacher access is restricted. Please sign in with a teacher account.");
     showWelcome();
     return;
   }
-  ["exam","bece","quiz","result","performance","questionBank","teacher","about"].forEach(section => {
+  ["home","exam","bece","quiz","result","performance","questionBank","teacher","about"].forEach(section => {
     const el = document.getElementById(section + "Section");
     if (el) el.classList.toggle("hidden", section !== name);
   });
+  const tabs=document.getElementById("mainTabs");
+  if(tabs) tabs.classList.toggle("hidden",name==="home");
   ["Exam","Performance","QuestionBank","Teacher","About"].forEach(tab => {
     const el = document.getElementById("tab" + tab);
     if (el) el.classList.toggle("active", tab.toLowerCase() === name);
