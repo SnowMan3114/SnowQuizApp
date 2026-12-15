@@ -3566,8 +3566,8 @@ function createStudentProfile() {
     existingProfile.photo = selectedStudentPhoto;
     saveStudentProfiles();
     localStorage.setItem(accountProfileKey(session.uid), existingProfile.id);
-    alert("Welcome, " + existingProfile.name + "! Your profile is ready. Let us enter the Exam Room.");
-    enterExamRoom();
+    alert("Welcome, " + existingProfile.name + "! Your profile is ready.");
+    showStudentWelcome(session);
     return;
   }
   const id = "student-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,7);
@@ -3585,7 +3585,7 @@ function createStudentProfile() {
   renderPerformanceDashboard();
   if (firstSetup) {
     localStorage.setItem(accountProfileKey(session.uid), id);
-    alert("Welcome, " + name + "! Your profile is ready. Let us enter the Exam Room.");
+    alert("Welcome, " + name + "! Your profile is ready.");
     enterExamRoom();
     return;
   }
