@@ -78,6 +78,19 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 .whatsapp-mark{width:25px;height:25px;display:block}
 .support-footnote{position:relative;margin:15px 0 0;color:#75869b;font-size:11px;line-height:1.5;text-align:center}
 
+.question-nav{margin:14px 0 6px;padding:13px;border:1px solid #dbe5f1;border-radius:14px;background:#f8fbff}
+.question-nav-title{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;color:#173b66;font-size:14px;margin-bottom:10px}
+.question-nav-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#62748b;margin-bottom:10px}
+.question-nav-legend span{display:inline-flex;align-items:center;gap:5px}
+.question-nav-dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#d7e0eb}
+.question-nav-dot.answered{background:#1c9b69}
+.question-nav-dot.current{background:#174f91}
+.question-nav-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
+.question-nav-btn{min-width:0;min-height:36px;padding:6px 2px;border:1px solid #ccd8e7;border-radius:9px;background:#fff;color:#29415f;font-size:12px;font-weight:700}
+.question-nav-btn.answered{background:#e6f7ef;border-color:#8bd3b1;color:#087448}
+.question-nav-btn.current{background:#174f91;border-color:#174f91;color:#fff;box-shadow:0 0 0 2px #c9dcf5}
+.question-nav-btn:focus{outline:3px solid #f3c969;outline-offset:2px}
+@media(max-width:380px){.question-nav-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -128,6 +141,15 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <button class="secondary" onclick="leaveQuiz()">← Exit Quiz</button>
         <h2 id="quizHeading">Quiz</h2><p id="quizDetails" class="muted"></p>
         <div style="display:flex;justify-content:space-between;gap:10px"><span id="progress" class="question-number"></span><span id="timer" class="timer"></span></div>
+        <div class="question-nav" aria-label="Question navigation">
+          <div class="question-nav-title"><span>Jump to question</span><span id="questionNavCount" class="muted"></span></div>
+          <div class="question-nav-legend">
+            <span><i class="question-nav-dot current"></i>Current</span>
+            <span><i class="question-nav-dot answered"></i>Answered</span>
+            <span><i class="question-nav-dot"></i>Not answered</span>
+          </div>
+          <div id="questionNavGrid" class="question-nav-grid"></div>
+        </div>
         <hr><h3 id="questionText"></h3><div id="options"></div>
         <div style="display:flex;gap:10px;margin-top:20px">
           <button class="secondary" onclick="previousQuestion()">Previous</button>
@@ -3120,6 +3142,7 @@ function renderQuestion() {
   const q = quiz[currentQuestion];
   if (!q) return;
   document.getElementById("progress").textContent = "Question " + (currentQuestion + 1) + " of " + quiz.length;
+  renderQuestionNavigator();
   const nextButton = document.getElementById("nextQuestionBtn");
   if (nextButton) {
     const isLastQuestion = currentQuestion === quiz.length - 1;
@@ -3137,6 +3160,26 @@ function renderQuestion() {
     button.textContent = String.fromCharCode(65 + index) + ". " + option;
     button.onclick = () => { answers[currentQuestion] = index; renderQuestion(); };
     box.appendChild(button);
+  });
+}
+function renderQuestionNavigator() {
+  const grid = document.getElementById("questionNavGrid");
+  const count = document.getElementById("questionNavCount");
+  if (!grid || !count) return;
+  const answeredCount = answers.filter(answer => answer !== null).length;
+  count.textContent = answeredCount + " / " + quiz.length + " answered";
+  grid.innerHTML = "";
+  quiz.forEach((question, index) => {
+    const button = document.createElement("button");
+    const isCurrent = index === currentQuestion;
+    const isAnswered = answers[index] !== null;
+    button.type = "button";
+    button.className = "question-nav-btn" + (isAnswered ? " answered" : "") + (isCurrent ? " current" : "");
+    button.textContent = String(index + 1);
+    button.setAttribute("aria-label", "Go to question " + (index + 1) + (isAnswered ? ", answered" : ", not answered") + (isCurrent ? ", current question" : ""));
+    if (isCurrent) button.setAttribute("aria-current", "step");
+    button.onclick = () => { currentQuestion = index; renderQuestion(); };
+    grid.appendChild(button);
   });
 }
 function nextQuestion() {
