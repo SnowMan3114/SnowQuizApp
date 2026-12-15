@@ -2600,6 +2600,97 @@ function seedBasic8FrenchLanguage(){
  }));
  if(added)saveBank();localStorage.setItem("snowQuizBasic8FrenchLanguageBECEv1","done");return added;
 }
+
+function seedBasic8Arabic(){
+ if(localStorage.getItem("snowQuizBasic8ArabicBECEv1")==="done")return 0;
+ const sets={
+"Arabic Alphabet and Sounds":[
+["Which Arabic letter is the first letter of the alphabet?","ا (Alif)","ب (Ba)","ت (Ta)","ث (Tha)"],
+["Which Arabic letter is commonly transliterated as 'Ba'?","ب","ا","ج","د"],
+["Which Arabic letter is commonly transliterated as 'Jim'?","ج","ح","خ","د"],
+["Arabic is normally written from…","Right to left","Left to right","Top to bottom only","Bottom to top"],
+["Which letter is the first letter in the word كتاب?","ك","ت","ا","ب"],
+["Which letter is commonly transliterated as 'Mim'?","م","ن","ل","ر"],
+["Which Arabic letter is commonly transliterated as 'Sin'?","س","ش","ص","ض"],
+["Which letter comes after ب in the usual alphabet order?","ت","ا","ج","د"],
+["What is a short vowel mark called in Arabic writing?","Harakah","Sukun only","Shaddah only","Hamza only"],
+["Which letter is commonly transliterated as 'Lam'?","ل","م","ن","ه"]],
+"Vocabulary Development":[
+["What does كتاب mean?","Book","Pen","Door","House"],
+["What does قلم mean?","Pen","School","Chair","Water"],
+["What does ماء mean?","Water","Food","Milk","Bread"],
+["What does بيت mean?","House","Book","Road","Teacher"],
+["What does مدرسة mean?","School","Market","Hospital","Garden"],
+["What does باب mean?","Door","Window","Table","Bag"],
+["What does أم mean?","Mother","Father","Brother","Sister"],
+["What does أب mean?","Father","Mother","Son","Daughter"],
+["What does يوم mean?","Day","Night","Month","Year"],
+["What does صديق mean?","Friend","Teacher","Student","Doctor"]],
+"Grammar":[
+["Which Arabic pronoun means 'I'?","أنا","نحن","أنت","هو"],
+["Which Arabic pronoun means 'we'?","نحن","أنا","هي","أنت"],
+["Which pronoun means 'he'?","هو","هي","أنا","نحن"],
+["Which pronoun means 'she'?","هي","هو","هم","أنت"],
+["What does هذا generally mean?","This (masculine)","That (feminine)","Those","They"],
+["What does هذه generally mean?","This (feminine)","This (masculine)","We","You all"],
+["Which word is commonly used for 'and' in Arabic?","و","في","من","على"],
+["Which word means 'in'?","في","من","إلى","عن"],
+["What is the Arabic definite article?","ال","من","في","هل"],
+["Which is the Arabic word for 'the book'?","الكتاب","كتابان","كتابي","كتب"]],
+"Reading Comprehension":[
+["What does السلام عليكم mean?","Peace be upon you","Goodbye forever","I am hungry","Where is school"],
+["What is the meaning of صباح الخير?","Good morning","Good night","Goodbye","Thank you"],
+["What does مساء الخير mean?","Good evening","Good morning","Good afternoon yesterday","Welcome home"],
+["If a sentence says أنا طالب, what does it mean?","I am a student.","I am a teacher.","I am a doctor.","I am at home."],
+["What does اسمي علي mean?","My name is Ali.","I live in Ali.","Ali is my teacher.","I have a book."],
+["Which word in a passage may indicate a question?","هل","كتاب","بيت","قلم"],
+["What does أين mean?","Where","When","Who","Why"],
+["What does متى mean?","When","Where","Who","How many"],
+["What does نعم mean?","Yes","No","Please","Sorry"],
+["What does لا mean?","No","Yes","Thank you","Welcome"]],
+"Writing":[
+["Which direction should Arabic writing normally follow?","Right to left","Left to right","Bottom to top","In circles"],
+["What is a sentence?","Words arranged to express a complete idea","A single letter only","A punctuation mark","A list of unrelated sounds"],
+["Which punctuation mark can end a question?","؟","،",". only","؛ only"],
+["Which is a suitable way to begin a simple Arabic greeting?","السلام عليكم","إلى اللقاء أمس","كتاب كبير","باب مفتوح"],
+["What does شكرا mean?","Thank you","Good night","Where are you?","I am a student"],
+["Which phrase means 'My name is…'?","اسمي ...","أنا في ...","هذا كتاب","من فضلك"],
+["What does من فضلك mean?","Please","Goodbye","Yesterday","School"],
+["Which phrase means 'I live in Ghana'?","أنا أسكن في غانا","أنا أشرب الماء","هذا قلم","هو طالب"],
+["Why should a writer leave spaces between words?","To make the writing clear and readable","To join every word together","To hide the meaning","To change the alphabet"],
+["What should be checked after writing a short paragraph?","Spelling, word order and punctuation","Only the page colour","The writer's height","The paper price"]],
+"Conversation":[
+["How do you respond to السلام عليكم?","وعليكم السلام","إلى اللقاء","شكرا فقط","صباح الخير فقط"],
+["What does كيف حالك؟ mean?","How are you?","What is your name?","Where is the school?","How old is the book?"],
+["Which response means 'I am fine'?","أنا بخير","أنا كتاب","أنا مدرسة","أنا ماء"],
+["What does ما اسمك؟ mean?","What is your name?","Where do you live?","How old are you?","Where are you going?"],
+["Which phrase means 'Goodbye'?","مع السلامة","شكرا","صباح الخير","من فضلك"],
+["What does كم عمرك؟ mean?","How old are you?","What is your name?","Where is your home?","How are you?"],
+["Which phrase means 'My name is Amina'?","اسمي أمينة","أنا بخير","هذا كتاب","أين المدرسة"],
+["What does أين تسكن؟ mean?","Where do you live?","What do you eat?","Who is your teacher?","When do you sleep?"],
+["Which phrase means 'I am from Ghana'?","أنا من غانا","أنا في كتاب","أنا أكتب","أنا أقرأ"],
+["What does إلى اللقاء mean?","See you later","Thank you","Good morning","Please"]],
+"Simple Paragraphs":[
+["What should a simple paragraph mainly contain?","Related sentences about one main idea","Unrelated words only","Only numbers","A list of letters"],
+["Which sentence means 'The school is big'?","المدرسة كبيرة","البيت صغير","القلم جديد","الماء بارد"],
+["What does الطالب يقرأ mean?","The student reads.","The teacher writes.","The boy sleeps.","The girl eats."],
+["Which phrase means 'I love my family'?","أنا أحب أسرتي","أنا في المدرسة","هذا كتاب جديد","هو يشرب الماء"],
+["What does البيت نظيف mean?","The house is clean.","The school is far.","The book is new.","The water is cold."],
+["Which word can connect ideas with 'and'?","و","لا","هل","من"],
+["What does أذهب إلى المدرسة mean?","I go to school.","I read a book.","I drink water.","I visit a market."],
+["Which detail is suitable in a paragraph about school?","The subjects and activities studied","A random list of car prices","Unrelated weather records","A list of household bills"],
+["Why should sentences in a paragraph be in a logical order?","To make the ideas easy to follow","To confuse the reader","To remove the main idea","To hide information"],
+["What should a paragraph usually begin with?","A sentence introducing its main idea","A random punctuation mark","An unrelated ending","A list of page numbers"]]
+ };
+ let added=0;
+ Object.entries(sets).forEach(([topic,rows])=>rows.forEach(([q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Arabic"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Arabic",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ }));
+ if(added)saveBank();localStorage.setItem("snowQuizBasic8ArabicBECEv1","done");return added;
+}
 function seedCareerTechBECE() {
   if (localStorage.getItem("snowQuizCareerTechBECEv1") === "done") return 0;
   let added = 0;
@@ -3163,6 +3254,7 @@ seedBasic8CareerTechnology();
 seedBasic8PEHealth();
 seedBasic8CreativeArts();
 seedBasic8FrenchLanguage();
+seedBasic8Arabic();
 document.getElementById("classSelect").addEventListener("change",loadTopics);
 document.getElementById("subjectSelect").addEventListener("change",loadTopics);
 document.getElementById("newClass").addEventListener("change",loadTeacherTopics);
