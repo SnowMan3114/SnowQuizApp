@@ -159,7 +159,17 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <button class="secondary full hidden" id="signOutBtn" type="button" onclick="signOutAccount()">SIGN OUT</button>
   </div>
 </div></section>
-<section id="mainApp" class="hidden">
+<section id="profileScreen" class="hidden" style="min-height:100vh;background:linear-gradient(145deg,#edf5ff,#ffffff);padding:28px 16px;color:#17345c"><div style="max-width:520px;margin:0 auto"><div style="text-align:center;font-size:48px">👤</div><h1 style="text-align:center;margin:8px 0;color:#12396d">Create Your Student Profile</h1><p style="text-align:center;color:#52647a">Welcome to Snow Quiz App! Create your profile first. After that, you can enter the Exam Room.</p>      <div class="card student-profile-card">
+        <h2>👤 Student Profile</h2>
+        <p class="muted">Create a profile for each learner. Quiz results and achievements are saved separately for the selected learner on this device.</p>
+        <label for="studentProfileSelect">Choose learner</label>
+        <select id="studentProfileSelect" onchange="selectStudentProfile(this.value)"></select>
+        <label for="newStudentName">Add a learner</label>
+        <input id="newStudentName" type="text" maxlength="40" placeholder="Enter student's name">
+        <button class="dark full" type="button" onclick="createStudentProfile()">＋ CREATE STUDENT PROFILE</button>
+        <p id="profileNotice" class="small-note" aria-live="polite">Choose a profile before starting a quiz.</p>
+      </div>
+<button class="primary full hidden" id="profileContinueBtn" type="button" onclick="finishStudentProfileSetup()">CONTINUE TO EXAM ROOM</button><button class="secondary full" type="button" onclick="showWelcome()">BACK TO HOME</button></div></section><section id="mainApp" class="hidden">
   <header class="topbar"><strong>🎓 SNOW QUIZ APP</strong><button class="secondary" onclick="showWelcome()">⌂ Home</button></header>
   <nav class="tabs">
     <button id="tabExam" class="active" onclick="showSection('exam')">📝 Exam Room</button>
@@ -170,16 +180,6 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
   </nav>
   <main class="container">
     <section id="examSection">
-      <div class="card student-profile-card">
-        <h2>👤 Student Profile</h2>
-        <p class="muted">Create a profile for each learner. Quiz results and achievements are saved separately for the selected learner on this device.</p>
-        <label for="studentProfileSelect">Choose learner</label>
-        <select id="studentProfileSelect" onchange="selectStudentProfile(this.value)"></select>
-        <label for="newStudentName">Add a learner</label>
-        <input id="newStudentName" type="text" maxlength="40" placeholder="Enter student's name">
-        <button class="dark full" type="button" onclick="createStudentProfile()">＋ CREATE STUDENT PROFILE</button>
-        <p id="profileNotice" class="small-note" aria-live="polite">Choose a profile before starting a quiz.</p>
-      </div>
       <div class="dashboard-intro"><h2>Welcome, Learner!</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose a subject and challenge yourself today.</p></div>
 <div class="dashboard-grid"><button class="dashboard-tile tile-quiz" onclick="document.getElementById('classSelect').focus()"><span>▶️</span><b>Start a Quiz</b><small>Test your knowledge</small></button><button class="dashboard-tile tile-teacher" onclick="showSection('teacher')"><span>👨‍🏫</span><b>Teacher Corner</b><small>Add questions</small></button><button class="dashboard-tile tile-bank" onclick="showSection('questionBank')"><span>📚</span><b>Question Bank</b><small>Browse built-in questions</small></button><button class="dashboard-tile tile-results" onclick="showSection('performance')"><span>🏆</span><b>Performance</b><small>Track your progress</small></button></div>
 <div class="card">
@@ -3176,24 +3176,53 @@ function enterExamRoom() {
   if (!window.snowAuthSession || !window.snowAuthSession.uid) { showLoginScreen(); setAuthStatus("Please sign in to enter the Exam Room."); return; }
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("profileScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.remove("hidden");
   showSection("exam");
 }
+function accountProfileKey(uid) { return "snowQuizAccountProfileV1:" + uid; }
+function routeAfterLogin(session) {
+  if (!session || !session.uid) { showLoginScreen(); return; }
+  if (session.role === "student") {
+    const savedProfileId = localStorage.getItem(accountProfileKey(session.uid));
+    if (!savedProfileId || !studentProfiles.some(p => p.id === savedProfileId)) { showStudentProfileScreen(); return; }
+    activeStudentProfileId = savedProfileId;
+    saveStudentProfiles();
+  }
+  enterExamRoom();
+}
+function showStudentProfileScreen() {
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("mainApp").classList.add("hidden");
+  document.getElementById("profileScreen").classList.remove("hidden");
+  const btn = document.getElementById("profileContinueBtn");
+  if (btn) btn.classList.add("hidden");
+}
+function finishStudentProfileSetup() {
+  const session = window.snowAuthSession;
+  if (!session || session.role !== "student") return;
+  const profile = getActiveStudentProfile();
+  localStorage.setItem(accountProfileKey(session.uid), profile.id);
+  enterExamRoom();
+}
 function showLoginScreen() {
   document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("profileScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.add("hidden");
   document.getElementById("loginScreen").classList.remove("hidden");
   restoreAccountSession();
-  if (window.snowAuthSession && window.snowAuthSession.uid) setAuthStatus("You are already signed in. Tap Continue to enter the Exam Room.");
+  if (window.snowAuthSession && window.snowAuthSession.uid) setAuthStatus("You are already signed in. Tap Continue to proceed.");
 }
 function continueToExamRoom() {
   if (!window.snowAuthSession || !window.snowAuthSession.uid) { setAuthStatus("Please sign in first.", true); return; }
-  enterExamRoom();
+  routeAfterLogin(window.snowAuthSession);
 }
 function showWelcome() {
   stopTimer();
   document.getElementById("mainApp").classList.add("hidden");
   document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("profileScreen").classList.add("hidden");
   document.getElementById("welcome").classList.remove("hidden");
 }
 function showSection(name) {
@@ -3991,7 +4020,7 @@ function updateAuthUI(session) {
 function handleFirebaseAuthResult(raw) {
   let result;
   try{result=JSON.parse(raw);}catch(e){result={ok:false,message:"Unexpected response from Android."};}
-  if(result.ok){updateAuthUI(result.session||null);setAuthStatus(result.message||"Done.");if(document.getElementById("loginScreen")&&!document.getElementById("loginScreen").classList.contains("hidden"))continueToExamRoom();}
+  if(result.ok){updateAuthUI(result.session||null);setAuthStatus(result.message||"Done.");if(document.getElementById("loginScreen")&&!document.getElementById("loginScreen").classList.contains("hidden"))routeAfterLogin(result.session||null);}
   else setAuthStatus(result.message||"Sign-in failed. Check your details and internet connection.",true);
 }
 function signInAccount() {
