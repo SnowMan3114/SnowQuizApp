@@ -249,6 +249,19 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       </div>
     </section>
 
+
+    <div id="appDialog" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="appDialogTitle">
+      <div class="modal-box">
+        <div class="modal-icon" id="appDialogIcon">ℹ</div>
+        <h3 id="appDialogTitle">Snow Quiz App</h3>
+        <p id="appDialogMessage"></p>
+        <div class="modal-actions">
+          <button id="appDialogCancel" class="secondary hidden" type="button">CANCEL</button>
+          <button id="appDialogOk" class="primary" type="button">OK</button>
+        </div>
+      </div>
+    </div>
+
     <div id="leaveQuizModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="leaveQuizTitle">
       <div class="modal-box">
         <div class="modal-icon">?</div>
@@ -3413,9 +3426,11 @@ function beginBECEExam() {
   startQuiz("bece");
 }
 
-function startQuiz(mode = "practice") {
+async function startQuiz(mode = "practice") {
   stopTimer();
   if (mode === "bece") {
+    const ready = await appConfirm("Class: Basic 9\nQuestions: 40 multiple-choice questions\nTime: 60 minutes\nTopics: All topics\n\nYour answers will be marked automatically when you submit or when time runs out.\n\nAre you ready to begin?","BECE PRACTICE EXAM");
+    if (!ready) return;
     document.getElementById("classSelect").value = "Basic 9";
     document.getElementById("topicSelect").value = "All Topics";
     document.getElementById("questionCount").value = "40";
@@ -4007,8 +4022,57 @@ function changeBankPage(direction) {
   publicBankPage = Math.max(0, publicBankPage + direction);
   renderPublicBank();
 }
-function deleteQuestion(index) {
-  if (confirm("Delete this question?")) {
+
+/* App-wide branded dialogs: avoid Android WebView's plain file:// alert boxes. */
+let appDialogQueue = [];
+let appDialogBusy = false;
+function showAppDialog(message, isConfirm = false, title = "") {
+  return new Promise(resolve => {
+    appDialogQueue.push({message:String(message ?? ""),isConfirm,title,resolve});
+    processAppDialogQueue();
+  });
+}
+function processAppDialogQueue() {
+  if (appDialogBusy || !appDialogQueue.length) return;
+  const dialog=document.getElementById("appDialog");
+  if(!dialog) {
+    const item=appDialogQueue.shift();
+    appDialogBusy=false;
+    if(item){ if(item.isConfirm) item.resolve(false); else item.resolve(); }
+    processAppDialogQueue();
+    return;
+  }
+  appDialogBusy=true;
+  const item=appDialogQueue[0];
+  const title=document.getElementById("appDialogTitle");
+  const message=document.getElementById("appDialogMessage");
+  const icon=document.getElementById("appDialogIcon");
+  const cancel=document.getElementById("appDialogCancel");
+  const ok=document.getElementById("appDialogOk");
+  title.textContent=item.title || (item.isConfirm ? "Please confirm" : "Snow Quiz App");
+  message.textContent=item.message;
+  icon.textContent=item.isConfirm ? "?" : "✦";
+  cancel.classList.toggle("hidden",!item.isConfirm);
+  ok.textContent=item.isConfirm ? "YES, CONTINUE" : "OK";
+  dialog.classList.remove("hidden");
+  const finish=value=>{
+    dialog.classList.add("hidden");
+    ok.onclick=null; cancel.onclick=null;
+    appDialogQueue.shift();
+    appDialogBusy=false;
+    item.resolve(value);
+    processAppDialogQueue();
+  };
+  ok.onclick=()=>finish(item.isConfirm ? true : undefined);
+  cancel.onclick=()=>finish(false);
+}
+function appAlert(message,title) { showAppDialog(message,false,title); }
+function appConfirm(message,title) { return showAppDialog(message,true,title); }
+/* All existing alert() calls now use the same in-app dialog. */
+window.alert = function(message) { appAlert(message); };
+
+async function deleteQuestion(index) {
+  if (await appConfirm("Delete this question?","Delete question")) {
     bank.splice(index,1);
     saveBank();
     renderBank();
