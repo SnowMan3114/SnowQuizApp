@@ -165,9 +165,9 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
   </div>
   <div class="auth-panel hidden" id="createAccountPanel">
     <h3>Create a new account</h3>
-    <p class="small-note">Enter your email address and create a password for your account.</p>
-    <label for="registerEmail">Email address</label>
-    <input id="registerEmail" type="email" autocomplete="email" placeholder="Enter your email">
+    <p class="small-note" id="registerAccountNote">Choose a username and create a password for your account.</p>
+    <label for="registerEmail" id="registerLoginLabel">Username</label>
+    <input id="registerEmail" type="text" autocomplete="username" placeholder="Choose a username">
     <label for="registerPassword">Create password</label>
     <div class="password-field">
       <input id="registerPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters">
@@ -3416,6 +3416,17 @@ function chooseAccountType(role) {
   const description = document.getElementById("accountAccessDescription");
   if (title) title.textContent = role === "teacher" ? "TEACHER ACCOUNT" : "STUDENT ACCOUNT";
   if (description) description.textContent = role === "teacher" ? "Sign in or create your teacher account to continue." : "Sign in or create your student account to continue.";
+  const loginLabel = document.getElementById("authLoginLabel");
+  const registerLabel = document.getElementById("registerLoginLabel");
+  const registerNote = document.getElementById("registerAccountNote");
+  const loginInput = document.getElementById("authEmail");
+  const registerInput = document.getElementById("registerEmail");
+  const isStudent = role === "student";
+  if (loginLabel) loginLabel.textContent = isStudent ? "Username" : "Email address";
+  if (registerLabel) registerLabel.textContent = isStudent ? "Username" : "Email address";
+  if (registerNote) registerNote.textContent = isStudent ? "Choose a username and create a password for your account." : "Enter your email address and create a password for your account.";
+  if (loginInput) loginInput.placeholder = isStudent ? "Enter your username" : "Enter your email";
+  if (registerInput) registerInput.placeholder = isStudent ? "Choose a username (3–20 characters)" : "Enter your email";
   showLoginScreen(role);
 }
 function showLoginScreen(role) {
@@ -4363,7 +4374,7 @@ function signInAccount() {
   const email=document.getElementById("authEmail").value.trim();
   const password=document.getElementById("authPassword").value;
   const role=document.getElementById("authRole").value;
-  if(!email||!password){setAuthStatus("Enter your email and password.",true);return;}
+  if(!email||!password){setAuthStatus(role==="student"?"Enter your username and password.":"Enter your email and password.",true);return;}
   setAuthStatus("Signing in...");
   window.SnowFirebase.signIn(email,password,role,"handleFirebaseAuthResult");
 }
@@ -4374,6 +4385,7 @@ function registerAccount() {
   const confirmPassword=document.getElementById("confirmRegisterPassword").value;
   const role=document.getElementById("authRole").value;
   if(!email||!password||!confirmPassword){setRegisterStatus("Please complete all the fields.",true);return;}
+  if(role==="student"&&!/^[a-zA-Z0-9._]{3,20}$/.test(email)){setRegisterStatus("Choose a username with 3–20 letters, numbers, dots or underscores.",true);return;}
   if(password.length<6){setRegisterStatus("Use a password with at least 6 characters.",true);return;}
   if(password!==confirmPassword){setRegisterStatus("The passwords do not match. Please check and try again.",true);return;}
   setRegisterStatus("Creating your "+role+" account...");
