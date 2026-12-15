@@ -268,6 +268,24 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void sendPasswordReset(String email, String callback) {
+            if (email == null || !email.trim().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+                send(callback, error("Enter the email address linked to your teacher account."));
+                return;
+            }
+            firebaseAuth.sendPasswordResetEmail(email.trim())
+                .addOnSuccessListener(unused -> {
+                    JSONObject out = new JSONObject();
+                    try {
+                        out.put("ok", true);
+                        out.put("message", "Password reset email sent. Check your inbox and spam folder.");
+                    } catch (Exception ignored) { }
+                    send(callback, out);
+                })
+                .addOnFailureListener(e -> send(callback, error(friendlyAuthError(e))));
+        }
+
+        @JavascriptInterface
         public void signOut(String callback) {
             firebaseAuth.signOut();
             authPrefs.edit().remove("role").remove("loginDisplay").apply();
