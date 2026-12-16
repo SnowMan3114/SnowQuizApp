@@ -3623,6 +3623,7 @@ function showLoginScreen(role) {
 }
 function continueToExamRoom() {
   if (!window.snowAuthSession || !window.snowAuthSession.uid) { setAuthStatus("Please sign in first.", true); return; }
+  if (window.snowAuthSession.role !== selectedAccountRole) { setAuthStatus("Please sign in with the selected account type first.", true); return; }
   routeAfterLogin(window.snowAuthSession);
 }
 function showWelcome() {
@@ -4648,7 +4649,7 @@ function updateAuthUI(session) {
   if(register) register.classList.toggle("hidden",!!session);
   if(signout) signout.classList.toggle("hidden",!matchingSession);
   const continueButton=document.getElementById("continueExamRoomBtn");
-  if(continueButton) continueButton.classList.toggle("hidden",!matchingSession);
+  if(continueButton) continueButton.classList.toggle("hidden",selectedAccountRole==="admin" ? true : (selectedAccountRole==="student" ? false : !matchingSession));
   if(session && matchingSession) setAuthStatus(session.offline?"Offline access is active. Your saved data remains on this device.":"Account is signed in.");
   else if(session) setAuthStatus("A different account is signed in. Sign out to switch accounts.");
 }
