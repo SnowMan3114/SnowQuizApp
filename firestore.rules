@@ -2,6 +2,13 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'snowgee1@gmail.com'
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
     function isTeacher() {
       return signedIn()
         && exists(/databases/$(database)/documents/users/$(request.auth.uid))
@@ -13,32 +20,43 @@ service cloud.firestore {
         && request.auth.uid == userId
         && request.resource.data.uid == userId
         && request.resource.data.role in ['student', 'teacher'];
-      allow read: if signedIn() && (request.auth.uid == userId || isTeacher());
-      allow update: if signedIn() && request.auth.uid == userId
-        && request.resource.data.role == resource.data.role
-        && request.resource.data.uid == resource.data.uid;
+      allow read: if signedIn() && (request.auth.uid == userId || isTeacher() || isAdmin());
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == userId
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.uid == resource.data.uid);
       allow delete: if false;
     }
 
     match /students/{studentId}/{document=**} {
-      allow create: if isTeacher()
+      allow create: if isAdmin() || isTeacher()
         || (signedIn() && request.resource.data.ownerUid == request.auth.uid);
-      allow read: if isTeacher()
+      allow read: if isAdmin() || isTeacher()
         || (signedIn() && resource.data.ownerUid == request.auth.uid);
-      allow update: if isTeacher()
+      allow update: if isAdmin() || isTeacher()
         || (signedIn() && resource.data.ownerUid == request.auth.uid
             && request.resource.data.ownerUid == request.auth.uid);
-      allow delete: if isTeacher();
+      allow delete: if isAdmin() || isTeacher();
     }
 
     match /quizResults/{resultId} {
       allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
-      allow read: if signedIn() && (resource.data.ownerUid == request.auth.uid || isTeacher());
-      allow update, delete: if false;
+      allow read: if signedIn() && (resource.data.ownerUid == request.auth.uid || isTeacher() || isAdmin());
+      allow update, delete: if isAdmin();
     }
 
     match /attendance/{recordId} {
-      allow read, write: if isTeacher();
+      allow read, write: if isAdmin() || isTeacher();
+    }
+
+    match /passwordResetRequests/{requestId} {
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
     }
 
     match /{document=**} {
