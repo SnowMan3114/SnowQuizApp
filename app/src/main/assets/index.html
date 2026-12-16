@@ -296,7 +296,16 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <div class="card">
         <button class="secondary" onclick="leaveQuiz()">← Exit Quiz</button>
         <h2 id="quizHeading">Quiz</h2><p id="quizDetails" class="muted"></p>
-        <div style="display:flex;justify-content:space-between;gap:10px"><span id="progress" class="question-number"></span><span id="timer" class="timer"></span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span id="progress" class="question-number"></span><span id="timer" class="timer"></span></div>
+        <button id="pauseQuizBtn" class="secondary full" style="margin-top:12px" type="button" onclick="pauseQuiz()">⏸ PAUSE QUIZ / EXAM</button>
+        <div id="quizPausedPanel" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="quizPausedTitle">
+          <div class="modal-box">
+            <div class="modal-icon">Ⅱ</div>
+            <h3 id="quizPausedTitle">Quiz / Examination Paused</h3>
+            <p>Your progress and remaining time are being held. Resume when you are ready.</p>
+            <button class="success full" type="button" onclick="resumeQuiz()">▶ RESUME QUIZ / EXAM</button>
+          </div>
+        </div>
         <div class="question-nav" aria-label="Question navigation">
           <div class="question-nav-title"><span>Jump to question</span><span id="questionNavCount" class="muted"></span></div>
           <div class="question-nav-legend">
@@ -540,6 +549,7 @@ let currentQuestion = 0;
 let secondsLeft = 0;
 let timerInterval = null;
 let quizSubmitted = false;
+let quizPaused = false;
 const RESULTS_STORAGE_KEY = "snowQuizResultsV1";
 const STUDENT_PROFILES_KEY = "snowQuizProfilesV1";
 const ACTIVE_PROFILE_KEY = "snowQuizActiveProfileV1";
@@ -3645,8 +3655,18 @@ async function startQuiz(mode = "practice") {
   showSection("quiz");
   secondsLeft = minutes * 60;
   updateTimer();
-  if (minutes > 0) {
+  quizPaused = false;
+  const pausePanel = document.getElementById("quizPausedPanel");
+  if (pausePanel) pausePanel.classList.add("hidden");
+  const pauseButton = document.getElementById("pauseQuizBtn");
+  if (pauseButton) pauseButton.classList.remove("hidden");
+  startQuizTimer();
+}
+function startQuizTimer() {
+  stopTimer();
+  if (currentSettings.minutes > 0 && !quizPaused && !quizSubmitted) {
     timerInterval = setInterval(() => {
+      if (quizPaused || quizSubmitted) return;
       secondsLeft--;
       updateTimer();
       if (secondsLeft <= 0) {
@@ -3655,6 +3675,25 @@ async function startQuiz(mode = "practice") {
       }
     }, 1000);
   }
+}
+function pauseQuiz() {
+  if (!quiz.length || quizSubmitted || quizPaused) return;
+  quizPaused = true;
+  stopTimer();
+  const panel = document.getElementById("quizPausedPanel");
+  if (panel) panel.classList.remove("hidden");
+  const button = document.getElementById("pauseQuizBtn");
+  if (button) button.classList.add("hidden");
+}
+function resumeQuiz() {
+  if (!quiz.length || quizSubmitted || !quizPaused) return;
+  quizPaused = false;
+  const panel = document.getElementById("quizPausedPanel");
+  if (panel) panel.classList.add("hidden");
+  const button = document.getElementById("pauseQuizBtn");
+  if (button) button.classList.remove("hidden");
+  updateTimer();
+  startQuizTimer();
 }
 function shuffle(array) {
   const copy = array.slice();
@@ -3914,7 +3953,10 @@ function exportStudentReport() {
 function submitQuiz() {
   if (!quiz.length || quizSubmitted) return;
   quizSubmitted = true;
+  quizPaused = false;
   stopTimer();
+  const pausePanel = document.getElementById("quizPausedPanel");
+  if (pausePanel) pausePanel.classList.add("hidden");
   let score = 0;
   quiz.forEach((q,i) => { if (answers[i] === Number(q.answer)) score++; });
   const percent = Math.round(score / quiz.length * 100);
