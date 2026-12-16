@@ -176,7 +176,8 @@ public class MainActivity extends Activity {
             FirebaseUser user = firebaseAuth.getCurrentUser();
             if (user == null) return "";
             String role = authPrefs.getString("role", "");
-            if (!"student".equals(role) && !"teacher".equals(role) && !"admin".equals(role)) return "";\n            if ("admin".equals(role) && (user.getEmail() == null || !"charlestoh1@gmail.com".equalsIgnoreCase(user.getEmail()) || !user.isEmailVerified())) return "";
+            if (!"student".equals(role) && !"teacher".equals(role) && !"admin".equals(role)) return "";
+            if ("admin".equals(role) && (user.getEmail() == null || !"charlestoh1@gmail.com".equalsIgnoreCase(user.getEmail()) || !user.isEmailVerified())) return "";
             try { return sessionJson(user, role, !isNetworkAvailable()).toString(); }
             catch (Exception e) { return ""; }
         }
@@ -203,6 +204,26 @@ public class MainActivity extends Activity {
                 .addOnSuccessListener(authResult -> {
                     FirebaseUser user = authResult.getUser();
                     if (user == null) { send(callback, error("Unable to read account.")); return; }
+                    if ("admin".equals(requestedRole)) {
+                        String signedInEmail = user.getEmail() == null ? "" : user.getEmail();
+                        if (!"charlestoh1@gmail.com".equalsIgnoreCase(signedInEmail)) {
+                            firebaseAuth.signOut();
+                            send(callback, error("Use the authorised administrator email address."));
+                            return;
+                        }
+                        if (!user.isEmailVerified()) {
+                            user.sendEmailVerification()
+                                .addOnSuccessListener(unused -> {
+                                    firebaseAuth.signOut();
+                                    send(callback, error("A verification email has been sent to charlestoh1@gmail.com. Open that email and follow its verification link, then sign in again."));
+                                })
+                                .addOnFailureListener(e -> {
+                                    firebaseAuth.signOut();
+                                    send(callback, error("Could not send the verification email. Please check your internet connection and try again."));
+                                });
+                            return;
+                        }
+                    }
                     firestore.collection("users").document(user.getUid()).get()
                         .addOnSuccessListener(snapshot -> {
                             String actualRole = snapshot.getString("role");
