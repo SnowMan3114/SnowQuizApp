@@ -260,13 +260,13 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 <div class="card">
         <h2>📝 Exam Room</h2><p class="muted">Choose your class, subject, topic and examination settings.</p>
         <label for="classSelect">Select Class</label>
-        <select id="classSelect"><option>Basic 6</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select>
-        <label for="subjectSelect">Select Subject</label><select id="subjectSelect"></select>
-        <label for="topicSelect">Select Topic</label><select id="topicSelect"><option value="All Topics">All Topics</option></select>
+        <select id="classSelect"><option value="">-- Select class --</option><option>Basic 6</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select>
+        <label for="subjectSelect">Select Subject</label><select id="subjectSelect"><option value="">-- Select subject --</option></select>
+        <label for="topicSelect">Select Topic</label><select id="topicSelect"><option value="">-- Select topic --</option></select>
         <label for="questionCount">Number of Questions</label>
-        <select id="questionCount"><option value="5">5 Questions</option><option value="10">10 Questions</option><option value="20">20 Questions</option><option value="40">40 Questions</option></select>
+        <select id="questionCount"><option value="">-- Select number of questions --</option><option value="5">5 Questions</option><option value="10">10 Questions</option><option value="20">20 Questions</option><option value="40">40 Questions</option></select>
         <label for="timeSelect">Time Allowed</label>
-        <select id="timeSelect"><option value="5">5 Minutes</option><option value="10">10 Minutes</option><option value="20">20 Minutes</option><option value="60">60 Minutes</option><option value="0">No Timer</option></select>
+        <select id="timeSelect"><option value="">-- Select time allowed --</option><option value="5">5 Minutes</option><option value="10">10 Minutes</option><option value="20">20 Minutes</option><option value="60">60 Minutes</option><option value="0">No Timer</option></select>
         <button class="primary full" onclick="startQuiz()">START QUIZ</button>
         <p class="small-note">Choose from the built-in practice question bank, or use Teacher Corner for additional questions.</p>
       </div>
@@ -596,8 +596,9 @@ function loadTopics() {
   const className = document.getElementById("classSelect").value;
   const subject = document.getElementById("subjectSelect").value;
   const topicSelect = document.getElementById("topicSelect");
+  topicSelect.innerHTML = '<option value="">-- Select topic --</option>';
+  if (!className || !subject) return;
   const topics = getTopics(className, subject);
-  topicSelect.innerHTML = "";
   const allOption = document.createElement("option");
   allOption.value = "All Topics";
   allOption.textContent = "All Topics";
@@ -3668,6 +3669,10 @@ async function startQuiz(mode = "practice") {
   const selectedTopic = mode === "bece" ? "All Topics" : document.getElementById("topicSelect").value;
   const count = mode === "bece" ? 40 : Number(document.getElementById("questionCount").value);
   const minutes = mode === "bece" ? 60 : Number(document.getElementById("timeSelect").value);
+  if (mode !== "bece" && (!className || !subject || !selectedTopic || !document.getElementById("questionCount").value || !document.getElementById("timeSelect").value)) {
+    alert("Please select your class, subject, topic, number of questions and time allowed before starting.");
+    return;
+  }
   const available = bank.filter(item =>
     item.className === className &&
     item.subject === subject &&
@@ -4463,6 +4468,7 @@ function escapeHtml(value) {
 
 fillSubjectSelect("subjectSelect");
 fillSubjectSelect("newSubject");
+document.getElementById("subjectSelect").value = "";
 fillSubjectSelect("bankSubjectFilter");
 const allBankSubjectsOption = document.createElement("option");
 allBankSubjectsOption.value = "All Subjects";
