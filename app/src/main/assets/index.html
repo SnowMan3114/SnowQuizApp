@@ -4467,8 +4467,10 @@ function escapeHtml(value) {
 }
 
 fillSubjectSelect("subjectSelect");
-fillSubjectSelect("newSubject");
+const examSubjectPlaceholder = new Option("-- Select subject --", "");
+document.getElementById("subjectSelect").insertBefore(examSubjectPlaceholder, document.getElementById("subjectSelect").firstChild);
 document.getElementById("subjectSelect").value = "";
+fillSubjectSelect("newSubject");
 fillSubjectSelect("bankSubjectFilter");
 const allBankSubjectsOption = document.createElement("option");
 allBankSubjectsOption.value = "All Subjects";
