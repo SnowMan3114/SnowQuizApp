@@ -4413,7 +4413,7 @@ function signInAccount() {
   const password=document.getElementById("authPassword").value;
   const role=document.getElementById("authRole").value;
   if(!email||!password){setAuthStatus(role==="student"?"Enter your username and password.":"Enter your email and password.",true);return;}
-  if(role==="admin" && email.trim().toLowerCase()!=="snowgee1@gmail.com"){setAuthStatus("Use the authorised administrator email address.",true);return;}
+  if(role==="admin" && email.trim().toLowerCase()!=="charlestoh1@gmail.com"){setAuthStatus("Use the authorised administrator email address.",true);return;}
   setAuthStatus("Signing in...");
   window.SnowFirebase.signIn(email,password,role,"handleFirebaseAuthResult");
 }
