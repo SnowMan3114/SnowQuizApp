@@ -3286,7 +3286,7 @@ function handleAndroidBack() {
       const section = document.getElementById(name + "Section");
       return section && !section.classList.contains("hidden");
     });
-    if (beceModeActive && ["performance","questionBank","beceAbout"].includes(visibleSection)) {
+    if (beceModeActive && ["result","performance","questionBank","beceAbout"].includes(visibleSection)) {
       showBECEPage("exam");
       return true;
     }
@@ -3597,6 +3597,7 @@ function showBECEPage(page) {
 }
 function exitBECEMode(){beceModeActive=false;showSection("home");}
 function showSection(name) {
+  if (name === "home" || name === "exam" || name === "teacher" || name === "admin") beceModeActive = false;
   if (name === "admin" && (!window.snowAuthSession || window.snowAuthSession.role !== "admin")) { alert("Administrator access is restricted."); showWelcome(); return; }
   if (name === "admin") refreshAdminDashboard();
   if (name === "teacher" && (!window.snowAuthSession || window.snowAuthSession.role !== "teacher")) {
@@ -3617,7 +3618,10 @@ function showSection(name) {
     if (el) el.classList.toggle("active", tab.toLowerCase() === name);
   });
   if (name === "teacher") { renderBank(); renderTeacherProgress(); initAttendance(); }
-  if (name === "questionBank") renderPublicBank();
+  if (name === "questionBank") {
+    if (!beceModeActive) { const modeTabs=document.getElementById("bankModeTabs"); if(modeTabs)modeTabs.classList.remove("hidden"); setPublicBankMode("practice"); }
+    renderPublicBank();
+  }
   if (name === "performance") renderPerformanceDashboard();
   if (name === "beceAbout") { const b=document.getElementById("beceTabAbout"); if(b)b.classList.add("active"); }
 }
@@ -3915,7 +3919,7 @@ function saveQuizResult(record) {
 function renderPerformanceDashboard() {
  const profile = getActiveStudentProfile();
  const allResults = loadQuizResults();
- const results = allResults.filter(x => (x.profileId || "default-learner") === profile.id);
+ const results = allResults.filter(x => (x.profileId || "default-learner") === profile.id && (!beceModeActive || x.mode === "bece"));
  const profileHeading = document.getElementById("performanceProfileName");
  if (profileHeading) profileHeading.textContent = "Progress for " + profile.name;
  const summary=document.getElementById("performanceSummary"), subjectBox=document.getElementById("subjectPerformance"), historyBox=document.getElementById("quizHistory"), badgeBox=document.getElementById("achievementBadges");
