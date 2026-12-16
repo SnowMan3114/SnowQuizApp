@@ -198,12 +198,12 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <button id="togglePasswordBtn" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" onclick="togglePasswordVisibility()">👁</button>
     </div>
     <button class="dark full" type="submit">SIGN IN</button>
-    <button class="secondary full" style="margin-top:8px" type="button" onclick="forgotPassword()">FORGOT YOUR PASSWORD?</button>
-    <button class="secondary full" style="margin-top:10px" type="button" onclick="showCreateAccountScreen()">CREATE NEW ACCOUNT</button>
     <p class="auth-status" id="authStatus" aria-live="polite">Internet is needed for first-time registration and sign-in.</p>
     <p class="auth-user hidden" id="authUser"></p>
     <button id="continueExamRoomBtn" class="primary full" type="button" onclick="continueToExamRoom()">CONTINUE TO EXAM ROOM</button>
     <button class="secondary full hidden" id="signOutBtn" type="button" onclick="signOutAccount()">SIGN OUT</button>
+    <button class="secondary full" style="margin-top:8px" type="button" onclick="forgotPassword()">FORGOT YOUR PASSWORD?</button>
+    <button class="secondary full" style="margin-top:10px" type="button" onclick="showCreateAccountScreen()">CREATE NEW ACCOUNT</button>
   </form>
   <div class="auth-panel hidden" id="createAccountPanel">
     <h3>Create a new account</h3>
@@ -3526,6 +3526,12 @@ function showSignInScreen() {
 function showCreateAccountScreen() {
   if (selectedAccountRole === "admin") { setAuthStatus("Administrator accounts cannot be created from the app.", true); return; }
   if(window.snowAuthSession && window.snowAuthSession.uid) {
+    if(window.snowAuthSession.role !== selectedAccountRole) {
+      openCreateAfterSignOut = true;
+      setAuthStatus("Switching account. Please wait...");
+      signOutAccount();
+      return;
+    }
     appAlert("You are already signed in. Sign out before creating another account.","Account already signed in");
     return;
   }
@@ -3558,6 +3564,7 @@ function clearLoginFields() {
 let selectedAccountRole = "student";
 let signInRequestPending = false;
 let signInSucceeded = false;
+let openCreateAfterSignOut = false;
 function showAccountTypeScreen() {
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("loginScreen").classList.add("hidden");
@@ -4636,10 +4643,14 @@ function updateAuthUI(session) {
   window.snowAuthSession=session||null;
   const user=document.getElementById("authUser");
   const register=document.getElementById("registerAccountBtn"), signout=document.getElementById("signOutBtn");
-  if(user){user.textContent=session?("Signed in: "+(session.email||"Account")+" ("+session.role+")"+(session.offline?" · Offline mode": "")):"";user.classList.toggle("hidden",!session);}
+  const matchingSession=!!(session && session.role===selectedAccountRole);
+  if(user){user.textContent=matchingSession?("Signed in: "+(session.email||"Account")+" ("+session.role+")"+(session.offline?" · Offline mode": "")):"";user.classList.toggle("hidden",!matchingSession);}
   if(register) register.classList.toggle("hidden",!!session);
-  if(signout) signout.classList.toggle("hidden",!session);
-  if(session) setAuthStatus(session.offline?"Offline access is active. Your saved data remains on this device.":"Account is signed in.");
+  if(signout) signout.classList.toggle("hidden",!matchingSession);
+  const continueButton=document.getElementById("continueExamRoomBtn");
+  if(continueButton) continueButton.classList.toggle("hidden",!matchingSession);
+  if(session && matchingSession) setAuthStatus(session.offline?"Offline access is active. Your saved data remains on this device.":"Account is signed in.");
+  else if(session) setAuthStatus("A different account is signed in. Sign out to switch accounts.");
 }
 function handleFirebaseAuthResult(raw) {
   let result;
@@ -4746,8 +4757,12 @@ function registerAccount() {
 }
 function handleFirebaseSignOutResult(raw) {
   let result;try{result=JSON.parse(raw);}catch(e){result={ok:false};}
-  if(result.ok){updateAuthUI(null);setAuthStatus("You have signed out.");showWelcome();}
-  else setAuthStatus(result.message||"Could not sign out.",true);
+  if(result.ok){
+    updateAuthUI(null);
+    if(openCreateAfterSignOut){openCreateAfterSignOut=false;showCreateAccountScreen();return;}
+    setAuthStatus("You have signed out.");
+    showWelcome();
+  } else {openCreateAfterSignOut=false;setAuthStatus(result.message||"Could not sign out.",true);}
 }
 function signOutAccount() {
   if(window.SnowFirebase) window.SnowFirebase.signOut("handleFirebaseSignOutResult");
