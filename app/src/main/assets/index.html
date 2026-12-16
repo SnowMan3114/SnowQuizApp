@@ -186,41 +186,41 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 <section id="accountTypeScreen" class="hidden" style="min-height:100vh;background:radial-gradient(circle at top,#2464ad 0,#102f64 42%,#06142f 100%);padding:28px 16px;color:white"><div style="max-width:480px;margin:0 auto;text-align:center"><button class="secondary" type="button" onclick="showWelcome()" style="display:block">← BACK</button><div class="welcome-logo" style="margin:24px auto 14px">👥</div><div class="brand">ACCOUNT TYPE</div><p class="welcome-text" style="margin:0 auto 22px">Choose the type of account you want to use.</p><button class="primary full" type="button" style="margin:9px 0;padding:18px" onclick="chooseAccountType('student')">🎓 STUDENT</button><button class="secondary full" type="button" style="margin:9px 0;padding:18px" onclick="chooseAccountType('teacher')">👩🏽‍🏫 TEACHER</button><button class="secondary full" type="button" style="margin:20px 0 0;padding:13px;border:1px solid #f5c451;color:#f5c451;background:#ffffff10" onclick="chooseAccountType('admin')">🔐 ADMINISTRATOR ACCESS</button></div></section>
 
 <section id="loginScreen" class="hidden" style="min-height:100vh;background:radial-gradient(circle at top,#2464ad 0,#102f64 42%,#06142f 100%);padding:28px 16px;color:white"><div style="max-width:480px;margin:0 auto"><button class="secondary" type="button" onclick="showAccountTypeScreen()">← CHANGE ACCOUNT TYPE</button><div class="welcome-logo" style="margin:24px auto 14px">🔐</div><div class="brand" id="accountAccessTitle" style="text-align:center">STUDENT ACCOUNT</div><p class="welcome-text" id="accountAccessDescription" style="text-align:center;margin:0 auto 18px">Sign in or create your student account.</p>
-  <div class="auth-panel" id="accountPanel">
+  <form class="auth-panel" id="accountPanel" autocomplete="on" onsubmit="event.preventDefault();signInAccount()">
     <h3>Sign in to your account</h3>
     <p class="small-note">Previously signed-in users can continue using saved learning data offline on this device.</p>
     <select id="authRole" class="hidden" aria-hidden="true"><option value="student">Student</option><option value="teacher">Teacher</option><option value="admin">Administrator</option></select>
     <label for="authEmail">Email address</label>
-    <input id="authEmail" type="email" autocomplete="username" placeholder="Enter your email">
+    <input id="authEmail" type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Enter your username or email">
     <label for="authPassword">Password</label>
     <div class="password-field">
-      <input id="authPassword" type="password" autocomplete="current-password" placeholder="Enter your password">
+      <input id="authPassword" type="password" name="password" autocomplete="current-password" placeholder="Enter your password">
       <button id="togglePasswordBtn" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" onclick="togglePasswordVisibility()">👁</button>
     </div>
-    <button class="dark full" type="button" onclick="signInAccount()">SIGN IN</button>
+    <button class="dark full" type="submit">SIGN IN</button>
     <button class="secondary full" style="margin-top:8px" type="button" onclick="forgotPassword()">FORGOT YOUR PASSWORD?</button>
     <button class="secondary full" style="margin-top:10px" type="button" onclick="showCreateAccountScreen()">CREATE NEW ACCOUNT</button>
     <p class="auth-status" id="authStatus" aria-live="polite">Internet is needed for first-time registration and sign-in.</p>
     <p class="auth-user hidden" id="authUser"></p>
     <button id="continueExamRoomBtn" class="primary full" type="button" onclick="continueToExamRoom()">CONTINUE TO EXAM ROOM</button>
     <button class="secondary full hidden" id="signOutBtn" type="button" onclick="signOutAccount()">SIGN OUT</button>
-  </div>
-  <div class="auth-panel hidden" id="createAccountPanel">
+  </form>
+  <form class="auth-panel hidden" id="createAccountPanel" autocomplete="on" onsubmit="event.preventDefault();registerAccount()">
     <h3>Create a new account</h3>
     <p class="small-note" id="registerAccountNote">Choose a username and create a password for your account.</p>
     <label for="registerEmail" id="registerLoginLabel">Username</label>
-    <input id="registerEmail" type="text" autocomplete="username" placeholder="Choose a username">
+    <input id="registerEmail" type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Choose a username">
     <label for="registerPassword">Create password</label>
     <div class="password-field">
-      <input id="registerPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+      <input id="registerPassword" type="password" name="new-password" autocomplete="new-password" placeholder="At least 6 characters">
       <button id="toggleRegisterPasswordBtn" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" onclick="toggleRegisterPasswordVisibility()">👁</button>
     </div>
     <label for="confirmRegisterPassword">Confirm password</label>
-    <input id="confirmRegisterPassword" type="password" autocomplete="new-password" placeholder="Enter your password again">
-    <button class="dark full" style="margin-top:12px" type="button" onclick="registerAccount()">CREATE ACCOUNT</button>
+    <input id="confirmRegisterPassword" type="password" name="confirm-password" autocomplete="new-password" placeholder="Enter your password again">
+    <button class="dark full" style="margin-top:12px" type="submit">CREATE ACCOUNT</button>
     <button class="secondary full" style="margin-top:10px" type="button" onclick="showSignInScreen()">← BACK TO SIGN IN</button>
     <p class="auth-status" id="registerStatus" aria-live="polite">You need an internet connection to create an account.</p>
-  </div>
+  </form>
 </div></section>
 <section id="profileScreen" class="hidden" style="min-height:100vh;background:linear-gradient(145deg,#edf5ff,#ffffff);padding:28px 16px;color:#17345c"><div style="max-width:520px;margin:0 auto"><div style="text-align:center;font-size:48px">👤</div><h1 style="text-align:center;margin:8px 0;color:#12396d">Create Your Student Profile</h1><p style="text-align:center;color:#52647a">Welcome to Snow Quiz App! Create your profile first. After that, you can enter the Exam Room.</p>      <div class="card student-profile-card">
         <h2>👤 Student Profile</h2>
