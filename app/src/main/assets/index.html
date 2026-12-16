@@ -205,22 +205,22 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <button id="continueExamRoomBtn" class="primary full" type="button" onclick="continueToExamRoom()">CONTINUE TO EXAM ROOM</button>
     <button class="secondary full hidden" id="signOutBtn" type="button" onclick="signOutAccount()">SIGN OUT</button>
   </form>
-  <form class="auth-panel hidden" id="createAccountPanel" autocomplete="on" onsubmit="event.preventDefault();registerAccount()">
+  <div class="auth-panel hidden" id="createAccountPanel">
     <h3>Create a new account</h3>
     <p class="small-note" id="registerAccountNote">Choose a username and create a password for your account.</p>
     <label for="registerEmail" id="registerLoginLabel">Username</label>
-    <input id="registerEmail" type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Choose a username">
+    <input id="registerEmail" type="text" autocomplete="off" placeholder="Choose a username">
     <label for="registerPassword">Create password</label>
     <div class="password-field">
-      <input id="registerPassword" type="password" name="new-password" autocomplete="new-password" placeholder="At least 6 characters">
+      <input id="registerPassword" type="password" autocomplete="off" placeholder="At least 6 characters">
       <button id="toggleRegisterPasswordBtn" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" onclick="toggleRegisterPasswordVisibility()">👁</button>
     </div>
     <label for="confirmRegisterPassword">Confirm password</label>
-    <input id="confirmRegisterPassword" type="password" name="confirm-password" autocomplete="new-password" placeholder="Enter your password again">
-    <button class="dark full" style="margin-top:12px" type="submit">CREATE ACCOUNT</button>
+    <input id="confirmRegisterPassword" type="password" autocomplete="off" placeholder="Enter your password again">
+    <button class="dark full" style="margin-top:12px" type="button" onclick="registerAccount()">CREATE ACCOUNT</button>
     <button class="secondary full" style="margin-top:10px" type="button" onclick="showSignInScreen()">← BACK TO SIGN IN</button>
     <p class="auth-status" id="registerStatus" aria-live="polite">You need an internet connection to create an account.</p>
-  </form>
+  </div>
 </div></section>
 <section id="profileScreen" class="hidden" style="min-height:100vh;background:linear-gradient(145deg,#edf5ff,#ffffff);padding:28px 16px;color:#17345c"><div style="max-width:520px;margin:0 auto"><div style="text-align:center;font-size:48px">👤</div><h1 style="text-align:center;margin:8px 0;color:#12396d">Create Your Student Profile</h1><p style="text-align:center;color:#52647a">Welcome to Snow Quiz App! Create your profile first. After that, you can enter the Exam Room.</p>      <div class="card student-profile-card">
         <h2>👤 Student Profile</h2>
