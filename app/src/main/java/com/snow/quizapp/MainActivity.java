@@ -587,3 +587,5 @@ public class MainActivity extends Activity {
 // Build trigger: compile with the corrected JavaScript interface annotation.
 
 // Build trigger: rebuild APK with the admin sign-in feedback fix.
+
+// Build trigger: rebuild APK with single-response sign-in handling.
