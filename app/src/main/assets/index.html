@@ -3236,11 +3236,27 @@ function seedStarterBank() {
   return added;
 }
 
+let quizBackConfirmPending = false;
+
 function handleAndroidBack() {
   const isVisible = id => {
     const el = document.getElementById(id);
     return !!el && !el.classList.contains("hidden");
   };
+
+  // While a quiz or examination is active, ask before ending it.
+  // Return true immediately because the branded confirmation is asynchronous.
+  if (isVisible("mainApp") && isVisible("quiz") && quiz.length && !quizSubmitted) {
+    if (quizBackConfirmPending) return true;
+    quizBackConfirmPending = true;
+    appConfirm("Do you want to end this current quiz or exams?", "END CURRENT QUIZ / EXAM")
+      .then(shouldEnd => {
+        quizBackConfirmPending = false;
+        if (shouldEnd && !quizSubmitted) submitQuiz();
+      })
+      .catch(() => { quizBackConfirmPending = false; });
+    return true;
+  }
 
   // Inside the main app, return from a feature to the Exam Room,
   // then from the Exam Room/Dashboard to the welcome screen.
