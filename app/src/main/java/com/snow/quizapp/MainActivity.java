@@ -536,9 +536,23 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (webView == null) {
+            showExitConfirmation();
+            return;
+        }
+        // Navigate within the web app first. Exit is confirmed only on its welcome screen.
+        webView.evaluateJavascript(
+                "(function(){try{return !!(window.handleAndroidBack && window.handleAndroidBack());}catch(e){return false;}})()",
+                value -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    if (!"true".equals(value)) showExitConfirmation();
+                });
+    }
+
+    private void showExitConfirmation() {
         new android.app.AlertDialog.Builder(this)
                 .setTitle("Exit Snow Quiz App")
-                .setMessage("Do you want to exit?")
+                .setMessage("Do you want to exit the app?")
                 .setPositiveButton("Yes", (dialog, which) -> finish())
                 .setNegativeButton("No", (dialog, which) -> dialog.dismiss())
                 .setCancelable(true)
