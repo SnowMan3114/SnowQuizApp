@@ -255,21 +255,27 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     </div>
   </section>
     </section>
-    <section id="examSection">
-      <div class="dashboard-intro"><h2>Exam Room</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose a subject and challenge yourself today.</p></div>
-<div class="card">
-        <h2>📝 Exam Room</h2><p class="muted">Choose your class, subject, topic and examination settings.</p>
-        <label for="classSelect">Select Class</label>
-        <select id="classSelect"><option value="">-- Select class --</option><option>Basic 6</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select>
-        <label for="subjectSelect">Select Subject</label><select id="subjectSelect"><option value="">-- Select subject --</option></select>
-        <label for="topicSelect">Select Topic</label><select id="topicSelect"><option value="">-- Select topic --</option></select>
-        <label for="questionCount">Number of Questions</label>
-        <select id="questionCount"><option value="">-- Select number of questions --</option><option value="5">5 Questions</option><option value="10">10 Questions</option><option value="20">20 Questions</option><option value="40">40 Questions</option></select>
-        <label for="timeSelect">Time Allowed</label>
-        <select id="timeSelect"><option value="">-- Select time allowed --</option><option value="5">5 Minutes</option><option value="10">10 Minutes</option><option value="20">20 Minutes</option><option value="60">60 Minutes</option><option value="0">No Timer</option></select>
-        <button class="primary full" onclick="startQuiz()">START QUIZ</button>
-        <p class="small-note">Choose from the built-in practice question bank, or use Teacher Corner for additional questions.</p>
+    <section id="examSection" class="exam-room-page">
+      <div class="exam-room-hero">
+        <div class="exam-hero-orb">✦</div>
+        <div class="exam-hero-kicker">SNOW QUIZ APP • LEARNING CENTRE</div>
+        <h1>YOUR EXAM<br><span>STARTS HERE</span></h1>
+        <p>Build confidence, test what you know and keep improving. Your next achievement begins with one question.</p>
+        <div class="exam-hero-pills"><span>📘 Learn</span><span>✍️ Practise</span><span>🏆 Improve</span></div>
       </div>
+      <div class="exam-setup-card">
+        <div class="exam-setup-heading"><div class="exam-setup-icon">📝</div><div><div class="exam-setup-kicker">LET'S GET READY</div><h2>Set Up Your Quiz</h2><p>Choose your options below to create your practice session.</p></div></div>
+        <div class="exam-settings-grid">
+          <div class="exam-field"><label for="classSelect"><span>01</span> Select Class</label><select id="classSelect"><option value="">-- Select class --</option><option>Basic 6</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select></div>
+          <div class="exam-field"><label for="subjectSelect"><span>02</span> Select Subject</label><select id="subjectSelect"><option value="">-- Select subject --</option></select></div>
+          <div class="exam-field"><label for="topicSelect"><span>03</span> Select Topic</label><select id="topicSelect"><option value="">-- Select topic --</option></select></div>
+          <div class="exam-field"><label for="questionCount"><span>04</span> Number of Questions</label><select id="questionCount"><option value="">-- Select number of questions --</option><option value="5">5 Questions</option><option value="10">10 Questions</option><option value="20">20 Questions</option><option value="40">40 Questions</option></select></div>
+          <div class="exam-field"><label for="timeSelect"><span>05</span> Time Allowed</label><select id="timeSelect"><option value="">-- Select time allowed --</option><option value="5">5 Minutes</option><option value="10">10 Minutes</option><option value="20">20 Minutes</option><option value="60">60 Minutes</option><option value="0">No Timer</option></select></div>
+        </div>
+        <button class="exam-start-button full" onclick="startQuiz()"><span>START QUIZ</span><b>→</b></button>
+        <div class="exam-setup-foot"><span>🔒</span> Your selections are used to prepare your quiz. Choose carefully and do your best.</div>
+      </div>
+      <div class="exam-bottom-note"><span>🌟</span><div><b>Every question is a new opportunity.</b><small>Choose from the built-in practice bank or explore more questions in Teacher Corner.</small></div></div>
     </section>
 
     <section id="beceSection" class="hidden">
@@ -3976,7 +3982,33 @@ function exportStudentReport() {
   const latestClass = results[0].className || "Not specified";
   const reportHtml = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Report - '+escapeHtml(profile.name)+'</title><style>'+
     'body{font-family:Arial,sans-serif;color:#17243a;margin:28px;line-height:1.45}h1{color:#174b83;margin-bottom:4px}.subtitle{color:#52647a;margin-top:0}.meta,.metrics{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.meta span,.metric{background:#f0f5fb;padding:10px 14px;border-radius:8px}.metric{flex:1;min-width:110px}.metric b{display:block;font-size:22px;color:#174b83}h2{color:#174b83;border-bottom:2px solid #e2eaf3;padding-bottom:6px;margin-top:26px}table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}th,td{border:1px solid #d6deea;padding:8px;text-align:left}th{background:#edf3fa}.earned{color:#14733e}.locked{color:#8792a2}.footer{margin-top:32px;border-top:1px solid #d6deea;padding-top:12px;color:#64748b;font-size:11px}@media print{body{margin:14mm}.no-print{display:none}tr{break-inside:avoid}h2{break-after:avoid}}'+
-    '</style></head><body><h1>SNOW QUIZ APP</h1><p class="subtitle">STUDENT PERFORMANCE REPORT</p><div class="meta"><span><b>Student:</b> '+escapeHtml(profile.name)+'</span><span><b>Class:</b> '+escapeHtml(latestClass)+'</span><span><b>Report date:</b> '+escapeHtml(new Date().toLocaleDateString())+'</span></div>'+
+    '
+/* Premium Exam Room presentation */
+.exam-room-page{max-width:900px;margin:0 auto;padding-bottom:28px}
+.exam-room-hero{position:relative;overflow:hidden;padding:30px 24px 26px;border-radius:24px;background:linear-gradient(135deg,#071b3a 0%,#123e70 55%,#176b83 100%);color:#fff;box-shadow:0 16px 34px rgba(8,35,73,.2);margin:4px 0 20px}
+.exam-room-hero:before,.exam-room-hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}
+.exam-room-hero:before{width:220px;height:220px;right:-70px;top:-105px}.exam-room-hero:after{width:150px;height:150px;right:35px;bottom:-105px}
+.exam-hero-orb{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.14);color:#ffdf85;font-size:24px;margin-bottom:16px}
+.exam-hero-kicker{font-size:10px;font-weight:800;letter-spacing:2px;color:#b9d8f4}
+.exam-room-hero h1{font-size:clamp(27px,7vw,39px);line-height:1.08;letter-spacing:.5px;margin:10px 0;color:#fff}
+.exam-room-hero h1 span{color:#ffdb78}
+.exam-room-hero p{max-width:540px;color:#e0ecf8;font-size:13px;line-height:1.65;margin:10px 0 18px}
+.exam-hero-pills{display:flex;gap:8px;flex-wrap:wrap}.exam-hero-pills span{padding:7px 11px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);border-radius:30px;font-size:11px;font-weight:700;color:#fff}
+.exam-setup-card{background:var(--card,#fff);border:1px solid rgba(33,76,125,.12);border-radius:22px;padding:22px;box-shadow:0 12px 30px rgba(22,48,83,.09)}
+.exam-setup-heading{display:flex;align-items:center;gap:13px;margin-bottom:20px}.exam-setup-icon{width:50px;height:50px;flex:0 0 50px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#e8f1ff,#d9e9ff);font-size:24px}
+.exam-setup-kicker{font-size:10px;font-weight:900;letter-spacing:1.7px;color:#b07a12}.exam-setup-heading h2{font-size:21px;margin:3px 0;color:var(--text,#15243b)}.exam-setup-heading p{font-size:12px;color:var(--muted,#718096);margin:0;line-height:1.5}
+.exam-settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.exam-field{min-width:0}
+.exam-field label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--text,#25354b);margin:0 0 8px}
+.exam-field label span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#edf3fb;color:#42638c;font-size:10px}
+.exam-field select{width:100%;min-height:49px;border:1px solid #d9e2ee;border-radius:12px;background:#f8fafd;color:#24364d;padding:0 12px;font-size:13px;outline:none}
+.exam-field select:focus{border-color:#3479c8;box-shadow:0 0 0 3px rgba(52,121,200,.13)}
+.exam-start-button{display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;margin-top:22px;border:0;border-radius:14px;background:linear-gradient(100deg,#1355a2,#087d91);color:#fff;font-size:14px;font-weight:900;letter-spacing:1px;box-shadow:0 8px 18px rgba(19,85,162,.22)}
+.exam-start-button b{font-size:22px;line-height:1}.exam-setup-foot{display:flex;align-items:flex-start;gap:8px;margin-top:14px;color:var(--muted,#718096);font-size:11px;line-height:1.5}
+.exam-bottom-note{display:flex;align-items:center;gap:12px;margin:16px 3px 0;padding:14px 16px;border-radius:15px;background:linear-gradient(110deg,#fff8e7,#f2f7ff);color:#31445e}
+.exam-bottom-note>span{font-size:23px}.exam-bottom-note b,.exam-bottom-note small{display:block}.exam-bottom-note b{font-size:12px}.exam-bottom-note small{font-size:11px;color:#65758b;margin-top:3px;line-height:1.45}
+@media(max-width:520px){.exam-room-hero{padding:24px 19px 21px;border-radius:19px}.exam-setup-card{padding:17px 14px;border-radius:18px}.exam-settings-grid{grid-template-columns:1fr;gap:13px}.exam-setup-heading h2{font-size:19px}.exam-field select{min-height:48px}}
+
+</style></head><body><h1>SNOW QUIZ APP</h1><p class="subtitle">STUDENT PERFORMANCE REPORT</p><div class="meta"><span><b>Student:</b> '+escapeHtml(profile.name)+'</span><span><b>Class:</b> '+escapeHtml(latestClass)+'</span><span><b>Report date:</b> '+escapeHtml(new Date().toLocaleDateString())+'</span></div>'+
     '<div class="metrics"><div class="metric"><b>'+total+'</b>Quizzes completed</div><div class="metric"><b>'+average+'%</b>Average score</div><div class="metric"><b>'+best+'%</b>Best score</div><div class="metric"><b>'+subjects+'</b>Subjects practised</div></div>'+
     '<h2>Subject Performance</h2><table><thead><tr><th>Subject</th><th>Quizzes</th><th>Average</th><th>Best</th></tr></thead><tbody>'+subjectRows+'</tbody></table>'+
     '<h2>Achievement Badges</h2><ul>'+badgeRows+'</ul>'+
