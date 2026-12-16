@@ -31,6 +31,10 @@ import java.util.HashMap;
 import java.util.Map;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.PhoneAuthCredential;
+import com.google.firebase.auth.PhoneAuthOptions;
+import com.google.firebase.auth.PhoneAuthProvider;
+import java.util.concurrent.TimeUnit;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 public class MainActivity extends Activity {
@@ -153,6 +157,10 @@ public class MainActivity extends Activity {
 
 
     private class FirebaseBridge {
+        private String pendingPhoneVerificationId = "";
+        private PhoneAuthProvider.ForceResendingToken pendingPhoneResendToken;
+        private String pendingTeacherPhone = "";
+
         private void send(String callback, JSONObject result) {
             if (callback == null || !callback.matches("[A-Za-z_$][A-Za-z0-9_$]*")) return;
             final String payload = JSONObject.quote(result.toString());
@@ -252,6 +260,108 @@ public class MainActivity extends Activity {
                         });
                 })
                 .addOnFailureListener(e -> send(callback, error(friendlyAuthError(e))));
+        }
+
+        @JavascriptInterface
+        public void startTeacherPhoneVerification(String phoneNumber, String callback) {
+            if (phoneNumber == null || !phoneNumber.matches("^\\+[1-9][0-9]{7,14}$")) {
+                send(callback, error("Enter a valid phone number in international format, for example +233241234567."));
+                return;
+            }
+            if (!isNetworkAvailable()) {
+                send(callback, error("Connect to the internet before requesting an SMS verification code."));
+                return;
+            }
+            pendingPhoneVerificationId = "";
+            pendingPhoneResendToken = null;
+            pendingTeacherPhone = phoneNumber;
+            PhoneAuthOptions options = PhoneAuthOptions.newBuilder(firebaseAuth)
+                    .setPhoneNumber(phoneNumber)
+                    .setTimeout(60L, TimeUnit.SECONDS)
+                    .setActivity(MainActivity.this)
+                    .setCallbacks(new PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
+                        @Override
+                        public void onVerificationCompleted(PhoneAuthCredential credential) {
+                            // Keep manual code entry as the confirmation step in the registration screen.
+                        }
+
+                        @Override
+                        public void onVerificationFailed(com.google.firebase.FirebaseException e) {
+                            send(callback, error("SMS verification could not start. Check the phone number and Firebase Phone Authentication settings, then try again."));
+                        }
+
+                        @Override
+                        public void onCodeSent(String verificationId, PhoneAuthProvider.ForceResendingToken token) {
+                            pendingPhoneVerificationId = verificationId;
+                            pendingPhoneResendToken = token;
+                            JSONObject out = new JSONObject();
+                            try {
+                                out.put("ok", true);
+                                out.put("message", "Verification code sent.");
+                            } catch (Exception ignored) { }
+                            send(callback, out);
+                        }
+                    })
+                    .build();
+            PhoneAuthProvider.verifyPhoneNumber(options);
+        }
+
+        @JavascriptInterface
+        public void verifyTeacherPhoneCode(String code, String email, String password, String phoneNumber, String callback) {
+            if (code == null || !code.matches("^[0-9]{6}$") ||
+                    email == null || !email.trim().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$") ||
+                    password == null || password.length() < 6 ||
+                    pendingPhoneVerificationId.isEmpty() ||
+                    phoneNumber == null || !phoneNumber.equals(pendingTeacherPhone)) {
+                send(callback, error("The verification session has expired or the details are incomplete. Request a new SMS code."));
+                return;
+            }
+            PhoneAuthCredential credential = PhoneAuthProvider.getCredential(pendingPhoneVerificationId, code);
+            firebaseAuth.createUserWithEmailAndPassword(email.trim(), password)
+                    .addOnSuccessListener(authResult -> {
+                        FirebaseUser user = authResult.getUser();
+                        if (user == null) {
+                            send(callback, error("The account could not be loaded after creation."));
+                            return;
+                        }
+                        user.linkWithCredential(credential)
+                                .addOnSuccessListener(linkResult -> {
+                                    FirebaseUser verifiedUser = linkResult.getUser() == null ? user : linkResult.getUser();
+                                    Map<String, Object> profile = new HashMap<>();
+                                    profile.put("uid", verifiedUser.getUid());
+                                    profile.put("email", verifiedUser.getEmail() == null ? "" : verifiedUser.getEmail());
+                                    profile.put("phoneNumber", pendingTeacherPhone);
+                                    profile.put("phoneVerified", true);
+                                    profile.put("role", "teacher");
+                                    profile.put("createdAt", System.currentTimeMillis());
+                                    firestore.collection("users").document(verifiedUser.getUid()).set(profile)
+                                            .addOnSuccessListener(unused -> {
+                                                authPrefs.edit().putString("role", "teacher")
+                                                        .putString("loginDisplay", verifiedUser.getEmail()).apply();
+                                                pendingPhoneVerificationId = "";
+                                                pendingPhoneResendToken = null;
+                                                pendingTeacherPhone = "";
+                                                try {
+                                                    JSONObject out = new JSONObject();
+                                                    out.put("ok", true);
+                                                    out.put("message", "Teacher account created and phone number verified.");
+                                                    out.put("session", sessionJson(verifiedUser, "teacher", false));
+                                                    send(callback, out);
+                                                } catch (Exception e) {
+                                                    send(callback, error("Account created. Please sign in again."));
+                                                }
+                                            })
+                                            .addOnFailureListener(e -> {
+                                                firebaseAuth.signOut();
+                                                send(callback, error("Phone verified, but the teacher profile could not be saved. Please contact the administrator."));
+                                            });
+                                })
+                                .addOnFailureListener(e -> {
+                                    firebaseAuth.signOut();
+                                    send(callback, error("The phone number could not be linked to this teacher account. Check whether it is already linked to another account."));
+                                });
+                    })
+                    .addOnFailureListener(e -> send(callback, error(friendlyAuthError(e))));
         }
 
         @JavascriptInterface
