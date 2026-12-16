@@ -176,7 +176,7 @@ public class MainActivity extends Activity {
             FirebaseUser user = firebaseAuth.getCurrentUser();
             if (user == null) return "";
             String role = authPrefs.getString("role", "");
-            if (!"student".equals(role) && !"teacher".equals(role)) return "";
+            if (!"student".equals(role) && !"teacher".equals(role) && !"admin".equals(role)) return "";\n            if ("admin".equals(role) && (user.getEmail() == null || !"snowgee1@gmail.com".equalsIgnoreCase(user.getEmail()) || !user.isEmailVerified())) return "";
             try { return sessionJson(user, role, !isNetworkAvailable()).toString(); }
             catch (Exception e) { return ""; }
         }
@@ -193,10 +193,10 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void signIn(String loginId, String password, String requestedRole, String callback) {
             if (loginId == null || password == null || requestedRole == null ||
-                    (!"student".equals(requestedRole) && !"teacher".equals(requestedRole))) {
+                    (!"student".equals(requestedRole) && !"teacher".equals(requestedRole) && !"admin".equals(requestedRole))) {
                 send(callback, error("Please enter valid sign-in details.")); return;
             }
-            String authEmail = "student".equals(requestedRole) ? studentAuthEmail(loginId) : loginId.trim();
+            String authEmail = "student".equals(requestedRole) ? studentAuthEmail(loginId) : loginId.trim();\n            if ("admin".equals(requestedRole) && !"snowgee1@gmail.com".equalsIgnoreCase(authEmail)) { send(callback, error("Use the authorised administrator email address.")); return; }
             if (authEmail == null) { send(callback, error("Enter a username (3–20 letters, numbers, dots or underscores) and password.")); return; }
             firebaseAuth.signInWithEmailAndPassword(authEmail, password)
                 .addOnSuccessListener(authResult -> {
