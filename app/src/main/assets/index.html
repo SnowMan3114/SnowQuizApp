@@ -126,7 +126,9 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 .auth-status{font-size:12px;line-height:1.5;color:#52647a;min-height:18px;margin:8px 0}
 .auth-user{font-size:13px;color:#17603f;font-weight:700;margin:8px 0}
 .bece-hero{margin:16px auto 0;max-width:760px;padding:30px 22px 25px;text-align:center;color:#fff;border-radius:24px;background:radial-gradient(circle at 50% 0,#3877b8 0,#123b70 48%,#07152e 100%);box-shadow:0 14px 34px #07152e30;overflow:hidden;position:relative}.bece-emblem{width:72px;height:72px;margin:0 auto 14px;border:1px solid #f5c45188;border-radius:22px;display:grid;place-items:center;font-size:38px;background:#ffffff12}.bece-kicker{font-size:10px;letter-spacing:2px;color:#f5d77e;font-weight:800}.bece-hero h1{font-size:clamp(27px,7vw,40px);line-height:1.08;letter-spacing:1px;margin:13px 0}.bece-hero h1 span{color:#f5c451}.bece-hero>p{max-width:430px;margin:0 auto;color:#dce9fa;font-size:14px;line-height:1.55}.bece-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:23px auto 0;max-width:420px}.bece-stats div{padding:12px 5px;border:1px solid #ffffff2b;border-radius:13px;background:#ffffff10}.bece-stats strong{display:block;font-size:25px;color:#f5c451}.bece-stats small{display:block;font-size:9px;letter-spacing:1px;color:#e2edfa;margin-top:3px}.bece-entry-card{max-width:760px;margin:14px auto 24px;border:1px solid #dce6f2;box-shadow:0 8px 25px #10204012}.bece-section-label{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#16875b}.bece-entry-card h2{margin:8px 0}.bece-rules{padding:15px 16px;margin:17px 0;background:#f3f7fc;border:1px solid #e1eaf5;border-radius:14px}.bece-rules h3{font-size:15px;margin:0 0 9px;color:#123d70}.bece-rules ul{padding-left:20px;margin:0;color:#52647a;font-size:13px;line-height:1.8}.bece-begin{padding:16px;font-size:15px;letter-spacing:.4px;box-shadow:0 5px 14px #16875b30}
-.profile-picture-picker{margin:16px 0;padding:14px;border:1px solid #d7e3f2;border-radius:14px;background:#f7faff}.avatar-choices{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}.avatar-choices button{font-size:25px;min-width:48px;min-height:48px;border:2px solid #d5e1f0;border-radius:12px;background:white}.avatar-choices button.selected{border-color:#1769c2;background:#e5f1ff}.profile-picture-preview{width:88px;height:88px;margin:12px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e5eefb;border:3px solid #b8cce5;font-size:42px;overflow:hidden}.profile-picture-preview img{width:100%;height:100%;object-fit:cover} </style>
+.profile-picture-picker{margin:16px 0;padding:14px;border:1px solid #d7e3f2;border-radius:14px;background:#f7faff}.avatar-choices{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}.avatar-choices button{font-size:25px;min-width:48px;min-height:48px;border:2px solid #d5e1f0;border-radius:12px;background:white}.avatar-choices button.selected{border-color:#1769c2;background:#e5f1ff}.profile-picture-preview{width:88px;height:88px;margin:12px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e5eefb;border:3px solid #b8cce5;font-size:42px;overflow:hidden}.profile-picture-preview img{width:100%;height:100%;object-fit:cover} 
+.bank-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.bank-mode-tabs button{padding:12px 8px;background:#edf2fa;color:#24456f;border:2px solid transparent;font-size:13px}.bank-mode-tabs button.active{background:linear-gradient(135deg,#092653,#1760a8);color:#fff;border-color:#f5c451}.bank-explanation{margin-top:9px;padding:10px 12px;border-left:3px solid #16875b;background:#f0faf5;border-radius:8px;color:#315d4b;font-size:13px;line-height:1.5}
+</style>
 <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
@@ -380,7 +382,8 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <section id="questionBankSection" class="hidden">
       <div class="card">
         <h2>📚 Built-in Question Bank</h2>
-        <p class="muted">Browse the built-in practice questions independently of Teacher Corner.</p>
+        <p class="muted">Browse built-in questions independently of Teacher Corner.</p>
+        <div class="bank-mode-tabs" role="tablist" aria-label="Question bank category"><button type="button" id="practiceBankTab" class="active" onclick="setPublicBankMode('practice')">📘 General Practice</button><button type="button" id="beceBankTab" onclick="setPublicBankMode('bece')">🎓 BECE Questions</button></div>
         <p id="publicBankCount" class="question-number"></p>
         <label for="bankClassFilter">Class</label>
         <select id="bankClassFilter"><option>All Classes</option><option>Basic 6</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select>
@@ -623,7 +626,7 @@ function normalizeQuestion(item) {
   const q = item.q || item.question || "";
   const answer = Number(item.answer);
   if (!className || !subject || !q || !Number.isInteger(answer) || answer < 0 || answer > 3) return null;
-  return {className, subject, topic:item.topic || "General", q, options:item.options.map(String), answer, starter:item.starter === true, explanation:item.explanation || ""};
+  return {className, subject, topic:item.topic || "General", q, options:item.options.map(String), answer, starter:item.starter === true, explanation:item.explanation || "", examType:item.examType || ""};
 }
 
 
@@ -4124,50 +4127,51 @@ function renderBank() {
     </div>`).join("");
 }
 let publicBankPage = 0;
+let publicBankMode = "practice";
 const PUBLIC_BANK_PAGE_SIZE = 25;
+function isBECEQuestion(item) { return item.examType === "bece" || (item.starter && item.className === "Basic 9" && item.examType !== "practice"); }
+function classifyQuestionBankEntries() {
+  const starterQuestionTexts = new Set();
+  Object.values(starterSets).forEach(rows => rows.forEach(row => starterQuestionTexts.add(String(row[0]).trim().toLowerCase())));
+  let changed = false;
+  bank.forEach(item => {
+    if (!item.starter || item.examType) return;
+    item.examType = starterQuestionTexts.has(String(item.q).trim().toLowerCase()) ? "practice" : (item.className === "Basic 9" ? "bece" : "practice");
+    changed = true;
+  });
+  if (changed) saveBank();
+}
+function setPublicBankMode(mode) {
+  publicBankMode = mode === "bece" ? "bece" : "practice"; publicBankPage = 0;
+  const practiceTab = document.getElementById("practiceBankTab"), beceTab = document.getElementById("beceBankTab");
+  practiceTab.classList.toggle("active", publicBankMode === "practice"); beceTab.classList.toggle("active", publicBankMode === "bece");
+  practiceTab.setAttribute("aria-selected", publicBankMode === "practice" ? "true" : "false"); beceTab.setAttribute("aria-selected", publicBankMode === "bece" ? "true" : "false");
+  if (publicBankMode === "bece") document.getElementById("bankClassFilter").value = "Basic 9";
+  refreshPublicBankTopics(); renderPublicBank();
+}
 function refreshPublicBankTopics() {
-  const className = document.getElementById("bankClassFilter").value;
-  const subject = document.getElementById("bankSubjectFilter").value;
-  const topicSelect = document.getElementById("bankTopicFilter");
-  const previous = topicSelect.value;
-  const topics = [...new Set(bank.filter(item => item.starter &&
-    (className === "All Classes" || item.className === className) &&
-    (subject === "All Subjects" || item.subject === subject)
-  ).map(item => item.topic || "General"))].sort();
-  topicSelect.innerHTML = '<option value="All Topics">All Topics</option>' +
-    topics.map(topic => '<option value="' + escapeHtml(topic) + '">' + escapeHtml(topic) + '</option>').join("");
+  const className = document.getElementById("bankClassFilter").value, subject = document.getElementById("bankSubjectFilter").value, topicSelect = document.getElementById("bankTopicFilter"), previous = topicSelect.value;
+  const topics = [...new Set(bank.filter(item => item.starter && (publicBankMode === "bece" ? isBECEQuestion(item) : !isBECEQuestion(item)) && (className === "All Classes" || item.className === className) && (subject === "All Subjects" || item.subject === subject)).map(item => item.topic || "General"))].sort();
+  topicSelect.innerHTML = '<option value="All Topics">All Topics</option>' + topics.map(topic => '<option value="' + escapeHtml(topic) + '">' + escapeHtml(topic) + '</option>').join("");
   if (topics.includes(previous)) topicSelect.value = previous;
 }
 function renderPublicBank() {
-  const list = document.getElementById("publicBankList");
-  if (!list) return;
-  const className = document.getElementById("bankClassFilter").value;
-  const subject = document.getElementById("bankSubjectFilter").value;
-  const topic = document.getElementById("bankTopicFilter").value;
-  const search = document.getElementById("bankSearch").value.trim().toLowerCase();
-  const builtIn = bank.filter(item => item.starter &&
-    (className === "All Classes" || item.className === className) &&
-    (subject === "All Subjects" || item.subject === subject) &&
-    (topic === "All Topics" || (item.topic || "General") === topic) &&
-    (!search || (item.q + " " + item.options.join(" ") + " " + item.topic + " " + item.subject).toLowerCase().includes(search))
-  );
-  const totalPages = Math.max(1, Math.ceil(builtIn.length / PUBLIC_BANK_PAGE_SIZE));
-  publicBankPage = Math.min(publicBankPage, totalPages - 1);
+  const list = document.getElementById("publicBankList"); if (!list) return;
+  const className = document.getElementById("bankClassFilter").value, subject = document.getElementById("bankSubjectFilter").value, topic = document.getElementById("bankTopicFilter").value, search = document.getElementById("bankSearch").value.trim().toLowerCase();
+  const builtIn = bank.filter(item => item.starter && (publicBankMode === "bece" ? isBECEQuestion(item) : !isBECEQuestion(item)) && (className === "All Classes" || item.className === className) && (subject === "All Subjects" || item.subject === subject) && (topic === "All Topics" || (item.topic || "General") === topic) && (!search || (item.q + " " + item.options.join(" ") + " " + item.topic + " " + item.subject).toLowerCase().includes(search)));
+  const totalPages = Math.max(1, Math.ceil(builtIn.length / PUBLIC_BANK_PAGE_SIZE)); publicBankPage = Math.min(publicBankPage, totalPages - 1);
   const start = publicBankPage * PUBLIC_BANK_PAGE_SIZE;
-  document.getElementById("publicBankCount").textContent = builtIn.length + " built-in question(s) found";
+  document.getElementById("publicBankCount").textContent = builtIn.length + (publicBankMode === "bece" ? " BECE question(s) found" : " general practice question(s) found");
   document.getElementById("bankPageLabel").textContent = "Page " + (publicBankPage + 1) + " of " + totalPages;
-  document.getElementById("bankPrevPage").disabled = publicBankPage === 0;
-  document.getElementById("bankNextPage").disabled = publicBankPage >= totalPages - 1;
-  if (!builtIn.length) {
-    list.innerHTML = '<div class="card"><p class="muted">No built-in questions match these filters.</p></div>';
-    return;
-  }
+  document.getElementById("bankPrevPage").disabled = publicBankPage === 0; document.getElementById("bankNextPage").disabled = publicBankPage >= totalPages - 1;
+  if (!builtIn.length) { list.innerHTML = '<div class="card"><p class="muted">No ' + (publicBankMode === "bece" ? "BECE" : "general practice") + ' questions match these filters yet.</p></div>'; return; }
   list.innerHTML = builtIn.slice(start, start + PUBLIC_BANK_PAGE_SIZE).map((item,index) => {
     const answerIndex = Number(item.answer);
     return '<div class="card bank-item"><b>' + escapeHtml(item.className) + ' • ' + escapeHtml(item.subject) + ' • ' + escapeHtml(item.topic || "General") + '</b>' +
       '<p><b>Question ' + (start + index + 1) + ':</b> ' + escapeHtml(item.q) + '</p>' +
       '<p class="muted">A. ' + escapeHtml(item.options[0]) + '<br>B. ' + escapeHtml(item.options[1]) + '<br>C. ' + escapeHtml(item.options[2]) + '<br>D. ' + escapeHtml(item.options[3]) + '</p>' +
-      '<p class="muted">Correct answer: ' + String.fromCharCode(65 + answerIndex) + '</p></div>';
+      '<p class="muted"><b>Correct answer:</b> ' + String.fromCharCode(65 + answerIndex) + '</p>' +
+      (item.explanation ? '<div class="bank-explanation"><b>Explanation:</b> ' + escapeHtml(item.explanation) + '</div>' : '') + '</div>';
   }).join("");
 }
 function changeBankPage(direction) {
@@ -4395,6 +4399,7 @@ seedBasic8CreativeArts();
 seedBasic8FrenchLanguage();
 seedBasic8Arabic();
 seedBasic8GhanaianLanguage();
+classifyQuestionBankEntries();
 document.getElementById("classSelect").addEventListener("change",loadTopics);
 document.getElementById("subjectSelect").addEventListener("change",loadTopics);
 document.getElementById("newClass").addEventListener("change",loadTeacherTopics);
