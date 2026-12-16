@@ -196,7 +196,8 @@ public class MainActivity extends Activity {
                     (!"student".equals(requestedRole) && !"teacher".equals(requestedRole) && !"admin".equals(requestedRole))) {
                 send(callback, error("Please enter valid sign-in details.")); return;
             }
-            String authEmail = "student".equals(requestedRole) ? studentAuthEmail(loginId) : loginId.trim();\n            if ("admin".equals(requestedRole) && !"snowgee1@gmail.com".equalsIgnoreCase(authEmail)) { send(callback, error("Use the authorised administrator email address.")); return; }
+            String authEmail = "student".equals(requestedRole) ? studentAuthEmail(loginId) : loginId.trim();
+            if ("admin".equals(requestedRole) && !"snowgee1@gmail.com".equalsIgnoreCase(authEmail)) { send(callback, error("Use the authorised administrator email address.")); return; }
             if (authEmail == null) { send(callback, error("Enter a username (3–20 letters, numbers, dots or underscores) and password.")); return; }
             firebaseAuth.signInWithEmailAndPassword(authEmail, password)
                 .addOnSuccessListener(authResult -> {
@@ -205,6 +206,11 @@ public class MainActivity extends Activity {
                     firestore.collection("users").document(user.getUid()).get()
                         .addOnSuccessListener(snapshot -> {
                             String actualRole = snapshot.getString("role");
+                            if ("admin".equals(requestedRole) && (!"snowgee1@gmail.com".equalsIgnoreCase(user.getEmail() == null ? "" : user.getEmail()) || !user.isEmailVerified())) {
+                                firebaseAuth.signOut();
+                                send(callback, error("The administrator email must be verified before administrator access is allowed."));
+                                return;
+                            }
                             if (!requestedRole.equals(actualRole)) {
                                 firebaseAuth.signOut();
                                 send(callback, error("This account is not registered as a " + requestedRole + "."));
