@@ -3235,24 +3235,55 @@ function seedStarterBank() {
 }
 
 function handleAndroidBack() {
-  stopTimer();
-  if (typeof quiz !== "undefined") quiz = [];
-  if (typeof answers !== "undefined") answers = [];
-  const mainApp = document.getElementById("mainApp");
-  if (mainApp && !mainApp.classList.contains("hidden")) {
-    const visible = ["quiz","result","performance","questionBank","teacher","about"].find(name => {
+  const isVisible = id => {
+    const el = document.getElementById(id);
+    return !!el && !el.classList.contains("hidden");
+  };
+
+  // Inside the main app, return from a feature to the Exam Room,
+  // then from the Exam Room/Dashboard to the welcome screen.
+  if (isVisible("mainApp")) {
+    const visibleSection = ["quiz","result","performance","questionBank","teacher","about","bece","admin","exam","home"].find(name => {
       const section = document.getElementById(name + "Section");
       return section && !section.classList.contains("hidden");
     });
-    if (visible) {
+    if (visibleSection && ["quiz","result","performance","questionBank","teacher","about","bece","admin"].includes(visibleSection)) {
+      stopTimer();
       showSection("exam");
-    } else {
-      showWelcome();
+      return true;
     }
-    return;
+    if (visibleSection === "exam") {
+      showSection("home");
+      return true;
+    }
+    if (visibleSection === "home") {
+      showWelcome();
+      return true;
+    }
+    showWelcome();
+    return true;
   }
-  // Keep the app at its welcome/home screen instead of closing it.
-  showWelcome();
+
+  // Walk backwards through account setup and sign-in screens.
+  if (isVisible("studentWelcomeScreen")) {
+    showWelcome();
+    return true;
+  }
+  if (isVisible("profileScreen") || isVisible("teacherProfileScreen")) {
+    showLoginScreen(selectedAccountRole || "student");
+    return true;
+  }
+  if (isVisible("loginScreen")) {
+    showAccountTypeScreen();
+    return true;
+  }
+  if (isVisible("accountTypeScreen")) {
+    showWelcome();
+    return true;
+  }
+
+  // false tells Android that the welcome screen is the final page.
+  return !isVisible("welcome");
 }
 
 function showStudentWelcome(session) {
