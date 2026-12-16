@@ -4289,15 +4289,14 @@ function setPublicBankMode(mode) {
   practiceTab.classList.toggle("active", publicBankMode === "practice"); beceTab.classList.toggle("active", publicBankMode === "bece");
   practiceTab.setAttribute("aria-selected", publicBankMode === "practice" ? "true" : "false"); beceTab.setAttribute("aria-selected", publicBankMode === "bece" ? "true" : "false");
   if (publicBankMode === "bece") document.getElementById("bankClassFilter").value = "Basic 9";
-  refreshPublicBankTopics(); renderPublicBank();
+  refreshPublicBankSubjects(); renderPublicBank();
 }
 function refreshPublicBankSubjects() {
   const className = document.getElementById("bankClassFilter").value;
   const subjectSelect = document.getElementById("bankSubjectFilter");
-  const previous = subjectSelect.value;
   const subjects = [...new Set(bank.filter(item => item.starter && (publicBankMode === "bece" ? isBECEQuestion(item) : !isBECEQuestion(item)) && item.className === className).map(item => item.subject))].sort();
   subjectSelect.innerHTML = '<option value="">-- Select subject --</option>' + subjects.map(subject => '<option value="' + escapeHtml(subject) + '">' + escapeHtml(subject) + '</option>').join("");
-  if (subjects.includes(previous)) subjectSelect.value = previous;
+  subjectSelect.value = "";
   refreshPublicBankTopics();
 }
 function refreshPublicBankTopics() {
