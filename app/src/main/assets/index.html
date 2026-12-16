@@ -147,6 +147,24 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 .home-learning-footer span{margin-right:5px}
 @media(max-width:390px){.home-learning-banner{grid-template-columns:78px minmax(0,1fr);gap:12px;padding:18px 13px 14px}.home-learning-art{width:76px;height:88px}.orbit-one{width:75px;height:48px}.orbit-two{width:58px;height:82px}.learning-cap{width:54px;height:54px;border-radius:17px;font-size:29px}.home-learning-copy h2{font-size:18px}.home-learning-copy p{font-size:11px}.learning-pills span{font-size:9px;padding:5px 7px}}
 
+
+/* Decorative brand panel beneath the Home page Need Help card */
+.home-footer-art{position:relative;isolation:isolate;overflow:hidden;margin:0 0 24px;padding:23px 18px 19px;border:1px solid #294d79;border-radius:25px;background:radial-gradient(ellipse at 50% 0%,#1b5488 0%,#102f58 48%,#07172f 100%);box-shadow:0 14px 30px #08264a20;text-align:center;color:#fff}
+.home-footer-art:before,.home-footer-art:after{content:"";position:absolute;z-index:-1;width:145px;height:145px;border:1px solid #f3d17b30;border-radius:50%}
+.home-footer-art:before{left:-88px;top:22px}.home-footer-art:after{right:-88px;bottom:-55px}
+.footer-art-top{display:flex;align-items:center;justify-content:center;gap:13px;color:#f5d783}
+.footer-art-label{font-size:9px;font-weight:900;letter-spacing:3px}
+.footer-art-spark{font-size:18px}
+.footer-art-emblem{position:relative;width:76px;height:76px;margin:15px auto 12px;border:1px solid #f5d78399;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#f6d77e,#c88d25);box-shadow:0 9px 22px #0004;transform:rotate(-4deg)}
+.footer-art-emblem span{font-size:38px;transform:rotate(4deg)}
+.footer-art-emblem i{position:absolute;right:-8px;top:-8px;color:#ffe28b;font-style:normal;font-size:21px;text-shadow:0 2px 8px #0008}
+.home-footer-art h2{margin:0 0 8px;color:#fff;font-size:clamp(19px,5vw,24px);letter-spacing:.2px}
+.home-footer-art p{max-width:390px;margin:0 auto;color:#d5e4f5;font-size:12px;line-height:1.65}
+.footer-art-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:17px 0 13px;color:#f7d98c;font-size:9px;font-weight:900;letter-spacing:1.6px}
+.footer-art-rule span{width:35px;height:1px;background:#f5d78388}
+.footer-art-credit{padding-top:12px;border-top:1px solid #ffffff24;color:#a9c3df;font-size:9px;letter-spacing:1.5px}
+.footer-art-credit strong{color:#ffdc79}
+
 </style>
 <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -287,6 +305,14 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <p class="support-footnote">Your learning matters. Thank you for using Snow Quiz App.</p>
     </div>
   </section>
+      <section class="home-footer-art" aria-label="Snow Quiz App closing message">
+        <div class="footer-art-top"><span class="footer-art-spark">✦</span><span class="footer-art-label">SNOW QUIZ APP</span><span class="footer-art-spark">✧</span></div>
+        <div class="footer-art-emblem"><span>📚</span><i>✦</i></div>
+        <h2>Small Steps. Big Achievements.</h2>
+        <p>Keep asking questions, keep discovering and let every lesson take you closer to your dreams.</p>
+        <div class="footer-art-rule"><span></span><b>LEARN • GROW • SHINE</b><span></span></div>
+        <div class="footer-art-credit">PROUDLY DEVELOPED BY <strong>SIR SNOW</strong></div>
+      </section>
     </section>
     <section id="examSection" class="exam-room-page">
       <div class="exam-room-hero">
