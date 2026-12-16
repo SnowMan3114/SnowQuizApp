@@ -3568,8 +3568,13 @@ function openBECEExam() {
   document.getElementById("classSelect").value = "Basic 9";
   const source = document.getElementById("subjectSelect");
   const target = document.getElementById("beceSubjectSelect");
-  target.innerHTML = source.innerHTML;
-  target.value = source.value || source.options[0]?.value || "";
+  target.innerHTML = '<option value="">-- Select examination subject --</option>';
+  Array.from(source.options).forEach(option => {
+    if (option.value && option.value !== "Select Subject") {
+      target.appendChild(new Option(option.textContent, option.value));
+    }
+  });
+  target.value = "";
   showSection("bece");
 }
 function beginBECEExam() {
