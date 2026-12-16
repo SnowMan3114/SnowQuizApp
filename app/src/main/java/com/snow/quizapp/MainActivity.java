@@ -176,7 +176,7 @@ public class MainActivity extends Activity {
             FirebaseUser user = firebaseAuth.getCurrentUser();
             if (user == null) return "";
             String role = authPrefs.getString("role", "");
-            if (!"student".equals(role) && !"teacher".equals(role) && !"admin".equals(role)) return "";\n            if ("admin".equals(role) && (user.getEmail() == null || !"snowgee1@gmail.com".equalsIgnoreCase(user.getEmail()) || !user.isEmailVerified())) return "";
+            if (!"student".equals(role) && !"teacher".equals(role) && !"admin".equals(role)) return "";\n            if ("admin".equals(role) && (user.getEmail() == null || !"charlestoh1@gmail.com".equalsIgnoreCase(user.getEmail()) || !user.isEmailVerified())) return "";
             try { return sessionJson(user, role, !isNetworkAvailable()).toString(); }
             catch (Exception e) { return ""; }
         }
@@ -197,7 +197,7 @@ public class MainActivity extends Activity {
                 send(callback, error("Please enter valid sign-in details.")); return;
             }
             String authEmail = "student".equals(requestedRole) ? studentAuthEmail(loginId) : loginId.trim();
-            if ("admin".equals(requestedRole) && !"snowgee1@gmail.com".equalsIgnoreCase(authEmail)) { send(callback, error("Use the authorised administrator email address.")); return; }
+            if ("admin".equals(requestedRole) && !"charlestoh1@gmail.com".equalsIgnoreCase(authEmail)) { send(callback, error("Use the authorised administrator email address.")); return; }
             if (authEmail == null) { send(callback, error("Enter a username (3–20 letters, numbers, dots or underscores) and password.")); return; }
             firebaseAuth.signInWithEmailAndPassword(authEmail, password)
                 .addOnSuccessListener(authResult -> {
@@ -206,7 +206,7 @@ public class MainActivity extends Activity {
                     firestore.collection("users").document(user.getUid()).get()
                         .addOnSuccessListener(snapshot -> {
                             String actualRole = snapshot.getString("role");
-                            if ("admin".equals(requestedRole) && (!"snowgee1@gmail.com".equalsIgnoreCase(user.getEmail() == null ? "" : user.getEmail()) || !user.isEmailVerified())) {
+                            if ("admin".equals(requestedRole) && (!"charlestoh1@gmail.com".equalsIgnoreCase(user.getEmail() == null ? "" : user.getEmail()) || !user.isEmailVerified())) {
                                 firebaseAuth.signOut();
                                 send(callback, error("The administrator email must be verified before administrator access is allowed."));
                                 return;
