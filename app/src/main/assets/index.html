@@ -4412,11 +4412,13 @@ function signInAccount() {
   const email=document.getElementById("authEmail").value.trim();
   const password=document.getElementById("authPassword").value;
   const role=document.getElementById("authRole").value;
-  if(!email||!password){setAuthStatus(role==="student"?"Enter your username and password.":"Enter your email and password.",true);return;}\n  if(role==="admin" && email.trim().toLowerCase()!=="snowgee1@gmail.com"){setAuthStatus("Use the authorised administrator email address.",true);return;}
+  if(!email||!password){setAuthStatus(role==="student"?"Enter your username and password.":"Enter your email and password.",true);return;}
+  if(role==="admin" && email.trim().toLowerCase()!=="snowgee1@gmail.com"){setAuthStatus("Use the authorised administrator email address.",true);return;}
   setAuthStatus("Signing in...");
   window.SnowFirebase.signIn(email,password,role,"handleFirebaseAuthResult");
 }
-function registerAccount() {\n  if(selectedAccountRole==="admin"){setRegisterStatus("Administrator accounts cannot be created from the app.",true);return;}
+function registerAccount() {
+  if(selectedAccountRole==="admin"){setRegisterStatus("Administrator accounts cannot be created from the app.",true);return;}
   if(!window.SnowFirebase){setRegisterStatus("Firebase is not available. Please update the app configuration.",true);return;}
   const email=document.getElementById("registerEmail").value.trim();
   const password=document.getElementById("registerPassword").value;
