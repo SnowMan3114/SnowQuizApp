@@ -163,7 +163,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <button class="secondary full" style="margin-top:10px" type="button" onclick="showCreateAccountScreen()">CREATE NEW ACCOUNT</button>
     <p class="auth-status" id="authStatus" aria-live="polite">Internet is needed for first-time registration and sign-in.</p>
     <p class="auth-user hidden" id="authUser"></p>
-    <button class="primary full" type="button" onclick="continueToExamRoom()">CONTINUE TO EXAM ROOM</button>
+    <button id="continueExamRoomBtn" class="primary full" type="button" onclick="continueToExamRoom()">CONTINUE TO EXAM ROOM</button>
     <button class="secondary full hidden" id="signOutBtn" type="button" onclick="signOutAccount()">SIGN OUT</button>
   </div>
   <div class="auth-panel hidden" id="createAccountPanel">
@@ -3432,6 +3432,11 @@ function chooseAccountType(role) {
   const isStudent = role === "student";
   const createButton = document.querySelector("#accountPanel button[onclick=\"showCreateAccountScreen()\"]");
   if (createButton) createButton.classList.toggle("hidden", role === "admin");
+  const authStatus = document.getElementById("authStatus");
+  const authUser = document.getElementById("authUser");
+  const continueButton = document.getElementById("continueExamRoomBtn");
+  const signOutButton = document.getElementById("signOutBtn");
+  [authStatus, authUser, continueButton, signOutButton].forEach(el => { if (el) el.classList.toggle("hidden", role === "admin" || (el === signOutButton && !window.snowAuthSession)); });
   if (loginLabel) loginLabel.textContent = isStudent ? "Username" : "Email address";
   if (registerLabel) registerLabel.textContent = isStudent ? "Username" : "Email address";
   if (registerNote) registerNote.textContent = isStudent ? "Choose a username and create a password for your account." : "Enter your email address and create a password for your account.";
