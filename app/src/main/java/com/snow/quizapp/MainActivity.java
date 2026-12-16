@@ -313,6 +313,69 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        @JavascriptInterface
+        public void getAdminDashboard(String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            if (current == null || current.getEmail() == null ||
+                    !"charlestoh1@gmail.com".equalsIgnoreCase(current.getEmail()) || !current.isEmailVerified()) {
+                send(callback, error("Verified administrator access is required."));
+                return;
+            }
+            final java.util.ArrayList<JSONObject> userRows = new java.util.ArrayList<>();
+            final java.util.ArrayList<JSONObject> requestRows = new java.util.ArrayList<>();
+            final int[] completed = {0};
+            final boolean[] failed = {false};
+            final String[] failureMessage = {"Unable to load dashboard information."};
+            Runnable finish = () -> {
+                completed[0]++;
+                if (completed[0] == 2) {
+                    if (failed[0]) { send(callback, error(failureMessage[0])); return; }
+                    try {
+                        org.json.JSONArray users = new org.json.JSONArray();
+                        for (JSONObject row : userRows) users.put(row);
+                        org.json.JSONArray requests = new org.json.JSONArray();
+                        for (JSONObject row : requestRows) requests.put(row);
+                        JSONObject out = new JSONObject();
+                        out.put("ok", true); out.put("users", users); out.put("requests", requests);
+                        send(callback, out);
+                    } catch (Exception e) { send(callback, error("Could not prepare dashboard data.")); }
+                }
+            };
+            firestore.collection("users").get()
+                .addOnSuccessListener(snapshot -> {
+                    for (com.google.firebase.firestore.DocumentSnapshot doc : snapshot.getDocuments()) {
+                        String role = doc.getString("role");
+                        if (!"student".equals(role) && !"teacher".equals(role)) continue;
+                        JSONObject row = new JSONObject();
+                        try {
+                            row.put("uid", doc.getId());
+                            row.put("role", role);
+                            row.put("email", doc.getString("email") == null ? "" : doc.getString("email"));
+                            row.put("username", doc.getString("username") == null ? "" : doc.getString("username"));
+                            userRows.add(row);
+                        } catch (Exception ignored) { }
+                    }
+                    finish.run();
+                })
+                .addOnFailureListener(e -> { failed[0] = true; failureMessage[0] = "Could not read user accounts. Check that the latest Firestore rules are published."; finish.run(); });
+            firestore.collection("passwordResetRequests").get()
+                .addOnSuccessListener(snapshot -> {
+                    for (com.google.firebase.firestore.DocumentSnapshot doc : snapshot.getDocuments()) {
+                        JSONObject row = new JSONObject();
+                        try {
+                            row.put("id", doc.getId());
+                            row.put("status", doc.getString("status") == null ? "pending" : doc.getString("status"));
+                            row.put("username", doc.getString("username") == null ? "" : doc.getString("username"));
+                            row.put("email", doc.getString("email") == null ? "" : doc.getString("email"));
+                            row.put("message", doc.getString("message") == null ? "" : doc.getString("message"));
+                            requestRows.add(row);
+                        } catch (Exception ignored) { }
+                    }
+                    finish.run();
+                })
+                .addOnFailureListener(e -> { failed[0] = true; failureMessage[0] = "Could not read password-reset requests. Check that the latest Firestore rules are published."; finish.run(); });
+        }
+
         public void signOut(String callback) {
             firebaseAuth.signOut();
             authPrefs.edit().remove("role").remove("loginDisplay").apply();
