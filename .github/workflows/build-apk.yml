@@ -1,12 +1,8 @@
 name: Build Snow Quiz App APK
 
-# Build the current Firebase-enabled app after the Android compatibility fix.
-
+# Manual only: commits must not start an APK build automatically.
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: read
@@ -50,15 +46,32 @@ jobs:
           import re
           from pathlib import Path
           html = Path("app/src/main/assets/index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>", html, re.I)
+          scripts = re.findall(r"<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)</script>", html, re.I)
           if not scripts:
               raise SystemExit("No inline JavaScript found in index.html")
-          Path("/tmp/snow-quiz-inline.js").write_text("\n".join(scripts), encoding="utf-8")
+          Path("/tmp/snow-quiz-inline.js").write_text("\\n".join(scripts), encoding="utf-8")
           PY
           node --check /tmp/snow-quiz-inline.js
 
+      - name: Prepare permanent Android signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEYSTORE_BASE64" || (echo "Missing ANDROID_KEYSTORE_BASE64 repository secret" && exit 1)
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > /tmp/snow-quiz-app-release.jks
+          test -s /tmp/snow-quiz-app-release.jks
+
       - name: Build APK
-        run: gradle --no-daemon assembleDebug
+        env:
+          ANDROID_KEYSTORE_PATH: /tmp/snow-quiz-app-release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$ANDROID_KEYSTORE_PASSWORD"
+          test -n "$ANDROID_KEY_ALIAS"
+          test -n "$ANDROID_KEY_PASSWORD"
+          gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
