@@ -3477,7 +3477,8 @@ function chooseAccountType(role) {
   const authUser = document.getElementById("authUser");
   const continueButton = document.getElementById("continueExamRoomBtn");
   const signOutButton = document.getElementById("signOutBtn");
-  [authStatus, authUser, continueButton, signOutButton].forEach(el => { if (el) el.classList.toggle("hidden", role === "admin" || (el === signOutButton && !window.snowAuthSession)); });
+  [authUser, continueButton, signOutButton].forEach(el => { if (el) el.classList.toggle("hidden", role === "admin" || (el === signOutButton && !window.snowAuthSession)); });
+  if (authStatus) authStatus.classList.remove("hidden");
   if (loginLabel) loginLabel.textContent = isStudent ? "Username" : "Email address";
   if (registerLabel) registerLabel.textContent = isStudent ? "Username" : "Email address";
   if (registerNote) registerNote.textContent = isStudent ? "Choose a username and create a password for your account." : "Enter your email address and create a password for your account.";
@@ -4480,14 +4481,31 @@ function handlePasswordResetResult(raw) {
 }
 
 function signInAccount() {
-  if(!window.SnowFirebase){setAuthStatus("Firebase is not available. Please update the app configuration.",true);return;}
-  const email=document.getElementById("authEmail").value.trim();
-  const password=document.getElementById("authPassword").value;
-  const role=document.getElementById("authRole").value;
-  if(!email||!password){setAuthStatus(role==="student"?"Enter your username and password.":"Enter your email and password.",true);return;}
-  if(role==="admin" && email.trim().toLowerCase()!=="charlestoh1@gmail.com"){setAuthStatus("Use the authorised administrator email address.",true);return;}
+  const emailField=document.getElementById("authEmail");
+  const passwordField=document.getElementById("authPassword");
+  const roleField=document.getElementById("authRole");
+  const email=emailField ? emailField.value.trim() : "";
+  const password=passwordField ? passwordField.value : "";
+  const role=(roleField && roleField.value) || selectedAccountRole || "student";
+  if(!email||!password){
+    const message=role==="student"?"Enter your username and password.":"Enter your email and password.";
+    setAuthStatus(message,true); appAlert(message,"Sign-in details required"); return;
+  }
+  if(role==="admin" && email.toLowerCase()!=="charlestoh1@gmail.com"){
+    const message="Use the authorised administrator email address.";
+    setAuthStatus(message,true); appAlert(message,"Administrator sign-in"); return;
+  }
+  if(!window.SnowFirebase || typeof window.SnowFirebase.signIn!=="function"){
+    const message="The secure sign-in service is not connected. Please close and reopen the app. If this continues, a new APK is required.";
+    setAuthStatus(message,true); appAlert(message,"Sign-in service unavailable"); return;
+  }
   setAuthStatus("Signing in...");
-  window.SnowFirebase.signIn(email,password,role,"handleFirebaseAuthResult");
+  try {
+    window.SnowFirebase.signIn(email,password,role,"handleFirebaseAuthResult");
+  } catch(error) {
+    const message="The app could not start sign-in. Please close and reopen the app. Details: "+(error && error.message ? error.message : "Unknown error");
+    setAuthStatus(message,true); appAlert(message,"Sign-in could not start");
+  }
 }
 function registerAccount() {
   if(selectedAccountRole==="admin"){setRegisterStatus("Administrator accounts cannot be created from the app.",true);return;}
