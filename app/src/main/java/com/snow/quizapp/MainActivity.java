@@ -583,3 +583,5 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 }
+
+// Build trigger: compile with the corrected JavaScript interface annotation.
