@@ -144,13 +144,13 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 </section>
 
 
-<section id="accountTypeScreen" class="hidden" style="min-height:100vh;background:radial-gradient(circle at top,#2464ad 0,#102f64 42%,#06142f 100%);padding:28px 16px;color:white"><div style="max-width:480px;margin:0 auto;text-align:center"><button class="secondary" type="button" onclick="showWelcome()" style="display:block">← BACK</button><div class="welcome-logo" style="margin:24px auto 14px">👥</div><div class="brand">ACCOUNT TYPE</div><p class="welcome-text" style="margin:0 auto 22px">Choose the type of account you want to use.</p><button class="primary full" type="button" style="margin:9px 0;padding:18px" onclick="chooseAccountType('student')">🎓 STUDENT</button><button class="secondary full" type="button" style="margin:9px 0;padding:18px" onclick="chooseAccountType('teacher')">👩🏽‍🏫 TEACHER</button></div></section>
+<section id="accountTypeScreen" class="hidden" style="min-height:100vh;background:radial-gradient(circle at top,#2464ad 0,#102f64 42%,#06142f 100%);padding:28px 16px;color:white"><div style="max-width:480px;margin:0 auto;text-align:center"><button class="secondary" type="button" onclick="showWelcome()" style="display:block">← BACK</button><div class="welcome-logo" style="margin:24px auto 14px">👥</div><div class="brand">ACCOUNT TYPE</div><p class="welcome-text" style="margin:0 auto 22px">Choose the type of account you want to use.</p><button class="primary full" type="button" style="margin:9px 0;padding:18px" onclick="chooseAccountType('student')">🎓 STUDENT</button><button class="secondary full" type="button" style="margin:9px 0;padding:18px" onclick="chooseAccountType('teacher')">👩🏽‍🏫 TEACHER</button><button class="secondary full" type="button" style="margin:20px 0 0;padding:13px;border:1px solid #f5c451;color:#f5c451;background:#ffffff10" onclick="chooseAccountType('admin')">🔐 ADMINISTRATOR ACCESS</button></div></section>
 
 <section id="loginScreen" class="hidden" style="min-height:100vh;background:radial-gradient(circle at top,#2464ad 0,#102f64 42%,#06142f 100%);padding:28px 16px;color:white"><div style="max-width:480px;margin:0 auto"><button class="secondary" type="button" onclick="showAccountTypeScreen()">← CHANGE ACCOUNT TYPE</button><div class="welcome-logo" style="margin:24px auto 14px">🔐</div><div class="brand" id="accountAccessTitle" style="text-align:center">STUDENT ACCOUNT</div><p class="welcome-text" id="accountAccessDescription" style="text-align:center;margin:0 auto 18px">Sign in or create your student account.</p>
   <div class="auth-panel" id="accountPanel">
     <h3>Sign in to your account</h3>
     <p class="small-note">Previously signed-in users can continue using saved learning data offline on this device.</p>
-    <select id="authRole" class="hidden" aria-hidden="true"><option value="student">Student</option><option value="teacher">Teacher</option></select>
+    <select id="authRole" class="hidden" aria-hidden="true"><option value="student">Student</option><option value="teacher">Teacher</option><option value="admin">Administrator</option></select>
     <label for="authEmail">Email address</label>
     <input id="authEmail" type="email" autocomplete="username" placeholder="Enter your email">
     <label for="authPassword">Password</label>
@@ -203,7 +203,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <button id="tabAbout" onclick="showSection('about')">ℹ️ About</button>
   </nav>
   <main class="container">
-    <section id="homeSection">
+    <section id="adminSection" class="hidden"><div class="dashboard-intro" style="background:linear-gradient(120deg,#07152e,#8a6417)"><h2 style="color:#ffe08a">🔐 ADMINISTRATOR DASHBOARD</h2><div>Snow Quiz App • System Control Centre</div><p style="margin:9px 0 0;color:#f7e8c1;font-size:13px">Restricted administrator workspace.</p></div><div class="card"><h3>Welcome, Snow</h3><p class="muted">Administrator access is active. This workspace is separate from Teacher Corner.</p><div class="performance-metrics"><div class="performance-metric"><strong id="adminStudentCount">—</strong><span>Student accounts</span></div><div class="performance-metric"><strong id="adminTeacherCount">—</strong><span>Teacher accounts</span></div><div class="performance-metric"><strong id="adminResetCount">—</strong><span>Pending reset requests</span></div><div class="performance-metric"><strong id="adminTotalCount">—</strong><span>Total accounts</span></div></div><p class="small-note">Account totals will appear after the secure account-management connection is added in the next stage.</p></div><div class="card"><h3>🛡️ Administrator permissions</h3><p class="muted">Only the verified administrator account can open this dashboard. Student and teacher registration cannot create administrator accounts.</p></div></section>\n    <section id="homeSection">
       <div class="dashboard-intro"><h2>SNOW QUIZ APP</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose where you would like to go.</p></div>
       <div class="dashboard-grid">
         <button class="dashboard-tile tile-quiz" onclick="showSection('exam')"><span>▶️</span><b>Start a Quiz</b><small>Go to Exam Room</small></button>
@@ -3273,7 +3273,7 @@ function enterExamRoom() {
 function accountProfileKey(uid) { return "snowQuizAccountProfileV1:" + uid; }
 function routeAfterLogin(session) {
   if (!session || !session.uid) { showLoginScreen(); return; }
-  if (session.role === "student") {
+  if (session.role === "admin") { showSection("admin"); return; }\n  if (session.role === "student") {
     const savedProfileId = localStorage.getItem(accountProfileKey(session.uid));
     if (!savedProfileId || !studentProfiles.some(p => p.id === savedProfileId)) { showStudentProfileScreen(); return; }
     activeStudentProfileId = savedProfileId;
@@ -3370,7 +3370,7 @@ function showSignInScreen() {
   document.getElementById("authEmail").value="";
   document.getElementById("authPassword").value="";
 }
-function showCreateAccountScreen() {
+function showCreateAccountScreen() {\n  if (selectedAccountRole === "admin") { setAuthStatus("Administrator accounts cannot be created from the app.", true); return; }
   if(window.snowAuthSession && window.snowAuthSession.uid) {
     appAlert("You are already signed in. Sign out before creating another account.","Account already signed in");
     return;
@@ -3413,20 +3413,20 @@ function showAccountTypeScreen() {
   document.getElementById("mainApp").classList.add("hidden");
 }
 function chooseAccountType(role) {
-  if (role !== "student" && role !== "teacher") return;
+  if (role !== "student" && role !== "teacher" && role !== "admin") return;
   selectedAccountRole = role;
   const roleField = document.getElementById("authRole");
   if (roleField) roleField.value = role;
   const title = document.getElementById("accountAccessTitle");
   const description = document.getElementById("accountAccessDescription");
-  if (title) title.textContent = role === "teacher" ? "TEACHER ACCOUNT" : "STUDENT ACCOUNT";
-  if (description) description.textContent = role === "teacher" ? "Sign in or create your teacher account to continue." : "Sign in or create your student account to continue.";
+  if (title) title.textContent = role === "admin" ? "ADMINISTRATOR ACCESS" : role === "teacher" ? "TEACHER ACCOUNT" : "STUDENT ACCOUNT";
+  if (description) description.textContent = role === "admin" ? "Sign in with the authorised administrator email and password." : role === "teacher" ? "Sign in or create your teacher account to continue." : "Sign in or create your student account to continue.";
   const loginLabel = document.getElementById("authLoginLabel");
   const registerLabel = document.getElementById("registerLoginLabel");
   const registerNote = document.getElementById("registerAccountNote");
   const loginInput = document.getElementById("authEmail");
   const registerInput = document.getElementById("registerEmail");
-  const isStudent = role === "student";
+  const isStudent = role === "student";\n  const createButton = document.querySelector("#accountPanel button[onclick=\"showCreateAccountScreen()\"]");\n  if (createButton) createButton.classList.toggle("hidden", role === "admin");
   if (loginLabel) loginLabel.textContent = isStudent ? "Username" : "Email address";
   if (registerLabel) registerLabel.textContent = isStudent ? "Username" : "Email address";
   if (registerNote) registerNote.textContent = isStudent ? "Choose a username and create a password for your account." : "Enter your email address and create a password for your account.";
@@ -3435,7 +3435,7 @@ function chooseAccountType(role) {
   showLoginScreen(role);
 }
 function showLoginScreen(role) {
-  if (role !== "student" && role !== "teacher") { showAccountTypeScreen(); return; }
+  if (role !== "student" && role !== "teacher" && role !== "admin") { showAccountTypeScreen(); return; }
   selectedAccountRole = role;
   const roleField = document.getElementById("authRole");
   if (roleField) roleField.value = role;
@@ -3465,17 +3465,17 @@ function showWelcome() {
   document.getElementById("welcome").classList.remove("hidden");
 }
 function showSection(name) {
-  if (name === "teacher" && (!window.snowAuthSession || window.snowAuthSession.role !== "teacher")) {
+  if (name === "admin" && (!window.snowAuthSession || window.snowAuthSession.role !== "admin")) { alert("Administrator access is restricted."); showWelcome(); return; }\n  if (name === "teacher" && (!window.snowAuthSession || window.snowAuthSession.role !== "teacher")) {
     alert("Teacher access is restricted. Please sign in with a teacher account.");
     showWelcome();
     return;
   }
-  ["home","exam","bece","quiz","result","performance","questionBank","teacher","about"].forEach(section => {
+  ["home","exam","bece","quiz","result","performance","questionBank","teacher","about","admin"].forEach(section => {
     const el = document.getElementById(section + "Section");
     if (el) el.classList.toggle("hidden", section !== name);
   });
   const tabs=document.getElementById("mainTabs");
-  if(tabs) tabs.classList.toggle("hidden",name==="home");
+  if(tabs) tabs.classList.toggle("hidden",name==="home" || name==="admin");\n  document.getElementById("mainApp").classList.toggle("admin-mode", name === "admin");
   ["Exam","Performance","QuestionBank","Teacher","About"].forEach(tab => {
     const el = document.getElementById("tab" + tab);
     if (el) el.classList.toggle("active", tab.toLowerCase() === name);
@@ -4405,11 +4405,11 @@ function signInAccount() {
   const email=document.getElementById("authEmail").value.trim();
   const password=document.getElementById("authPassword").value;
   const role=document.getElementById("authRole").value;
-  if(!email||!password){setAuthStatus(role==="student"?"Enter your username and password.":"Enter your email and password.",true);return;}
+  if(!email||!password){setAuthStatus(role==="student"?"Enter your username and password.":"Enter your email and password.",true);return;}\n  if(role==="admin" && email.trim().toLowerCase()!=="snowgee1@gmail.com"){setAuthStatus("Use the authorised administrator email address.",true);return;}
   setAuthStatus("Signing in...");
   window.SnowFirebase.signIn(email,password,role,"handleFirebaseAuthResult");
 }
-function registerAccount() {
+function registerAccount() {\n  if(selectedAccountRole==="admin"){setRegisterStatus("Administrator accounts cannot be created from the app.",true);return;}
   if(!window.SnowFirebase){setRegisterStatus("Firebase is not available. Please update the app configuration.",true);return;}
   const email=document.getElementById("registerEmail").value.trim();
   const password=document.getElementById("registerPassword").value;
