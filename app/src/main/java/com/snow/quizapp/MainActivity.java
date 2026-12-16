@@ -313,7 +313,6 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        @JavascriptInterface
         public void getAdminDashboard(String callback) {
             FirebaseUser current = firebaseAuth.getCurrentUser();
             if (current == null || current.getEmail() == null ||
