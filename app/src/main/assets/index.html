@@ -3282,11 +3282,19 @@ function handleAndroidBack() {
   // Inside the main app, return from a feature to the Exam Room,
   // then from the Exam Room/Dashboard to the welcome screen.
   if (isVisible("mainApp")) {
-    const visibleSection = ["quiz","result","performance","questionBank","teacher","about","bece","admin","exam","home"].find(name => {
+    const visibleSection = ["quiz","result","performance","questionBank","teacher","about","bece","beceAbout","admin","exam","home"].find(name => {
       const section = document.getElementById(name + "Section");
       return section && !section.classList.contains("hidden");
     });
-    if (visibleSection && ["quiz","result","performance","questionBank","teacher","about","bece","admin"].includes(visibleSection)) {
+    if (beceModeActive && ["performance","questionBank","beceAbout"].includes(visibleSection)) {
+      showBECEPage("exam");
+      return true;
+    }
+    if (beceModeActive && visibleSection === "bece") {
+      exitBECEMode();
+      return true;
+    }
+    if (visibleSection && ["quiz","result","performance","questionBank","teacher","about","bece","beceAbout","admin"].includes(visibleSection)) {
       stopTimer();
       showSection("exam");
       return true;
@@ -4034,7 +4042,7 @@ function submitQuiz() {
   showSection("result");
 }
 function tryAgain() { startQuiz(currentSettings.mode || "practice"); }
-function backToExam() { quiz = []; showSection("exam"); }
+function backToExam() { quiz = []; if (beceModeActive) showBECEPage("exam"); else showSection("exam"); }
 
 function addQuestion() {
   const q = document.getElementById("newQuestion").value.trim();
