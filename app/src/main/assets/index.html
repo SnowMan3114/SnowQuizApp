@@ -4648,11 +4648,13 @@ function handleFirebaseAuthResult(raw) {
   if(result.ok){
     signInSucceeded = true;
     updateAuthUI(result.session||null);
-    setAuthStatus("Sign In Success");
+    const signedInRole=(result.session&&result.session.role)||selectedAccountRole||"";
+    const successMessage=signedInRole==="admin"?"Welcome Sir Snow":"Sign In Success";
+    setAuthStatus(successMessage);
     document.getElementById("createAccountPanel").classList.add("hidden");
     document.getElementById("accountPanel").classList.remove("hidden");
     if(document.getElementById("loginScreen")&&!document.getElementById("loginScreen").classList.contains("hidden"))routeAfterLogin(result.session||null);
-    appAlert("Sign In Success","Welcome");
+    appAlert(successMessage,signedInRole==="admin"?"Administrator Access":"Welcome");
   } else {
     if(signInSucceeded) return;
     const message=result.message||"Email or password is incorrect. Please check your details and try again.";
