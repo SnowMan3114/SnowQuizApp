@@ -197,6 +197,13 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       </div>
 <button class="primary full hidden" id="profileContinueBtn" type="button" onclick="finishStudentProfileSetup()">CONTINUE TO EXAM ROOM</button><button class="secondary full" type="button" onclick="showWelcome()">BACK TO HOME</button></div></section><section id="teacherProfileScreen" class="hidden" style="min-height:100vh;background:linear-gradient(145deg,#edf5ff,#ffffff);padding:28px 16px;color:#17345c"><div style="max-width:520px;margin:0 auto"><div style="text-align:center;font-size:48px">👨‍🏫</div><h1 style="text-align:center;margin:8px 0;color:#12396d">Create Your Teacher Profile</h1><p style="text-align:center;color:#52647a">Set up your teacher name before entering Teacher Corner.</p><div class="card"><div class="profile-picture-picker"><p><strong>Choose a profile picture</strong></p><div id="teacherAvatarChoices" class="avatar-choices"><button type="button" onclick="selectProfileAvatar('👩🏽‍🏫','teacher')">👩🏽‍🏫</button><button type="button" onclick="selectProfileAvatar('👨🏽‍🏫','teacher')">👨🏽‍🏫</button><button type="button" onclick="selectProfileAvatar('🧑🏽‍🏫','teacher')">🧑🏽‍🏫</button><button type="button" onclick="selectProfileAvatar('🎓','teacher')">🎓</button><button type="button" onclick="selectProfileAvatar('📖','teacher')">📖</button><button type="button" onclick="selectProfileAvatar('⭐','teacher')">⭐</button></div><label for="teacherProfilePhoto">Or upload your own picture</label><input id="teacherProfilePhoto" type="file" accept="image/*" onchange="handleProfilePhoto(event,'teacher')"><div id="teacherProfilePicturePreview" class="profile-picture-preview">👨🏽‍🏫</div></div><label for="newTeacherName">Teacher name</label><input id="newTeacherName" type="text" maxlength="60" placeholder="e.g. Sir Charles"><button class="primary full" type="button" onclick="createTeacherProfile()">CREATE TEACHER PROFILE</button></div><button class="secondary full" type="button" onclick="showWelcome()">BACK TO HOME</button></div></section><section id="studentWelcomeScreen" class="hidden" style="min-height:100vh;background:linear-gradient(145deg,#0b2c55,#1766a5);padding:36px 18px;color:#fff;display:flex;align-items:center;justify-content:center"><div style="width:100%;max-width:520px;text-align:center"><div style="font-size:64px;margin-bottom:14px">🎓</div><p style="letter-spacing:3px;font-weight:700;color:#cce6ff">SNOW QUIZ APP</p><h1 id="studentWelcomeTitle" style="font-size:clamp(30px,7vw,44px);margin:12px 0">Welcome!</h1><p style="font-size:17px;line-height:1.6;color:#e3f1ff">Your learning journey continues here. Get ready to learn, practise, test and improve.</p><div style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:20px;margin:28px 0"><div style="font-size:28px">📘 ✨ 🏆</div><p style="margin:10px 0 0;color:#eaf5ff">Your profile and learning progress are ready.</p></div><button class="primary full" style="background:#fff;color:#12396d;font-weight:800;padding:16px" type="button" onclick="enterExamRoom()">ENTER EXAM ROOM</button><button class="secondary full" style="margin-top:12px;border-color:#d9ecff;color:#fff;background:transparent" type="button" onclick="showWelcome()">BACK TO HOME</button></div></section><section id="mainApp" class="hidden">
   <header class="topbar"><strong>🎓 SNOW QUIZ APP</strong><button class="secondary" onclick="showSection('home')">⌂ Home</button></header>
+  <nav class="tabs hidden" id="beceModeTabs" aria-label="BECE Mode navigation">
+    <button id="beceTabExam" class="active" type="button" onclick="showBECEPage('exam')">📝 Exams Room</button>
+    <button id="beceTabPerformance" type="button" onclick="showBECEPage('performance')">🏆 Performance</button>
+    <button id="beceTabBank" type="button" onclick="showBECEPage('questionBank')">📚 Question Bank</button>
+    <button id="beceTabAbout" type="button" onclick="showBECEPage('about')">ℹ️ About</button>
+    <button type="button" class="secondary" onclick="exitBECEMode()">⌂ Main App</button>
+  </nav>
   <nav class="tabs" id="mainTabs">
     <button id="tabExam" class="active" onclick="showSection('exam')">📝 Exam Room</button>
     <button id="tabPerformance" onclick="showSection('performance')">🏆 Performance</button>
@@ -292,6 +299,10 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       </div>
     </section>
 
+    <section id="beceAboutSection" class="hidden">
+      <div class="bece-hero"><div class="bece-emblem">🎓</div><div class="bece-kicker">SNOW QUIZ APP</div><h1>ABOUT <span>BECE MODE</span></h1><p>A focused practice space to help Basic 9 learners prepare for the Basic Education Certificate Examination.</p></div>
+      <div class="card"><h2>🎯 Your BECE Preparation Space</h2><p>BECE Mode brings examination practice, progress tracking and BECE revision questions together in one place.</p><p><b>Exams Room:</b> Select an examination subject and attempt a timed practice paper.</p><p><b>Performance:</b> Review your BECE practice results, scores and progress.</p><p><b>Question Bank:</b> Revise BECE questions by subject and topic.</p><p class="muted">Practice results are saved on this device.</p><p><b>Developed by:</b> Sir Snow</p></div>
+    </section>
     <section id="quizSection" class="hidden">
       <div class="card">
         <button class="secondary" onclick="leaveQuiz()">← Exit Quiz</button>
@@ -391,7 +402,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <div class="card">
         <h2>📚 Built-in Question Bank</h2>
         <p class="muted">Browse built-in questions independently of Teacher Corner.</p>
-        <div class="bank-mode-tabs" role="tablist" aria-label="Question bank category"><button type="button" id="practiceBankTab" class="active" onclick="setPublicBankMode('practice')">📘 General Practice</button><button type="button" id="beceBankTab" onclick="setPublicBankMode('bece')">🎓 BECE Questions</button></div>
+        <div class="bank-mode-tabs" id="bankModeTabs" role="tablist" aria-label="Question bank category"><button type="button" id="practiceBankTab" class="active" onclick="setPublicBankMode('practice')">📘 General Practice</button><button type="button" id="beceBankTab" onclick="setPublicBankMode('bece')">🎓 BECE Questions</button></div>
         <p id="publicBankCount" class="question-number"></p>
         <label for="bankClassFilter">Class</label>
         <select id="bankClassFilter"><option>All Classes</option><option>Basic 6</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select>
@@ -3566,6 +3577,17 @@ function handleAdminDashboardResult(raw) {
   if(resetBox) resetBox.innerHTML=requests.length?requests.map(r=>'<div class="performance-history-item"><b>'+escapeHtml(r.username||r.email||"Password reset request")+'</b><div class="muted">Status: '+escapeHtml(r.status||"pending")+'</div><div class="muted">'+escapeHtml(r.message||"")+'</div></div>').join(""):'<p class="muted">There are no password-reset requests yet.</p>';
   if(status)status.textContent="Dashboard updated from Firebase. Account totals reflect records in the users collection.";
 }
+let beceModeActive = false;
+function showBECEPage(page) {
+  beceModeActive = true;
+  const target = page === "exam" ? "bece" : page === "about" ? "beceAbout" : page;
+  showSection(target);
+  const activeIds = {exam:"beceTabExam",performance:"beceTabPerformance",questionBank:"beceTabBank",about:"beceTabAbout"};
+  Object.entries(activeIds).forEach(([key,id]) => { const button=document.getElementById(id); if(button) button.classList.toggle("active",key===page); });
+  if(page==="questionBank"){setPublicBankMode("bece");document.getElementById("bankClassFilter").value="Basic 9";const modeTabs=document.getElementById("bankModeTabs");if(modeTabs)modeTabs.classList.add("hidden");renderPublicBank();}
+  if(page==="performance")renderPerformanceDashboard();
+}
+function exitBECEMode(){beceModeActive=false;showSection("home");}
 function showSection(name) {
   if (name === "admin" && (!window.snowAuthSession || window.snowAuthSession.role !== "admin")) { alert("Administrator access is restricted."); showWelcome(); return; }
   if (name === "admin") refreshAdminDashboard();
@@ -3574,12 +3596,13 @@ function showSection(name) {
     showWelcome();
     return;
   }
-  ["home","exam","bece","quiz","result","performance","questionBank","teacher","about","admin"].forEach(section => {
+  ["home","exam","bece","beceAbout","quiz","result","performance","questionBank","teacher","about","admin"].forEach(section => {
     const el = document.getElementById(section + "Section");
     if (el) el.classList.toggle("hidden", section !== name);
   });
-  const tabs=document.getElementById("mainTabs");
-  if(tabs) tabs.classList.toggle("hidden",name==="home" || name==="admin");
+  const tabs=document.getElementById("mainTabs"), beceTabs=document.getElementById("beceModeTabs");
+  if(tabs) tabs.classList.toggle("hidden",name==="home" || name==="admin" || beceModeActive);
+  if(beceTabs) beceTabs.classList.toggle("hidden",!beceModeActive || name==="quiz" || name==="result");
   document.getElementById("mainApp").classList.toggle("admin-mode", name === "admin");
   ["Exam","Performance","QuestionBank","Teacher","About"].forEach(tab => {
     const el = document.getElementById("tab" + tab);
@@ -3588,6 +3611,7 @@ function showSection(name) {
   if (name === "teacher") { renderBank(); renderTeacherProgress(); initAttendance(); }
   if (name === "questionBank") renderPublicBank();
   if (name === "performance") renderPerformanceDashboard();
+  if (name === "beceAbout") { const b=document.getElementById("beceTabAbout"); if(b)b.classList.add("active"); }
 }
 
 function openBECEExam() {
@@ -3601,7 +3625,8 @@ function openBECEExam() {
     }
   });
   target.value = "";
-  showSection("bece");
+  beceModeActive = true;
+  showBECEPage("exam");
 }
 function beginBECEExam() {
   const chosen = document.getElementById("beceSubjectSelect").value;
@@ -3900,7 +3925,7 @@ function renderPerformanceDashboard() {
 
 function exportStudentReport() {
   const profile = getActiveStudentProfile();
-  const results = loadQuizResults().filter(x => (x.profileId || "default-learner") === profile.id);
+  const results = loadQuizResults().filter(x => (x.profileId || "default-learner") === profile.id && (!beceModeActive || x.mode === "bece"));
   if (!results.length) {
     alert("There are no quiz results for " + profile.name + " yet. Complete a quiz first.");
     return;
@@ -4033,7 +4058,7 @@ function addQuestion() {
 function getTeacherProgressRows() {
   const allResults = loadQuizResults();
   return studentProfiles.map(profile => {
-    const results = allResults.filter(x => (x.profileId || "default-learner") === profile.id);
+    const results = allResults.filter(x => (x.profileId || "default-learner") === profile.id && (!beceModeActive || x.mode === "bece"));
     const total = results.length;
     const average = total ? Math.round(results.reduce((n,x) => n + Number(x.percent),0) / total) : 0;
     const best = total ? Math.max(...results.map(x => Number(x.percent))) : 0;
