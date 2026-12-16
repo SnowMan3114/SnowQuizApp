@@ -3430,7 +3430,8 @@ function chooseAccountType(role) {
   const loginInput = document.getElementById("authEmail");
   const registerInput = document.getElementById("registerEmail");
   const isStudent = role === "student";
-  const createButton = document.querySelector("#accountPanel button[onclick=\"showCreateAccountScreen()\"]");\n  if (createButton) createButton.classList.toggle("hidden", role === "admin");
+  const createButton = document.querySelector("#accountPanel button[onclick=\"showCreateAccountScreen()\"]");
+  if (createButton) createButton.classList.toggle("hidden", role === "admin");
   if (loginLabel) loginLabel.textContent = isStudent ? "Username" : "Email address";
   if (registerLabel) registerLabel.textContent = isStudent ? "Username" : "Email address";
   if (registerNote) registerNote.textContent = isStudent ? "Choose a username and create a password for your account." : "Enter your email address and create a password for your account.";
@@ -3480,7 +3481,8 @@ function showSection(name) {
     if (el) el.classList.toggle("hidden", section !== name);
   });
   const tabs=document.getElementById("mainTabs");
-  if(tabs) tabs.classList.toggle("hidden",name==="home" || name==="admin");\n  document.getElementById("mainApp").classList.toggle("admin-mode", name === "admin");
+  if(tabs) tabs.classList.toggle("hidden",name==="home" || name==="admin");
+  document.getElementById("mainApp").classList.toggle("admin-mode", name === "admin");
   ["Exam","Performance","QuestionBank","Teacher","About"].forEach(tab => {
     const el = document.getElementById("tab" + tab);
     if (el) el.classList.toggle("active", tab.toLowerCase() === name);
