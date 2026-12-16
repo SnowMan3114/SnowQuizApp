@@ -4008,6 +4008,9 @@ function exportStudentReport() {
 .exam-bottom-note>span{font-size:23px}.exam-bottom-note b,.exam-bottom-note small{display:block}.exam-bottom-note b{font-size:12px}.exam-bottom-note small{font-size:11px;color:#65758b;margin-top:3px;line-height:1.45}
 @media(max-width:520px){.exam-room-hero{padding:24px 19px 21px;border-radius:19px}.exam-setup-card{padding:17px 14px;border-radius:18px}.exam-settings-grid{grid-template-columns:1fr;gap:13px}.exam-setup-heading h2{font-size:19px}.exam-field select{min-height:48px}}
 
+
+.bank-selection-count{margin:14px 0 16px;padding:11px 13px;border-radius:11px;background:#edf5ff;color:#174c82;font-weight:800;font-size:13px;line-height:1.4}
+
 </style></head><body><h1>SNOW QUIZ APP</h1><p class="subtitle">STUDENT PERFORMANCE REPORT</p><div class="meta"><span><b>Student:</b> '+escapeHtml(profile.name)+'</span><span><b>Class:</b> '+escapeHtml(latestClass)+'</span><span><b>Report date:</b> '+escapeHtml(new Date().toLocaleDateString())+'</span></div>'+
     '<div class="metrics"><div class="metric"><b>'+total+'</b>Quizzes completed</div><div class="metric"><b>'+average+'%</b>Average score</div><div class="metric"><b>'+best+'%</b>Best score</div><div class="metric"><b>'+subjects+'</b>Subjects practised</div></div>'+
     '<h2>Subject Performance</h2><table><thead><tr><th>Subject</th><th>Quizzes</th><th>Average</th><th>Best</th></tr></thead><tbody>'+subjectRows+'</tbody></table>'+
@@ -4288,22 +4291,38 @@ function setPublicBankMode(mode) {
   if (publicBankMode === "bece") document.getElementById("bankClassFilter").value = "Basic 9";
   refreshPublicBankTopics(); renderPublicBank();
 }
+function refreshPublicBankSubjects() {
+  const className = document.getElementById("bankClassFilter").value;
+  const subjectSelect = document.getElementById("bankSubjectFilter");
+  const previous = subjectSelect.value;
+  const subjects = [...new Set(bank.filter(item => item.starter && (publicBankMode === "bece" ? isBECEQuestion(item) : !isBECEQuestion(item)) && item.className === className).map(item => item.subject))].sort();
+  subjectSelect.innerHTML = '<option value="">-- Select subject --</option>' + subjects.map(subject => '<option value="' + escapeHtml(subject) + '">' + escapeHtml(subject) + '</option>').join("");
+  if (subjects.includes(previous)) subjectSelect.value = previous;
+  refreshPublicBankTopics();
+}
 function refreshPublicBankTopics() {
-  const className = document.getElementById("bankClassFilter").value, subject = document.getElementById("bankSubjectFilter").value, topicSelect = document.getElementById("bankTopicFilter"), previous = topicSelect.value;
-  const topics = [...new Set(bank.filter(item => item.starter && (publicBankMode === "bece" ? isBECEQuestion(item) : !isBECEQuestion(item)) && (className === "All Classes" || item.className === className) && (subject === "All Subjects" || item.subject === subject)).map(item => item.topic || "General"))].sort();
-  topicSelect.innerHTML = '<option value="All Topics">All Topics</option>' + topics.map(topic => '<option value="' + escapeHtml(topic) + '">' + escapeHtml(topic) + '</option>').join("");
-  if (topics.includes(previous)) topicSelect.value = previous;
+  const className = document.getElementById("bankClassFilter").value, subject = document.getElementById("bankSubjectFilter").value, topicSelect = document.getElementById("bankTopicFilter");
+  const topics = [...new Set(bank.filter(item => item.starter && (publicBankMode === "bece" ? isBECEQuestion(item) : !isBECEQuestion(item)) && item.className === className && item.subject === subject).map(item => item.topic || "General"))].sort();
+  topicSelect.innerHTML = '<option value="">-- Select topic --</option>' + topics.map(topic => '<option value="' + escapeHtml(topic) + '">' + escapeHtml(topic) + '</option>').join("");
 }
 function renderPublicBank() {
   const list = document.getElementById("publicBankList"); if (!list) return;
   const className = document.getElementById("bankClassFilter").value, subject = document.getElementById("bankSubjectFilter").value, topic = document.getElementById("bankTopicFilter").value, search = document.getElementById("bankSearch").value.trim().toLowerCase();
-  const builtIn = bank.filter(item => item.starter && (publicBankMode === "bece" ? isBECEQuestion(item) : !isBECEQuestion(item)) && (className === "All Classes" || item.className === className) && (subject === "All Subjects" || item.subject === subject) && (topic === "All Topics" || (item.topic || "General") === topic) && (!search || (item.q + " " + item.options.join(" ") + " " + item.topic + " " + item.subject).toLowerCase().includes(search)));
+  const count = document.getElementById("publicBankCount");
+  if (!className || !subject || !topic) {
+    count.textContent = "Select a class, subject and topic to view questions.";
+    list.innerHTML = '<div class="card"><p class="muted">Your selected questions will appear here after you choose all three options above.</p></div>';
+    document.getElementById("bankPageLabel").textContent = "";
+    document.getElementById("bankPrevPage").disabled = true; document.getElementById("bankNextPage").disabled = true;
+    return;
+  }
+  const builtIn = bank.filter(item => item.starter && (publicBankMode === "bece" ? isBECEQuestion(item) : !isBECEQuestion(item)) && item.className === className && item.subject === subject && (item.topic || "General") === topic && (!search || (item.q + " " + item.options.join(" ") + " " + item.topic + " " + item.subject).toLowerCase().includes(search)));
   const totalPages = Math.max(1, Math.ceil(builtIn.length / PUBLIC_BANK_PAGE_SIZE)); publicBankPage = Math.min(publicBankPage, totalPages - 1);
   const start = publicBankPage * PUBLIC_BANK_PAGE_SIZE;
-  document.getElementById("publicBankCount").textContent = builtIn.length + (publicBankMode === "bece" ? " BECE question(s) found" : " general practice question(s) found");
-  document.getElementById("bankPageLabel").textContent = "Page " + (publicBankPage + 1) + " of " + totalPages;
+  count.textContent = builtIn.length + (publicBankMode === "bece" ? " BECE question(s) available for this selection" : " practice question(s) available for this selection");
+  document.getElementById("bankPageLabel").textContent = builtIn.length ? "Page " + (publicBankPage + 1) + " of " + totalPages : "No questions";
   document.getElementById("bankPrevPage").disabled = publicBankPage === 0; document.getElementById("bankNextPage").disabled = publicBankPage >= totalPages - 1;
-  if (!builtIn.length) { list.innerHTML = '<div class="card"><p class="muted">No ' + (publicBankMode === "bece" ? "BECE" : "general practice") + ' questions match these filters yet.</p></div>'; return; }
+  if (!builtIn.length) { list.innerHTML = '<div class="card"><p class="muted">No ' + (publicBankMode === "bece" ? "BECE" : "general practice") + ' questions match this selection yet.</p></div>'; return; }
   list.innerHTML = builtIn.slice(start, start + PUBLIC_BANK_PAGE_SIZE).map((item,index) => {
     const answerIndex = Number(item.answer);
     return '<div class="card bank-item"><b>' + escapeHtml(item.className) + ' • ' + escapeHtml(item.subject) + ' • ' + escapeHtml(item.topic || "General") + '</b>' +
@@ -4503,13 +4522,7 @@ const examSubjectPlaceholder = new Option("-- Select subject --", "");
 document.getElementById("subjectSelect").insertBefore(examSubjectPlaceholder, document.getElementById("subjectSelect").firstChild);
 document.getElementById("subjectSelect").value = "";
 fillSubjectSelect("newSubject");
-fillSubjectSelect("bankSubjectFilter");
-const allBankSubjectsOption = document.createElement("option");
-allBankSubjectsOption.value = "All Subjects";
-allBankSubjectsOption.textContent = "All Subjects";
-document.getElementById("bankSubjectFilter").insertBefore(allBankSubjectsOption, document.getElementById("bankSubjectFilter").firstChild);
-document.getElementById("bankSubjectFilter").value = "All Subjects";
-document.getElementById("bankClassFilter").addEventListener("change", () => { publicBankPage=0; refreshPublicBankTopics(); renderPublicBank(); });
+document.getElementById("bankClassFilter").addEventListener("change", () => { publicBankPage=0; refreshPublicBankSubjects(); renderPublicBank(); });
 document.getElementById("bankSubjectFilter").addEventListener("change", () => { publicBankPage=0; refreshPublicBankTopics(); renderPublicBank(); });
 document.getElementById("bankTopicFilter").addEventListener("change", () => { publicBankPage=0; renderPublicBank(); });
 document.getElementById("bankSearch").addEventListener("input", () => { publicBankPage=0; renderPublicBank(); });
@@ -4542,6 +4555,7 @@ seedBasic8FrenchLanguage();
 seedBasic8Arabic();
 seedBasic8GhanaianLanguage();
 classifyQuestionBankEntries();
+refreshPublicBankSubjects();
 document.getElementById("classSelect").addEventListener("change",loadTopics);
 document.getElementById("subjectSelect").addEventListener("change",loadTopics);
 document.getElementById("newClass").addEventListener("change",loadTeacherTopics);
