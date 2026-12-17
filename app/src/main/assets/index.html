@@ -4430,6 +4430,28 @@ function submitQuiz() {
   reviewSummary.className = "muted";
   reviewSummary.textContent = "Answered: " + (quiz.length - unanswered) + " of " + quiz.length + " • Correct: " + answeredCorrectly + " • Wrong: " + answeredWrong + (unanswered ? " • Not answered: " + unanswered : "");
   review.appendChild(reviewSummary);
+
+  // Save this completed attempt before refreshing the Performance page.
+  const activeProfile = getActiveStudentProfile();
+  const resultSaved = saveQuizResult({
+    profileId: activeProfile.id,
+    studentName: activeProfile.name,
+    className: currentSettings.className || "",
+    subject: currentSettings.subject || "",
+    topic: currentSettings.topic || "All Topics",
+    mode: currentSettings.mode === "bece" ? "bece" : "practice",
+    score: answeredCorrectly,
+    total: quiz.length,
+    percent: quiz.length ? Math.round((answeredCorrectly / quiz.length) * 100) : 0,
+    answered: quiz.length - unanswered,
+    wrong: answeredWrong,
+    unanswered,
+    timestamp: Date.now()
+  });
+  if (!resultSaved) {
+    appAlert("Your quiz was marked, but this device could not save the result. Check available storage and try again.", "Progress not saved");
+  }
+
   quiz.forEach((q,i) => {
     const isUnanswered = answers[i] === null;
     const isCorrect = !isUnanswered && answers[i] === Number(q.answer);
