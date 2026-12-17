@@ -131,7 +131,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 .auth-panel h3{color:#0b2853;margin:0 0 8px}.auth-panel label{display:block;text-align:left;color:#24456f}
 .auth-panel input,.auth-panel select{margin-bottom:10px}.password-field{display:flex;align-items:center;gap:8px}.password-field input{flex:1;min-width:0}.password-toggle{width:52px;height:48px;flex:0 0 52px;margin:7px 0 14px;padding:0;border:1px solid #ccd5e2;border-radius:10px;background:#edf3fc;color:#123d70;font-size:21px}.password-toggle:focus{outline:3px solid #f5c451;outline-offset:2px}
 .auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.signout-loading{position:fixed;inset:0;z-index:100000;background:rgba(5,18,42,.88);display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center}
+.student-mode .tile-teacher{display:none!important}\n.signout-loading{position:fixed;inset:0;z-index:100000;background:rgba(5,18,42,.88);display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center}
 .signout-loading.hidden{display:none!important}
 .signout-loading-card{width:min(340px,100%);padding:30px 24px;border:1px solid #ffffff30;border-radius:22px;background:linear-gradient(145deg,#123f83,#071a35);box-shadow:0 18px 55px #0008}
 .signout-spinner{width:58px;height:58px;margin:0 auto 18px;border:5px solid #ffffff35;border-top-color:#f5c451;border-radius:50%;animation:signoutSpin .85s linear infinite}
@@ -373,6 +373,16 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <button id="tabAbout" onclick="showSection('about')">ℹ️ About</button>
   </nav>
   <main class="container">
+    <section id="teacherHomeSection" class="hidden">
+      <div class="dashboard-intro" style="background:linear-gradient(120deg,#073b4c,#087e83)"><h2>TEACHER DASHBOARD</h2><div>SNOW QUIZ APP • TEACHER WORKSPACE</div><p style="margin:9px 0 0;color:#e0ffff;font-size:13px">Welcome, Teacher. Manage your class and support your learners.</p></div>
+      <div class="dashboard-grid">
+        <button class="dashboard-tile tile-quiz" onclick="openTeacherWorkspace('attendanceCard')"><span>📅</span><b>Attendance</b><small>Record and review attendance</small></button>
+        <button class="dashboard-tile tile-results" onclick="openTeacherWorkspace('teacherProgressCard')"><span>📊</span><b>Class Performance</b><small>Review student progress</small></button>
+        <button class="dashboard-tile tile-bank" onclick="openTeacherWorkspace('teacherQuestionCard')"><span>📝</span><b>Manage Questions</b><small>Add questions for learners</small></button>
+        <button class="dashboard-tile tile-teacher" onclick="openTeacherWorkspace('teacherBankCard')"><span>📚</span><b>Question Bank</b><small>Review and import questions</small></button>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>Teacher tools</h3><p class="muted">Your dashboard is separate from the student learning dashboard.</p><button class="primary full" type="button" onclick="showSection('teacher')">OPEN TEACHER CORNER</button><button class="secondary full" type="button" style="margin-top:10px" onclick="signOutAccount()">SIGN OUT</button></div>
+    </section>
     <section id="adminSection" class="hidden">
 <div class="dashboard-intro" style="background:linear-gradient(120deg,#07152e,#8a6417)"><h2 style="color:#ffe08a">🔐 ADMINISTRATOR DASHBOARD</h2><div>Snow Quiz App • System Control Centre</div><p style="margin:9px 0 0;color:#f7e8c1;font-size:13px">Restricted administrator workspace.</p></div>
 <div class="card"><h3>Welcome, Snow</h3><p class="muted">Administrator access is active. You can also manage questions and learning content in Teacher Corner.</p><button class="primary full" type="button" onclick="showSection('teacher')">👨‍🏫 OPEN TEACHER CORNER</button><button class="secondary full" style="margin-top:10px" type="button" onclick="refreshAdminDashboard()">↻ REFRESH DASHBOARD</button><button class="secondary full" style="margin-top:10px" type="button" onclick="signOutAccount()">🔒 ADMIN SIGN OUT</button>
@@ -609,7 +619,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     </section>
 
     <section id="teacherSection" class="hidden">
-      <div class="card">
+      <div class="card" id="attendanceCard">
         <h2>📅 Student Attendance Management</h2>
         <p class="muted">Record daily attendance for your student profiles and review monthly attendance summaries. Records are saved on this device.</p>
         <label for="attendanceDate">Attendance date</label>
@@ -619,7 +629,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <button class="success full" type="button" style="margin-top:12px" onclick="saveDailyAttendance()">💾 SAVE DAILY ATTENDANCE</button>
         <p id="attendanceNotice" class="small-note" aria-live="polite">Choose a status for each learner, then save.</p>
       </div>
-      <div class="card">
+      <div class="card" id="attendanceMonthlyCard">
         <h2>📊 Monthly Attendance Report</h2>
         <label for="attendanceMonth">Select month</label>
         <input id="attendanceMonth" type="month">
@@ -627,7 +637,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <div id="attendanceMonthlyTable" style="overflow-x:auto"></div>
         <button class="secondary full" type="button" style="margin-top:12px" onclick="exportAttendanceCSV()">⬇ EXPORT MONTHLY ATTENDANCE CSV</button>
       </div>
-      <div class="card">
+      <div class="card" id="teacherProgressCard">
         <h2>👩🏽‍🏫 Class Performance Overview</h2>
         <p class="muted">Review quiz progress for every student profile saved on this device.</p>
         <div id="teacherProgressSummary" class="performance-metrics"></div>
@@ -638,7 +648,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <div id="teacherProgressTable" style="overflow-x:auto"><p class="muted">No student progress available yet.</p></div>
         <p class="small-note">Only results saved on this device are included. Results remain separated by student profile.</p>
       </div>
-      <div class="card">
+      <div class="card" id="teacherQuestionCard">
         <h2>Teacher Corner</h2><p class="muted">Add questions to the question bank for your learners.</p>
         <label for="newClass">Class</label><select id="newClass"><option>Basic 6</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select>
         <label for="newSubject">Subject</label><select id="newSubject"></select>
@@ -652,7 +662,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <select id="correctAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
         <button class="success full" onclick="addQuestion()">SAVE QUESTION</button>
       </div>
-      <div class="card">
+      <div class="card" id="teacherBankCard">
         <h3>Question Bank</h3><p id="bankCount" class="muted"></p><div id="bankList"></div>
         <button class="secondary full" onclick="exportQuestions()">EXPORT QUESTIONS</button>
         <label style="display:block;margin-top:15px" for="importFile">Import questions (Word, PDF or JSON)</label>
@@ -3717,7 +3727,10 @@ function enterExamRoom() {
   document.getElementById("teacherProfileScreen").classList.add("hidden");
   document.getElementById("studentWelcomeScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.remove("hidden");
-  showSection("home");
+  const role=window.snowAuthSession && window.snowAuthSession.role;
+  document.getElementById("mainApp").classList.toggle("student-mode",role==="student");
+  document.getElementById("mainApp").classList.toggle("teacher-mode",role==="teacher");
+  showSection(role==="teacher"?"teacherHome":"home");
 }
 function accountProfileKey(uid) { return "snowQuizAccountProfileV1:" + uid; }
 function routeAfterLogin(session) {
@@ -3745,9 +3758,8 @@ function routeAfterLogin(session) {
     enterExamRoom();
     return;
   } else if (session.role === "teacher") {
-    if (!localStorage.getItem(teacherProfileKey(session.uid))) { showTeacherProfileScreen(); return; }
     enterExamRoom();
-    showSection("teacher");
+    showSection("teacherHome");
     return;
   }
   enterExamRoom();
@@ -3950,9 +3962,8 @@ function continueSignedInSession() {
     return;
   }
   if (session.role === "teacher") {
-    if (!localStorage.getItem(teacherProfileKey(session.uid))) { showTeacherProfileScreen(); return; }
     enterExamRoom();
-    showSection("teacher");
+    showSection("teacherHome");
     return;
   }
   if (session.role === "student") {
@@ -4008,22 +4019,25 @@ function showBECEPage(page) {
 }
 function exitBECEMode(){beceModeActive=false;showSection("home");}
 function showSection(name) {
-  if (name === "home" || name === "exam" || name === "teacher" || name === "admin") beceModeActive = false;
+  const role = window.snowAuthSession && window.snowAuthSession.role;
+  if (role === "teacher" && name === "home") name = "teacherHome";
+  if (role === "student" && name === "teacherHome") { alert("This dashboard is for teachers."); return; }
+  if (name === "home" || name === "teacherHome" || name === "exam" || name === "teacher" || name === "admin") beceModeActive = false;
   if (name === "admin" && (!window.snowAuthSession || window.snowAuthSession.role !== "admin")) { alert("Administrator access is restricted."); showWelcome(); return; }
   if (name === "admin") refreshAdminDashboard();
-  if (name === "teacher" && (!window.snowAuthSession || !["teacher","admin"].includes(window.snowAuthSession.role))) {
+  if ((name === "teacher" || name === "teacherHome") && (!window.snowAuthSession || !["teacher","admin"].includes(window.snowAuthSession.role))) {
     alert("Teacher Corner is available to signed-in teachers and administrators.");
     showWelcome();
     return;
   }
-  ["home","exam","bece","beceAbout","quiz","result","performance","questionBank","teacher","about","admin"].forEach(section => {
+  ["home","teacherHome","exam","bece","beceAbout","quiz","result","performance","questionBank","teacher","about","admin"].forEach(section => {
     const el = document.getElementById(section + "Section");
     if (el) el.classList.toggle("hidden", section !== name);
   });
   const homeButton=document.getElementById("homeNavButton");
   if(homeButton) homeButton.classList.toggle("hidden",name==="home");
   const tabs=document.getElementById("mainTabs"), beceTabs=document.getElementById("beceModeTabs");
-  if(tabs) tabs.classList.toggle("hidden",name==="home" || name==="admin" || beceModeActive);
+  if(tabs) tabs.classList.toggle("hidden",name==="home" || name==="teacherHome" || name==="admin" || role==="teacher" || beceModeActive);
   if(beceTabs) beceTabs.classList.toggle("hidden",!beceModeActive || name==="quiz" || name==="result");
   document.getElementById("mainApp").classList.toggle("admin-mode", name === "admin");
   ["Exam","Performance","QuestionBank","Teacher","About"].forEach(tab => {
@@ -4039,6 +4053,11 @@ function showSection(name) {
   if (name === "beceAbout") { const b=document.getElementById("beceTabAbout"); if(b)b.classList.add("active"); }
 }
 
+function openTeacherWorkspace(cardId) {
+  showSection("teacher");
+  const target=document.getElementById(cardId);
+  if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
+}
 function openBECEExam() {
   document.getElementById("classSelect").value = "Basic 9";
   const source = document.getElementById("subjectSelect");
