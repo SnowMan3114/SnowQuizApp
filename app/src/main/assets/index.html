@@ -3414,6 +3414,177 @@ function seedAkuapemTwiBECE() {
   return added;
 }
 
+
+/* Additional original Basic 7 practice questions. These are seeded locally once,
+   independently of the teacher question-entry workflow. */
+const basic7ExpansionSets = {
+"English Language":[
+["Choose the sentence with correct subject-verb agreement.","The boys plays football.","The boys play football.","The boys playing football.","The boys has play football.",1],
+["Which word is an adverb in 'Ama spoke softly'?","Ama","spoke","softly","none",2],
+["What is the plural form of 'criterion'?","criterions","criteria","criterias","criteriones",1],
+["Which sentence is in the past perfect tense?","She has eaten.","She had eaten before I arrived.","She eats every day.","She will eat soon.",1],
+["What is the main purpose of a topic sentence?","To introduce the main idea of a paragraph","To list every reference","To end an essay","To give the writer's address",0],
+["Which is an example of a compound sentence?","Because it rained.","The child slept.","Kojo studied, and Ama read.","Running quickly.",2],
+["Which punctuation mark is used to show possession?","Comma","Apostrophe","Colon","Question mark",1],
+["What does 'reluctant' mean?","Unwilling or hesitant","Very excited","Extremely noisy","Completely certain",0],
+["Which source is most suitable for checking the meaning of an unfamiliar word?","A dictionary","A timetable","A map","A calculator",0],
+["What should a good conclusion do?","Introduce an unrelated argument","Bring the main ideas to a close","Start a new story","Repeat every sentence exactly",1]
+],
+"Mathematics":[
+["Evaluate -7 + 12.","-19","-5","5","19",2],
+["Find the lowest common multiple of 4 and 6.","8","10","12","24",2],
+["Express 0.35 as a percentage.","3.5%","35%","350%","0.35%",1],
+["Solve 3x = 27.","6","8","9","12",2],
+["Simplify the ratio 15:25.","3:5","5:3","2:5","5:2",0],
+["Find the area of a triangle with base 10 cm and height 6 cm.","16 cm²","30 cm²","60 cm²","120 cm²",1],
+["An angle of 135° is what type?","Acute","Right","Obtuse","Reflex",2],
+["Find the median of 2, 5, 7, 9, 12.","5","7","9","12",1],
+["A fair die is rolled. What is the probability of getting an even number?","1/6","1/3","1/2","2/3",2],
+["If 5 exercise books cost GH₵40, what is the cost of one?","GH₵5","GH₵8","GH₵10","GH₵20",1]
+],
+"Science":[
+["Which part of a plant mainly absorbs water from the soil?","Flower","Root","Fruit","Stem tip",1],
+["Which gas is released by green plants during photosynthesis?","Carbon dioxide","Nitrogen","Oxygen","Hydrogen",2],
+["What is the basic structural unit of a living organism?","Organ","Tissue","Cell","System",2],
+["Which process changes water vapour into liquid water?","Evaporation","Condensation","Melting","Sublimation",1],
+["Which organ is mainly responsible for pumping blood?","Lung","Heart","Kidney","Stomach",1],
+["What is the SI unit of force?","Joule","Watt","Newton","Pascal",2],
+["Which material is a good conductor of electricity?","Rubber","Dry wood","Copper","Plastic",2],
+["Which relationship describes organisms feeding on one another?","Food chain","Water cycle","Rock cycle","Life span",0],
+["Which practice helps prevent the spread of communicable diseases?","Sharing unwashed utensils","Regular handwashing","Drinking untreated water","Ignoring hygiene",1],
+["Which source of energy is renewable?","Coal","Petroleum","Sunlight","Natural gas",2]
+],
+"Computing":[
+["Which component temporarily stores data currently being used by a computer?","RAM","ROM","Printer","Monitor",0],
+["What is the full meaning of URL?","Uniform Resource Locator","Universal Reading Link","User Record List","United Routing Line",0],
+["Which application is best suited for organising numerical data in rows and columns?","Word processor","Spreadsheet","Media player","Paint program",1],
+["What is a computer file extension used for?","To indicate a file type or format","To increase battery power","To clean a keyboard","To connect a printer",0],
+["Which of these is an example of an output device?","Mouse","Keyboard","Monitor","Scanner",2],
+["What does WWW stand for?","World Wide Web","Wide World Wire","Web World Window","World Web Work",0],
+["Which action helps protect an online account?","Using a unique strong password","Sharing a password publicly","Using the same simple password everywhere","Disabling all updates",0],
+["In a flowchart, which shape commonly represents a process?","Diamond","Rectangle","Oval","Arrow",1],
+["What is the purpose of a computer backup?","To keep an additional copy of data","To make the screen brighter","To remove the operating system","To slow down the computer",0],
+["Which storage device uses flash memory?","USB flash drive","DVD-ROM","Magnetic tape only","Paper file",0]
+],
+"Social Studies":[
+["What is the main purpose of a constitution?","To provide fundamental rules for governing a country","To list market prices","To describe only the weather","To replace all community customs",0],
+["Which action demonstrates responsible citizenship?","Destroying public property","Obeying lawful rules","Avoiding community duties","Spreading false information",1],
+["What is migration?","Movement of people from one place to another","Growth of crops","Change in temperature","Construction of roads",0],
+["Which is a human-made feature on a map?","Mountain","River","Bridge","Valley",2],
+["Why is saving important to a household?","It helps prepare for future needs","It guarantees unlimited income","It removes the need for planning","It encourages waste",0],
+["Which activity can contribute to soil erosion?","Planting cover crops","Deforestation","Terracing"," mulching",1],
+["What is cultural diversity?","The presence of different cultural groups and practices","Everyone having identical opinions","The absence of traditions","A country's weather pattern",0],
+["Which institution makes laws in Ghana?","Parliament","A sports club","A market association","A private shop",0],
+["What is one benefit of tourism to a community?","Income and employment opportunities","More illegal dumping","Loss of every cultural practice","Less demand for local services",0],
+["Which practice promotes peaceful conflict resolution?","Dialogue and negotiation","Threats","Insults","Spreading rumours",0]
+],
+"Career Technology":[
+["Why should tools be inspected before use?","To check that they are safe and suitable","To make them heavier","To avoid following instructions","To hide any damage",0],
+["Which item is appropriate personal protective equipment when working with flying particles?","Safety goggles","Loose scarf","Open sandals","Necklace",0],
+["What is a design brief?","A statement describing a problem and what a design should achieve","A finished product","A list of unrelated stories","A food recipe only",0],
+["Which food group is the body's main source of energy?","Carbohydrates","Vitamins","Minerals","Water",0],
+["Why should raw and cooked foods be kept separate?","To reduce cross-contamination","To make food heavier","To change their colour","To remove all nutrients",0],
+["Which tool is commonly used to measure length accurately?","Ruler","Spoon","Paintbrush","Spatula",0],
+["What is entrepreneurship?","Identifying opportunities and organising a venture","Avoiding all planning","Copying without permission","Wasting available resources",0],
+["Which stitch is commonly used to join two pieces of fabric by hand?","Running stitch","Chain of command","Overhand knot only","Casting",0],
+["What does recycling involve?","Processing used materials so they can be used again","Dumping all waste in rivers","Burning every material","Mixing waste with food",0],
+["Why is a budget useful when planning a project?","It estimates costs and helps control spending","It guarantees free materials","It removes the need for records","It prevents evaluation",0]
+],
+"Creative Arts and Design":[
+["Which element of art refers to the path made by a moving point?","Line","Texture","Space","Form",0],
+["What are complementary colours?","Colours opposite each other on the colour wheel","Colours with identical names","Only black and white","Colours made from one pigment",0],
+["Which principle of design creates a sense of equal visual weight?","Balance","Rhythm","Contrast","Movement",0],
+["What is a sculpture?","A three-dimensional work of art","A spoken poem only","A flat written report","A musical scale",0],
+["Which material is commonly used for weaving?","Yarn","Petrol","Glass powder","Cement only",0],
+["In music, what does tempo describe?","The speed of a piece","The loudness only","The words of a song","The shape of an instrument",0],
+["Which activity is an example of drama?","Acting a role in a play","Measuring a desk","Solving an equation","Planting a seed",0],
+["What is a motif in design?","A repeated decorative element","A type of ruler","A stage direction","A musical instrument only",0],
+["Why do artists make preliminary sketches?","To plan and explore ideas","To avoid making decisions","To replace the finished artwork","To measure sound",0],
+["Which art form uses body movement to communicate ideas and feelings?","Dance","Pottery","Printmaking","Weaving",0]
+],
+"Religious and Moral Education":[
+["Which value is shown by telling the truth?","Honesty","Greed","Pride","Jealousy",0],
+["What is the meaning of tolerance?","Respecting people whose views or beliefs differ from yours","Forcing everyone to agree","Mocking other people","Refusing to listen",0],
+["Which action demonstrates responsibility at school?","Completing assigned duties","Damaging school property","Blaming others for every mistake","Ignoring instructions",0],
+["Why do many religious communities observe festivals?","To remember and celebrate important religious events","To avoid helping others","To replace all learning","To encourage waste",0],
+["What is forgiveness?","Choosing to let go of resentment after a wrong","Planning revenge","Pretending rules do not matter","Taking another person's property",0],
+["Which quality is important in a trustworthy leader?","Fairness","Dishonesty","Favouritism","Selfishness",0],
+["What does stewardship encourage people to do?","Care responsibly for the environment and resources","Waste natural resources","Pollute water bodies","Destroy public property",0],
+["Which action promotes peaceful coexistence?","Respecting others and settling disagreements peacefully","Insulting people with different beliefs","Spreading false stories","Encouraging discrimination",0],
+["What is empathy?","Understanding and considering another person's feelings","Ignoring other people's needs","Making fun of someone","Refusing to cooperate",0],
+["Why are moral rules important in a community?","They guide behaviour and help people live together","They encourage dishonesty","They remove all personal duties","They make cooperation impossible",0]
+],
+"Ghanaian Language":[
+["In communication, why is listening carefully important?","It helps a person understand the speaker's message","It prevents understanding","It replaces every form of speech","It makes a message disappear",0],
+["What is a proverb?","A short traditional saying that expresses wisdom","A list of school subjects","A scientific instrument","A shopping receipt",0],
+["What is the purpose of a greeting?","To acknowledge someone politely","To end every conversation angrily","To give directions only","To count objects",0],
+["What is a synonym?","A word with a similar meaning to another word","A word with the opposite meaning","A punctuation mark","A type of paragraph",0],
+["What is an antonym?","A word with an opposite meaning","A word with the same meaning","A greeting","A long story",0],
+["Why is oral literature important?","It preserves stories, values and traditions","It removes cultural knowledge","It prevents communication","It records only prices",0],
+["Which feature helps a reader understand a written passage?","The context of the surrounding words","The colour of the paper only","The size of the book only","The writer's footwear",0],
+["What should a speaker do when addressing elders?","Use respectful language","Shout at them","Interrupt constantly","Use insulting expressions",0],
+["What is a folktale?","A traditional story passed through generations","A mathematical formula","A weather chart","A business receipt",0],
+["Why should a writer revise a passage?","To improve clarity and correct errors","To remove all meaning","To make every sentence incomplete","To avoid checking spelling",0]
+],
+"French Language":[
+["What does 'Comment allez-vous ?' mean?","How are you?","What is your name?","Where do you live?","How old are you?",0],
+["Choose the correct French article for 'école'.","le","la","un","des",1],
+["What is the plural of 'un livre'?","des livres","un livres","une livre","du livre",0],
+["Which French verb means 'to be'?","avoir","être","aller","faire",1],
+["What does 'Nous sommes élèves' mean?","We are pupils","They are teachers","I am a pupil","You are at home",0],
+["Which word means 'yesterday' in French?","Demain","Aujourd'hui","Hier","Maintenant",2],
+["Complete the sentence: Je ___ au marché.","vais","va","allez","vont",0],
+["What is the French word for 'Wednesday'?","Lundi","Mercredi","Vendredi","Dimanche",1],
+["Which expression is a polite way to say 'please'?","S'il vous plaît","Au revoir","Bonsoir","Merci",0],
+["What does 'J'ai quinze ans' mean?","I am fifteen years old","I have fifteen books","I am in class fifteen","I live at number fifteen",0]
+],
+"Physical Education and Health":[
+["Why is warming up important before physical activity?","It prepares the body for exercise","It replaces all training","It guarantees that accidents cannot happen","It makes water unnecessary",0],
+["Which activity mainly develops cardiovascular endurance?","Jogging","Watching television","Reading silently","Drawing",0],
+["What is a balanced diet?","Eating a variety of foods in suitable amounts","Eating only one food group","Avoiding water","Eating sweets at every meal",0],
+["Which habit helps prevent the spread of infections?","Washing hands with soap","Sharing unwashed towels","Drinking unsafe water","Ignoring personal hygiene",0],
+["What should a person do after vigorous exercise?","Cool down gradually and rehydrate","Immediately repeat the hardest activity","Avoid drinking water","Ignore how the body feels",0],
+["Which is an example of a team sport?","Volleyball","Long jump","High jump","Solo sprint practice",0],
+["What does flexibility refer to?","The ability of joints to move through a range of motion","The ability to memorise dates","The speed of reading","The strength of eyesight",0],
+["Why should sports rules be followed?","To promote safety and fair play","To encourage cheating","To prevent teamwork","To cause disagreements",0],
+["Which nutrient is especially important for growth and tissue repair?","Protein","Water only","Fibre only","Salt",0],
+["What is first aid?","Immediate basic assistance given to an injured or ill person","A competitive sport","A type of exercise equipment","A method of scoring a match",0]
+],
+"Arabic":[
+["In which direction is standard Arabic written?","Right to left","Left to right","Top to bottom","In circles",0],
+["What does 'Shukran' mean?","Thank you","Goodbye","Please sit","Good morning",0],
+["Which Arabic word means 'book'?","Kitab","Bab","Maa","Qalam",0],
+["What does 'As-salaamu alaykum' express?","Peace be upon you","Good night","See you tomorrow","I am hungry",0],
+["Which word means 'school' in Arabic?","Madrasa","Kitab","Bayt","Bab",0],
+["What is the purpose of learning the Arabic alphabet?","To read and write Arabic","To calculate in mathematics only","To draw maps","To play a sport",0],
+["Which is a common Arabic word for 'water'?","Maa","Qalam","Kitab","Shams",0],
+["What does 'Marhaban' commonly mean?","Welcome or hello","Goodbye","Sorry","Thank you",0],
+["Which skill involves understanding written words?","Reading","Running","Listening only","Singing",0],
+["Why is correct pronunciation important when speaking a language?","It helps communicate meaning clearly","It removes the need for vocabulary","It changes words into numbers","It prevents conversation",0]
+]
+};
+function seedBasic7Expansion() {
+  const seedKey = "snowQuizBasic7ExpansionV1";
+  if (localStorage.getItem(seedKey) === "done") return 0;
+  let added = 0;
+  Object.entries(basic7ExpansionSets).forEach(([subject, rows]) => {
+    const topics = getTopics("Basic 7", subject);
+    rows.forEach((row, index) => {
+      const [q,a,b,c,d,answer] = row;
+      const topicIndex = Math.min(topics.length - 1, Math.floor(index * topics.length / rows.length));
+      const topic = topics[topicIndex] || "General";
+      if (!bank.some(item => item.className === "Basic 7" && item.subject === subject && item.q === q)) {
+        const options = [a,b,c,d], order = shuffle([0,1,2,3]);
+        bank.push({className:"Basic 7",subject,topic,q,options:order.map(i=>options[i]),answer:order.indexOf(answer),starter:true});
+        added++;
+      }
+    });
+  });
+  if (added) saveBank();
+  localStorage.setItem(seedKey, "done");
+  return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
