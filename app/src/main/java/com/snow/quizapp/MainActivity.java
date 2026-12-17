@@ -526,6 +526,9 @@ public class MainActivity extends Activity {
                             row.put("message", doc.getString("message") == null ? "" : doc.getString("message"));
                             row.put("role", doc.getString("role") == null ? "" : doc.getString("role"));
                             row.put("phone", doc.getString("phone") == null ? "" : doc.getString("phone"));
+                            row.put("fullName", doc.getString("fullName") == null ? "" : doc.getString("fullName"));
+                            row.put("school", doc.getString("school") == null ? "" : doc.getString("school"));
+                            row.put("classLevel", doc.getString("classLevel") == null ? "" : doc.getString("classLevel"));
                             requestRows.add(row);
                         } catch (Exception ignored) { }
                     }
