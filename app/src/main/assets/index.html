@@ -560,7 +560,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <div class="card">
         <h3>📄 Student Report Card</h3>
         <p class="muted">Create a printable report for the selected learner, including scores, subject progress, quiz history and earned badges.</p>
-        <button class="success full" type="button" onclick="exportStudentReport()">📄 GENERATE STUDENT REPORT (PDF)</button>
+        <button id="generateStudentReportBtn" class="success full" type="button" style="background:linear-gradient(135deg,#22c55e,#15803d)!important;color:#ffffff!important;border:2px solid #86efac!important;opacity:1!important;filter:none!important;box-shadow:0 7px 18px rgba(22,163,74,.32)!important;font-weight:900!important;text-shadow:0 1px 1px rgba(0,0,0,.16)" onclick="exportStudentReport()">📄 GENERATE STUDENT REPORT (PDF)</button>
         <p class="small-note">On Android, choose “Save as PDF” in the print screen to save or share the report.</p>
       </div>
       <div class="card">
@@ -4355,7 +4355,7 @@ function exportStudentReport() {
     ["First Step",total>=1],["Getting Started",total>=5],["Practice Champion",total>=10],
     ["High Achiever",best>=80],["Perfect Score",best>=100],["Curious Learner",subjects>=3],["BECE Ready",bece]
   ];
-  const badgeRows = badges.map(x => '<li class="'+(x[1]?'earned':'locked')+'">'+(x[1]?'✓ ':'○ ')+x[0]+'</li>').join("");
+  const badgeRows = badges.map(x => '<li class="'+(x[1]?'earned':'locked')+'">'+(x[1]?'<span class="badge-check">✓</span> ':'○ ')+x[0]+'</li>').join("");
   const historyRows = results.slice(0,30).map(x => {
     const date = new Date(Number(x.timestamp));
     const when = Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleDateString();
@@ -4363,7 +4363,7 @@ function exportStudentReport() {
   }).join("");
   const latestClass = results[0].className || "Not specified";
   const reportHtml = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Report - '+escapeHtml(profile.name)+'</title><style>'+
-    'body{font-family:Arial,sans-serif;color:#17243a;margin:28px;line-height:1.45}h1{color:#174b83;margin-bottom:4px}.subtitle{color:#52647a;margin-top:0}.meta,.metrics{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.meta span,.metric{background:#f0f5fb;padding:10px 14px;border-radius:8px}.metric{flex:1;min-width:110px}.metric b{display:block;font-size:22px;color:#174b83}h2{color:#174b83;border-bottom:2px solid #e2eaf3;padding-bottom:6px;margin-top:26px}table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}th,td{border:1px solid #d6deea;padding:8px;text-align:left}th{background:#edf3fa}.earned{color:#14733e}.locked{color:#8792a2}.footer{margin-top:32px;border-top:1px solid #d6deea;padding-top:12px;color:#64748b;font-size:11px}@media print{body{margin:14mm}.no-print{display:none}tr{break-inside:avoid}h2{break-after:avoid}}'+
+    'body{font-family:Arial,sans-serif;color:#17243a;margin:28px;line-height:1.45}h1{color:#174b83;margin-bottom:4px}.subtitle{color:#52647a;margin-top:0}.meta,.metrics{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.meta span,.metric{background:#f0f5fb;padding:10px 14px;border-radius:8px}.metric{flex:1;min-width:110px}.metric b{display:block;font-size:22px;color:#174b83}h2{color:#174b83;border-bottom:2px solid #e2eaf3;padding-bottom:6px;margin-top:26px}table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}th,td{border:1px solid #d6deea;padding:8px;text-align:left}th{background:#edf3fa}.earned{color:#14733e}.earned .badge-check{color:#16a34a!important;font-weight:900;font-size:1.15em}.locked{color:#8792a2}.footer{margin-top:32px;border-top:1px solid #d6deea;padding-top:12px;color:#64748b;font-size:11px}@media print{body{margin:14mm}.no-print{display:none}tr{break-inside:avoid}h2{break-after:avoid}}'+
     `/* Premium Exam Room presentation */
 /* Premium Exam Room presentation */
 .exam-room-page{max-width:900px;margin:0 auto;padding-bottom:28px}
