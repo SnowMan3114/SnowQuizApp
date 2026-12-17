@@ -131,6 +131,14 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 .auth-panel h3{color:#0b2853;margin:0 0 8px}.auth-panel label{display:block;text-align:left;color:#24456f}
 .auth-panel input,.auth-panel select{margin-bottom:10px}.password-field{display:flex;align-items:center;gap:8px}.password-field input{flex:1;min-width:0}.password-toggle{width:52px;height:48px;flex:0 0 52px;margin:7px 0 14px;padding:0;border:1px solid #ccd5e2;border-radius:10px;background:#edf3fc;color:#123d70;font-size:21px}.password-toggle:focus{outline:3px solid #f5c451;outline-offset:2px}
 .auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.signout-loading{position:fixed;inset:0;z-index:100000;background:rgba(5,18,42,.88);display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center}
+.signout-loading.hidden{display:none!important}
+.signout-loading-card{width:min(340px,100%);padding:30px 24px;border:1px solid #ffffff30;border-radius:22px;background:linear-gradient(145deg,#123f83,#071a35);box-shadow:0 18px 55px #0008}
+.signout-spinner{width:58px;height:58px;margin:0 auto 18px;border:5px solid #ffffff35;border-top-color:#f5c451;border-radius:50%;animation:signoutSpin .85s linear infinite}
+.signout-loading h2{color:#fff;margin:0 0 9px;font-size:22px}
+.signout-loading p{color:#dce8f7;margin:0;font-size:14px;line-height:1.5}
+@keyframes signoutSpin{to{transform:rotate(360deg)}}
+
 .auth-status{font-size:12px;line-height:1.5;color:#52647a;min-height:18px;margin:8px 0}
 .auth-user{font-size:13px;color:#17603f;font-weight:700;margin:8px 0}
 .bece-hero{margin:16px auto 0;max-width:760px;padding:30px 22px 25px;text-align:center;color:#fff;border-radius:24px;background:radial-gradient(circle at 50% 0,#3877b8 0,#123b70 48%,#07152e 100%);box-shadow:0 14px 34px #07152e30;overflow:hidden;position:relative}.bece-emblem{width:72px;height:72px;margin:0 auto 14px;border:1px solid #f5c45188;border-radius:22px;display:grid;place-items:center;font-size:38px;background:#ffffff12}.bece-kicker{font-size:10px;letter-spacing:2px;color:#f5d77e;font-weight:800}.bece-hero h1{font-size:clamp(27px,7vw,40px);line-height:1.08;letter-spacing:1px;margin:13px 0}.bece-hero h1 span{color:#f5c451}.bece-hero>p{max-width:430px;margin:0 auto;color:#dce9fa;font-size:14px;line-height:1.55}.bece-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:23px auto 0;max-width:420px}.bece-stats div{padding:12px 5px;border:1px solid #ffffff2b;border-radius:13px;background:#ffffff10}.bece-stats strong{display:block;font-size:25px;color:#f5c451}.bece-stats small{display:block;font-size:9px;letter-spacing:1px;color:#e2edfa;margin-top:3px}.bece-entry-card{max-width:760px;margin:14px auto 24px;border:1px solid #dce6f2;box-shadow:0 8px 25px #10204012}.bece-section-label{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#16875b}.bece-entry-card h2{margin:8px 0}.bece-rules{padding:15px 16px;margin:17px 0;background:#f3f7fc;border:1px solid #e1eaf5;border-radius:14px}.bece-rules h3{font-size:15px;margin:0 0 9px;color:#123d70}.bece-rules ul{padding-left:20px;margin:0;color:#52647a;font-size:13px;line-height:1.8}.bece-begin{padding:16px;font-size:15px;letter-spacing:.4px;box-shadow:0 5px 14px #16875b30}
@@ -274,6 +282,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <button class="secondary full" style="margin-top:8px" type="button" onclick="forgotPassword()">FORGOT YOUR PASSWORD?</button>
     <button class="secondary full" style="margin-top:10px" type="button" onclick="showCreateAccountScreen()">CREATE NEW ACCOUNT</button>
   </form>
+  <div id="signOutLoading" class="signout-loading hidden" role="status" aria-live="polite"><div class="signout-loading-card"><div class="signout-spinner"></div><h2>Signing Out...</h2><p>Please wait while we securely sign you out.</p></div></div>
   <div class="auth-panel hidden" id="passwordRecoveryPanel">
     <h3>🔑 Password Recovery</h3>
     <p class="small-note">Choose your account type and complete its recovery form.</p>
@@ -5180,17 +5189,50 @@ function handleTeacherAccountCreated(raw) {
   pendingTeacherRegistration=null;
   handleFirebaseAuthResult(raw);
 }
+let signOutStartedAt = 0;
+let signOutCallbackHandled = false;
+function hideSignOutLoading() {
+  const overlay=document.getElementById("signOutLoading");
+  if(overlay) overlay.classList.add("hidden");
+  const button=document.getElementById("signOutBtn");
+  if(button) button.disabled=false;
+}
 function handleFirebaseSignOutResult(raw) {
-  let result;try{result=JSON.parse(raw);}catch(e){result={ok:false};}
-  if(result.ok){
-    updateAuthUI(null);
-    if(openCreateAfterSignOut){openCreateAfterSignOut=false;showCreateAccountScreen();return;}
-    setAuthStatus("You have signed out.");
-    showWelcome();
-  } else {openCreateAfterSignOut=false;setAuthStatus(result.message||"Could not sign out.",true);}
+  if(signOutCallbackHandled) return;
+  signOutCallbackHandled=true;
+  let result;try{result=JSON.parse(raw);}catch(e){result={ok:false,message:"Could not sign out. Please try again."};}
+  const finish=()=>{
+    hideSignOutLoading();
+    if(result.ok){
+      updateAuthUI(null);
+      if(openCreateAfterSignOut){openCreateAfterSignOut=false;showCreateAccountScreen();return;}
+      setAuthStatus("You have signed out.");
+      showWelcome();
+    } else {
+      openCreateAfterSignOut=false;
+      setAuthStatus(result.message||"Could not sign out.",true);
+    }
+  };
+  const elapsed=Date.now()-signOutStartedAt;
+  window.setTimeout(finish,Math.max(0,5000-elapsed));
 }
 function signOutAccount() {
-  if(window.SnowFirebase) window.SnowFirebase.signOut("handleFirebaseSignOutResult");
+  if(signOutCallbackHandled===false && signOutStartedAt && document.getElementById("signOutLoading")?.classList.contains("hidden")===false) return;
+  if(!window.SnowFirebase || typeof window.SnowFirebase.signOut!=="function"){
+    setAuthStatus("Sign-out service is unavailable. Please try again.",true);
+    return;
+  }
+  signOutStartedAt=Date.now();
+  signOutCallbackHandled=false;
+  const overlay=document.getElementById("signOutLoading");
+  const button=document.getElementById("signOutBtn");
+  if(overlay) overlay.classList.remove("hidden");
+  if(button) button.disabled=true;
+  try {
+    window.SnowFirebase.signOut("handleFirebaseSignOutResult");
+  } catch(error) {
+    handleFirebaseSignOutResult(JSON.stringify({ok:false,message:"Unable to sign out. Please try again."}));
+  }
 }
 function restoreAccountSession() {
   if(!window.SnowFirebase){setAuthStatus("Firebase setup is incomplete. Please contact the app administrator.",true);return;}
