@@ -204,6 +204,21 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <button class="secondary full" style="margin-top:8px" type="button" onclick="forgotPassword()">FORGOT YOUR PASSWORD?</button>
     <button class="secondary full" style="margin-top:10px" type="button" onclick="showCreateAccountScreen()">CREATE NEW ACCOUNT</button>
   </form>
+  <div class="auth-panel hidden" id="passwordRecoveryPanel">
+    <h3>🔑 Password Recovery Request</h3>
+    <p class="small-note">Complete this form so the administrator can help recover your account.</p>
+    <label for="recoveryRole">Account type</label>
+    <select id="recoveryRole"><option value="student">Student</option><option value="teacher">Teacher</option></select>
+    <label for="recoveryUsername">Username or registered email</label>
+    <input id="recoveryUsername" type="text" maxlength="120" autocomplete="username" placeholder="Enter your username or email">
+    <label for="recoveryPhone">Telephone number</label>
+    <input id="recoveryPhone" type="tel" inputmode="tel" maxlength="25" placeholder="e.g. 0241234567">
+    <label for="recoveryMessage">Additional information (optional)</label>
+    <textarea id="recoveryMessage" maxlength="500" rows="3" placeholder="Tell the administrator briefly how they can help."></textarea>
+    <button class="dark full" type="button" onclick="submitPasswordRecoveryRequest()">SUBMIT RECOVERY REQUEST</button>
+    <p class="auth-status" id="recoveryStatus" aria-live="polite"></p>
+    <button class="secondary full" type="button" style="margin-top:8px" onclick="showSignInScreen()">← BACK TO SIGN IN</button>
+  </div>
   <div class="auth-panel hidden" id="createAccountPanel">
     <h3>Create a new account</h3>
     <p class="small-note" id="registerAccountNote">Choose a username and create a password for your account.</p>
@@ -4704,28 +4719,38 @@ function togglePasswordVisibility() {
 }
 function forgotPassword() {
   const role = document.getElementById("authRole")?.value || selectedAccountRole || "student";
-  const status = document.getElementById("authStatus");
-  if (role === "student") {
-    setAuthStatus("Student accounts use usernames and do not have an email inbox for automatic password reset. Please ask your teacher to help you reset your account password.", true);
+  if(role==="admin"){
+    setAuthStatus("For administrator password recovery, use the authorised administrator email recovery process.",true);
     return;
   }
-  const email = document.getElementById("authEmail").value.trim();
-  if (!email) {
-    setAuthStatus("Enter your teacher account email address first, then tap Forgot Your Password again.", true);
-    document.getElementById("authEmail").focus();
-    return;
-  }
-  if (!window.SnowFirebase || !window.SnowFirebase.sendPasswordReset) {
-    setAuthStatus("Password reset is unavailable right now. Please try again later.", true);
-    return;
-  }
-  setAuthStatus("Sending password reset email...");
-  window.SnowFirebase.sendPasswordReset(email, "handlePasswordResetResult");
+  document.getElementById("accountPanel").classList.add("hidden");
+  document.getElementById("createAccountPanel").classList.add("hidden");
+  document.getElementById("passwordRecoveryPanel").classList.remove("hidden");
+  document.getElementById("recoveryRole").value=role==="teacher"?"teacher":"student";
+  const loginValue=document.getElementById("authEmail")?.value.trim()||"";
+  document.getElementById("recoveryUsername").value=loginValue;
+  document.getElementById("recoveryStatus").textContent="";
 }
-function handlePasswordResetResult(raw) {
-  let result = raw;
-  try { if (typeof raw === "string") result = JSON.parse(raw); } catch (_) {}
-  setAuthStatus(result?.message || "Unable to send the password reset email. Please try again.", !result?.ok);
+function setRecoveryStatus(message,isError=false){
+  const el=document.getElementById("recoveryStatus");
+  if(el){el.textContent=message;el.style.color=isError?"#b42332":"#17633a";}
+}
+function submitPasswordRecoveryRequest(){
+  const role=document.getElementById("recoveryRole").value;
+  const username=document.getElementById("recoveryUsername").value.trim();
+  const phone=document.getElementById("recoveryPhone").value.trim();
+  const message=document.getElementById("recoveryMessage").value.trim();
+  if(!username||!phone){setRecoveryStatus("Enter your username or email and telephone number.",true);return;}
+  if(!window.SnowFirebase||typeof window.SnowFirebase.submitPasswordRecoveryRequest!=="function"){
+    setRecoveryStatus("Recovery request service is unavailable. Please install the updated app and try again.",true);return;
+  }
+  setRecoveryStatus("Submitting your request...");
+  try{window.SnowFirebase.submitPasswordRecoveryRequest(role,username,phone,message,"handlePasswordRecoveryRequestResult");}
+  catch(e){setRecoveryStatus("Unable to submit your request. Please try again.",true);}
+}
+function handlePasswordRecoveryRequestResult(raw){
+  let result=raw;try{if(typeof raw==="string")result=JSON.parse(raw);}catch(_){}
+  setRecoveryStatus(result?.message||(result?.ok?"Your request has been sent to the administrator.":"Unable to submit your request."),!result?.ok);
 }
 
 function signInAccount() {
