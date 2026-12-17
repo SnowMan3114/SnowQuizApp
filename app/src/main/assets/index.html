@@ -3951,7 +3951,8 @@ function showLoginScreen(role) {
   document.getElementById("mainApp").classList.add("hidden");
   document.getElementById("loginScreen").classList.remove("hidden");
   restoreAccountSession();
-  if (window.snowAuthSession && window.snowAuthSession.uid) setAuthStatus("You are already signed in. Tap Continue to proceed.");
+  if (window.snowAuthSession && window.snowAuthSession.uid && window.snowAuthSession.role === selectedAccountRole) setAuthStatus("You are already signed in. Tap Continue to proceed.");
+  else setAuthStatus("");
 }
 function continueSignedInSession() {
   const session = window.snowAuthSession;
@@ -5036,21 +5037,23 @@ function updateAuthUI(session) {
   const signInButton = document.getElementById("signInSubmitBtn");
   const createButton = document.querySelector('#accountPanel button[onclick="showCreateAccountScreen()"]');
   const hasSession = !!(session && session.uid && ["student","teacher","admin"].includes(session.role));
+  // A login page only displays session details for the account type currently selected.
+  const matchingSession = hasSession && session.role === selectedAccountRole;
   if (user) {
-    user.textContent = hasSession ? ("Signed in: " + (session.email || session.username || "Account") + " (" + session.role + ")" + (session.offline ? " · Offline mode" : "")) : "";
-    user.classList.toggle("hidden", !hasSession);
+    user.textContent = matchingSession ? ("Signed in: " + (session.email || session.username || "Account") + " (" + session.role + ")" + (session.offline ? " · Offline mode" : "")) : "";
+    user.classList.toggle("hidden", !matchingSession);
   }
   if (continueButton) {
     const labels = { student: "CONTINUE TO EXAM ROOM", teacher: "CONTINUE TO TEACHER CORNER", admin: "CONTINUE TO ADMIN DASHBOARD" };
-    continueButton.textContent = hasSession ? labels[session.role] : "CONTINUE";
-    continueButton.classList.toggle("hidden", !hasSession);
+    continueButton.textContent = matchingSession ? labels[session.role] : "CONTINUE";
+    continueButton.classList.toggle("hidden", !matchingSession);
   }
-  if (signout) signout.classList.toggle("hidden", !hasSession);
-  if (register) register.classList.toggle("hidden", hasSession);
-  if (createButton) createButton.classList.toggle("hidden", hasSession || selectedAccountRole === "admin");
-  if (signInButton) signInButton.classList.toggle("hidden", hasSession);
-  if (hasSession) setAuthStatus(session.offline ? "Offline access is active. Your saved data remains on this device." : "You are already signed in. Continue to your account.");
-  else if (user) user.classList.add("hidden");
+  if (signout) signout.classList.toggle("hidden", !matchingSession);
+  if (register) register.classList.toggle("hidden", matchingSession);
+  if (createButton) createButton.classList.toggle("hidden", matchingSession || selectedAccountRole === "admin");
+  if (signInButton) signInButton.classList.toggle("hidden", matchingSession);
+  if (matchingSession) setAuthStatus(session.offline ? "Offline access is active. Your saved data remains on this device." : "You are already signed in. Continue to your account.");
+  else setAuthStatus("");
 }
 
 function handleFirebaseAuthResult(raw) {
