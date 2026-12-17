@@ -3890,6 +3890,7 @@ function clearLoginFields() {
   if (password) password.value = "";
 }
 let selectedAccountRole = "student";
+let pendingAccountRoleAfterSignOut = "";
 let signInRequestPending = false;
 let signInSucceeded = false;
 let openCreateAfterSignOut = false;
@@ -3905,6 +3906,15 @@ function showAccountTypeScreen() {
 }
 function chooseAccountType(role) {
   if (role !== "student" && role !== "teacher" && role !== "admin") return;
+  const activeSession = window.snowAuthSession;
+  if (activeSession && activeSession.uid && activeSession.role !== role) {
+    const currentLabel = activeSession.role === "student" ? "Student" : activeSession.role === "teacher" ? "Teacher" : "Administrator";
+    const nextLabel = role === "student" ? "Student" : role === "teacher" ? "Teacher" : "Administrator";
+    if (!confirm("You are currently signed in as a " + currentLabel + ". You must sign out before opening the " + nextLabel + " sign-in page. Sign out now?")) return;
+    pendingAccountRoleAfterSignOut = role;
+    signOutAccount();
+    return;
+  }
   selectedAccountRole = role;
   const roleField = document.getElementById("authRole");
   if (roleField) roleField.value = role;
@@ -5243,11 +5253,18 @@ function handleFirebaseSignOutResult(raw) {
     hideSignOutLoading();
     if(result.ok){
       updateAuthUI(null);
-      if(openCreateAfterSignOut){openCreateAfterSignOut=false;showCreateAccountScreen();return;}
+      if(openCreateAfterSignOut){openCreateAfterSignOut=false;pendingAccountRoleAfterSignOut="";showCreateAccountScreen();return;}
+      if(pendingAccountRoleAfterSignOut){
+        const nextRole=pendingAccountRoleAfterSignOut;
+        pendingAccountRoleAfterSignOut="";
+        chooseAccountType(nextRole);
+        return;
+      }
       setAuthStatus("You have signed out.");
       showWelcome();
     } else {
       openCreateAfterSignOut=false;
+      pendingAccountRoleAfterSignOut="";
       setAuthStatus(result.message||"Could not sign out.",true);
     }
   };
