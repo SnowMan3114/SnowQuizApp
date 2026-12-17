@@ -230,11 +230,11 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <input id="teacherRecoveryEmail" type="email" maxlength="120" autocomplete="email" placeholder="Enter your registered email">
       <label for="teacherRecoveryPhone">Telephone number</label>
       <input id="teacherRecoveryPhone" type="tel" inputmode="tel" maxlength="25" placeholder="e.g. 0241234567">
-      <label for="teacherRecoverySchool">School</label>
-      <input id="teacherRecoverySchool" type="text" maxlength="150" placeholder="Enter your school name">
     </div>
-    <label for="recoveryMessage">Additional information (optional)</label>
-    <textarea id="recoveryMessage" maxlength="500" rows="3" placeholder="Tell the administrator briefly how to assist you."></textarea>
+    <div id="studentRecoveryExtraFields">
+      <label for="recoveryMessage">Additional information (optional)</label>
+      <textarea id="recoveryMessage" maxlength="500" rows="3" placeholder="Tell the administrator briefly how to assist you."></textarea>
+    </div>
     <button class="dark full" type="button" onclick="submitPasswordRecoveryRequest()">SUBMIT RECOVERY REQUEST</button>
     <p class="auth-status" id="recoveryStatus" aria-live="polite"></p>
     <button class="secondary full" type="button" style="margin-top:8px" onclick="showSignInScreen()">← BACK TO SIGN IN</button>
@@ -4755,6 +4755,7 @@ function toggleRecoveryForm(){
   const role=document.getElementById("recoveryRole").value;
   document.getElementById("studentRecoveryFields").classList.toggle("hidden",role!=="student");
   document.getElementById("teacherRecoveryFields").classList.toggle("hidden",role!=="teacher");
+  document.getElementById("studentRecoveryExtraFields").classList.toggle("hidden",role!=="student");
 }
 function setRecoveryStatus(message,isError=false){
   const el=document.getElementById("recoveryStatus");
@@ -4766,11 +4767,11 @@ function submitPasswordRecoveryRequest(){
   const fullName=document.getElementById(isStudent?"studentRecoveryName":"teacherRecoveryName").value.trim();
   const username=document.getElementById(isStudent?"studentRecoveryUsername":"teacherRecoveryEmail").value.trim();
   const phone=document.getElementById(isStudent?"studentRecoveryPhone":"teacherRecoveryPhone").value.trim();
-  const school=document.getElementById(isStudent?"studentRecoverySchool":"teacherRecoverySchool").value.trim();
+  const school=isStudent?document.getElementById("studentRecoverySchool").value.trim():"";
   const classLevel=isStudent?document.getElementById("studentRecoveryClass").value:"";
-  const message=document.getElementById("recoveryMessage").value.trim();
-  if(!fullName||!username||!phone||!school||(isStudent&&!classLevel)){
-    setRecoveryStatus(isStudent?"Complete your name, username, class, school and parent/guardian telephone number.":"Complete your name, registered email, telephone number and school.",true);return;
+  const message=isStudent?document.getElementById("recoveryMessage").value.trim():"";
+  if(!fullName||!username||!phone||(isStudent&&(!school||!classLevel))){
+    setRecoveryStatus(isStudent?"Complete your name, username, class, school and parent/guardian telephone number.":"Complete your name, registered email and telephone number.",true);return;
   }
   if(!isStudent&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(username)){
     setRecoveryStatus("Enter a valid registered email address.",true);return;
