@@ -3887,6 +3887,10 @@ async function startQuiz(mode = "practice") {
     alert("This subject currently has only " + available.length + " question(s) for Basic 9. BECE Exam Mode needs at least 40 questions. Please add more questions in Teacher Corner.");
     return;
   }
+  if (mode !== "bece" && available.length < count) {
+    alert("You selected " + count + " questions, but only " + available.length + " question(s) are available for " + className + ", " + subject + (selectedTopic === "All Topics" ? "" : " (" + selectedTopic + ")") + ". Please choose All Topics or another topic, or add more questions in Teacher Corner.");
+    return;
+  }
   if (!available.length) {
     alert("There are no questions for this class, subject and topic yet. Please add or import questions in Teacher Corner.");
     return;
