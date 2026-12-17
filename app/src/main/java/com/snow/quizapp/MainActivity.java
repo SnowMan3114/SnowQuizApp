@@ -416,7 +416,7 @@ public class MainActivity extends Activity {
             boolean validRole = "student".equals(safeRole) || "teacher".equals(safeRole);
             boolean validIdentifier = "student".equals(safeRole)
                     ? !safeUsername.isEmpty()
-                    : safeUsername.matches("^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$");
+                    : safeUsername.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
             boolean validClass = "teacher".equals(safeRole) ||
                     java.util.Arrays.asList("Basic 6", "Basic 7", "Basic 8", "Basic 9").contains(safeClass);
             if (!validRole || safeName.isEmpty() || safeName.length() > 120 ||
