@@ -3543,6 +3543,7 @@ function finishStudentProfileSetup() {
 }
 function showSignInScreen() {
   document.getElementById("createAccountPanel").classList.add("hidden");
+  document.getElementById("passwordRecoveryPanel")?.classList.add("hidden");
   document.getElementById("accountPanel").classList.remove("hidden");
   document.getElementById("authEmail").value="";
   document.getElementById("authPassword").value="";
