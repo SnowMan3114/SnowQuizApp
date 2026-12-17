@@ -50,9 +50,24 @@ service cloud.firestore {
     }
 
     match /passwordResetRequests/{requestId} {
-      allow create: if signedIn()
-        && request.resource.data.ownerUid == request.auth.uid
-        && request.resource.data.status == 'pending';
+      // Recovery forms are available before sign-in. Restrict public submissions
+      // to small, pending student/teacher requests with bounded text fields.
+      allow create: if request.resource.data.keys().hasOnly([
+          'role', 'username', 'email', 'phone', 'message', 'status', 'createdAt', 'source'
+        ])
+        && request.resource.data.role in ['student', 'teacher']
+        && request.resource.data.username is string
+        && request.resource.data.username.size() > 0
+        && request.resource.data.username.size() <= 120
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() > 0
+        && request.resource.data.phone.size() <= 25
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 500
+        && request.resource.data.status == 'pending'
+        && request.resource.data.source == 'app';
       allow read: if isAdmin()
         || (signedIn() && resource.data.ownerUid == request.auth.uid);
       allow update: if isAdmin();
