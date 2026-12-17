@@ -405,6 +405,39 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void submitPasswordRecoveryRequest(String role, String username, String phone, String message, String callback) {
+            String safeRole = role == null ? "" : role.trim().toLowerCase();
+            String safeUsername = username == null ? "" : username.trim();
+            String safePhone = phone == null ? "" : phone.trim();
+            String safeMessage = message == null ? "" : message.trim();
+            if (!("student".equals(safeRole) || "teacher".equals(safeRole)) ||
+                    safeUsername.isEmpty() || safeUsername.length() > 120 ||
+                    safePhone.isEmpty() || safePhone.length() > 25 || safeMessage.length() > 500) {
+                send(callback, error("Please complete the required recovery details."));
+                return;
+            }
+            Map<String, Object> request = new HashMap<>();
+            request.put("role", safeRole);
+            request.put("username", safeUsername);
+            request.put("email", safeUsername.contains("@") ? safeUsername : "");
+            request.put("phone", safePhone);
+            request.put("message", safeMessage);
+            request.put("status", "pending");
+            request.put("createdAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+            request.put("source", "app");
+            firestore.collection("passwordResetRequests").add(request)
+                .addOnSuccessListener(ref -> {
+                    JSONObject out = new JSONObject();
+                    try {
+                        out.put("ok", true);
+                        out.put("message", "Your recovery request has been sent to the administrator. Please wait for assistance.");
+                    } catch (Exception ignored) { }
+                    send(callback, out);
+                })
+                .addOnFailureListener(e -> send(callback, error("Could not submit your request. Please check your internet connection or try again later.")));
+        }
+
+        @JavascriptInterface
         public void sendPasswordReset(String email, String callback) {
             if (email == null || !email.trim().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
                 send(callback, error("Enter the email address linked to your teacher account."));
