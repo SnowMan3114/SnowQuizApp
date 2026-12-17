@@ -4464,20 +4464,20 @@ function submitQuiz() {
     status.className = "review-status " + (isUnanswered ? "unanswered" : isCorrect ? "correct" : "wrong");
     status.textContent = isUnanswered ? "Not answered" : isCorrect ? "✓ Correct" : "✗ Incorrect";
     item.appendChild(status);
-    const yourAnswer = document.createElement("p");
-    yourAnswer.textContent = "Your answer: " + (isUnanswered ? "Not answered" : q.options[answers[i]]);
-    item.appendChild(yourAnswer);
-    if (!isCorrect) {
+    if (!isUnanswered) {
+      const yourAnswer = document.createElement("p");
+      yourAnswer.textContent = "Your answer: " + q.options[answers[i]];
+      item.appendChild(yourAnswer);
       const correctAnswer = document.createElement("p");
       correctAnswer.className = "review-correct-answer";
       correctAnswer.textContent = "Correct answer: " + q.options[Number(q.answer)];
       item.appendChild(correctAnswer);
-    }
-    if (q.explanation) {
-      const explanation = document.createElement("p");
-      explanation.textContent = "Explanation: " + q.explanation;
-      explanation.className = "muted";
-      item.appendChild(explanation);
+      if (q.explanation) {
+        const explanation = document.createElement("p");
+        explanation.textContent = "Explanation: " + q.explanation;
+        explanation.className = "muted";
+        item.appendChild(explanation);
+      }
     }
     review.appendChild(item);
   });
