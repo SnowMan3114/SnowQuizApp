@@ -5136,7 +5136,7 @@ function submitPasswordRecoveryRequest(){
   if(!fullName||!username||!phone||(isStudent&&(!school||!classLevel))){
     setRecoveryStatus(isStudent?"Complete your name, username, class, school and parent/guardian telephone number.":"Complete your name, registered email and telephone number.",true);return;
   }
-  if(!isStudent&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(username)){
+  if(!isStudent&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username)){
     setRecoveryStatus("Enter a valid registered email address.",true);return;
   }
   if(!window.SnowFirebase||typeof window.SnowFirebase.submitPasswordRecoveryRequest!=="function"){
