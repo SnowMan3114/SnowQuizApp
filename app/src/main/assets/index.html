@@ -5198,7 +5198,7 @@ function registerAccount() {
   const role=document.getElementById("authRole").value;
   if(!email||!password||!confirmPassword){setRegisterStatus("Please complete all the fields.",true);return;}
   if(role==="student"&&!/^[a-zA-Z0-9._]{3,20}$/.test(email)){setRegisterStatus("Choose a username with 3–20 letters, numbers, dots or underscores.",true);return;}
-  if(role==="teacher"&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setRegisterStatus("Enter a valid teacher email address.",true);return;}
+  if(role==="teacher"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setRegisterStatus("Enter a valid teacher email address.",true);return;}
   if(password.length<6){setRegisterStatus("Use a password with at least 6 characters.",true);return;}
   if(password!==confirmPassword){setRegisterStatus("The passwords do not match. Please check and try again.",true);return;}
   if(role==="teacher"){
