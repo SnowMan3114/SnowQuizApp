@@ -190,7 +190,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <h3>Sign in to your account</h3>
     <p class="small-note">Previously signed-in users can continue using saved learning data offline on this device.</p>
     <select id="authRole" class="hidden" aria-hidden="true"><option value="student">Student</option><option value="teacher">Teacher</option><option value="admin">Administrator</option></select>
-    <label for="authEmail">Email address</label>
+    <label for="authEmail" id="authLoginLabel">Username</label>
     <input id="authEmail" type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Enter your username or email">
     <label for="authPassword">Password</label>
     <div class="password-field">
@@ -4781,13 +4781,17 @@ function registerAccount() {
   if(role==="teacher"){
     const phone=normalizeGhanaPhone(document.getElementById("registerPhone").value);
     if(!phone){setRegisterStatus("Enter a valid telephone number, including a Ghanaian 10-digit number or international format.",true);return;}
+    if(typeof window.SnowFirebase.startTeacherPhoneVerification!=="function"){setRegisterStatus("SMS verification is not available in this app version. Please install the latest APK.",true);return;}
     pendingTeacherRegistration={email,password,phone};
     setRegisterStatus("Sending SMS verification code...");
-    window.SnowFirebase.startTeacherPhoneVerification(phone,"handleTeacherOtpSent");
+    try { window.SnowFirebase.startTeacherPhoneVerification(phone,"handleTeacherOtpSent"); }
+    catch(e) { setRegisterStatus("Could not start SMS verification. Close and reopen the app, then try again.",true); }
     return;
   }
+  if(typeof window.SnowFirebase.registerAccount!=="function"){setRegisterStatus("Student registration service is not connected. Please install the latest APK.",true);return;}
   setRegisterStatus("Creating your student account...");
-  window.SnowFirebase.registerAccount(email,password,role,"handleFirebaseAuthResult");
+  try { window.SnowFirebase.registerAccount(email,password,role,"handleFirebaseAuthResult"); }
+  catch(e) { setRegisterStatus("Could not start account creation. Close and reopen the app, then try again.",true); }
 }
 function handleTeacherOtpSent(raw) {
   let result;try{result=JSON.parse(raw);}catch(e){result={ok:false,message:"Unexpected response from the phone verification service."};}
