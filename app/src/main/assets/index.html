@@ -4715,7 +4715,7 @@ function updateAuthUI(session) {
   const signout = document.getElementById("signOutBtn");
   const continueButton = document.getElementById("continueExamRoomBtn");
   const signInButton = document.getElementById("signInSubmitBtn");
-  const createButton = document.querySelector("#accountPanel button[onclick="showCreateAccountScreen()"]");
+  const createButton = document.querySelector('#accountPanel button[onclick="showCreateAccountScreen()"]');
   const hasSession = !!(session && session.uid && ["student","teacher","admin"].includes(session.role));
   if (user) {
     user.textContent = hasSession ? ("Signed in: " + (session.email || session.username || "Account") + " (" + session.role + ")" + (session.offline ? " · Offline mode" : "")) : "";
