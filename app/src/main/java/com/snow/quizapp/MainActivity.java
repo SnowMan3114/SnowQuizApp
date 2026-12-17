@@ -485,6 +485,7 @@ public class MainActivity extends Activity {
                 .addOnFailureListener(e -> { failed[0] = true; failureMessage[0] = "Could not read password-reset requests. Check that the latest Firestore rules are published."; finish.run(); });
         }
 
+        @JavascriptInterface
         public void signOut(String callback) {
             firebaseAuth.signOut();
             authPrefs.edit().remove("role").remove("loginDisplay").apply();
