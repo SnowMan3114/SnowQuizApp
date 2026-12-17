@@ -165,6 +165,43 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 .footer-art-credit{padding-top:12px;border-top:1px solid #ffffff24;color:#a9c3df;font-size:9px;letter-spacing:1.5px}
 .footer-art-credit strong{color:#ffdc79}
 
+
+/* Professional Exam Room theme — navy, white, teal and gold */
+#examSection.exam-room-page{max-width:900px;margin:0 auto;padding:8px 0 30px;background:transparent}
+#examSection .exam-room-hero{position:relative;isolation:isolate;overflow:hidden;margin:4px 0 20px;padding:30px 24px 26px;border:1px solid #244f7d;border-radius:24px;background:linear-gradient(135deg,#071a35 0%,#103d6b 58%,#087e83 100%);color:#fff;box-shadow:0 16px 34px rgba(7,28,58,.2)}
+#examSection .exam-room-hero:before,#examSection .exam-room-hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.16);border-radius:50%;pointer-events:none}
+#examSection .exam-room-hero:before{width:230px;height:230px;right:-78px;top:-112px}
+#examSection .exam-room-hero:after{width:155px;height:155px;right:38px;bottom:-108px}
+#examSection .exam-hero-orb{width:44px;height:44px;display:grid;place-items:center;margin-bottom:15px;border:1px solid rgba(255,224,145,.55);border-radius:15px;background:linear-gradient(145deg,#f5d987,#c58a25);color:#102b4b;font-size:24px;box-shadow:0 7px 16px #00172c55}
+#examSection .exam-hero-kicker{color:#c8e5f5;font-size:10px;font-weight:900;letter-spacing:2px}
+#examSection .exam-room-hero h1{margin:10px 0;color:#fff;font-size:clamp(27px,7vw,39px);line-height:1.08;letter-spacing:.5px}
+#examSection .exam-room-hero h1 span{color:#ffdc83}
+#examSection .exam-room-hero p{max-width:540px;margin:10px 0 18px;color:#e4f0fa;font-size:13px;line-height:1.7}
+#examSection .exam-hero-pills{display:flex;gap:8px;flex-wrap:wrap}
+#examSection .exam-hero-pills span{padding:7px 11px;border:1px solid rgba(255,255,255,.22);border-radius:30px;background:rgba(255,255,255,.1);color:#fff;font-size:11px;font-weight:800}
+#examSection .exam-setup-card{padding:22px;border:1px solid #d8e4f0;border-radius:22px;background:linear-gradient(180deg,#fff 0%,#f7faff 100%);box-shadow:0 12px 30px rgba(16,48,83,.1)}
+#examSection .exam-setup-heading{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+#examSection .exam-setup-icon{display:grid;place-items:center;width:50px;height:50px;flex:0 0 50px;border:1px solid #c8dced;border-radius:16px;background:linear-gradient(145deg,#e7f2ff,#cfe5f6);font-size:24px}
+#examSection .exam-setup-kicker{color:#98701d;font-size:10px;font-weight:900;letter-spacing:1.7px}
+#examSection .exam-setup-heading h2{margin:3px 0;color:#102d50;font-size:21px}
+#examSection .exam-setup-heading p{margin:0;color:#62758c;font-size:12px;line-height:1.5}
+#examSection .exam-settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#examSection .exam-field{min-width:0}
+#examSection .exam-field label{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:#193b60;font-size:12px;font-weight:900}
+#examSection .exam-field label span{display:inline-grid;place-items:center;width:23px;height:23px;border:1px solid #d5e4f2;border-radius:8px;background:#eaf3fb;color:#245783;font-size:10px;font-weight:900}
+#examSection .exam-field select{width:100%;min-height:50px;padding:0 12px;border:1px solid #cbd9e8;border-radius:12px;background:#fff;color:#19324d;font-size:13px;outline:none;box-shadow:0 2px 5px rgba(18,51,82,.04)}
+#examSection .exam-field select:focus{border-color:#13818a;box-shadow:0 0 0 3px rgba(19,129,138,.15)}
+#examSection .exam-setup-card .exam-start-button,#examSection .exam-setup-card .exam-start-button:enabled{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:59px;margin-top:22px;border:2px solid #ffe29a;border-radius:14px;background:linear-gradient(110deg,#ffd34f 0%,#ffad1f 52%,#ef8500 100%);color:#102b4b;font-size:15px;font-weight:900;letter-spacing:1.2px;opacity:1;filter:none;visibility:visible;box-shadow:0 9px 22px rgba(191,111,0,.28),inset 0 1px 0 rgba(255,255,255,.65)}
+#examSection .exam-setup-card .exam-start-button span,#examSection .exam-setup-card .exam-start-button b{color:#102b4b;opacity:1}
+#examSection .exam-setup-card .exam-start-button:active{transform:translateY(1px);filter:brightness(.97)}
+#examSection .exam-setup-foot{display:flex;align-items:flex-start;gap:8px;margin-top:14px;color:#60748b;font-size:11px;line-height:1.55}
+#examSection .exam-bottom-note{display:flex;align-items:center;gap:12px;margin:16px 3px 0;padding:15px 16px;border:1px solid #d9e6f1;border-radius:16px;background:linear-gradient(110deg,#fff9e9,#eff7ff);color:#294765;box-shadow:0 5px 16px rgba(20,54,86,.05)}
+#examSection .exam-bottom-note>span{font-size:23px}
+#examSection .exam-bottom-note b,#examSection .exam-bottom-note small{display:block}
+#examSection .exam-bottom-note b{color:#173a5e;font-size:12px}
+#examSection .exam-bottom-note small{margin-top:3px;color:#63778d;font-size:11px;line-height:1.5}
+@media(max-width:520px){#examSection.exam-room-page{padding-top:4px}#examSection .exam-room-hero{padding:24px 19px 21px;border-radius:19px}#examSection .exam-setup-card{padding:17px 14px;border-radius:18px}#examSection .exam-settings-grid{grid-template-columns:1fr;gap:13px}#examSection .exam-setup-heading h2{font-size:19px}#examSection .exam-field select{min-height:49px}}
+
 </style>
 <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
