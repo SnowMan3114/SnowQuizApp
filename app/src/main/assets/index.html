@@ -733,6 +733,7 @@ const subjectChoices = [
 
 let bank = [];
 let quiz = [];
+let previousAttemptQuestionKeys = [];
 let answers = [];
 let currentQuestion = 0;
 let secondsLeft = 0;
@@ -4074,7 +4075,17 @@ async function startQuiz(mode = "practice") {
     alert("There are no questions for this class, subject and topic yet. Please add or import questions in Teacher Corner.");
     return;
   }
-  quiz = shuffle(available).slice(0, Math.min(count, available.length));
+  const requestedCount = Math.min(count, available.length);
+  const questionKey = item => String(item && item.q || "").trim().toLowerCase().replace(/\\s+/g, " ");
+  const previouslyUsed = new Set(previousAttemptQuestionKeys);
+  const freshQuestions = previousAttemptQuestionKeys.length
+    ? available.filter(item => !previouslyUsed.has(questionKey(item)))
+    : available.slice();
+  const selectedPool = freshQuestions.length >= requestedCount
+    ? freshQuestions
+    : freshQuestions.concat(shuffle(available.filter(item => previouslyUsed.has(questionKey(item)))));
+  quiz = shuffle(selectedPool).slice(0, requestedCount);
+  previousAttemptQuestionKeys = [];
   quizSubmitted = false;
   answers = new Array(quiz.length).fill(null);
   currentQuestion = 0;
@@ -4484,7 +4495,7 @@ function submitQuiz() {
   renderPerformanceDashboard();
   showSection("result");
 }
-function tryAgain() { startQuiz(currentSettings.mode || "practice"); }
+function tryAgain() { previousAttemptQuestionKeys = quiz.map(item => String(item && item.q || "").trim().toLowerCase().replace(/\\s+/g, " ")); startQuiz(currentSettings.mode || "practice"); }
 function backToExam() { quiz = []; if (beceModeActive) showBECEPage("exam"); else showSection("exam"); }
 
 function addQuestion() {
