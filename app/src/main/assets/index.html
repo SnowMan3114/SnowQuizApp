@@ -3586,6 +3586,34 @@ const basic7ExpansionSets = {
 ["Why is correct pronunciation important when speaking a language?","It helps communicate meaning clearly","It removes the need for vocabulary","It changes words into numbers","It prevents conversation",0]
 ]
 };
+function seedBasic7RMEGodCreationTopic() {
+  const seedKey = "snowQuizBasic7RMEGodCreationTopicV1";
+  if (localStorage.getItem(seedKey) === "done") return 0;
+  const rows = [
+    ["Which statement best describes creation in many religious traditions?","The world and life are understood as gifts from God","The world has no value","People created all natural resources","Creation is only about buildings",0],
+    ["A learner sees a classmate wasting water. Which action best shows care for creation?","Encourage the classmate to use water wisely","Join in wasting the water","Leave every tap running","Break the water container",0],
+    ["Which quality means that God has power over all things?","Omnipotence","Dishonesty","Weakness","Forgetfulness",0],
+    ["What does it mean to say that God is loving?","God cares for and shows kindness to creation","God encourages people to hate others","God supports selfishness","God wants people to destroy nature",0],
+    ["Ama finds a bird with an injured wing. Which response best reflects responsible care for creation?","Inform a responsible adult and seek safe help for the bird","Throw stones at the bird","Keep the bird without caring for it","Destroy its nest",0],
+    ["Which action shows human responsibility towards the environment?","Planting trees and keeping the surroundings clean","Dumping rubbish into a stream","Setting fire to grass for fun","Cutting down trees without need",0],
+    ["What does the attribute 'omniscient' mean when used to describe God?","All-knowing","Present only in one place","Having limited knowledge","Unable to understand",0],
+    ["A group of learners plans a clean-up exercise. What religious or moral principle are they practising?","Stewardship and responsibility","Greed and wastefulness","Dishonesty","Disrespect",0],
+    ["Why should people respect other forms of life?","Living things are part of creation and have value","Animals and plants have no importance","Only human-made things matter","Nature should always be damaged",0]
+  ];
+  let added = 0;
+  rows.forEach(([q,a,b,c,d,answer]) => {
+    const exists = bank.some(item => item.className === "Basic 7" && item.subject === "Religious and Moral Education" && item.topic === "God, His Creation and Attributes" && item.q === q);
+    if (!exists) {
+      const options = [a,b,c,d], order = shuffle([0,1,2,3]);
+      bank.push({className:"Basic 7",subject:"Religious and Moral Education",topic:"God, His Creation and Attributes",q,options:order.map(i=>options[i]),answer:order.indexOf(answer),starter:true,examType:"practice"});
+      added++;
+    }
+  });
+  if (added) saveBank();
+  localStorage.setItem(seedKey, "done");
+  return added;
+}
+
 function seedBasic7Expansion() {
   const seedKey = "snowQuizBasic7ExpansionV1";
   if (localStorage.getItem(seedKey) === "done") return 0;
@@ -4995,6 +5023,8 @@ document.getElementById("bankSearch").addEventListener("input", () => { publicBa
 loadStudentProfiles();
 loadBank();
 seedStarterBank();
+seedBasic7Expansion();
+seedBasic7RMEGodCreationTopic();
 seedAkuapemTwiBECE();
 seedComputingBECE();
 seedMathematicsBECE();
