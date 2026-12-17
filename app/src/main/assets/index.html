@@ -3907,7 +3907,7 @@ function showAccountTypeScreen() {
 function chooseAccountType(role) {
   if (role !== "student" && role !== "teacher" && role !== "admin") return;
   const activeSession = window.snowAuthSession;
-  if (activeSession && activeSession.uid && activeSession.role !== role) {
+  if (activeSession && activeSession.uid && activeSession.role !== "admin" && activeSession.role !== role) {
     const currentLabel = activeSession.role === "student" ? "Student" : activeSession.role === "teacher" ? "Teacher" : "Administrator";
     const nextLabel = role === "student" ? "Student" : role === "teacher" ? "Teacher" : "Administrator";
     if (!confirm("You are currently signed in as a " + currentLabel + ". You must sign out before opening the " + nextLabel + " sign-in page. Sign out now?")) return;
