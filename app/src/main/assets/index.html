@@ -198,7 +198,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <button id="togglePasswordBtn" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" onclick="togglePasswordVisibility()">👁</button>
     </div>
     <button class="dark full" type="submit">SIGN IN</button>
-    <p class="auth-status" id="authStatus" aria-live="polite">Internet is needed for first-time registration and sign-in.</p>
+    <p class="auth-status" id="authStatus" aria-live="polite"></p>
     <p class="auth-user hidden" id="authUser"></p>
     <button class="secondary full hidden" id="signOutBtn" type="button" onclick="signOutAccount()">SIGN OUT</button>
     <button class="secondary full" style="margin-top:8px" type="button" onclick="forgotPassword()">FORGOT YOUR PASSWORD?</button>
@@ -4825,7 +4825,7 @@ function restoreAccountSession() {
     const raw=window.SnowFirebase.getSession();
     const session=raw?JSON.parse(raw):null;
     if(session){updateAuthUI(session);setAuthStatus(session.offline?"Offline access is active.":"Welcome back.");}
-    else setAuthStatus("Sign in or create a student account to continue.");
+    else setAuthStatus("");
   }catch(e){setAuthStatus("Unable to restore account session.",true);}
 }
 restoreAccountSession();
