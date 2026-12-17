@@ -405,22 +405,36 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void submitPasswordRecoveryRequest(String role, String username, String phone, String message, String callback) {
+        public void submitPasswordRecoveryRequest(String role, String fullName, String username, String phone, String school, String classLevel, String message, String callback) {
             String safeRole = role == null ? "" : role.trim().toLowerCase();
+            String safeName = fullName == null ? "" : fullName.trim();
             String safeUsername = username == null ? "" : username.trim();
             String safePhone = phone == null ? "" : phone.trim();
+            String safeSchool = school == null ? "" : school.trim();
+            String safeClass = classLevel == null ? "" : classLevel.trim();
             String safeMessage = message == null ? "" : message.trim();
-            if (!("student".equals(safeRole) || "teacher".equals(safeRole)) ||
-                    safeUsername.isEmpty() || safeUsername.length() > 120 ||
-                    safePhone.isEmpty() || safePhone.length() > 25 || safeMessage.length() > 500) {
+            boolean validRole = "student".equals(safeRole) || "teacher".equals(safeRole);
+            boolean validIdentifier = "student".equals(safeRole)
+                    ? !safeUsername.isEmpty()
+                    : safeUsername.matches("^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$");
+            boolean validClass = "teacher".equals(safeRole) ||
+                    java.util.Arrays.asList("Basic 6", "Basic 7", "Basic 8", "Basic 9").contains(safeClass);
+            if (!validRole || safeName.isEmpty() || safeName.length() > 120 ||
+                    !validIdentifier || safeUsername.length() > 120 ||
+                    safePhone.isEmpty() || safePhone.length() > 25 ||
+                    safeSchool.isEmpty() || safeSchool.length() > 150 ||
+                    !validClass || safeMessage.length() > 500) {
                 send(callback, error("Please complete the required recovery details."));
                 return;
             }
             Map<String, Object> request = new HashMap<>();
             request.put("role", safeRole);
-            request.put("username", safeUsername);
-            request.put("email", safeUsername.contains("@") ? safeUsername : "");
+            request.put("fullName", safeName);
+            request.put("username", "student".equals(safeRole) ? safeUsername : "");
+            request.put("email", "teacher".equals(safeRole) ? safeUsername : "");
             request.put("phone", safePhone);
+            request.put("school", safeSchool);
+            request.put("classLevel", safeClass);
             request.put("message", safeMessage);
             request.put("status", "pending");
             request.put("createdAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
