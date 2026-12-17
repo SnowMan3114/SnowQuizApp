@@ -15,21 +15,6 @@ android {
         versionName '1.6'
     }
 
-    signingConfigs {
-        release {
-            def signingStorePath = System.getenv('ANDROID_KEYSTORE_PATH')
-            storeFile signingStorePath ? file(signingStorePath) : file('snow-quiz-app-release.jks')
-            storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
-            keyAlias System.getenv('ANDROID_KEY_ALIAS')
-            keyPassword System.getenv('ANDROID_KEY_PASSWORD')
-        }
-    }
-
-    buildTypes {
-        debug {
-            signingConfig signingConfigs.release
-        }
-    }
 }
 
 dependencies {
