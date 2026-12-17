@@ -3944,7 +3944,7 @@ function chooseAccountType(role) {
   if(teacherPhoneField) teacherPhoneField.classList.toggle("hidden",isStudent);
   if(teacherOtpField) teacherOtpField.classList.add("hidden");
   if (loginInput) loginInput.placeholder = isStudent ? "Enter your username" : "Enter your email";
-  if (registerInput) registerInput.placeholder = isStudent ? "Choose a username (3–20 characters)" : "Enter your email";
+  if (registerInput) registerInput.placeholder = isStudent ? "Choose a username (3–20 characters)" : "e.g. example@snowapp.com";
   showLoginScreen(role);
 }
 function showLoginScreen(role) {
