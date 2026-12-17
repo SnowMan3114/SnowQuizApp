@@ -4682,7 +4682,10 @@ function handleFirebaseAuthResult(raw) {
     if(document.getElementById("loginScreen")&&!document.getElementById("loginScreen").classList.contains("hidden"))routeAfterLogin(result.session||null);
     appAlert(successMessage,signedInRole==="admin"?"Administrator Access":"Welcome");
   } else {
-    if(signInSucceeded) return;
+    const adminSection=document.getElementById("adminSection");
+    const adminAlreadyInside=!!(window.snowAuthSession && window.snowAuthSession.role==="admin" && adminSection && !adminSection.classList.contains("hidden"));
+    // Ignore a late failure callback if the administrator session has already succeeded.
+    if(signInSucceeded || adminAlreadyInside) return;
     const message=result.message||"Email or password is incorrect. Please check your details and try again.";
     setAuthStatus(message,true);
     if(document.getElementById("loginScreen")&&!document.getElementById("loginScreen").classList.contains("hidden"))
