@@ -703,6 +703,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
   </main>
 
 
+<script src="question-bank-expansion.js"></script>
 <script>
 "use strict";
 const STORAGE_KEY = "snowQuizBankV2";
@@ -5071,6 +5072,7 @@ seedBasic8CreativeArts();
 seedBasic8FrenchLanguage();
 seedBasic8Arabic();
 seedBasic8GhanaianLanguage();
+if (typeof window.seedSnowQuestionExpansion === "function") window.seedSnowQuestionExpansion();
 classifyQuestionBankEntries();
 refreshPublicBankSubjects();
 document.getElementById("classSelect").addEventListener("change",loadTopics);
