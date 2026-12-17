@@ -383,6 +383,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 <div class="card"><h3>🛡️ Administrator permissions</h3><p class="muted">Only the verified administrator account can open this dashboard. Student and teacher registration cannot create administrator accounts.</p></div>
 </section>
     <section id="homeSection">
+      <div id="studentLoginGreeting" class="dashboard-intro hidden"><h2 id="studentLoginGreetingText">Welcome Back!</h2><p style="margin:8px 0 0;color:#dceaff;font-size:13px">Great to have you back. Continue learning and improving!</p></div>
       <div class="dashboard-intro"><h2>SNOW QUIZ APP</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose where you would like to go.</p></div>
       <div class="dashboard-grid">
         <button class="dashboard-tile tile-quiz" onclick="showSection('exam')"><span>▶️</span><b>Start a Quiz</b><small>Go to Exam Room</small></button>
@@ -3723,11 +3724,26 @@ function routeAfterLogin(session) {
   if (!session || !session.uid) { showLoginScreen(); return; }
   if (session.role === "admin") { enterExamRoom(); showSection("admin"); return; }
   if (session.role === "student") {
-    const savedProfileId = localStorage.getItem(accountProfileKey(session.uid));
-    if (!savedProfileId || !studentProfiles.some(p => p.id === savedProfileId)) { showStudentProfileScreen(); return; }
+    let savedProfileId = localStorage.getItem(accountProfileKey(session.uid));
+    let profile = savedProfileId ? studentProfiles.find(p => p.id === savedProfileId) : null;
+    if (!profile) {
+      const studentName = String(session.fullName || session.name || session.displayName || session.username || session.email || "Student").trim();
+      profile = studentProfiles.find(p => p.accountUid === session.uid);
+      if (!profile) {
+        profile = {id:"student-account-" + String(session.uid).replace(/[^a-zA-Z0-9_-]/g,"").slice(0,48),name:studentName,createdAt:Date.now(),avatar:"🎓",photo:"",accountUid:session.uid};
+        studentProfiles.push(profile);
+      }
+      savedProfileId = profile.id;
+      localStorage.setItem(accountProfileKey(session.uid), savedProfileId);
+      saveStudentProfiles();
+    }
     activeStudentProfileId = savedProfileId;
-    saveStudentProfiles();
-    showStudentWelcome(session); return;
+    const greeting = document.getElementById("studentLoginGreeting");
+    const greetingText = document.getElementById("studentLoginGreetingText");
+    if (greetingText) greetingText.textContent = "Welcome Back, " + profile.name;
+    if (greeting) greeting.classList.remove("hidden");
+    enterExamRoom();
+    return;
   } else if (session.role === "teacher") {
     if (!localStorage.getItem(teacherProfileKey(session.uid))) { showTeacherProfileScreen(); return; }
     enterExamRoom();
