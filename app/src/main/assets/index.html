@@ -166,6 +166,13 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 .footer-art-credit strong{color:#ffdc79}
 
 
+/* Classic typography for BECE Mode */
+#beceSection{font-family:Georgia,"Times New Roman",serif}
+#beceSection h1,#beceSection h2,#beceSection h3,
+#beceSection .bece-hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.15px}
+#beceSection p,#beceSection li,#beceSection label,
+#beceSection input,#beceSection select,#beceSection textarea,
+#beceSection button,#beceSection small{font-family:Arial,Helvetica,sans-serif}
 /* Classic typography for the Exam Room: elegant serif headings with clear readable controls */
 #examSection.exam-room-page{font-family:Georgia,"Times New Roman",serif}
 #examSection .exam-room-hero h1,
@@ -340,6 +347,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
   </nav>
   <nav class="tabs" id="mainTabs">
     <button id="tabExam" class="active" onclick="showSection('exam')">📝 Exam Room</button>
+     <button id="tabBECE" type="button" onclick="openBECEExam()">🎓 BECE Mode</button>
     <button id="tabPerformance" onclick="showSection('performance')">🏆 Performance</button>
     <button id="tabQuestionBank" onclick="showSection('questionBank')">📚 Question Bank</button>
     <button id="tabTeacher" onclick="showSection('teacher')">👨‍🏫 Teacher Corner</button>
