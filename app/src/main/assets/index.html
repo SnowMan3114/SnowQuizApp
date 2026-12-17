@@ -4064,7 +4064,7 @@ function exportStudentReport() {
   const latestClass = results[0].className || "Not specified";
   const reportHtml = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Report - '+escapeHtml(profile.name)+'</title><style>'+
     'body{font-family:Arial,sans-serif;color:#17243a;margin:28px;line-height:1.45}h1{color:#174b83;margin-bottom:4px}.subtitle{color:#52647a;margin-top:0}.meta,.metrics{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.meta span,.metric{background:#f0f5fb;padding:10px 14px;border-radius:8px}.metric{flex:1;min-width:110px}.metric b{display:block;font-size:22px;color:#174b83}h2{color:#174b83;border-bottom:2px solid #e2eaf3;padding-bottom:6px;margin-top:26px}table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}th,td{border:1px solid #d6deea;padding:8px;text-align:left}th{background:#edf3fa}.earned{color:#14733e}.locked{color:#8792a2}.footer{margin-top:32px;border-top:1px solid #d6deea;padding-top:12px;color:#64748b;font-size:11px}@media print{body{margin:14mm}.no-print{display:none}tr{break-inside:avoid}h2{break-after:avoid}}'+
-    '
+    `/* Premium Exam Room presentation */
 /* Premium Exam Room presentation */
 .exam-room-page{max-width:900px;margin:0 auto;padding-bottom:28px}
 .exam-room-hero{position:relative;overflow:hidden;padding:30px 24px 26px;border-radius:24px;background:linear-gradient(135deg,#071b3a 0%,#123e70 55%,#176b83 100%);color:#fff;box-shadow:0 16px 34px rgba(8,35,73,.2);margin:4px 0 20px}
@@ -4093,6 +4093,7 @@ function exportStudentReport() {
 
 .bank-selection-count{margin:14px 0 16px;padding:11px 13px;border-radius:11px;background:#edf5ff;color:#174c82;font-weight:800;font-size:13px;line-height:1.4}
 
+    `+
 </style></head><body><h1>SNOW QUIZ APP</h1><p class="subtitle">STUDENT PERFORMANCE REPORT</p><div class="meta"><span><b>Student:</b> '+escapeHtml(profile.name)+'</span><span><b>Class:</b> '+escapeHtml(latestClass)+'</span><span><b>Report date:</b> '+escapeHtml(new Date().toLocaleDateString())+'</span></div>'+
     '<div class="metrics"><div class="metric"><b>'+total+'</b>Quizzes completed</div><div class="metric"><b>'+average+'%</b>Average score</div><div class="metric"><b>'+best+'%</b>Best score</div><div class="metric"><b>'+subjects+'</b>Subjects practised</div></div>'+
     '<h2>Subject Performance</h2><table><thead><tr><th>Subject</th><th>Quizzes</th><th>Average</th><th>Best</th></tr></thead><tbody>'+subjectRows+'</tbody></table>'+
