@@ -510,6 +510,8 @@ public class MainActivity extends Activity {
                             row.put("username", doc.getString("username") == null ? "" : doc.getString("username"));
                             row.put("email", doc.getString("email") == null ? "" : doc.getString("email"));
                             row.put("message", doc.getString("message") == null ? "" : doc.getString("message"));
+                            row.put("role", doc.getString("role") == null ? "" : doc.getString("role"));
+                            row.put("phone", doc.getString("phone") == null ? "" : doc.getString("phone"));
                             requestRows.add(row);
                         } catch (Exception ignored) { }
                     }
