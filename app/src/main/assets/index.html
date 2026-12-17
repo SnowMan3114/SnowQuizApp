@@ -5082,12 +5082,16 @@ function handleFirebaseAuthResult(raw) {
     appAlert(successMessage,signedInRole==="admin"?"Administrator Access":"Welcome");
   } else {
     const adminSection=document.getElementById("adminSection");
-    const adminAlreadyInside=!!(window.snowAuthSession && window.snowAuthSession.role==="admin" && adminSection && !adminSection.classList.contains("hidden"));
-    // Ignore a late failure callback if the administrator session has already succeeded.
-    if(signInSucceeded || adminAlreadyInside) return;
+    const loginScreen=document.getElementById("loginScreen");
+    const adminDashboardVisible=!!(adminSection && !adminSection.classList.contains("hidden"));
+    const adminSessionActive=!!(window.snowAuthSession && window.snowAuthSession.role==="admin");
+    // A late or duplicate failure must never cover an active administrator dashboard.
+    if(signInSucceeded || adminDashboardVisible || adminSessionActive) return;
     const message=result.message||"Email or password is incorrect. Please check your details and try again.";
     setAuthStatus(message,true);
-    if(document.getElementById("loginScreen")&&!document.getElementById("loginScreen").classList.contains("hidden"))
+    // Keep administrator sign-in errors inline. This avoids a queued failure dialog
+    // appearing after a successful administrator route change.
+    if(selectedAccountRole!=="admin" && loginScreen && !loginScreen.classList.contains("hidden"))
       appAlert(message,"Sign In Failed");
   }
 }
