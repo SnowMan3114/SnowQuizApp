@@ -197,7 +197,8 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <input id="authPassword" type="password" name="password" autocomplete="current-password" placeholder="Enter your password">
       <button id="togglePasswordBtn" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" onclick="togglePasswordVisibility()">👁</button>
     </div>
-    <button class="dark full" type="submit">SIGN IN</button>
+    <button class="dark full" type="submit" id="signInSubmitBtn">SIGN IN</button>
+    <button class="primary full hidden" id="continueExamRoomBtn" type="button" style="margin-top:10px" onclick="continueSignedInSession()">CONTINUE</button>
     <p class="auth-status" id="authStatus" aria-live="polite"></p>
     <p class="auth-user hidden" id="authUser"></p>
     <button class="secondary full hidden" id="signOutBtn" type="button" onclick="signOutAccount()">SIGN OUT</button>
@@ -3670,11 +3671,28 @@ function showLoginScreen(role) {
   restoreAccountSession();
   if (window.snowAuthSession && window.snowAuthSession.uid) setAuthStatus("You are already signed in. Tap Continue to proceed.");
 }
-function continueToExamRoom() {
-  if (!window.snowAuthSession || !window.snowAuthSession.uid) { setAuthStatus("Please sign in first.", true); return; }
-  if (window.snowAuthSession.role !== selectedAccountRole) { setAuthStatus("Please sign in with the selected account type first.", true); return; }
-  routeAfterLogin(window.snowAuthSession);
+function continueSignedInSession() {
+  const session = window.snowAuthSession;
+  if (!session || !session.uid) { setAuthStatus("Please sign in first.", true); return; }
+  if (session.role === "admin") {
+    enterExamRoom();
+    showSection("admin");
+    return;
+  }
+  if (session.role === "teacher") {
+    if (!localStorage.getItem(teacherProfileKey(session.uid))) { showTeacherProfileScreen(); return; }
+    enterExamRoom();
+    showSection("teacher");
+    return;
+  }
+  if (session.role === "student") {
+    routeAfterLogin(session);
+    return;
+  }
+  setAuthStatus("This account type cannot continue.", true);
 }
+function continueToExamRoom() { continueSignedInSession(); }
+
 function showWelcome() {
   stopTimer();
   document.getElementById("mainApp").classList.add("hidden");
@@ -4691,18 +4709,31 @@ function setAuthStatus(message, isError=false) {
   if(el){el.textContent=message;el.style.color=isError?"#b42332":"#52647a";}
 }
 function updateAuthUI(session) {
-  window.snowAuthSession=session||null;
-  const user=document.getElementById("authUser");
-  const register=document.getElementById("registerAccountBtn"), signout=document.getElementById("signOutBtn");
-  const matchingSession=!!(session && session.role===selectedAccountRole);
-  if(user){user.textContent=matchingSession?("Signed in: "+(session.email||"Account")+" ("+session.role+")"+(session.offline?" · Offline mode": "")):"";user.classList.toggle("hidden",!matchingSession);}
-  if(register) register.classList.toggle("hidden",!!session);
-  if(signout) signout.classList.toggle("hidden",!matchingSession);
-  const continueButton=document.getElementById("continueExamRoomBtn");
-  if(continueButton) continueButton.classList.toggle("hidden",selectedAccountRole==="admin" ? true : (selectedAccountRole==="student" ? false : !matchingSession));
-  if(session && matchingSession) setAuthStatus(session.offline?"Offline access is active. Your saved data remains on this device.":"Account is signed in.");
-  else if(session) setAuthStatus("A different account is signed in. Sign out to switch accounts.");
+  window.snowAuthSession = session || null;
+  const user = document.getElementById("authUser");
+  const register = document.getElementById("registerAccountBtn");
+  const signout = document.getElementById("signOutBtn");
+  const continueButton = document.getElementById("continueExamRoomBtn");
+  const signInButton = document.getElementById("signInSubmitBtn");
+  const createButton = document.querySelector("#accountPanel button[onclick="showCreateAccountScreen()"]");
+  const hasSession = !!(session && session.uid && ["student","teacher","admin"].includes(session.role));
+  if (user) {
+    user.textContent = hasSession ? ("Signed in: " + (session.email || session.username || "Account") + " (" + session.role + ")" + (session.offline ? " · Offline mode" : "")) : "";
+    user.classList.toggle("hidden", !hasSession);
+  }
+  if (continueButton) {
+    const labels = { student: "CONTINUE TO EXAM ROOM", teacher: "CONTINUE TO TEACHER CORNER", admin: "CONTINUE TO ADMIN DASHBOARD" };
+    continueButton.textContent = hasSession ? labels[session.role] : "CONTINUE";
+    continueButton.classList.toggle("hidden", !hasSession);
+  }
+  if (signout) signout.classList.toggle("hidden", !hasSession);
+  if (register) register.classList.toggle("hidden", hasSession);
+  if (createButton) createButton.classList.toggle("hidden", hasSession || selectedAccountRole === "admin");
+  if (signInButton) signInButton.classList.toggle("hidden", hasSession);
+  if (hasSession) setAuthStatus(session.offline ? "Offline access is active. Your saved data remains on this device." : "You are already signed in. Continue to your account.");
+  else if (user) user.classList.add("hidden");
 }
+
 function handleFirebaseAuthResult(raw) {
   let result;
   try{result=JSON.parse(raw);}catch(e){result={ok:false,message:"Unexpected response from Android."};}
