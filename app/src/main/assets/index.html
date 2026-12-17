@@ -3705,7 +3705,7 @@ function handleAdminDashboardResult(raw) {
   const accountBox=document.getElementById("adminAccountList");
   if(accountBox) accountBox.innerHTML=users.length?users.map(u=>'<div class="performance-history-item"><b>'+escapeHtml(u.username||u.email||"Unnamed account")+'</b><div class="muted">'+escapeHtml(u.role||"unknown")+' · '+escapeHtml(u.email||"No email")+'</div></div>').join(""):'<p class="muted">No registered student or teacher accounts were found.</p>';
   const resetBox=document.getElementById("adminResetList");
-  if(resetBox) resetBox.innerHTML=requests.length?requests.map(r=>'<div class="performance-history-item"><b>'+escapeHtml(r.username||r.email||"Password reset request")+'</b><div class="muted">Status: '+escapeHtml(r.status||"pending")+'</div><div class="muted">'+escapeHtml(r.message||"")+'</div></div>').join(""):'<p class="muted">There are no password-reset requests yet.</p>';
+  if(resetBox) resetBox.innerHTML=requests.length?requests.map(r=>'<div class="performance-history-item"><b>'+escapeHtml(r.fullName||"Password recovery request")+'</b><div class="muted">'+escapeHtml(r.role||"account")+' · '+escapeHtml(r.username||r.email||"No account identifier")+'</div><div class="muted">'+escapeHtml(r.classLevel||"")+(r.school?" · "+escapeHtml(r.school):"")+'</div><div class="muted">Contact: '+escapeHtml(r.phone||"Not provided")+'</div><div class="muted">Status: '+escapeHtml(r.status||"pending")+'</div><div class="muted">'+escapeHtml(r.message||"")+'</div></div>').join(""):'<p class="muted">There are no password-reset requests yet.</p>';
   if(status)status.textContent="Dashboard updated from Firebase. Account totals reflect records in the users collection.";
 }
 let beceModeActive = false;
