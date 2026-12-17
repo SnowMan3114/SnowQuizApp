@@ -44,8 +44,16 @@ label{font-weight:bold;font-size:14px}
 .option.selected{border-color:#174f91;background:#e0edff}
 .question-number{color:#174f91;font-weight:bold}
 .timer{font-weight:bold;color:#c83d4b}
-.review-item{border-bottom:1px solid #e3e8ef;padding:14px 0}
+.review-item{border-bottom:1px solid #e3e8ef;padding:14px 12px;margin:8px 0;border-radius:12px;background:#f8fafc}
 .review-item p{margin:7px 0}
+.review-item.review-correct{border-left:4px solid #16875b;background:#f0faf5}
+.review-item.review-wrong{border-left:4px solid #c83d4b;background:#fff5f5}
+.review-item.review-unanswered{border-left:4px solid #d69b24;background:#fffaf0}
+.review-status{font-weight:800}
+.review-status.correct{color:#16875b}
+.review-status.wrong{color:#c83d4b}
+.review-status.unanswered{color:#946200}
+.review-correct-answer{color:#16875b;font-weight:800;background:#e5f6ec;padding:9px 11px;border-radius:8px}
 .bank-item{border-bottom:1px solid #e3e8ef;padding:13px 0}
 .bank-item:last-child{border-bottom:0}
 
@@ -534,7 +542,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <div class="card">
         <h2>Examination Results</h2><h3 id="resultName"></h3>
         <div style="font-size:38px;font-weight:bold;color:#174f91" id="scoreText"></div>
-        <p id="percentageText"></p><p id="remarkText"></p><p id="saveStatusText" class="small-note" aria-live="polite"></p><hr><h3>Answer Review</h3><div id="review"></div>
+        <p id="percentageText"></p><p id="remarkText"></p><p id="saveStatusText" class="small-note" aria-live="polite"></p><hr><h3>Questions Answered & Corrections</h3><p class="muted">Review your responses below. Wrong answers include the correct answer to help you learn.</p><div id="review"></div>
         <button class="primary full" onclick="tryAgain()">TRY AGAIN</button>
         <button class="secondary full" style="margin-top:10px" onclick="backToExam()">BACK TO EXAM ROOM</button>
       </div>
@@ -4244,45 +4252,34 @@ function submitQuiz() {
   const pausePanel = document.getElementById("quizPausedPanel");
   if (pausePanel) pausePanel.classList.add("hidden");
   let score = 0;
-  quiz.forEach((q,i) => { if (answers[i] === Number(q.answer)) score++; });
-  const percent = Math.round(score / quiz.length * 100);
-  const activeProfile = getActiveStudentProfile();
-  const saved = saveQuizResult({
-    profileId:activeProfile.id,
-    profileName:activeProfile.name,
-    timestamp:Date.now(),
-    className:currentSettings.className,
-    subject:currentSettings.subject,
-    topic:currentSettings.topic,
-    mode:currentSettings.mode,
-    score,
-    total:quiz.length,
-    percent
-  });
-  document.getElementById("saveStatusText").textContent = saved
-    ? "✓ Result saved on this device. View it in Performance."
-    : "This result could not be saved. Please check available device storage.";
-  document.getElementById("resultName").textContent = (currentSettings.mode === "bece" ? "BECE Practice Exam • " : "") + currentSettings.className + " • " + currentSettings.subject + " • " + currentSettings.topic;
-  document.getElementById("scoreText").textContent = score + " / " + quiz.length;
-  document.getElementById("percentageText").textContent = "Score: " + percent + "%";
-  const remark = percent >= 80 ? "Excellent work!" : percent >= 60 ? "Very good. Keep practising!" : percent >= 40 ? "Good effort. You can improve!" : "Keep learning and try again!";
-  document.getElementById("remarkText").textContent = remark;
-  const review = document.getElementById("review");
-  review.innerHTML = "";
+  const answeredCorrectly = quiz.filter((q,i) => answers[i] !== null && answers[i] === Number(q.answer)).length;
+  const answeredWrong = quiz.filter((q,i) => answers[i] !== null && answers[i] !== Number(q.answer)).length;
+  const unanswered = quiz.length - answeredCorrectly - answeredWrong;
+  const reviewSummary = document.createElement("p");
+  reviewSummary.className = "muted";
+  reviewSummary.textContent = "Answered: " + (quiz.length - unanswered) + " of " + quiz.length + " • Correct: " + answeredCorrectly + " • Wrong: " + answeredWrong + (unanswered ? " • Not answered: " + unanswered : "");
+  review.appendChild(reviewSummary);
   quiz.forEach((q,i) => {
+    const isUnanswered = answers[i] === null;
+    const isCorrect = !isUnanswered && answers[i] === Number(q.answer);
     const item = document.createElement("div");
-    item.className = "review-item";
+    item.className = "review-item " + (isUnanswered ? "review-unanswered" : isCorrect ? "review-correct" : "review-wrong");
     const question = document.createElement("b");
     question.textContent = (i + 1) + ". " + q.q;
     item.appendChild(question);
+    const status = document.createElement("p");
+    status.className = "review-status " + (isUnanswered ? "unanswered" : isCorrect ? "correct" : "wrong");
+    status.textContent = isUnanswered ? "Not answered" : isCorrect ? "✓ Correct" : "✗ Incorrect";
+    item.appendChild(status);
     const yourAnswer = document.createElement("p");
-    yourAnswer.textContent = "Your answer: " + (answers[i] === null ? "Not answered" : q.options[answers[i]]);
+    yourAnswer.textContent = "Your answer: " + (isUnanswered ? "Not answered" : q.options[answers[i]]);
     item.appendChild(yourAnswer);
-    const correctAnswer = document.createElement("p");
-    correctAnswer.textContent = "Correct answer: " + q.options[Number(q.answer)];
-    correctAnswer.style.color = "#16875b";
-    correctAnswer.style.fontWeight = "bold";
-    item.appendChild(correctAnswer);
+    if (!isCorrect) {
+      const correctAnswer = document.createElement("p");
+      correctAnswer.className = "review-correct-answer";
+      correctAnswer.textContent = "Correct answer: " + q.options[Number(q.answer)];
+      item.appendChild(correctAnswer);
+    }
     if (q.explanation) {
       const explanation = document.createElement("p");
       explanation.textContent = "Explanation: " + q.explanation;
