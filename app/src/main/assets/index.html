@@ -3479,6 +3479,9 @@ function routeAfterLogin(session) {
     showStudentWelcome(session); return;
   } else if (session.role === "teacher") {
     if (!localStorage.getItem(teacherProfileKey(session.uid))) { showTeacherProfileScreen(); return; }
+    enterExamRoom();
+    showSection("teacher");
+    return;
   }
   enterExamRoom();
 }
