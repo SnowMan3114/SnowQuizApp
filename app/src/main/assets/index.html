@@ -4094,7 +4094,7 @@ function exportStudentReport() {
 .bank-selection-count{margin:14px 0 16px;padding:11px 13px;border-radius:11px;background:#edf5ff;color:#174c82;font-weight:800;font-size:13px;line-height:1.4}
 
     `+
-</style></head><body><h1>SNOW QUIZ APP</h1><p class="subtitle">STUDENT PERFORMANCE REPORT</p><div class="meta"><span><b>Student:</b> '+escapeHtml(profile.name)+'</span><span><b>Class:</b> '+escapeHtml(latestClass)+'</span><span><b>Report date:</b> '+escapeHtml(new Date().toLocaleDateString())+'</span></div>'+
+    '</style></head><body><h1>SNOW QUIZ APP</h1><p class="subtitle">STUDENT PERFORMANCE REPORT</p><div class="meta"><span><b>Student:</b> '+escapeHtml(profile.name)+'</span><span><b>Class:</b> '+escapeHtml(latestClass)+'</span><span><b>Report date:</b> '+escapeHtml(new Date().toLocaleDateString())+'</span></div>'+
     '<div class="metrics"><div class="metric"><b>'+total+'</b>Quizzes completed</div><div class="metric"><b>'+average+'%</b>Average score</div><div class="metric"><b>'+best+'%</b>Best score</div><div class="metric"><b>'+subjects+'</b>Subjects practised</div></div>'+
     '<h2>Subject Performance</h2><table><thead><tr><th>Subject</th><th>Quizzes</th><th>Average</th><th>Best</th></tr></thead><tbody>'+subjectRows+'</tbody></table>'+
     '<h2>Achievement Badges</h2><ul>'+badgeRows+'</ul>'+
