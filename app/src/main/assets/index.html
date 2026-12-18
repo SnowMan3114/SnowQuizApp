@@ -4081,6 +4081,11 @@ function showBECEPage(page) {
   beceModeActive = true;
   const target = page === "exam" ? "bece" : page === "about" ? "beceAbout" : page;
   showSection(target);
+  // Keep BECE navigation visible after entering or switching BECE pages.
+  const mainTabs = document.getElementById("mainTabs");
+  const beceTabs = document.getElementById("beceModeTabs");
+  if (mainTabs) mainTabs.classList.add("hidden");
+  if (beceTabs) beceTabs.classList.remove("hidden");
   const activeIds = {exam:"beceTabExam",performance:"beceTabPerformance",questionBank:"beceTabBank",about:"beceTabAbout"};
   Object.entries(activeIds).forEach(([key,id]) => { const button=document.getElementById(id); if(button) button.classList.toggle("active",key===page); });
   if(page==="questionBank"){setPublicBankMode("bece");document.getElementById("bankClassFilter").value="Basic 9";const modeTabs=document.getElementById("bankModeTabs");if(modeTabs)modeTabs.classList.add("hidden");renderPublicBank();}
