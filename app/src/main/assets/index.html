@@ -309,6 +309,15 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <p class="auth-status" id="recoveryStatus" aria-live="polite"></p>
     <button class="secondary full" type="button" style="margin-top:8px" onclick="showSignInScreen()">← BACK TO SIGN IN</button>
   </div>
+  <div class="auth-panel hidden" id="adminRecoveryPanel">
+    <h3>🔐 Administrator Password Recovery</h3>
+    <p class="small-note">Enter the authorised administrator email address. A secure password-reset link will be sent to that email.</p>
+    <label for="adminRecoveryEmail">Administrator email address</label>
+    <input id="adminRecoveryEmail" type="email" maxlength="120" autocomplete="email" placeholder="Enter authorised administrator email">
+    <button class="dark full" type="button" onclick="submitAdminPasswordRecovery()">SEND PASSWORD RESET LINK</button>
+    <p class="auth-status" id="adminRecoveryStatus" aria-live="polite"></p>
+    <button class="secondary full" type="button" style="margin-top:8px" onclick="showSignInScreen()">← BACK TO SIGN IN</button>
+  </div>
   <div class="auth-panel hidden" id="createAccountPanel">
     <h3>Create a new account</h3>
     <p class="small-note" id="registerAccountNote">Choose a username and create a password for your account.</p>
@@ -5151,16 +5160,41 @@ function togglePasswordVisibility() {
 }
 function forgotPassword() {
   const role=document.getElementById("authRole")?.value||selectedAccountRole||"student";
-  if(role==="admin"){setAuthStatus("For administrator password recovery, use the authorised administrator email recovery process.",true);return;}
   document.getElementById("accountPanel").classList.add("hidden");
   document.getElementById("createAccountPanel").classList.add("hidden");
+  document.getElementById("passwordRecoveryPanel").classList.add("hidden");
+  const loginValue=document.getElementById("authEmail")?.value.trim()||"";
+  if(role==="admin"){
+    document.getElementById("adminRecoveryPanel").classList.remove("hidden");
+    document.getElementById("adminRecoveryEmail").value=loginValue;
+    document.getElementById("adminRecoveryStatus").textContent="";
+    return;
+  }
+  document.getElementById("adminRecoveryPanel").classList.add("hidden");
   document.getElementById("passwordRecoveryPanel").classList.remove("hidden");
   document.getElementById("recoveryRole").value=role==="teacher"?"teacher":"student";
   toggleRecoveryForm();
-  const loginValue=document.getElementById("authEmail")?.value.trim()||"";
   if(role==="teacher")document.getElementById("teacherRecoveryEmail").value=loginValue;
   else document.getElementById("studentRecoveryUsername").value=loginValue;
   document.getElementById("recoveryStatus").textContent="";
+}
+function submitAdminPasswordRecovery(){
+  const email=document.getElementById("adminRecoveryEmail").value.trim();
+  const status=document.getElementById("adminRecoveryStatus");
+  const setStatus=(message,isError=false)=>{status.textContent=message;status.classList.toggle("error",isError);};
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setStatus("Enter a valid administrator email address.",true);return;}
+  if(email.toLowerCase()!=="charlestoh1@gmail.com"){setStatus("Use the authorised administrator email address.",true);return;}
+  if(!window.SnowFirebase||typeof window.SnowFirebase.sendPasswordReset!=="function"){setStatus("Administrator password recovery is unavailable in this app version. Please install the latest APK.",true);return;}
+  setStatus("Sending password reset link...");
+  try{window.SnowFirebase.sendPasswordReset(email,"handleAdminPasswordResetResult");}
+  catch(e){setStatus("Unable to start password recovery. Please try again.",true);}
+}
+function handleAdminPasswordResetResult(raw){
+  let result=raw;try{if(typeof raw==="string")result=JSON.parse(raw);}catch(_){}
+  const status=document.getElementById("adminRecoveryStatus");
+  if(!status)return;
+  status.textContent=result?.message||(result?.ok?"Password reset email sent. Check your inbox and spam folder.":"Unable to send password reset email.");
+  status.classList.toggle("error",!result?.ok);
 }
 function toggleRecoveryForm(){
   const role=document.getElementById("recoveryRole").value;
