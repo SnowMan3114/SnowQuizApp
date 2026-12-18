@@ -284,9 +284,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
   </form>
   <div id="signOutLoading" class="signout-loading hidden" role="status" aria-live="polite"><div class="signout-loading-card"><div class="signout-spinner"></div><h2>Signing Out...</h2><p>Please wait while we securely sign you out.</p></div></div>
   <div class="auth-panel hidden" id="passwordRecoveryPanel">
-    <h3>🔑 Password Recovery</h3>
-    <p class="small-note">Choose your account type and complete its recovery form.</p>
-    <label for="recoveryRole">I am a</label>
+    <label for="recoveryRole">Account type</label>
     <select id="recoveryRole" onchange="toggleRecoveryForm()"><option value="student">Student</option><option value="teacher">Teacher</option></select>
     <div id="studentRecoveryFields">
       <h4>🎓 Student Recovery Form</h4>
@@ -294,12 +292,6 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <input id="studentRecoveryName" type="text" maxlength="120" placeholder="Enter your full name">
       <label for="studentRecoveryUsername">Student username</label>
       <input id="studentRecoveryUsername" type="text" maxlength="120" autocomplete="username" placeholder="Enter your username">
-      <label for="studentRecoveryClass">Class</label>
-      <select id="studentRecoveryClass"><option value="">Select your class</option><option>Basic 6</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select>
-      <label for="studentRecoverySchool">School</label>
-      <input id="studentRecoverySchool" type="text" maxlength="150" placeholder="Enter your school name">
-      <label for="studentRecoveryPhone">Parent/guardian telephone number</label>
-      <input id="studentRecoveryPhone" type="tel" inputmode="tel" maxlength="25" placeholder="e.g. 0241234567">
     </div>
     <div id="teacherRecoveryFields" class="hidden">
       <h4>👩‍🏫 Teacher Recovery Form</h4>
@@ -5186,12 +5178,12 @@ function submitPasswordRecoveryRequest(){
   const isStudent=role==="student";
   const fullName=document.getElementById(isStudent?"studentRecoveryName":"teacherRecoveryName").value.trim();
   const username=document.getElementById(isStudent?"studentRecoveryUsername":"teacherRecoveryEmail").value.trim();
-  const phone=document.getElementById(isStudent?"studentRecoveryPhone":"teacherRecoveryPhone").value.trim();
-  const school=isStudent?document.getElementById("studentRecoverySchool").value.trim():"";
-  const classLevel=isStudent?document.getElementById("studentRecoveryClass").value:"";
+  const phone=isStudent?"":document.getElementById("teacherRecoveryPhone").value.trim();
+  const school="";
+  const classLevel="";
   const message=isStudent?document.getElementById("recoveryMessage").value.trim():"";
-  if(!fullName||!username||!phone||(isStudent&&(!school||!classLevel))){
-    setRecoveryStatus(isStudent?"Complete your name, username, class, school and parent/guardian telephone number.":"Complete your name, registered email and telephone number.",true);return;
+  if(!fullName||!username||(!isStudent&&!phone)){
+    setRecoveryStatus(isStudent?"Enter your full name and username.":"Complete your name, registered email and telephone number.",true);return;
   }
   if(!isStudent&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username)){
     setRecoveryStatus("Enter a valid registered email address.",true);return;
