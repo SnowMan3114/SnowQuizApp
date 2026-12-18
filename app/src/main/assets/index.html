@@ -3901,6 +3901,8 @@ function showSignInScreen() {
   document.getElementById("createAccountPanel").classList.add("hidden");
   document.getElementById("passwordRecoveryPanel")?.classList.add("hidden");
   document.getElementById("adminRecoveryPanel")?.classList.add("hidden");
+  document.getElementById("adminRecoveryPanel")?.style.setProperty("display","none","important");
+  document.getElementById("passwordRecoveryPanel")?.style.setProperty("display","none","important");
   document.getElementById("accountPanel").classList.remove("hidden");
   document.getElementById("authEmail").value="";
   document.getElementById("authPassword").value="";
@@ -4003,6 +4005,10 @@ function chooseAccountType(role) {
   if (loginInput) loginInput.placeholder = isStudent ? "Enter your username" : "Enter your email";
   if (registerInput) registerInput.placeholder = isStudent ? "Choose a username (3–20 characters)" : "e.g. example@snowapp.com";
   showLoginScreen(role);
+  // Keep recovery interfaces fully removed from every sign-in page until requested.
+  document.getElementById("adminRecoveryPanel")?.classList.add("hidden");
+  document.getElementById("adminRecoveryPanel")?.style.setProperty("display","none","important");
+  document.getElementById("passwordRecoveryPanel")?.classList.add("hidden");
 }
 function showLoginScreen(role) {
   if (role !== "student" && role !== "teacher" && role !== "admin") { showAccountTypeScreen(); return; }
@@ -5202,6 +5208,7 @@ function forgotPassword() {
   document.getElementById("passwordRecoveryPanel").classList.add("hidden");
   const loginValue=document.getElementById("authEmail")?.value.trim()||"";
   if(role==="admin"){
+    document.getElementById("adminRecoveryPanel").style.removeProperty("display");
     document.getElementById("adminRecoveryPanel").classList.remove("hidden");
     document.getElementById("adminRecoveryEmail").value=loginValue;
     document.getElementById("adminRecoveryStatus").textContent="";
