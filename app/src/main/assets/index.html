@@ -3899,6 +3899,7 @@ function finishStudentProfileSetup() {
 function showSignInScreen() {
   document.getElementById("createAccountPanel").classList.add("hidden");
   document.getElementById("passwordRecoveryPanel")?.classList.add("hidden");
+  document.getElementById("adminRecoveryPanel")?.classList.add("hidden");
   document.getElementById("accountPanel").classList.remove("hidden");
   document.getElementById("authEmail").value="";
   document.getElementById("authPassword").value="";
@@ -4012,6 +4013,11 @@ function showLoginScreen(role) {
   document.getElementById("teacherProfileScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.add("hidden");
   document.getElementById("loginScreen").classList.remove("hidden");
+  // Recovery panels must never remain visible when switching account pages.
+  document.getElementById("adminRecoveryPanel")?.classList.add("hidden");
+  document.getElementById("passwordRecoveryPanel")?.classList.add("hidden");
+  document.getElementById("accountPanel").classList.remove("hidden");
+  document.getElementById("createAccountPanel").classList.add("hidden");
   restoreAccountSession();
   if (window.snowAuthSession && window.snowAuthSession.uid && window.snowAuthSession.role === selectedAccountRole) setAuthStatus("You are already signed in. Tap Continue to proceed.");
   else setAuthStatus("");
