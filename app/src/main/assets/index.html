@@ -3960,6 +3960,9 @@ function showAccountTypeScreen() {
 }
 function chooseAccountType(role) {
   if (role !== "student" && role !== "teacher" && role !== "admin") return;
+  // Clear recovery panels whenever the account role changes.
+  document.getElementById("adminRecoveryPanel")?.classList.add("hidden");
+  document.getElementById("passwordRecoveryPanel")?.classList.add("hidden");
   const activeSession = window.snowAuthSession;
   if (activeSession && activeSession.uid && activeSession.role !== "admin" && activeSession.role !== role) {
     const currentLabel = activeSession.role === "student" ? "Student" : activeSession.role === "teacher" ? "Teacher" : "Administrator";
@@ -5191,6 +5194,9 @@ function togglePasswordVisibility() {
 }
 function forgotPassword() {
   const role=document.getElementById("authRole")?.value||selectedAccountRole||"student";
+  // Hide both panels first, then reveal only the selected role's recovery form.
+  document.getElementById("adminRecoveryPanel")?.classList.add("hidden");
+  document.getElementById("passwordRecoveryPanel")?.classList.add("hidden");
   document.getElementById("accountPanel").classList.add("hidden");
   document.getElementById("createAccountPanel").classList.add("hidden");
   document.getElementById("passwordRecoveryPanel").classList.add("hidden");
