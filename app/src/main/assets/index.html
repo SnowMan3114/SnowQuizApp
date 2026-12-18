@@ -5385,6 +5385,7 @@ function handleFirebaseSignOutResult(raw) {
       setAuthStatus("You have signed out.");
       showWelcome();
     } else {
+      pendingHomeAfterSignOut=false;
       openCreateAfterSignOut=false;
       pendingAccountRoleAfterSignOut="";
       setAuthStatus(result.message||"Could not sign out.",true);
@@ -5396,6 +5397,7 @@ function handleFirebaseSignOutResult(raw) {
 function signOutAccount() {
   if(signOutCallbackHandled===false && signOutStartedAt && document.getElementById("signOutLoading")?.classList.contains("hidden")===false) return;
   if(!window.SnowFirebase || typeof window.SnowFirebase.signOut!=="function"){
+    pendingHomeAfterSignOut=false;
     setAuthStatus("Sign-out service is unavailable. Please try again.",true);
     return;
   }
