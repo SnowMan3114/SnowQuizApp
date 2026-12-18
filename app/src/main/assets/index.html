@@ -4097,7 +4097,7 @@ function showBECEPage(page) {
   const mainTabs = document.getElementById("mainTabs");
   const beceTabs = document.getElementById("beceModeTabs");
   if (mainTabs) mainTabs.classList.add("hidden");
-  if (beceTabs) beceTabs.classList.remove("hidden");
+  if (beceTabs) { beceTabs.classList.remove("hidden"); beceTabs.style.display = "flex"; }
   const activeIds = {exam:"beceTabExam",performance:"beceTabPerformance",questionBank:"beceTabBank",about:"beceTabAbout"};
   Object.entries(activeIds).forEach(([key,id]) => { const button=document.getElementById(id); if(button) button.classList.toggle("active",key===page); });
   if(page==="questionBank"){setPublicBankMode("bece");document.getElementById("bankClassFilter").value="Basic 9";const modeTabs=document.getElementById("bankModeTabs");if(modeTabs)modeTabs.classList.add("hidden");renderPublicBank();}
@@ -4136,7 +4136,7 @@ function showSection(name) {
   if(homeButton) homeButton.classList.toggle("hidden",name==="home");
   const tabs=document.getElementById("mainTabs"), beceTabs=document.getElementById("beceModeTabs");
   if(tabs) tabs.classList.toggle("hidden",name==="home" || name==="teacherHome" || name==="admin" || role==="teacher" || beceModeActive);
-  if(beceTabs) beceTabs.classList.toggle("hidden",!beceModeActive || name==="quiz" || name==="result");
+  if(beceTabs) beceTabs.classList.toggle("hidden",!beceModeActive);
   document.getElementById("mainApp").classList.toggle("admin-mode", name === "admin");
   ["Exam","Performance","QuestionBank","Teacher","About"].forEach(tab => {
     const el = document.getElementById("tab" + tab);
