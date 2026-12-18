@@ -284,8 +284,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
   </form>
   <div id="signOutLoading" class="signout-loading hidden" role="status" aria-live="polite"><div class="signout-loading-card"><div class="signout-spinner"></div><h2>Signing Out...</h2><p>Please wait while we securely sign you out.</p></div></div>
   <div class="auth-panel hidden" id="passwordRecoveryPanel">
-    <label for="recoveryRole">Account type</label>
-    <select id="recoveryRole" onchange="toggleRecoveryForm()"><option value="student">Student</option><option value="teacher">Teacher</option></select>
+    <input id="recoveryRole" type="hidden" value="student">
     <div id="studentRecoveryFields">
       <h4>🎓 Student Recovery Form</h4>
       <label for="studentRecoveryName">Student's full name</label>
