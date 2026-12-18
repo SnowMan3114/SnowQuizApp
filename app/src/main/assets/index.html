@@ -4100,7 +4100,7 @@ function showSection(name) {
   const homeButton=document.getElementById("homeNavButton");
   if(homeButton) homeButton.classList.toggle("hidden",name==="home");
   const tabs=document.getElementById("mainTabs"), beceTabs=document.getElementById("beceModeTabs");
-  if(tabs) tabs.classList.toggle("hidden",name==="home" || name==="teacherHome" || name==="admin" || role==="teacher");
+  if(tabs) tabs.classList.toggle("hidden",name==="home" || name==="teacherHome" || name==="admin" || role==="teacher" || beceModeActive);
   if(beceTabs) beceTabs.classList.toggle("hidden",!beceModeActive || name==="quiz" || name==="result");
   document.getElementById("mainApp").classList.toggle("admin-mode", name === "admin");
   ["Exam","Performance","QuestionBank","Teacher","About"].forEach(tab => {
