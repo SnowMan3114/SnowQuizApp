@@ -242,7 +242,9 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 
  .beta-version-badge{display:inline-flex;align-items:center;justify-content:center;margin:11px auto 2px;padding:7px 15px;border:1px solid #f5d783;border-radius:30px;background:linear-gradient(120deg,#fff0bd,#f5c451);color:#102b4b;font-size:10px;font-weight:900;letter-spacing:1.8px;box-shadow:0 5px 15px #0003}
 </style>
-<script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"><div id="signOutLoading" class="signout-loading hidden" role="status" aria-live="polite"><div class="signout-loading-card"><div class="signout-spinner"></div><h2>Signing Out...</h2><p>Please wait while we securely sign you out.</p></div></div>
+
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
@@ -282,7 +284,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <button class="secondary full" style="margin-top:8px" type="button" onclick="forgotPassword()">FORGOT YOUR PASSWORD?</button>
     <button class="secondary full" style="margin-top:10px" type="button" onclick="showCreateAccountScreen()">CREATE NEW ACCOUNT</button>
   </form>
-  <div id="signOutLoading" class="signout-loading hidden" role="status" aria-live="polite"><div class="signout-loading-card"><div class="signout-spinner"></div><h2>Signing Out...</h2><p>Please wait while we securely sign you out.</p></div></div>
+  
   <div class="auth-panel hidden" id="passwordRecoveryPanel">
     <input id="recoveryRole" type="hidden" value="student">
     <div id="studentRecoveryFields">
