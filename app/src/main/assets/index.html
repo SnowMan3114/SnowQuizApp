@@ -4094,6 +4094,21 @@ function showBECEPage(page) {
 }
 function exitBECEMode(){beceModeActive=false;showSection("home");}
 function showSection(name) {
+  // Returning to Home from a signed-in account requires an explicit sign-out choice.
+  if (name === "home" && window.snowAuthSession && window.snowAuthSession.uid) {
+    if (homeSignOutPromptPending) return;
+    homeSignOutPromptPending = true;
+    appConfirm("Do you want to sign out before returning to the Home page?","Return to Home")
+      .then(confirmed => {
+        homeSignOutPromptPending = false;
+        if (confirmed) {
+          pendingHomeAfterSignOut = true;
+          signOutAccount();
+        }
+      })
+      .catch(() => { homeSignOutPromptPending = false; });
+    return;
+  }
   const role = window.snowAuthSession && window.snowAuthSession.role;
   if (role === "teacher" && name === "home") name = "teacherHome";
   if (role === "student" && name === "teacherHome") { alert("This dashboard is for teachers."); return; }
@@ -5337,6 +5352,8 @@ function handleTeacherAccountCreated(raw) {
 }
 let signOutStartedAt = 0;
 let signOutCallbackHandled = false;
+let homeSignOutPromptPending = false;
+let pendingHomeAfterSignOut = false;
 function hideSignOutLoading() {
   const overlay=document.getElementById("signOutLoading");
   if(overlay) overlay.classList.add("hidden");
@@ -5351,6 +5368,13 @@ function handleFirebaseSignOutResult(raw) {
     hideSignOutLoading();
     if(result.ok){
       updateAuthUI(null);
+      if(pendingHomeAfterSignOut){
+        pendingHomeAfterSignOut=false;
+        openCreateAfterSignOut=false;
+        pendingAccountRoleAfterSignOut="";
+        showSection("home");
+        return;
+      }
       if(openCreateAfterSignOut){openCreateAfterSignOut=false;pendingAccountRoleAfterSignOut="";showCreateAccountScreen();return;}
       if(pendingAccountRoleAfterSignOut){
         const nextRole=pendingAccountRoleAfterSignOut;
