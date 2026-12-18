@@ -131,7 +131,8 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 .auth-panel h3{color:#0b2853;margin:0 0 8px}.auth-panel label{display:block;text-align:left;color:#24456f}
 .auth-panel input,.auth-panel select{margin-bottom:10px}.password-field{display:flex;align-items:center;gap:8px}.password-field input{flex:1;min-width:0}.password-toggle{width:52px;height:48px;flex:0 0 52px;margin:7px 0 14px;padding:0;border:1px solid #ccd5e2;border-radius:10px;background:#edf3fc;color:#123d70;font-size:21px}.password-toggle:focus{outline:3px solid #f5c451;outline-offset:2px}
 .auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.student-mode .tile-teacher{display:none!important}\n.signout-loading{position:fixed;inset:0;z-index:100000;background:rgba(5,18,42,.88);display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center}
+.student-mode .tile-teacher{display:none!important}
+.signout-loading{position:fixed;inset:0;z-index:100000;background:rgba(5,18,42,.88);display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center}
 .signout-loading.hidden{display:none!important}
 .signout-loading-card{width:min(340px,100%);padding:30px 24px;border:1px solid #ffffff30;border-radius:22px;background:linear-gradient(145deg,#123f83,#071a35);box-shadow:0 18px 55px #0008}
 .signout-spinner{width:58px;height:58px;margin:0 auto 18px;border:5px solid #ffffff35;border-top-color:#f5c451;border-radius:50%;animation:signoutSpin .85s linear infinite}
@@ -5408,7 +5409,8 @@ function handleFirebaseSignOutResult(raw) {
   window.setTimeout(finish,Math.max(0,5000-elapsed));
 }
 function signOutAccount() {
-  if(signOutCallbackHandled===false && signOutStartedAt && document.getElementById("signOutLoading")?.classList.contains("hidden")===false) return;
+  const overlay=document.getElementById("signOutLoading");
+  if(signOutCallbackHandled===false && signOutStartedAt && overlay && !overlay.classList.contains("hidden")) return;
   if(!window.SnowFirebase || typeof window.SnowFirebase.signOut!=="function"){
     pendingHomeAfterSignOut=false;
     setAuthStatus("Sign-out service is unavailable. Please try again.",true);
@@ -5416,14 +5418,24 @@ function signOutAccount() {
   }
   signOutStartedAt=Date.now();
   signOutCallbackHandled=false;
-  const overlay=document.getElementById("signOutLoading");
-  const button=document.getElementById("signOutBtn");
-  if(overlay) overlay.classList.remove("hidden");
-  if(button) button.disabled=true;
-  try {
-    window.SnowFirebase.signOut("handleFirebaseSignOutResult");
-  } catch(error) {
-    handleFirebaseSignOutResult(JSON.stringify({ok:false,message:"Unable to sign out. Please try again."}));
+  const buttons=[document.getElementById("signOutBtn"),document.getElementById("dashboardSignOutButton")];
+  if(overlay){
+    overlay.classList.remove("hidden");
+    overlay.setAttribute("aria-busy","true");
+  }
+  buttons.forEach(button=>{if(button)button.disabled=true;});
+  // Let Android WebView paint the loading animation before calling the native bridge.
+  const beginNativeSignOut=()=>{
+    try {
+      window.SnowFirebase.signOut("handleFirebaseSignOutResult");
+    } catch(error) {
+      handleFirebaseSignOutResult(JSON.stringify({ok:false,message:"Unable to sign out. Please try again."}));
+    }
+  };
+  if(typeof window.requestAnimationFrame==="function"){
+    window.requestAnimationFrame(()=>window.setTimeout(beginNativeSignOut,80));
+  }else{
+    window.setTimeout(beginNativeSignOut,100);
   }
 }
 function restoreAccountSession() {
