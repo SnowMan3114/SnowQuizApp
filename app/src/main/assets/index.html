@@ -5368,9 +5368,15 @@ let homeSignOutPromptPending = false;
 let pendingHomeAfterSignOut = false;
 function hideSignOutLoading() {
   const overlay=document.getElementById("signOutLoading");
-  if(overlay) overlay.classList.add("hidden");
-  const button=document.getElementById("signOutBtn");
-  if(button) button.disabled=false;
+  if(overlay) {
+    overlay.classList.add("hidden");
+    overlay.removeAttribute("aria-busy");
+  }
+  // Re-enable every sign-out entry point, including the dashboard top-bar button.
+  ["signOutBtn","dashboardSignOutButton"].forEach(id=>{
+    const button=document.getElementById(id);
+    if(button) button.disabled=false;
+  });
 }
 function handleFirebaseSignOutResult(raw) {
   if(signOutCallbackHandled) return;
