@@ -3784,7 +3784,8 @@ function enterExamRoom() {
   const role=window.snowAuthSession && window.snowAuthSession.role;
   document.getElementById("mainApp").classList.toggle("student-mode",role==="student");
   document.getElementById("mainApp").classList.toggle("teacher-mode",role==="teacher");
-  showSection(role==="teacher"?"teacherHome":"home");
+  // Initial dashboard routing is not a user-requested return to Home.
+  showSection(role==="teacher"?"teacherHome":"home", {skipHomeSignOutPrompt:true});
 }
 function accountProfileKey(uid) { return "snowQuizAccountProfileV1:" + uid; }
 function routeAfterLogin(session) {
@@ -4103,9 +4104,10 @@ function showBECEPage(page) {
   if(page==="performance")renderPerformanceDashboard();
 }
 function exitBECEMode(){beceModeActive=false;showSection("home");}
-function showSection(name) {
-  // Returning to Home from a signed-in account requires an explicit sign-out choice.
-  if (name === "home" && window.snowAuthSession && window.snowAuthSession.uid) {
+function showSection(name, options = {}) {
+  // Ask for sign-out only when a signed-in user deliberately selects Home.
+  // Programmatic routing after sign-in/registration must not show this prompt.
+  if (name === "home" && !options.skipHomeSignOutPrompt && window.snowAuthSession && window.snowAuthSession.uid) {
     if (homeSignOutPromptPending) return;
     homeSignOutPromptPending = true;
     appConfirm("Do you want to sign out before returning to the Home page?","Return to Home")
