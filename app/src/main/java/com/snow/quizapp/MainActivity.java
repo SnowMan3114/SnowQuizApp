@@ -324,7 +324,22 @@ public class MainActivity extends Activity {
 
                         @Override
                         public void onVerificationFailed(com.google.firebase.FirebaseException e) {
-                            send(callback, error("SMS verification could not start. Check the phone number and Firebase Phone Authentication settings, then try again."));
+                            String detail = e == null ? "" : String.valueOf(e.getMessage());
+                            String code = e instanceof com.google.firebase.FirebaseException ? detail : "";
+                            String lower = (detail + " " + code).toLowerCase(java.util.Locale.ROOT);
+                            String message;
+                            if (lower.contains("too-many-requests") || lower.contains("quota")) {
+                                message = "Firebase has temporarily limited SMS requests. Please wait before trying again.";
+                            } else if (lower.contains("billing") || lower.contains("sms region") || lower.contains("not allowed")) {
+                                message = "SMS verification is not enabled for this destination in the Firebase project. Check Phone Authentication and the SMS region policy.";
+                            } else if (lower.contains("app-not-authorized") || lower.contains("sha-1") || lower.contains("sha-256") || lower.contains("invalid-app-credential")) {
+                                message = "Firebase has not authorised this Android app for phone verification. Check the app package name and SHA fingerprints in Firebase.";
+                            } else if (lower.contains("network") || lower.contains("timeout")) {
+                                message = "The phone verification request could not reach Firebase. Check your internet connection and try again.";
+                            } else {
+                                message = "Firebase could not start SMS verification (" + (detail.isEmpty() ? "unknown error" : detail) + "). Check Firebase Phone Authentication, Android app verification and SMS settings.";
+                            }
+                            send(callback, error(message));
                         }
 
                         @Override
