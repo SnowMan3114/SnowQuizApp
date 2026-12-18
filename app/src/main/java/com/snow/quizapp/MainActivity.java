@@ -59,6 +59,7 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(Color.rgb(7, 21, 46));
 
         webView = new WebView(this);
+        webView.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_YES);
         webView.setBackgroundColor(Color.rgb(7, 21, 46));
         root.addView(webView, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -78,6 +79,7 @@ public class MainActivity extends Activity {
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
+        settings.setSaveFormData(true);
         settings.setAllowFileAccess(true);
         firebaseAuth = FirebaseAuth.getInstance();
         firestore = FirebaseFirestore.getInstance();
