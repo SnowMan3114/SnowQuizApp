@@ -245,7 +245,7 @@ public class MainActivity extends Activity {
                                 send(callback, error("This account is not registered as a " + requestedRole + "."));
                                 return;
                             }
-                            authPrefs.edit().putString("role", actualRole).putString("loginDisplay", "student".equals(actualRole) ? loginId.trim() : user.getEmail()).apply();
+                            authPrefs.edit().putString("role", actualRole).putString("loginDisplay", "student".equals(actualRole) ? loginId.trim() : user.getEmail()).putString("accountUid", user.getUid()).apply();
                             try {
                                 JSONObject out = new JSONObject();
                                 out.put("ok", true);
@@ -255,8 +255,43 @@ public class MainActivity extends Activity {
                             } catch (Exception e) { send(callback, error("Could not prepare account session.")); }
                         })
                         .addOnFailureListener(e -> {
+                            // Firebase Authentication has already accepted the credentials.
+                            // If this exact account was previously verified on this device,
+                            // keep its cached role and allow a clearly marked offline session.
+                            String cachedRole = authPrefs.getString("role", "");
+                            String cachedUid = authPrefs.getString("accountUid", "");
+                            String cachedDisplay = authPrefs.getString("loginDisplay", "");
+                            boolean sameCachedAccount = user.getUid().equals(cachedUid);
+                            // Backward compatibility for accounts signed in before accountUid
+                            // was stored by the app.
+                            if (!sameCachedAccount && cachedUid.isEmpty() && !cachedDisplay.isEmpty()) {
+                                String expectedDisplay = "student".equals(requestedRole)
+                                        ? loginId.trim() : (user.getEmail() == null ? "" : user.getEmail());
+                                sameCachedAccount = cachedDisplay.equalsIgnoreCase(expectedDisplay);
+                            }
+                            boolean validCachedRole = sameCachedAccount && requestedRole.equals(cachedRole);
+                            if ("admin".equals(requestedRole)) {
+                                validCachedRole = validCachedRole
+                                        && "charlestoh1@gmail.com".equalsIgnoreCase(user.getEmail() == null ? "" : user.getEmail())
+                                        && user.isEmailVerified();
+                            }
+                            if (validCachedRole) {
+                                try {
+                                    authPrefs.edit().putString("accountUid", user.getUid()).apply();
+                                    JSONObject out = new JSONObject();
+                                    out.put("ok", true);
+                                    out.put("message", "Signed in successfully. Using your previously verified account role while offline.");
+                                    out.put("session", sessionJson(user, cachedRole, true));
+                                    send(callback, out);
+                                } catch (Exception sessionError) {
+                                    send(callback, error("Your account was authenticated, but the offline session could not be prepared. Please try again."));
+                                }
+                                return;
+                            }
+                            // Do not report a generic sign-in failure when the password was
+                            // accepted. A new device must still verify the account role online.
                             firebaseAuth.signOut();
-                            send(callback, error("Could not verify account role. Connect to the internet and try again."));
+                            send(callback, error("Your password was accepted, but the app could not verify your account role because the database is temporarily unavailable. Please try again when connected."));
                         });
                 })
                 .addOnFailureListener(e -> send(callback, error(friendlyAuthError(e))));
@@ -337,7 +372,8 @@ public class MainActivity extends Activity {
                                     firestore.collection("users").document(verifiedUser.getUid()).set(profile)
                                             .addOnSuccessListener(unused -> {
                                                 authPrefs.edit().putString("role", "teacher")
-                                                        .putString("loginDisplay", verifiedUser.getEmail()).apply();
+                                                        .putString("loginDisplay", verifiedUser.getEmail())
+                                                        .putString("accountUid", verifiedUser.getUid()).apply();
                                                 pendingPhoneVerificationId = "";
                                                 pendingPhoneResendToken = null;
                                                 pendingTeacherPhone = "";
@@ -387,7 +423,7 @@ public class MainActivity extends Activity {
                     profile.put("createdAt", System.currentTimeMillis());
                     firestore.collection("users").document(user.getUid()).set(profile)
                         .addOnSuccessListener(unused -> {
-                            authPrefs.edit().putString("role", role).putString("loginDisplay", "student".equals(role) ? username : user.getEmail()).apply();
+                            authPrefs.edit().putString("role", role).putString("loginDisplay", "student".equals(role) ? username : user.getEmail()).putString("accountUid", user.getUid()).apply();
                             try {
                                 JSONObject out = new JSONObject();
                                 out.put("ok", true);
@@ -540,7 +576,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void signOut(String callback) {
             firebaseAuth.signOut();
-            authPrefs.edit().remove("role").remove("loginDisplay").apply();
+            authPrefs.edit().remove("role").remove("loginDisplay").remove("accountUid").apply();
             JSONObject out = new JSONObject();
             try { out.put("ok", true); out.put("message", "Signed out."); } catch (Exception ignored) { }
             send(callback, out);
