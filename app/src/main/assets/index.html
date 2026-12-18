@@ -5182,7 +5182,7 @@ function submitAdminPasswordRecovery(){
   const email=document.getElementById("adminRecoveryEmail").value.trim();
   const status=document.getElementById("adminRecoveryStatus");
   const setStatus=(message,isError=false)=>{status.textContent=message;status.classList.toggle("error",isError);};
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setStatus("Enter a valid administrator email address.",true);return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setStatus("Enter a valid administrator email address.",true);return;}
   if(email.toLowerCase()!=="charlestoh1@gmail.com"){setStatus("Use the authorised administrator email address.",true);return;}
   if(!window.SnowFirebase||typeof window.SnowFirebase.sendPasswordReset!=="function"){setStatus("Administrator password recovery is unavailable in this app version. Please install the latest APK.",true);return;}
   setStatus("Sending password reset link...");
