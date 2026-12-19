@@ -709,6 +709,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 
 <script src="question-bank-expansion.js"></script>
 <div id="signOutLoading" class="signout-loading hidden" role="status" aria-live="polite"><div class="signout-loading-card"><div class="signout-spinner"></div><h2>Signing Out...</h2><p>Please wait while we securely sign you out.</p></div></div>
+<div id="signInLoading" class="signout-loading hidden" role="status" aria-live="polite"><div class="signout-loading-card"><div class="signout-spinner"></div><h2>Signing In...</h2><p>Please wait while we securely verify your account.</p></div></div>
 
 <script>
 "use strict";
@@ -5162,6 +5163,10 @@ function handleFirebaseAuthResult(raw) {
   let result;
   try{result=JSON.parse(raw);}catch(e){result={ok:false,message:"Unexpected response from Android."};}
   signInRequestPending = false;
+  const signInOverlay=document.getElementById("signInLoading");
+  if(signInOverlay) signInOverlay.classList.add("hidden");
+  const signInButton=document.getElementById("signInSubmitBtn");
+  if(signInButton) signInButton.disabled=false;
   if(result.ok){
     signInSucceeded = true;
     updateAuthUI(result.session||null);
@@ -5298,11 +5303,17 @@ function signInAccount() {
     setAuthStatus(message,true); return;
   }
   signInRequestPending = true;
+  const signInOverlay=document.getElementById("signInLoading");
+  const signInButton=document.getElementById("signInSubmitBtn");
+  if(signInButton) signInButton.disabled=true;
+  if(signInOverlay) signInOverlay.classList.remove("hidden");
   setAuthStatus("Signing in...");
   try {
     window.SnowFirebase.signIn(email,password,role,"handleFirebaseAuthResult");
   } catch(error) {
     signInRequestPending = false;
+    if(signInOverlay) signInOverlay.classList.add("hidden");
+    if(signInButton) signInButton.disabled=false;
     const message="The app could not start sign-in. Please close and reopen the app. Details: "+(error && error.message ? error.message : "Unknown error");
     setAuthStatus(message,true);
   }
