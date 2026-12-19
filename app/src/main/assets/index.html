@@ -4111,6 +4111,13 @@ function returnFromDashboardToHome() {
     showSection("teacherHome");
     return;
   }
+  // Student navigation back from the Exam Room or its pages returns to the
+  // signed-in student welcome/dashboard screen without signing out.
+  if (window.snowAuthSession && window.snowAuthSession.uid && activeRole === "student") {
+    document.getElementById("mainApp")?.classList.add("hidden");
+    document.getElementById("studentWelcomeScreen")?.classList.remove("hidden");
+    return;
+  }
   // Other signed-in dashboard users are prompted only when returning to the main app Home.
   if (!window.snowAuthSession || !window.snowAuthSession.uid) {
     showWelcome();
