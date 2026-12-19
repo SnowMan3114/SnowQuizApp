@@ -471,11 +471,11 @@ public class MainActivity extends Activity {
                     ? !safeUsername.isEmpty()
                     : safeUsername.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
             boolean isStudent = "student".equals(safeRole);
-            boolean validClass = isStudent ||
-                    java.util.Arrays.asList("Basic 6", "Basic 7", "Basic 8", "Basic 9").contains(safeClass);
+            // The current teacher recovery form collects name, registered email,
+            // and telephone number only. Do not require school or class fields that
+            // are intentionally absent from the form.
             boolean validTeacherContact = isStudent ||
-                    (!safePhone.isEmpty() && safePhone.length() <= 25 &&
-                     !safeSchool.isEmpty() && safeSchool.length() <= 150 && validClass);
+                    (!safePhone.isEmpty() && safePhone.length() <= 25);
             if (!validRole || safeName.isEmpty() || safeName.length() > 120 ||
                     !validIdentifier || safeUsername.length() > 120 ||
                     !validTeacherContact || safeMessage.length() > 500) {
