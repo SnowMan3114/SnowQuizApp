@@ -5220,6 +5220,9 @@ function forgotPassword() {
   // Hide both panels first, then reveal only the selected role's recovery form.
   document.getElementById("adminRecoveryPanel")?.classList.add("hidden");
   document.getElementById("passwordRecoveryPanel")?.classList.add("hidden");
+  // Clear the inline display:none!important applied when returning to sign-in;
+  // otherwise removing the hidden class alone cannot reveal teacher recovery.
+  document.getElementById("passwordRecoveryPanel")?.style.removeProperty("display");
   document.getElementById("accountPanel").classList.add("hidden");
   document.getElementById("createAccountPanel").classList.add("hidden");
   document.getElementById("passwordRecoveryPanel").classList.add("hidden");
