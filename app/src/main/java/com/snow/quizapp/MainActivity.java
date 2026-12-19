@@ -304,7 +304,14 @@ public class MainActivity extends Activity {
                             send(callback, error("Your password was accepted, but the app could not verify your account role because the database is temporarily unavailable. Please try again when connected."));
                         });
                 })
-                .addOnFailureListener(e -> send(callback, error(friendlyAuthError(e))));
+                .addOnFailureListener(e -> {
+                    String message = friendlyAuthError(e);
+                    if ("student".equals(requestedRole)) {
+                        message = message.replace("Email or password", "Username or password")
+                                .replace("email, password", "username, password");
+                    }
+                    send(callback, error(message));
+                });
         }
 
         @JavascriptInterface
