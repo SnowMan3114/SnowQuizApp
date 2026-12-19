@@ -4025,11 +4025,17 @@ function showLoginScreen(role) {
   document.getElementById("studentWelcomeScreen").classList.add("hidden");
   document.getElementById("teacherProfileScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.add("hidden");
-  document.getElementById("loginScreen").classList.remove("hidden");
+  const loginScreen = document.getElementById("loginScreen");
+  loginScreen.classList.remove("hidden");
+  loginScreen.style.removeProperty("display");
+  // Explicitly restore the sign-in card when opening an account type.
+  const accountPanel = document.getElementById("accountPanel");
+  accountPanel.hidden = false;
+  accountPanel.classList.remove("hidden");
+  accountPanel.style.removeProperty("display");
   // Recovery panels must never remain visible when switching account pages.
   document.getElementById("adminRecoveryPanel")?.classList.add("hidden");
   document.getElementById("passwordRecoveryPanel")?.classList.add("hidden");
-  document.getElementById("accountPanel").classList.remove("hidden");
   document.getElementById("createAccountPanel").classList.add("hidden");
   restoreAccountSession();
   if (window.snowAuthSession && window.snowAuthSession.uid && window.snowAuthSession.role === selectedAccountRole) setAuthStatus("You are already signed in. Tap Continue to proceed.");
