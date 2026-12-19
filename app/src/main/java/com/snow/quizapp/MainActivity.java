@@ -237,6 +237,14 @@ public class MainActivity extends Activity {
                     firestore.collection("users").document(user.getUid()).get()
                         .addOnSuccessListener(snapshot -> {
                             String actualRole = snapshot.getString("role");
+                            if ("teacher".equals(requestedRole) && "teacher".equals(actualRole) &&
+                                    Boolean.TRUE.equals(snapshot.getBoolean("emailVerificationRequired")) && !user.isEmailVerified()) {
+                                user.sendEmailVerification().addOnCompleteListener(task -> {
+                                    firebaseAuth.signOut();
+                                    send(callback, error("Please verify your teacher email using the link sent to your inbox, then sign in again. A fresh verification link has also been requested."));
+                                });
+                                return;
+                            }
                             if ("admin".equals(requestedRole) && (!"charlestoh1@gmail.com".equalsIgnoreCase(user.getEmail() == null ? "" : user.getEmail()) || !user.isEmailVerified())) {
                                 firebaseAuth.signOut();
                                 send(callback, error("The administrator email must be verified before administrator access is allowed."));
@@ -432,27 +440,50 @@ public class MainActivity extends Activity {
                 .addOnSuccessListener(authResult -> {
                     FirebaseUser user = authResult.getUser();
                     if (user == null) { send(callback, error("Account was created but could not be loaded.")); return; }
-                    Map<String, Object> profile = new HashMap<>();
-                    profile.put("uid", user.getUid());
-                    profile.put("email", user.getEmail() == null ? "" : user.getEmail());
-                    profile.put("role", role);
-                    if ("student".equals(role)) profile.put("username", username);
-                    profile.put("createdAt", System.currentTimeMillis());
-                    firestore.collection("users").document(user.getUid()).set(profile)
-                        .addOnSuccessListener(unused -> {
-                            authPrefs.edit().putString("role", role).putString("loginDisplay", "student".equals(role) ? username : user.getEmail()).putString("accountUid", user.getUid()).apply();
-                            try {
-                                JSONObject out = new JSONObject();
-                                out.put("ok", true);
-                                out.put("message", (role.equals("teacher") ? "Teacher" : "Student") + " account created successfully.");
-                                out.put("session", sessionJson(user, role, false));
-                                send(callback, out);
-                            } catch (Exception e) { send(callback, error("Account created. Please sign in again.")); }
-                        })
-                        .addOnFailureListener(e -> {
-                            firebaseAuth.signOut();
-                            send(callback, error("Account was created, but its profile could not be saved. Please contact support."));
-                        });
+                    Runnable saveProfile = () -> {
+                        Map<String, Object> profile = new HashMap<>();
+                        profile.put("uid", user.getUid());
+                        profile.put("email", user.getEmail() == null ? "" : user.getEmail());
+                        profile.put("role", role);
+                        if ("student".equals(role)) profile.put("username", username);
+                        if ("teacher".equals(role)) profile.put("emailVerificationRequired", true);
+                        profile.put("createdAt", System.currentTimeMillis());
+                        firestore.collection("users").document(user.getUid()).set(profile)
+                            .addOnSuccessListener(unused -> {
+                                if ("teacher".equals(role)) {
+                                    firebaseAuth.signOut();
+                                    try {
+                                        JSONObject out = new JSONObject();
+                                        out.put("ok", true);
+                                        out.put("message", "A verification link has been sent to " + user.getEmail() + ". Open it to verify your email, then return to the app and sign in.");
+                                        send(callback, out);
+                                    } catch (Exception e) { send(callback, error("Account created. Check your email to verify it, then sign in.")); }
+                                } else {
+                                    authPrefs.edit().putString("role", role).putString("loginDisplay", username).putString("accountUid", user.getUid()).apply();
+                                    try {
+                                        JSONObject out = new JSONObject();
+                                        out.put("ok", true);
+                                        out.put("message", "Student account created successfully.");
+                                        out.put("session", sessionJson(user, role, false));
+                                        send(callback, out);
+                                    } catch (Exception e) { send(callback, error("Account created. Please sign in again.")); }
+                                }
+                            })
+                            .addOnFailureListener(e -> {
+                                firebaseAuth.signOut();
+                                send(callback, error("Account was created, but its profile could not be saved. Please contact support."));
+                            });
+                    };
+                    if ("teacher".equals(role)) {
+                        user.sendEmailVerification()
+                            .addOnSuccessListener(unused -> saveProfile.run())
+                            .addOnFailureListener(e -> {
+                                firebaseAuth.signOut();
+                                send(callback, error("Teacher account was created, but the verification email could not be sent. Check the email address and try again."));
+                            });
+                    } else {
+                        saveProfile.run();
+                    }
                 })
                 .addOnFailureListener(e -> send(callback, error(friendlyAuthError(e))));
         }
