@@ -470,13 +470,15 @@ public class MainActivity extends Activity {
             boolean validIdentifier = "student".equals(safeRole)
                     ? !safeUsername.isEmpty()
                     : safeUsername.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
-            boolean validClass = "teacher".equals(safeRole) ||
+            boolean isStudent = "student".equals(safeRole);
+            boolean validClass = isStudent ||
                     java.util.Arrays.asList("Basic 6", "Basic 7", "Basic 8", "Basic 9").contains(safeClass);
+            boolean validTeacherContact = isStudent ||
+                    (!safePhone.isEmpty() && safePhone.length() <= 25 &&
+                     !safeSchool.isEmpty() && safeSchool.length() <= 150 && validClass);
             if (!validRole || safeName.isEmpty() || safeName.length() > 120 ||
                     !validIdentifier || safeUsername.length() > 120 ||
-                    safePhone.isEmpty() || safePhone.length() > 25 ||
-                    safeSchool.isEmpty() || safeSchool.length() > 150 ||
-                    !validClass || safeMessage.length() > 500) {
+                    !validTeacherContact || safeMessage.length() > 500) {
                 send(callback, error("Please complete the required recovery details."));
                 return;
             }
