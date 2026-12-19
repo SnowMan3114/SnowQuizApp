@@ -4105,8 +4105,9 @@ function returnFromDashboardToHome() {
   // Teachers use the Home button to return from an internal teacher workspace
   // (attendance, reports, question tools, etc.) to their teacher dashboard.
   // This is dashboard navigation, not a return to the main app Home page.
+  const activeRole=String(window.snowAuthSession?.role || selectedAccountRole || "").toLowerCase();
   if (window.snowAuthSession && window.snowAuthSession.uid &&
-      window.snowAuthSession.role === "teacher") {
+      (activeRole === "teacher" || document.getElementById("teacherHomeSection")?.dataset.active === "true")) {
     showSection("teacherHome");
     return;
   }
@@ -4141,7 +4142,10 @@ function showSection(name) {
   }
   ["home","teacherHome","exam","bece","beceAbout","quiz","result","performance","questionBank","teacher","about","admin"].forEach(section => {
     const el = document.getElementById(section + "Section");
-    if (el) el.classList.toggle("hidden", section !== name);
+    if (el) {
+      el.classList.toggle("hidden", section !== name);
+      if (section === "teacherHome") el.dataset.active = name === "teacherHome" ? "true" : "false";
+    }
   });
   const homeButton=document.getElementById("homeNavButton");
   if(homeButton) homeButton.classList.toggle("hidden",name==="home");
