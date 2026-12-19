@@ -4112,12 +4112,23 @@ function showBECEPage(page) {
 }
 function exitBECEMode(){beceModeActive=false;showSection("home");}
 function returnFromDashboardToHome() {
-  // Returning to the app Home section must not sign the user out or show a prompt.
+  // This handler is used only by the main-app Home button on a signed-in dashboard.
+  // Dashboard-internal navigation uses showSection() directly and must not prompt.
   if (!window.snowAuthSession || !window.snowAuthSession.uid) {
     showWelcome();
     return;
   }
-  showSection("home");
+  if (homeSignOutPromptPending) return;
+  homeSignOutPromptPending = true;
+  appConfirm("Do you want to sign out before returning to the main app Home page?","Return to Home")
+    .then(confirmed => {
+      homeSignOutPromptPending = false;
+      if (confirmed) {
+        pendingHomeAfterSignOut = true;
+        signOutAccount();
+      }
+    })
+    .catch(() => { homeSignOutPromptPending = false; });
 }
 function showSection(name) {
   const role = window.snowAuthSession && window.snowAuthSession.role;
