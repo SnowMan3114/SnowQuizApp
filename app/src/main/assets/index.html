@@ -4101,8 +4101,15 @@ function showBECEPage(page) {
 }
 function exitBECEMode(){beceModeActive=false;showSection("home");}
 function returnFromDashboardToHome() {
-  // This handler is used only by the main-app Home button on a signed-in dashboard.
-  // Dashboard-internal navigation uses showSection() directly and must not prompt.
+  // Teachers use the Home button to return from an internal teacher workspace
+  // (attendance, reports, question tools, etc.) to their teacher dashboard.
+  // This is dashboard navigation, not a return to the main app Home page.
+  if (window.snowAuthSession && window.snowAuthSession.uid &&
+      window.snowAuthSession.role === "teacher") {
+    showSection("teacherHome");
+    return;
+  }
+  // Other signed-in dashboard users are prompted only when returning to the main app Home.
   if (!window.snowAuthSession || !window.snowAuthSession.uid) {
     showWelcome();
     return;
