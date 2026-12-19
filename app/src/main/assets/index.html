@@ -326,16 +326,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <p class="small-note" id="registerAccountNote">Choose a username and create a password for your account.</p>
     <label for="registerEmail" id="registerLoginLabel">Username</label>
     <input id="registerEmail" type="text" autocomplete="off" placeholder="Choose a username">
-    <div id="teacherPhoneField" class="hidden">
-      <label for="registerPhone">Telephone number</label>
-      <input id="registerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0241234567">
-      <p class="small-note">Enter the teacher's active phone number. An SMS verification code will be sent to it.</p>
-    </div>
-    <div id="teacherOtpField" class="hidden">
-      <label for="teacherOtp">SMS verification code</label>
-      <input id="teacherOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter the 6-digit code">
-      <button class="success full" type="button" onclick="verifyTeacherOtp()">VERIFY PHONE & CREATE ACCOUNT</button>
-    </div>
+    <p id="teacherEmailVerificationNote" class="small-note hidden">A verification link will be sent to your email address. Open the link before signing in. No SMS or phone number is required.</p>
     <label for="registerPassword">Create password</label>
     <div class="password-field">
       <input id="registerPassword" type="password" autocomplete="off" placeholder="At least 6 characters">
@@ -4000,11 +3991,9 @@ function chooseAccountType(role) {
   if (authStatus) authStatus.classList.remove("hidden");
   if (loginLabel) loginLabel.textContent = isStudent ? "Username" : "Email address";
   if (registerLabel) registerLabel.textContent = isStudent ? "Username" : "Email address";
-  if (registerNote) registerNote.textContent = isStudent ? "Choose a username and create a password for your account." : "Enter your email address, telephone number and create a password. We will verify your phone by SMS.";
-  const teacherPhoneField=document.getElementById("teacherPhoneField");
-  const teacherOtpField=document.getElementById("teacherOtpField");
-  if(teacherPhoneField) teacherPhoneField.classList.toggle("hidden",isStudent);
-  if(teacherOtpField) teacherOtpField.classList.add("hidden");
+  if (registerNote) registerNote.textContent = isStudent ? "Choose a username and create a password for your account." : "Enter your email address and create a password. We will send you a verification link by email.";
+  const teacherEmailNote=document.getElementById("teacherEmailVerificationNote");
+  if(teacherEmailNote) teacherEmailNote.classList.toggle("hidden",isStudent);
   if (loginInput) loginInput.placeholder = isStudent ? "Enter your username" : "Enter your email";
   if (registerInput) registerInput.placeholder = isStudent ? "Choose a username (3–20 characters)" : "e.g. example@snowapp.com";
   showLoginScreen(role);
@@ -5350,20 +5339,18 @@ function registerAccount() {
   if(role==="teacher"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setRegisterStatus("Enter a valid teacher email address.",true);return;}
   if(password.length<6){setRegisterStatus("Use a password with at least 6 characters.",true);return;}
   if(password!==confirmPassword){setRegisterStatus("The passwords do not match. Please check and try again.",true);return;}
-  if(role==="teacher"){
-    const phone=normalizeGhanaPhone(document.getElementById("registerPhone").value);
-    if(!phone){setRegisterStatus("Enter a valid telephone number, including a Ghanaian 10-digit number or international format.",true);return;}
-    if(typeof window.SnowFirebase.startTeacherPhoneVerification!=="function"){setRegisterStatus("SMS verification is not available in this app version. Please install the latest APK.",true);return;}
-    pendingTeacherRegistration={email,password,phone};
-    setRegisterStatus("Sending SMS verification code...");
-    try { window.SnowFirebase.startTeacherPhoneVerification(phone,"handleTeacherOtpSent"); }
-    catch(e) { setRegisterStatus("Could not start SMS verification. Close and reopen the app, then try again.",true); }
-    return;
-  }
-  if(typeof window.SnowFirebase.registerAccount!=="function"){setRegisterStatus("Student registration service is not connected. Please install the latest APK.",true);return;}
-  setRegisterStatus("Creating your student account...");
-  try { window.SnowFirebase.registerAccount(email,password,role,"handleFirebaseAuthResult"); }
-  catch(e) { setRegisterStatus("Could not start account creation. Close and reopen the app, then try again.",true); }
+  if(typeof window.SnowFirebase.registerAccount!=="function"){setRegisterStatus("Account registration service is not connected. Please install the latest APK.",true);return;}
+  setRegisterStatus(role==="teacher"?"Creating your teacher account and sending an email verification link...":"Creating your student account...");
+  try {
+    window.SnowFirebase.registerAccount(email,password,role,role==="teacher"?"handleTeacherEmailVerificationSent":"handleFirebaseAuthResult");
+  } catch(e) { setRegisterStatus("Could not start account creation. Close and reopen the app, then try again.",true); }
+}
+function handleTeacherEmailVerificationSent(raw) {
+  let result;try{result=JSON.parse(raw);}catch(e){result={ok:false,message:"Unexpected response from account service."};}
+  if(!result.ok){setRegisterStatus(result.message||"Could not create the teacher account.",true);return;}
+  document.getElementById("registerPassword").value="";
+  document.getElementById("confirmRegisterPassword").value="";
+  setRegisterStatus(result.message||"Check your email and verify your account before signing in.");
 }
 function handleTeacherOtpSent(raw) {
   let result;try{result=JSON.parse(raw);}catch(e){result={ok:false,message:"Unexpected response from the phone verification service."};}
