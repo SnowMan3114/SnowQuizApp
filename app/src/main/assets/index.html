@@ -4112,16 +4112,12 @@ function showBECEPage(page) {
 }
 function exitBECEMode(){beceModeActive=false;showSection("home");}
 function returnFromDashboardToHome() {
-  // Show this confirmation only for an intentional tap on the dashboard Home button.
-  if (!window.snowAuthSession || !window.snowAuthSession.uid) { showWelcome(); return; }
-  if (homeSignOutPromptPending) return;
-  homeSignOutPromptPending = true;
-  appConfirm("Do you want to sign out before returning to the Home page?","Return to Home")
-    .then(confirmed => {
-      homeSignOutPromptPending = false;
-      if (confirmed) { pendingHomeAfterSignOut = true; signOutAccount(); }
-    })
-    .catch(() => { homeSignOutPromptPending = false; });
+  // Returning to the app Home section must not sign the user out or show a prompt.
+  if (!window.snowAuthSession || !window.snowAuthSession.uid) {
+    showWelcome();
+    return;
+  }
+  showSection("home");
 }
 function showSection(name) {
   const role = window.snowAuthSession && window.snowAuthSession.role;
