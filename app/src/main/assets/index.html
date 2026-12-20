@@ -3858,6 +3858,7 @@ function enterExamRoom() {
   document.getElementById("profileScreen").classList.add("hidden");
   document.getElementById("teacherProfileScreen").classList.add("hidden");
   document.getElementById("studentWelcomeScreen").classList.add("hidden");
+  document.getElementById("teacherWelcomeScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.remove("hidden");
   const role=window.snowAuthSession && window.snowAuthSession.role;
   document.getElementById("mainApp").classList.toggle("student-mode",role==="student");
