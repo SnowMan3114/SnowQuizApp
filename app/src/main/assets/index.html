@@ -3907,10 +3907,6 @@ function renderAccountDashboardProfile(role) {
   const isStudent = role === "student";
   const isTeacher = role === "teacher";
   const prefix = isStudent ? "student" : isTeacher ? "teacher" : "admin";
-  const avatar = document.getElementById(prefix + "DashboardAvatar");
-  const name = document.getElementById(prefix + "DashboardName");
-  const email = document.getElementById(prefix + "DashboardEmail");
-  if (!avatar || !name) return;
   let displayName = isStudent ? "Student" : isTeacher ? "Teacher" : "Administrator";
   let photo = "";
   let emoji = isStudent ? "🎓" : isTeacher ? "👨🏽‍🏫" : "❄️";
@@ -3929,19 +3925,28 @@ function renderAccountDashboardProfile(role) {
     emoji = localStorage.getItem("snowQuizAdminProfileV1:" + session.uid + ":avatar") || emoji;
   }
   displayName = capitalizeNameWords(displayName);
-  name.textContent = displayName;
-  if (email) email.textContent = session.email || session.username || (isStudent ? "Student account" : isTeacher ? "Teacher account" : "Administrator account");
-  avatar.textContent = "";
-  if (photo && photo.indexOf("data:image/") === 0) {
-    const image = document.createElement("img");
-    image.alt = displayName + " profile picture";
-    image.src = photo;
-    avatar.appendChild(image);
-  } else {
-    avatar.textContent = emoji;
-  }
+  const avatarIds = isTeacher ? ["teacherDashboardAvatar","teacherWelcomeAvatar"] :
+                    isStudent ? ["studentDashboardAvatar"] : ["adminDashboardAvatar"];
+  const nameIds = isTeacher ? ["teacherDashboardName","teacherWelcomeName"] :
+                  isStudent ? ["studentDashboardName"] : ["adminDashboardName"];
+  const emailIds = isTeacher ? ["teacherDashboardEmail","teacherWelcomeEmail"] :
+                   isStudent ? ["studentDashboardEmail"] : ["adminDashboardEmail"];
+  avatarIds.forEach(id => {
+    const node = document.getElementById(id);
+    if (!node) return;
+    node.textContent = "";
+    if (photo && photo.indexOf("data:image/") === 0) {
+      const image = document.createElement("img");
+      image.alt = displayName + " profile picture";
+      image.src = photo;
+      node.appendChild(image);
+    } else {
+      node.textContent = emoji;
+    }
+  });
+  nameIds.forEach(id => { const node=document.getElementById(id); if(node) node.textContent=displayName; });
+  emailIds.forEach(id => { const node=document.getElementById(id); if(node) node.textContent=session.email || session.username || (isStudent ? "Student account" : isTeacher ? "Teacher account" : "Administrator account"); });
 }
-
 function editAccountProfilePhoto(role) {
   const session = window.snowAuthSession;
   if (!session || session.role !== role) { appAlert("Please sign in to edit your profile picture."); return; }
