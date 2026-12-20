@@ -210,6 +210,32 @@ public class MainActivity extends Activity {
             String authEmail = "student".equals(requestedRole) ? studentAuthEmail(loginId) : loginId.trim();
             if ("admin".equals(requestedRole) && !"charlestoh1@gmail.com".equalsIgnoreCase(authEmail)) { send(callback, error("Use the authorised administrator email address.")); return; }
             if (authEmail == null) { send(callback, error("Enter a username (3–20 letters, numbers, dots or underscores) and password.")); return; }
+            // New student accounts authenticate with their real email, while students
+            // enter their username. Resolve username -> registered email before Firebase sign-in.
+            if ("student".equals(requestedRole) && !loginId.trim().contains("@")) {
+                String normalizedUsername = loginId.trim().toLowerCase(java.util.Locale.ROOT);
+                firestore.collection("users").whereEqualTo("username", normalizedUsername).limit(1).get()
+                    .addOnSuccessListener(matches -> {
+                        String resolvedEmail = matches.isEmpty() ? null : matches.getDocuments().get(0).getString("email");
+                        if (resolvedEmail != null && resolvedEmail.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+                            signIn(resolvedEmail, password, requestedRole, callback);
+                        } else {
+                            // Backward compatibility for older accounts using the legacy alias.
+                            signIn(normalizedUsername + "@students.snowquiz.app", password, requestedRole, callback);
+                        }
+                    })
+                    .addOnFailureListener(e -> {
+                        // If lookup is unavailable, preserve legacy-account sign-in as a fallback.
+                        String cachedName = authPrefs.getString("loginDisplay", "");
+                        String cachedEmail = authPrefs.getString("authEmail", "");
+                        if (cachedName.equalsIgnoreCase(normalizedUsername) && !cachedEmail.isEmpty()) {
+                            signIn(cachedEmail, password, requestedRole, callback);
+                        } else {
+                            signIn(normalizedUsername + "@students.snowquiz.app", password, requestedRole, callback);
+                        }
+                    });
+                return;
+            }
             firebaseAuth.signInWithEmailAndPassword(authEmail, password)
                 .addOnSuccessListener(authResult -> {
                     FirebaseUser user = authResult.getUser();
@@ -255,7 +281,7 @@ public class MainActivity extends Activity {
                                 send(callback, error("This account is not registered as a " + requestedRole + "."));
                                 return;
                             }
-                            authPrefs.edit().putString("role", actualRole).putString("loginDisplay", "student".equals(actualRole) ? loginId.trim() : user.getEmail()).putString("accountUid", user.getUid()).apply();
+                            authPrefs.edit().putString("role", actualRole).putString("loginDisplay", "student".equals(actualRole) ? loginId.trim() : user.getEmail()).putString("authEmail", user.getEmail() == null ? "" : user.getEmail()).putString("accountUid", user.getUid()).apply();
                             try {
                                 JSONObject out = new JSONObject();
                                 out.put("ok", true);
@@ -508,7 +534,7 @@ public class MainActivity extends Activity {
                                         send(callback, out);
                                     } catch (Exception e) { send(callback, error("Account created. Check your email to verify it, then sign in.")); }
                                 } else {
-                                    authPrefs.edit().putString("role", role).putString("loginDisplay", username).putString("accountUid", user.getUid()).apply();
+                                    authPrefs.edit().putString("role", role).putString("loginDisplay", username).putString("authEmail", user.getEmail() == null ? "" : user.getEmail()).putString("accountUid", user.getUid()).apply();
                                     try {
                                         JSONObject out = new JSONObject();
                                         out.put("ok", true);
