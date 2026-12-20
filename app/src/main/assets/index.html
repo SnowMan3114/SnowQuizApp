@@ -3788,6 +3788,8 @@ function handleAndroidBack() {
 
 function showStudentWelcome(session) {
   const active = getActiveStudentProfile();
+  const legacyEmailNotice=document.getElementById("legacyStudentEmailNotice");
+  if(legacyEmailNotice) legacyEmailNotice.style.display=(session && String(session.email||"").toLowerCase().endsWith("@students.snowquiz.app"))?"block":"none";
   renderAccountDashboardProfile("student");
   const title = document.getElementById("studentWelcomeTitle");
   if (title) title.textContent = "Welcome, " + capitalizeNameWords(active && active.name ? active.name : "Learner") + "!";
