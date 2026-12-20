@@ -4282,7 +4282,7 @@ function handleAdminDashboardResult(raw) {
   const accountBox=document.getElementById("adminAccountList");
   if(accountBox) accountBox.innerHTML=users.length?users.map(u=>'<div class="performance-history-item"><b>'+escapeHtml(u.username||u.email||"Unnamed account")+'</b><div class="muted">'+escapeHtml(u.role||"unknown")+' · '+escapeHtml(u.email||"No email")+'</div></div>').join(""):'<p class="muted">No registered student or teacher accounts were found.</p>';
   const resetBox=document.getElementById("adminResetList");
-  if(resetBox) resetBox.innerHTML=requests.length?requests.map(r=>'<div class="performance-history-item"><b>'+escapeHtml(r.fullName||"Password recovery request")+'</b><div class="muted">'+escapeHtml(r.role||"account")+' · '+escapeHtml(r.username||r.email||"No account identifier")+'</div><div class="muted">'+escapeHtml(r.classLevel||"")+(r.school?" · "+escapeHtml(r.school):"")+'</div><div class="muted">Contact: '+escapeHtml(r.phone||"Not provided")+'</div><div class="muted">Status: '+escapeHtml(r.status||"pending")+'</div><div class="muted">'+escapeHtml(r.message||"")+'</div></div>').join(""):'<p class="muted">There are no password-reset requests yet.</p>';
+  if(resetBox) resetBox.innerHTML=requests.length?requests.map(r=>{const studentEmail=(r.role==="student"?(users.find(u=>u.role==="student"&&u.username===r.username)?.email||""):"");const status=String(r.status||"pending");const canSend=r.role==="student"&&studentEmail&&!studentEmail.toLowerCase().endsWith("@students.snowquiz.app")&&!status.toLowerCase().includes("resolved");return '<div class="performance-history-item"><b>'+escapeHtml(r.fullName||"Password recovery request")+'</b><div class="muted">'+escapeHtml(r.role||"account")+' · '+escapeHtml(r.username||r.email||"No account identifier")+'</div><div class="muted">'+escapeHtml(r.classLevel||"")+(r.school?" · "+escapeHtml(r.school):"")+'</div><div class="muted">Contact: '+escapeHtml(r.phone||"Not provided")+'</div><div class="muted">Registered email: '+escapeHtml(studentEmail||r.email||"Not available")+'</div><div class="muted">Status: '+escapeHtml(status)+'</div><div class="muted">'+escapeHtml(r.message||"")+'</div>'+(r.role==="student"&&status.toLowerCase()==="pending"?'<button class="primary full" style="margin-top:9px" type="button" onclick="adminHandleRecoveryRequest(\''+escapeHtml(r.id)+'\',\'send_reset\')">'+(canSend?"✉️ SEND PASSWORD RESET LINK":"EMAIL ADDRESS NEEDED")+'</button>':'')+(status.toLowerCase()!=="resolved"?'<button class="secondary full" style="margin-top:7px" type="button" onclick="adminHandleRecoveryRequest(\''+escapeHtml(r.id)+'\',\'resolve\')">✓ MARK AS RESOLVED</button>':'')+'</div>';}).join(""):'<p class="muted">There are no password-reset requests yet.</p>';
   if(status)status.textContent="Dashboard updated from Firebase. Account totals reflect records in the users collection.";
 }
 let beceModeActive = false;
@@ -5518,6 +5518,21 @@ function submitPasswordRecoveryRequest(){
   setRecoveryStatus("Submitting your request...");
   try{window.SnowFirebase.submitPasswordRecoveryRequest(role,fullName,username,phone,school,classLevel,message,"handlePasswordRecoveryRequestResult");}
   catch(e){setRecoveryStatus("Unable to submit your request. Please try again.",true);}
+}
+function adminHandleRecoveryRequest(requestId,action){
+  if(!window.snowAuthSession||window.snowAuthSession.role!=="admin"){alert("Administrator access is required.");return;}
+  if(!window.SnowFirebase||typeof window.SnowFirebase.handleAdminRecoveryRequest!=="function"){alert("Please install the updated app to manage recovery requests.");return;}
+  const message=action==="resolve"?"Mark this recovery request as resolved?":"Send a password-reset link to the student's registered email address?";
+  if(!appConfirm(message,"Confirm Action"))return;
+  const status=document.getElementById("adminDashboardStatus");
+  if(status)status.textContent="Processing recovery request...";
+  window.SnowFirebase.handleAdminRecoveryRequest(requestId,action,"handleAdminRecoveryActionResult");
+}
+function handleAdminRecoveryActionResult(raw){
+  let result=raw;try{result=typeof raw==="string"?JSON.parse(raw):raw;}catch(_){}
+  const status=document.getElementById("adminDashboardStatus");
+  if(status)status.textContent=result?.message||(result?.ok?"Recovery request updated.":"Unable to update recovery request.");
+  if(result?.ok)refreshAdminDashboard();
 }
 function handlePasswordRecoveryRequestResult(raw){
   let result=raw;try{if(typeof raw==="string")result=JSON.parse(raw);}catch(_){}
