@@ -330,6 +330,10 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <option value="Male">Male</option>
       <option value="Female">Female</option>
     </select>
+    <div id="registerStageField" class="hidden">
+      <label for="registerStage">Stage</label>
+      <select id="registerStage"><option value="">Select stage</option><option value="Primary">Primary</option><option value="JHS1">JHS1</option><option value="JHS2">JHS2</option><option value="JHS3">JHS3</option></select>
+    </div>
     <label for="registerSchool">School</label>
     <input id="registerSchool" type="text" maxlength="120" autocomplete="organization" placeholder="Enter your school name" required>
     <label for="registerLocation">Location <span class="small-note">(optional)</span></label>
@@ -3834,6 +3838,8 @@ function renderAccountDashboardProfile(role) {
   const session = window.snowAuthSession;
   if (!session || !session.uid) return;
   const isStudent = role === "student";
+  const stageField = document.getElementById("registerStageField");
+  if (stageField) stageField.classList.toggle("hidden", !isStudent);
   const avatar = document.getElementById(isStudent ? "studentDashboardAvatar" : "teacherDashboardAvatar");
   const name = document.getElementById(isStudent ? "studentDashboardName" : "teacherDashboardName");
   if (!avatar || !name) return;
@@ -5461,6 +5467,7 @@ function registerAccount() {
   if(!window.SnowFirebase){setRegisterStatus("Firebase is not available. Please update the app configuration.",true);return;}
   const email=document.getElementById("registerEmail").value.trim();
   const gender=document.getElementById("registerGender").value;
+  const stage=document.getElementById("registerStage").value;
   const school=document.getElementById("registerSchool").value.trim();
   const location=document.getElementById("registerLocation").value.trim();
   const ageValue=document.getElementById("registerAge").value.trim();
@@ -5468,7 +5475,7 @@ function registerAccount() {
   const password=document.getElementById("registerPassword").value;
   const confirmPassword=document.getElementById("confirmRegisterPassword").value;
   const role=document.getElementById("authRole").value;
-  if(!email||!gender||!school||!password||!confirmPassword){setRegisterStatus("Please complete all required fields. Age is optional.",true);return;}
+  if(!email||!gender||!school||!password||!confirmPassword||(role==="student"&&!stage)){setRegisterStatus("Please complete all required fields, including your stage. Age is optional.",true);return;}
   if(school.length>120){setRegisterStatus("School name must be 120 characters or fewer.",true);return;}
   if(location.length>120){setRegisterStatus("Location must be 120 characters or fewer.",true);return;}
   if(age!==null&&(!Number.isInteger(age)||age<5||age>100)){setRegisterStatus("Enter a valid age between 5 and 100, or leave Age blank.",true);return;}
@@ -5479,7 +5486,7 @@ function registerAccount() {
   if(typeof window.SnowFirebase.registerAccount!=="function"){setRegisterStatus("Account registration service is not connected. Please install the latest APK.",true);return;}
   setRegisterStatus(role==="teacher"?"Creating your teacher account and sending an email verification link...":"Creating your student account...");
   try {
-    window.SnowFirebase.registerAccount(email,password,role,gender,school,age===null?"":String(age),location,role==="teacher"?"handleTeacherEmailVerificationSent":"handleFirebaseAuthResult");
+    window.SnowFirebase.registerAccount(email,password,role,gender,school,age===null?"":String(age),location,role==="student"?stage:"",role==="teacher"?"handleTeacherEmailVerificationSent":"handleFirebaseAuthResult");
   } catch(e) { setRegisterStatus("Could not start account creation. Close and reopen the app, then try again.",true); }
 }
 function handleTeacherEmailVerificationSent(raw) {
