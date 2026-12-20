@@ -332,16 +332,12 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
   <div class="auth-panel hidden" id="createAccountPanel">
     <h3>Create a new account</h3>
     <p class="small-note" id="registerAccountNote">Choose a username and create a password for your account.</p>
+    <label for="registerEmail" id="registerLoginLabel">Choose a username</label>
+    <input id="registerEmail" type="text" maxlength="120" autocomplete="username" autocapitalize="none" placeholder="Choose a username">
     <div id="studentRegisterIdentityFields">
-      <label for="registerEmail">Choose a username</label>
-      <input id="registerEmail" type="text" maxlength="20" autocomplete="username" autocapitalize="none" placeholder="Choose a username (3–20 characters)">
       <label for="registerStudentContactEmail">Student's email address</label>
       <input id="registerStudentContactEmail" type="email" maxlength="120" autocomplete="email" autocapitalize="none" placeholder="Enter an active email address">
       <p class="small-note">Use an email account the student can open. It will be used for password recovery. Ask a parent or guardian for help if needed.</p>
-    </div>
-    <div id="teacherRegisterIdentityFields">
-      <label for="registerEmail" id="registerLoginLabel">Email address</label>
-      <input id="registerEmail" type="email" autocomplete="email" placeholder="e.g. example@snowapp.com">
     </div>
     <label for="registerGender">Gender</label>
     <select id="registerGender" required>
@@ -4192,7 +4188,7 @@ function chooseAccountType(role) {
   if (registerLabel) registerLabel.textContent = isStudent ? "Username" : "Email address";
   if (registerNote) registerNote.textContent = isStudent ? "Create your student account with a username and an active email address." : "Enter your email address and create a password. We will send you a verification link by email.";
   document.getElementById("studentRegisterIdentityFields")?.classList.toggle("hidden",!isStudent);
-  document.getElementById("teacherRegisterIdentityFields")?.classList.toggle("hidden",isStudent);
+  if (registerInput) registerInput.type = isStudent ? "text" : "email";
   const teacherEmailNote=document.getElementById("teacherEmailVerificationNote");
   if(teacherEmailNote) teacherEmailNote.classList.toggle("hidden",isStudent);
   if (loginInput) loginInput.placeholder = isStudent ? "Enter your username or registered email" : "Enter your email";
