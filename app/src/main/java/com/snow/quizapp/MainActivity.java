@@ -434,7 +434,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void registerAccount(String loginId, String password, String requestedRole,
-                                    String gender, String school, String age, String callback) {
+                                    String gender, String school, String age, String location, String callback) {
             if (loginId == null || password == null || requestedRole == null ||
                     gender == null || school == null ||
                     loginId.trim().isEmpty() || password.length() < 6 ||
@@ -446,6 +446,11 @@ public class MainActivity extends Activity {
             final String safeGender = gender.trim();
             final String safeSchool = school.trim();
             final String safeAge = age == null ? "" : age.trim();
+            final String safeLocation = location == null ? "" : location.trim();
+            if (safeLocation.length() > 120) {
+                send(callback, error("Location must be 120 characters or fewer."));
+                return;
+            }
             final String username = "student".equals(role) ? loginId.trim().toLowerCase(java.util.Locale.ROOT) : "";
             final String authEmail = "student".equals(role) ? studentAuthEmail(loginId) : loginId.trim();
             if (authEmail == null) { send(callback, error("Choose a username with 3–20 letters, numbers, dots or underscores.")); return; }
@@ -460,6 +465,7 @@ public class MainActivity extends Activity {
                         profile.put("role", role);
                         profile.put("gender", safeGender);
                         profile.put("school", safeSchool);
+                        if (!safeLocation.isEmpty()) profile.put("location", safeLocation);
                         if (!safeAge.isEmpty()) {
                             try {
                                 int parsedAge = Integer.parseInt(safeAge);
