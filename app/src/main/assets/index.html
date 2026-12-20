@@ -4026,6 +4026,10 @@ function handleProfilePhoto(event, role) {
       canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
       const data = canvas.toDataURL("image/jpeg", 0.72);
       if (actualRole === "student") selectedStudentPhoto = data; else selectedTeacherPhoto = data;
+      if (role === "register") {
+        const regEmail = document.getElementById("registerEmail")?.value.trim().toLowerCase();
+        if (regEmail) localStorage.setItem("snowPendingProfilePhoto:" + actualRole, JSON.stringify({email:regEmail,photo:data}));
+      }
       const preview = document.getElementById(role === "register" ? "registerProfilePicturePreview" : role + "ProfilePicturePreview");
       if (preview) preview.innerHTML = '<img alt="Profile picture preview" src="' + data + '">';
       const choices = document.getElementById(role + "AvatarChoices");
@@ -5372,6 +5376,21 @@ function handleFirebaseAuthResult(raw) {
   if(signInButton) signInButton.disabled=false;
   if(result.ok){
     signInSucceeded = true;
+    const signedInSession = result.session || null;
+    if (signedInSession && signedInSession.uid) {
+      const signedRole = signedInSession.role || selectedAccountRole;
+      const pendingRaw = localStorage.getItem("snowPendingProfilePhoto:" + signedRole);
+      if (pendingRaw) {
+        try {
+          const pending = JSON.parse(pendingRaw);
+          const signedEmail = String(signedInSession.email || document.getElementById("authEmail")?.value || "").trim().toLowerCase();
+          if (pending && pending.photo && (!pending.email || pending.email === signedEmail)) {
+            if (signedRole === "student") selectedStudentPhoto = pending.photo;
+            if (signedRole === "teacher") selectedTeacherPhoto = pending.photo;
+          }
+        } catch(e) {}
+      }
+    }
     updateAuthUI(result.session||null);
     const signedInRole=(result.session&&result.session.role)||selectedAccountRole||"";
     const successMessage=signedInRole==="admin"?"Welcome Sir Snow":"Sign In Success";
