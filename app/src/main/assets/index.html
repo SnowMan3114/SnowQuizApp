@@ -4156,7 +4156,7 @@ function chooseAccountType(role) {
     const nextLabel = role === "student" ? "Student" : role === "teacher" ? "Teacher" : "Administrator";
     if (!confirm("You are currently signed in as a " + currentLabel + ". You must sign out before opening the " + nextLabel + " sign-in page. Sign out now?")) return;
     pendingAccountRoleAfterSignOut = role;
-    signOutAccount();
+    signOutAccount(true);
     return;
   }
   selectedAccountRole = role;
@@ -5671,7 +5671,15 @@ function handleFirebaseSignOutResult(raw) {
   const elapsed=Date.now()-signOutStartedAt;
   window.setTimeout(finish,Math.max(0,5000-elapsed));
 }
-function signOutAccount() {
+async function signOutAccount(skipConfirmation=false) {
+  if(homeSignOutPromptPending) return;
+  if(!skipConfirmation){
+    homeSignOutPromptPending=true;
+    let confirmed=false;
+    try { confirmed=await appConfirm("Do you want to sign out?","Confirm Sign Out"); }
+    finally { homeSignOutPromptPending=false; }
+    if(!confirmed) return;
+  }
   const overlay=document.getElementById("signOutLoading");
   if(signOutCallbackHandled===false && signOutStartedAt && overlay && !overlay.classList.contains("hidden")) return;
   if(!window.SnowFirebase || typeof window.SnowFirebase.signOut!=="function"){
