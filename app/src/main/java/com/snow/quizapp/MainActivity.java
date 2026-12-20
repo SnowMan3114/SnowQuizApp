@@ -433,13 +433,19 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void registerAccount(String loginId, String password, String requestedRole, String callback) {
+        public void registerAccount(String loginId, String password, String requestedRole,
+                                    String gender, String school, String age, String callback) {
             if (loginId == null || password == null || requestedRole == null ||
+                    gender == null || school == null ||
                     loginId.trim().isEmpty() || password.length() < 6 ||
+                    gender.trim().isEmpty() || school.trim().isEmpty() ||
                     (!"student".equals(requestedRole) && !"teacher".equals(requestedRole))) {
-                send(callback, error("Complete the account details and use a password of at least 6 characters.")); return;
+                send(callback, error("Complete all required account details and use a password of at least 6 characters.")); return;
             }
             final String role = requestedRole;
+            final String safeGender = gender.trim();
+            final String safeSchool = school.trim();
+            final String safeAge = age == null ? "" : age.trim();
             final String username = "student".equals(role) ? loginId.trim().toLowerCase(java.util.Locale.ROOT) : "";
             final String authEmail = "student".equals(role) ? studentAuthEmail(loginId) : loginId.trim();
             if (authEmail == null) { send(callback, error("Choose a username with 3–20 letters, numbers, dots or underscores.")); return; }
@@ -452,6 +458,23 @@ public class MainActivity extends Activity {
                         profile.put("uid", user.getUid());
                         profile.put("email", user.getEmail() == null ? "" : user.getEmail());
                         profile.put("role", role);
+                        profile.put("gender", safeGender);
+                        profile.put("school", safeSchool);
+                        if (!safeAge.isEmpty()) {
+                            try {
+                                int parsedAge = Integer.parseInt(safeAge);
+                                if (parsedAge < 5 || parsedAge > 100) {
+                                    firebaseAuth.signOut();
+                                    send(callback, error("Enter a valid age between 5 and 100, or leave Age blank."));
+                                    return;
+                                }
+                                profile.put("age", parsedAge);
+                            } catch (NumberFormatException ex) {
+                                firebaseAuth.signOut();
+                                send(callback, error("Enter a valid whole-number age, or leave Age blank."));
+                                return;
+                            }
+                        }
                         if ("student".equals(role)) profile.put("username", username);
                         if ("teacher".equals(role)) profile.put("emailVerificationRequired", true);
                         profile.put("createdAt", System.currentTimeMillis());
