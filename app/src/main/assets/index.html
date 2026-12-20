@@ -4223,31 +4223,31 @@ function showBECEPage(page) {
 }
 function exitBECEMode(){beceModeActive=false;showSection("home");}
 function returnFromDashboardToHome() {
-  // Teachers use the Home button to return from an internal teacher workspace
-  // (attendance, reports, question tools, etc.) to their teacher dashboard.
-  // This is dashboard navigation, not a return to the main app Home page.
-  const activeRole=String(window.snowAuthSession?.role || selectedAccountRole || "").toLowerCase();
-  if (window.snowAuthSession && window.snowAuthSession.uid &&
-      (activeRole === "teacher" || document.getElementById("teacherHomeSection")?.dataset.active === "true")) {
-    showSection("teacherHome");
-    return;
-  }
-  // Student navigation back from the Exam Room or its pages returns to the
-  // signed-in student welcome/dashboard screen without signing out.
-  if (window.snowAuthSession && window.snowAuthSession.uid && activeRole === "student") {
-    document.getElementById("mainApp")?.classList.add("hidden");
-    document.getElementById("studentWelcomeScreen")?.classList.remove("hidden");
-    return;
-  }
-  // Returning to the main app Home signs the account out automatically,
-  // without showing a confirmation dialog.
-  if (!window.snowAuthSession || !window.snowAuthSession.uid) {
+  const session=window.snowAuthSession;
+  if (!session || !session.uid) {
     showWelcome();
     return;
   }
-  if (pendingHomeAfterSignOut) return;
-  pendingHomeAfterSignOut = true;
-  signOutAccount();
+  const activeRole=String(session.role || selectedAccountRole || "").toLowerCase();
+
+  // The Home button is dashboard navigation: keep the account signed in and
+  // return to the correct role-specific dashboard.
+  if (activeRole === "teacher" ||
+      document.getElementById("teacherHomeSection")?.dataset.active === "true") {
+    showSection("teacherHome");
+    return;
+  }
+  if (activeRole === "student") {
+    // The student dashboard lives inside mainApp's homeSection. Re-enter the
+    // app first in case the student welcome screen is currently displayed.
+    enterExamRoom();
+    showSection("home");
+    return;
+  }
+  if (activeRole === "admin") {
+    showSection("admin");
+    return;
+  }
 }
 function openMeetSirSnowFromStudentWelcome() {
   const welcome=document.getElementById("studentWelcomeScreen");
