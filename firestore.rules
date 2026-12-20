@@ -65,10 +65,8 @@ service cloud.firestore {
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 120
         && request.resource.data.phone is string
-        && request.resource.data.phone.size() > 0
         && request.resource.data.phone.size() <= 25
         && request.resource.data.school is string
-        && request.resource.data.school.size() > 0
         && request.resource.data.school.size() <= 150
         && request.resource.data.classLevel is string
         && request.resource.data.classLevel in ['', 'Basic 6', 'Basic 7', 'Basic 8', 'Basic 9']
@@ -79,7 +77,7 @@ service cloud.firestore {
         && ((request.resource.data.role == 'student'
              && request.resource.data.username.size() > 0
              && request.resource.data.email == ''
-             && request.resource.data.classLevel in ['Basic 6', 'Basic 7', 'Basic 8', 'Basic 9'])
+             && request.resource.data.classLevel == '')
           || (request.resource.data.role == 'teacher'
              && request.resource.data.username == ''
              && request.resource.data.email.size() > 0
