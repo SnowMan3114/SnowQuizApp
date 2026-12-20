@@ -434,7 +434,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void registerAccount(String loginId, String password, String requestedRole,
-                                    String gender, String school, String age, String location, String stage, String callback) {
+                                    String gender, String school, String age, String location, String stage, String studentEmail, String callback) {
             if (loginId == null || password == null || requestedRole == null ||
                     gender == null || school == null ||
                     loginId.trim().isEmpty() || password.length() < 6 ||
@@ -448,6 +448,7 @@ public class MainActivity extends Activity {
             final String safeAge = age == null ? "" : age.trim();
             final String safeLocation = location == null ? "" : location.trim();
             final String safeStage = stage == null ? "" : stage.trim();
+            final String safeStudentEmail = studentEmail == null ? "" : studentEmail.trim().toLowerCase(java.util.Locale.ROOT);
             if ("student".equals(role) && !java.util.Arrays.asList("Primary", "Basic 7", "Basic 8", "Basic 9").contains(safeStage)) {
                 send(callback, error("Select a valid student stage: Primary, Basic 7, Basic 8 or Basic 9."));
                 return;
@@ -457,8 +458,10 @@ public class MainActivity extends Activity {
                 return;
             }
             final String username = "student".equals(role) ? loginId.trim().toLowerCase(java.util.Locale.ROOT) : "";
-            final String authEmail = "student".equals(role) ? studentAuthEmail(loginId) : loginId.trim();
-            if (authEmail == null) { send(callback, error("Choose a username with 3–20 letters, numbers, dots or underscores.")); return; }
+            final String authEmail = "student".equals(role) ? safeStudentEmail : loginId.trim();
+            if ("student".equals(role) && (safeStudentEmail.isEmpty() || safeStudentEmail.endsWith("@students.snowquiz.app"))) { send(callback, error("Enter a personal email address you can access.")); return; }
+            if ("student".equals(role) && !username.matches("^[a-z0-9._]{3,20}$")) { send(callback, error("Choose a username with 3–20 letters, numbers, dots or underscores.")); return; }
+            if (authEmail == null || !authEmail.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) { send(callback, error("Enter a valid email address.")); return; }
             firebaseAuth.createUserWithEmailAndPassword(authEmail, password)
                 .addOnSuccessListener(authResult -> {
                     FirebaseUser user = authResult.getUser();
