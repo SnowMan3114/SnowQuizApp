@@ -519,12 +519,12 @@ public class MainActivity extends Activity {
                                 send(callback, error("Account was created, but its profile could not be saved. Please contact support."));
                             });
                     };
-                    if ("teacher".equals(role)) {
+                    if ("teacher".equals(role) || "student".equals(role)) {
                         user.sendEmailVerification()
                             .addOnSuccessListener(unused -> saveProfile.run())
                             .addOnFailureListener(e -> {
                                 firebaseAuth.signOut();
-                                send(callback, error("Teacher account was created, but the verification email could not be sent. Check the email address and try again."));
+                                send(callback, error("Your account was created, but the email verification message could not be sent. Check the email address and try again."));
                             });
                     } else {
                         saveProfile.run();
