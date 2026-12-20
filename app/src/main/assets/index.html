@@ -129,6 +129,16 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 
 .auth-panel{width:min(420px,94%);margin:20px auto 10px;padding:20px;background:#fff;color:#17243a;border-radius:18px;box-shadow:0 10px 28px #0004;text-align:left}
 .auth-panel h3{color:#0b2853;margin:0 0 8px}.auth-panel label{display:block;text-align:left;color:#24456f}
+ .auth-panel.register-enter{animation:registerPanelIn .55s cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
+.auth-panel.register-enter h3{animation:registerHeadingIn .65s ease both}
+.auth-panel.register-enter label,.auth-panel.register-enter input,.auth-panel.register-enter select,.auth-panel.register-enter button,.auth-panel.register-enter .small-note{animation:registerFieldIn .45s ease both}
+.auth-panel.register-enter label{animation-delay:.06s}
+.auth-panel.register-enter input,.auth-panel.register-enter select{animation-delay:.12s}
+.auth-panel.register-enter button{animation-delay:.2s}
+@keyframes registerPanelIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes registerHeadingIn{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes registerFieldIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.auth-panel.register-enter,.auth-panel.register-enter *{animation:none!important}}
 .auth-panel input,.auth-panel select{margin-bottom:10px}.password-field{display:flex;align-items:center;gap:8px}.password-field input{flex:1;min-width:0}.password-toggle{width:52px;height:48px;flex:0 0 52px;margin:7px 0 14px;padding:0;border:1px solid #ccd5e2;border-radius:10px;background:#edf3fc;color:#123d70;font-size:21px}.password-toggle:focus{outline:3px solid #f5c451;outline-offset:2px}
 .auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .student-mode .tile-teacher{display:none!important}
@@ -4013,7 +4023,10 @@ function showCreateAccountScreen() {
     return;
   }
   document.getElementById("accountPanel").classList.add("hidden");
-  document.getElementById("createAccountPanel").classList.remove("hidden");
+  const createPanel=document.getElementById("createAccountPanel");
+  createPanel.classList.remove("hidden","register-enter");
+  void createPanel.offsetWidth;
+  createPanel.classList.add("register-enter");
   document.getElementById("registerEmail").value=document.getElementById("authEmail").value.trim();
   document.getElementById("registerPassword").value="";
   document.getElementById("confirmRegisterPassword").value="";
