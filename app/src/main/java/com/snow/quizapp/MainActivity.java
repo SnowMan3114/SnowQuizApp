@@ -448,8 +448,8 @@ public class MainActivity extends Activity {
             final String safeAge = age == null ? "" : age.trim();
             final String safeLocation = location == null ? "" : location.trim();
             final String safeStage = stage == null ? "" : stage.trim();
-            if ("student".equals(role) && !java.util.Arrays.asList("Primary", "JHS1", "JHS2", "JHS3").contains(safeStage)) {
-                send(callback, error("Select a valid student stage: Primary, JHS1, JHS2 or JHS3."));
+            if ("student".equals(role) && !java.util.Arrays.asList("Primary", "Basic 7", "Basic 8", "Basic 9").contains(safeStage)) {
+                send(callback, error("Select a valid student stage: Primary, Basic 7, Basic 8 or Basic 9."));
                 return;
             }
             if (safeLocation.length() > 120) {
