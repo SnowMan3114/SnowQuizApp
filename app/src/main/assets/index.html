@@ -350,6 +350,13 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <input id="registerLocation" type="text" maxlength="120" autocomplete="address-level2" placeholder="Enter your town or community (optional)">
     <label for="registerAge">Age <span class="small-note">(optional)</span></label>
     <input id="registerAge" type="number" min="5" max="100" inputmode="numeric" placeholder="Enter your age (optional)">
+    <div class="profile-picture-picker" id="registerProfilePicturePicker">
+      <p><strong>Choose your profile picture</strong> <span class="small-note">(optional)</span></p>
+      <label for="registerProfilePhoto">Upload a picture from your phone</label>
+      <input id="registerProfilePhoto" type="file" accept="image/*" onchange="handleProfilePhoto(event,'register')">
+      <div id="registerProfilePicturePreview" class="profile-picture-preview">👤</div>
+      <p class="small-note">You can also add or change your picture later from your profile.</p>
+    </div>
     <p id="teacherEmailVerificationNote" class="small-note hidden">A verification link will be sent to your email address. Open the link before signing in. No SMS or phone number is required.</p>
     <label for="registerPassword">Create password</label>
     <div class="password-field">
@@ -4003,6 +4010,7 @@ function selectProfileAvatar(avatar, role) {
   if (file) file.value = "";
 }
 function handleProfilePhoto(event, role) {
+  const actualRole = role === "register" ? (selectedAccountRole === "teacher" ? "teacher" : "student") : role;
   const file = event.target.files && event.target.files[0];
   if (!file) return;
   if (!file.type || !file.type.startsWith("image/")) { alert("Please choose an image file."); event.target.value = ""; return; }
@@ -4017,8 +4025,8 @@ function handleProfilePhoto(event, role) {
       canvas.height = Math.max(1, Math.round(image.height * scale));
       canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
       const data = canvas.toDataURL("image/jpeg", 0.72);
-      if (role === "student") selectedStudentPhoto = data; else selectedTeacherPhoto = data;
-      const preview = document.getElementById(role + "ProfilePicturePreview");
+      if (actualRole === "student") selectedStudentPhoto = data; else selectedTeacherPhoto = data;
+      const preview = document.getElementById(role === "register" ? "registerProfilePicturePreview" : role + "ProfilePicturePreview");
       if (preview) preview.innerHTML = '<img alt="Profile picture preview" src="' + data + '">';
       const choices = document.getElementById(role + "AvatarChoices");
       if (choices) choices.querySelectorAll("button").forEach(button => button.classList.remove("selected"));
@@ -4139,6 +4147,10 @@ function chooseAccountType(role) {
     return;
   }
   selectedAccountRole = role;
+  const registerPhoto = document.getElementById("registerProfilePhoto");
+  if (registerPhoto) registerPhoto.value = "";
+  const registerPhotoPreview = document.getElementById("registerProfilePicturePreview");
+  if (registerPhotoPreview) registerPhotoPreview.textContent = role === "teacher" ? "👨🏽‍🏫" : "🎓";
   const roleField = document.getElementById("authRole");
   if (roleField) roleField.value = role;
   const title = document.getElementById("accountAccessTitle");
