@@ -4262,7 +4262,7 @@ function showSection(name) {
   if (role === "student" && name === "teacherHome") { alert("This dashboard is for teachers."); return; }
   if (name === "home" || name === "teacherHome" || name === "exam" || name === "teacher" || name === "admin") beceModeActive = false;
   if (name === "admin" && (!window.snowAuthSession || window.snowAuthSession.role !== "admin")) { alert("Administrator access is restricted."); showWelcome(); return; }
-  if (name === "admin") refreshAdminDashboard();
+  if (name === "admin") { renderAccountDashboardProfile("admin"); refreshAdminDashboard(); }
   if (name === "teacherHome") renderAccountDashboardProfile("teacher");
   if ((name === "teacher" || name === "teacherHome") && (!window.snowAuthSession || !["teacher","admin"].includes(window.snowAuthSession.role))) {
     alert("Teacher Corner is available to signed-in teachers and administrators.");
