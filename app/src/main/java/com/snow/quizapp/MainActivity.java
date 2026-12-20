@@ -574,12 +574,24 @@ public class MainActivity extends Activity {
             request.put("source", "app");
             firestore.collection("passwordResetRequests").add(request)
                 .addOnSuccessListener(ref -> {
-                    JSONObject out = new JSONObject();
-                    try {
-                        out.put("ok", true);
-                        out.put("message", "Your recovery request has been sent to the administrator. Please wait for assistance.");
-                    } catch (Exception ignored) { }
-                    send(callback, out);
+                    if ("teacher".equals(safeRole)) {
+                        firebaseAuth.sendPasswordResetEmail(safeUsername)
+                            .addOnSuccessListener(unused -> {
+                                ref.update("status", "email_sent");
+                                JSONObject out = new JSONObject();
+                                try { out.put("ok", true); out.put("message", "A password-reset link has been sent to your registered teacher email address. Check your inbox and spam folder."); } catch (Exception ignored) { }
+                                send(callback, out);
+                            })
+                            .addOnFailureListener(e -> {
+                                JSONObject out = new JSONObject();
+                                try { out.put("ok", true); out.put("message", "Your request was recorded, but the reset email could not be sent. The administrator can assist you."); } catch (Exception ignored) { }
+                                send(callback, out);
+                            });
+                    } else {
+                        JSONObject out = new JSONObject();
+                        try { out.put("ok", true); out.put("message", "Your request has been sent to the administrator. Please wait for assistance."); } catch (Exception ignored) { }
+                        send(callback, out);
+                    }
                 })
                 .addOnFailureListener(e -> send(callback, error("Could not submit your request. Please check your internet connection or try again later.")));
         }
@@ -668,6 +680,68 @@ public class MainActivity extends Activity {
                     finish.run();
                 })
                 .addOnFailureListener(e -> { failed[0] = true; failureMessage[0] = "Could not read password-reset requests. Check that the latest Firestore rules are published."; finish.run(); });
+        }
+
+        @JavascriptInterface
+        public void handleAdminRecoveryRequest(String requestId, String action, String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            if (current == null || current.getEmail() == null ||
+                    !"charlestoh1@gmail.com".equalsIgnoreCase(current.getEmail()) || !current.isEmailVerified()) {
+                send(callback, error("Verified administrator access is required."));
+                return;
+            }
+            if (requestId == null || requestId.trim().isEmpty() ||
+                    !("send_reset".equals(action) || "resolve".equals(action))) {
+                send(callback, error("Invalid recovery action."));
+                return;
+            }
+            com.google.firebase.firestore.DocumentReference requestRef =
+                    firestore.collection("passwordResetRequests").document(requestId.trim());
+            if ("resolve".equals(action)) {
+                requestRef.update("status", "resolved", "resolvedAt",
+                        com.google.firebase.firestore.FieldValue.serverTimestamp())
+                    .addOnSuccessListener(unused -> {
+                        JSONObject out = new JSONObject();
+                        try { out.put("ok", true); out.put("message", "Request marked as resolved."); } catch (Exception ignored) { }
+                        send(callback, out);
+                    })
+                    .addOnFailureListener(e -> send(callback, error("Could not update the request. Check Firestore rules.")));
+                return;
+            }
+            requestRef.get().addOnSuccessListener(request -> {
+                if (!request.exists() || !"student".equals(request.getString("role"))) {
+                    send(callback, error("Student recovery request was not found."));
+                    return;
+                }
+                String username = request.getString("username");
+                if (username == null || username.trim().isEmpty()) {
+                    send(callback, error("The student's username is missing."));
+                    return;
+                }
+                firestore.collection("users").whereEqualTo("username", username.trim()).limit(1).get()
+                    .addOnSuccessListener(matches -> {
+                        if (matches.isEmpty()) {
+                            send(callback, error("No registered student account matches this username."));
+                            return;
+                        }
+                        String email = matches.getDocuments().get(0).getString("email");
+                        if (email == null || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$") ||
+                                email.toLowerCase().endsWith("@students.snowquiz.app")) {
+                            send(callback, error("This student account has no active email address. Ask the parent or guardian to provide one, then update the account email before sending a reset link."));
+                            return;
+                        }
+                        firebaseAuth.sendPasswordResetEmail(email)
+                            .addOnSuccessListener(unused -> requestRef.update("status", "email_sent")
+                                .addOnSuccessListener(done -> {
+                                    JSONObject out = new JSONObject();
+                                    try { out.put("ok", true); out.put("message", "Password-reset link sent to the student's registered email address."); } catch (Exception ignored) { }
+                                    send(callback, out);
+                                })
+                                .addOnFailureListener(e -> send(callback, error("The email was sent, but the request status could not be updated. Refresh the dashboard."))))
+                            .addOnFailureListener(e -> send(callback, error(friendlyAuthError(e))));
+                    })
+                    .addOnFailureListener(e -> send(callback, error("Could not find the student's registered email. Check Firestore rules.")));
+            }).addOnFailureListener(e -> send(callback, error("Could not read the recovery request.")));
         }
 
         @JavascriptInterface
