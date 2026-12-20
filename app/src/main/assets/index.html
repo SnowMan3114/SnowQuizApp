@@ -3770,7 +3770,7 @@ function showStudentWelcome(session) {
   const active = getActiveStudentProfile();
   renderAccountDashboardProfile("student");
   const title = document.getElementById("studentWelcomeTitle");
-  if (title) title.textContent = "Welcome, " + (active && active.name ? active.name : "Learner") + "!";
+  if (title) title.textContent = "Welcome, " + capitalizeNameWords(active && active.name ? active.name : "Learner") + "!";
   document.getElementById("welcome").classList.add("hidden");
   document.getElementById("loginScreen").classList.add("hidden");
   document.getElementById("accountTypeScreen").classList.add("hidden");
@@ -3827,6 +3827,9 @@ function routeAfterLogin(session) {
   enterExamRoom();
 }
 function teacherProfileKey(uid) { return "snowQuizTeacherProfileV1:" + uid; }
+function capitalizeNameWords(value) {
+  return String(value || "").trim().replace(/(^|[\\s'-])([a-z])/g, (match, separator, letter) => separator + letter.toUpperCase());
+}
 function renderAccountDashboardProfile(role) {
   const session = window.snowAuthSession;
   if (!session || !session.uid) return;
@@ -3847,6 +3850,7 @@ function renderAccountDashboardProfile(role) {
     photo = localStorage.getItem(teacherProfileKey(session.uid) + ":photo") || "";
     emoji = localStorage.getItem(teacherProfileKey(session.uid) + ":avatar") || emoji;
   }
+  displayName = capitalizeNameWords(displayName);
   name.textContent = displayName;
   avatar.textContent = "";
   if (photo && photo.indexOf("data:image/") === 0) {
