@@ -472,7 +472,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <div class="exam-setup-card">
         <div class="exam-setup-heading"><div class="exam-setup-icon">📝</div><div><div class="exam-setup-kicker">LET'S GET READY</div><h2>Set Up Your Quiz</h2><p>Choose your options below to create your practice session.</p></div></div>
         <div class="exam-settings-grid">
-          <div class="exam-field"><label for="classSelect"><span>01</span> Select Class</label><select id="classSelect"><option value="">-- Select class --</option><option>Basic 6</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select></div>
+          <div class="exam-field"><label for="classSelect"><span>01</span> Select Class</label><select id="classSelect"><option value="">-- Select class --</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select></div>
           <div class="exam-field"><label for="subjectSelect"><span>02</span> Select Subject</label><select id="subjectSelect"><option value="">-- Select subject --</option></select></div>
           <div class="exam-field"><label for="topicSelect"><span>03</span> Select Topic</label><select id="topicSelect"><option value="">-- Select topic --</option></select></div>
           <div class="exam-field"><label for="questionCount"><span>04</span> Number of Questions</label><select id="questionCount"><option value="">-- Select number of questions --</option><option value="5">5 Questions</option><option value="10">10 Questions</option><option value="20">20 Questions</option><option value="40">40 Questions</option></select></div>
@@ -617,7 +617,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <div class="bank-mode-tabs" id="bankModeTabs" role="tablist" aria-label="Question bank category"><button type="button" id="practiceBankTab" class="active" onclick="setPublicBankMode('practice')">📘 General Practice</button><button type="button" id="beceBankTab" onclick="setPublicBankMode('bece')">🎓 BECE Questions</button></div>
         <p id="publicBankCount" class="question-number"></p>
         <label for="bankClassFilter">Class</label>
-        <select id="bankClassFilter"><option>All Classes</option><option>Basic 6</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select>
+        <select id="bankClassFilter"><option>All Classes</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select>
         <label for="bankSubjectFilter">Subject</label><select id="bankSubjectFilter"><option value="All Subjects">All Subjects</option></select>
         <label for="bankTopicFilter">Topic</label><select id="bankTopicFilter"><option value="All Topics">All Topics</option></select>
         <label for="bankSearch">Search questions</label><input id="bankSearch" placeholder="Type a word or phrase">
@@ -662,7 +662,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       </div>
       <div class="card" id="teacherQuestionCard">
         <h2>Teacher Corner</h2><p class="muted">Add questions to the question bank for your learners.</p>
-        <label for="newClass">Class</label><select id="newClass"><option>Basic 6</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select>
+        <label for="newClass">Class</label><select id="newClass"><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select>
         <label for="newSubject">Subject</label><select id="newSubject"></select>
         <label for="newTopic">Select Topic</label><select id="newTopic"><option value="">Select a topic</option></select>
         <label for="newQuestion">Question</label><textarea id="newQuestion" rows="3" placeholder="Type your question here"></textarea>
@@ -707,7 +707,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         </div>
         <h3>About Snow Quiz App</h3>
         <p>Snow Quiz App is an educational quiz application designed to help learners practise, test their knowledge and improve their academic performance.</p>
-        <p><b>Classes:</b> Basic 6, Basic 7, Basic 8 and Basic 9.</p>
+        <p><b>Classes:</b> Basic 7, Basic 8 and Basic 9.</p>
         <p><b>Subjects:</b> Computing, Mathematics, English, Science, Social Studies and other subjects in the topic bank.</p>
         <p class="muted">Version 1.1</p>
       </div>
@@ -726,18 +726,6 @@ const STORAGE_KEY = "snowQuizBankV2";
 
 /* Topic headings are starter references. Check them against the current NaCCA syllabus before treating them as official strand/sub-strand titles. */
 const curriculumTopics = {
-"Basic 6":{
-"English":["Oral Language","Reading Comprehension","Grammar and Usage","Vocabulary Development","Writing Skills","Writing Conventions","Literature","Extensive Reading"],
-"Mathematics":["Number and Numeration","Fractions","Decimals","Percentages","Ratio and Proportion","Algebra","Geometry","Measurement","Data Handling","Probability"],
-"Science":["Diversity of Matter","Living and Non-Living Things","Cycles","Systems","Forces and Energy","Electricity","The Human Body","The Environment","Science and Technology"],
-"Computing":["Introduction to Computing","Computer Hardware","Computer Software","Operating Systems","Word Processing","Presentation Software","Internet and Communication","Computer Networks","Computer Safety","Programming and Computational Thinking"],
-"History":["Sources of History","The People of Ghana","Ancient Ghanaian States","Traditional Leadership","The Trans-Saharan Trade","The Coming of Europeans","The Trans-Atlantic Slave Trade","Colonial Rule","The Independence of Ghana","Important Historical Personalities"],
-"Religious and Moral Education":["God and Creation","Religious Beliefs","Worship","Religious Festivals","Religious Leaders","Moral Values","The Family","Peace and Unity","Responsible Living"],
-"Ghanaian Language":["Listening and Speaking","Reading","Writing","Grammar","Vocabulary","Proverbs and Idioms","Folktales","Oral Literature","Culture and Traditions"],
-"French":["Greetings and Introductions","The Alphabet","Numbers","Days and Months","Family","School","Food and Drinks","Common Verbs","Simple Sentences","Reading and Writing"],
-"Creative Arts":["Drawing and Painting","Colour","Design","Pattern Making","Modelling","Music","Dance","Drama","Creative Expression"],
-"Physical Education":["Fundamental Movement Skills","Athletics","Games and Sports","Physical Fitness","Gymnastics","Personal Hygiene","Safety in Physical Activities"]
-},
 "Basic 7":{
 "English Language":["Oral Language","Conversation and Discussion","Reading Comprehension","Nouns and Noun Phrases","Pronouns","Adjectives and Adverbs","Verbs and Tenses","Paragraph Writing","Narrative Writing","Descriptive Writing","Expository Writing","Letters and Emails","Literature"],
 "Mathematics":["Number and Numeration","Fractions and Decimals","Integers","Factors and Multiples","Ratio and Proportion","Percentages","Algebraic Expressions","Linear Equations","Sets","Geometry","Angles","Mensuration","Statistics","Probability"],
@@ -808,9 +796,9 @@ let currentSettings = {className:"",subject:"",topic:"All Topics",minutes:0,coun
 function getTopics(className, subject) {
   const classTopics = curriculumTopics[className] || {};
   const aliases = {
-    "English Language": className === "Basic 6" ? "English" : "English Language",
-    "French": className === "Basic 6" ? "French" : "French Language",
-    "Creative Arts and Design": className === "Basic 6" ? "Creative Arts" : "Creative Arts and Design",
+    "English Language": "English Language",
+    "French": "French Language",
+    "Creative Arts and Design": "Creative Arts and Design",
     "Ghanaian Language (Akuapem Twi)": "Ghanaian Language"
   };
   const key = aliases[subject] || subject;
@@ -869,7 +857,8 @@ function loadTeacherTopics() {
 function loadBank() {
   try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    bank = Array.isArray(stored) ? stored.map(normalizeQuestion).filter(Boolean) : [];
+    bank = Array.isArray(stored) ? stored.map(normalizeQuestion).filter(item => item && item.className !== "Basic 6") : [];
+    if (Array.isArray(stored) && bank.length !== stored.length) saveBank();
   } catch (error) {
     bank = [];
   }
@@ -3678,7 +3667,7 @@ function seedStarterBank() {
   subjectChoices.forEach(subject => {
     const source = starterSets[starterAliases[subject] || subject];
     if (!source) return;
-    ["Basic 6","Basic 7","Basic 8","Basic 9"].forEach(className => {
+    ["Basic 7","Basic 8","Basic 9"].forEach(className => {
       const topics = getTopics(className,subject);
       source.forEach((item,index) => {
         const exists = bank.some(q=>q.className===className && q.subject===subject && q.q===item[0]);
