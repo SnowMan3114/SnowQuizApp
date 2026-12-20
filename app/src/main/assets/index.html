@@ -301,8 +301,6 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
       <input id="teacherRecoveryName" type="text" maxlength="120" placeholder="Enter your full name">
       <label for="teacherRecoveryEmail">Registered email address</label>
       <input id="teacherRecoveryEmail" type="email" maxlength="120" autocomplete="email" placeholder="Enter your registered email">
-      <label for="teacherRecoveryPhone">Telephone number</label>
-      <input id="teacherRecoveryPhone" type="tel" inputmode="tel" maxlength="25" placeholder="e.g. 0241234567">
     </div>
     <div id="studentRecoveryExtraFields">
       <label for="recoveryMessage">Additional information (optional)</label>
@@ -5395,12 +5393,12 @@ function submitPasswordRecoveryRequest(){
   const isStudent=role==="student";
   const fullName=document.getElementById(isStudent?"studentRecoveryName":"teacherRecoveryName").value.trim();
   const username=document.getElementById(isStudent?"studentRecoveryUsername":"teacherRecoveryEmail").value.trim();
-  const phone=isStudent?"":document.getElementById("teacherRecoveryPhone").value.trim();
+  const phone="";
   const school="";
   const classLevel="";
   const message=isStudent?document.getElementById("recoveryMessage").value.trim():"";
-  if(!fullName||!username||(!isStudent&&!phone)){
-    setRecoveryStatus(isStudent?"Enter your full name and username.":"Complete your name, registered email and telephone number.",true);return;
+  if(!fullName||!username){
+    setRecoveryStatus(isStudent?"Enter your full name and username.":"Enter your full name and registered email address.",true);return;
   }
   if(!isStudent&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username)){
     setRecoveryStatus("Enter a valid registered email address.",true);return;
