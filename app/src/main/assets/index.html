@@ -713,7 +713,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <section id="aboutSection" class="hidden">
       <div class="card">
         <div style="text-align:center;padding:20px 12px 22px;margin:-2px -2px 20px;border-radius:17px;background:linear-gradient(135deg,#092653,#1760a8);color:#fff">
-          <div class="portrait" style="width:96px;height:96px;font-size:29px;margin:0 auto 14px;border:3px solid #ffdc76">SS</div>
+          <div class="portrait" style="width:96px;height:96px;font-size:29px;margin:0 auto 14px;border:3px solid #ffdc76"><img id="sirSnowBioPhoto" src="" alt="Sir Snow profile picture" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%"><span id="sirSnowBioInitials">SS</span></div>
           <p style="font-weight:800;letter-spacing:2px;margin:0 0 6px;color:#ffdc76;font-size:11px">MEET THE DEVELOPER</p>
           <h2 style="margin:0;color:#fff;font-size:27px">SIR SNOW</h2>
           <p style="margin:8px 0 0;color:#e4efff;font-size:13px">Educator • Computer Science • Computing & Social Studies</p>
@@ -4337,6 +4337,16 @@ function openMeetSirSnowFromStudentWelcome() {
   showSection("about");
 }
 function showSection(name) {
+  if(name==="about") {
+    const bioPhoto=document.getElementById("sirSnowBioPhoto");
+    const bioInitials=document.getElementById("sirSnowBioInitials");
+    const sourcePhoto=document.querySelector("#welcome .portrait img");
+    if(bioPhoto && sourcePhoto && sourcePhoto.src) {
+      bioPhoto.src=sourcePhoto.src;
+      bioPhoto.style.display="block";
+      if(bioInitials) bioInitials.style.display="none";
+    }
+  }
   const role = window.snowAuthSession && window.snowAuthSession.role;
   if (role === "teacher" && name === "home") name = "teacherHome";
   if (role === "student" && name === "teacherHome") { alert("This dashboard is for teachers."); return; }
