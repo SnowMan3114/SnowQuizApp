@@ -577,7 +577,6 @@ public class MainActivity extends Activity {
                     if ("teacher".equals(safeRole)) {
                         firebaseAuth.sendPasswordResetEmail(safeUsername)
                             .addOnSuccessListener(unused -> {
-                                ref.update("status", "email_sent");
                                 JSONObject out = new JSONObject();
                                 try { out.put("ok", true); out.put("message", "A password-reset link has been sent to your registered teacher email address. Check your inbox and spam folder."); } catch (Exception ignored) { }
                                 send(callback, out);
