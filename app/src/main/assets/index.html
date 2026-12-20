@@ -4217,22 +4217,15 @@ function returnFromDashboardToHome() {
     document.getElementById("studentWelcomeScreen")?.classList.remove("hidden");
     return;
   }
-  // Other signed-in dashboard users are prompted only when returning to the main app Home.
+  // Returning to the main app Home signs the account out automatically,
+  // without showing a confirmation dialog.
   if (!window.snowAuthSession || !window.snowAuthSession.uid) {
     showWelcome();
     return;
   }
-  if (homeSignOutPromptPending) return;
-  homeSignOutPromptPending = true;
-  appConfirm("Do you want to sign out before returning to the main app Home page?","Return to Home")
-    .then(confirmed => {
-      homeSignOutPromptPending = false;
-      if (confirmed) {
-        pendingHomeAfterSignOut = true;
-        signOutAccount();
-      }
-    })
-    .catch(() => { homeSignOutPromptPending = false; });
+  if (pendingHomeAfterSignOut) return;
+  pendingHomeAfterSignOut = true;
+  signOutAccount();
 }
 function openMeetSirSnowFromStudentWelcome() {
   const welcome=document.getElementById("studentWelcomeScreen");
