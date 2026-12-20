@@ -434,7 +434,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void registerAccount(String loginId, String password, String requestedRole,
-                                    String gender, String school, String age, String location, String callback) {
+                                    String gender, String school, String age, String location, String stage, String callback) {
             if (loginId == null || password == null || requestedRole == null ||
                     gender == null || school == null ||
                     loginId.trim().isEmpty() || password.length() < 6 ||
@@ -447,6 +447,11 @@ public class MainActivity extends Activity {
             final String safeSchool = school.trim();
             final String safeAge = age == null ? "" : age.trim();
             final String safeLocation = location == null ? "" : location.trim();
+            final String safeStage = stage == null ? "" : stage.trim();
+            if ("student".equals(role) && !java.util.Arrays.asList("Primary", "JHS1", "JHS2", "JHS3").contains(safeStage)) {
+                send(callback, error("Select a valid student stage: Primary, JHS1, JHS2 or JHS3."));
+                return;
+            }
             if (safeLocation.length() > 120) {
                 send(callback, error("Location must be 120 characters or fewer."));
                 return;
@@ -465,6 +470,7 @@ public class MainActivity extends Activity {
                         profile.put("role", role);
                         profile.put("gender", safeGender);
                         profile.put("school", safeSchool);
+                        if ("student".equals(role)) profile.put("stage", safeStage);
                         if (!safeLocation.isEmpty()) profile.put("location", safeLocation);
                         if (!safeAge.isEmpty()) {
                             try {
