@@ -434,7 +434,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void registerAccount(String loginId, String password, String requestedRole,
-                                    String gender, String school, String age, String location, String stage, String studentEmail, String callback) {
+                                    String gender, String school, String age, String location, String stage, String studentEmail, String teacherFullName, String callback) {
             if (loginId == null || password == null || requestedRole == null ||
                     gender == null || school == null ||
                     loginId.trim().isEmpty() || password.length() < 6 ||
@@ -449,6 +449,9 @@ public class MainActivity extends Activity {
             final String safeLocation = location == null ? "" : location.trim();
             final String safeStage = stage == null ? "" : stage.trim();
             final String safeStudentEmail = studentEmail == null ? "" : studentEmail.trim().toLowerCase(java.util.Locale.ROOT);
+            final String safeTeacherFullName = teacherFullName == null ? "" : teacherFullName.trim();
+            if ("teacher".equals(role) && safeTeacherFullName.isEmpty()) { send(callback, error("Enter the teacher’s full name.")); return; }
+            if (safeTeacherFullName.length() > 120) { send(callback, error("Teacher full name must be 120 characters or fewer.")); return; }
             if ("student".equals(role) && !java.util.Arrays.asList("Primary", "Basic 7", "Basic 8", "Basic 9").contains(safeStage)) {
                 send(callback, error("Select a valid student stage: Primary, Basic 7, Basic 8 or Basic 9."));
                 return;
@@ -491,6 +494,7 @@ public class MainActivity extends Activity {
                             }
                         }
                         if ("student".equals(role)) profile.put("username", username);
+                        if ("teacher".equals(role)) profile.put("fullName", safeTeacherFullName);
                         if ("teacher".equals(role)) profile.put("emailVerificationRequired", true);
                         profile.put("createdAt", System.currentTimeMillis());
                         firestore.collection("users").document(user.getUid()).set(profile)
