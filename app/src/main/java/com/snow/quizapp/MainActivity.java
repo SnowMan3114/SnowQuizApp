@@ -540,6 +540,135 @@ public class MainActivity extends Activity {
                 .addOnFailureListener(e -> send(callback, error(friendlyAuthError(e))));
         }
 
+
+        @JavascriptInterface
+        public void submitEmailUpdateRequest(String requestedEmail, String callback) {
+            FirebaseUser user = firebaseAuth.getCurrentUser();
+            String role = authPrefs.getString("role", "");
+            String email = requestedEmail == null ? "" : requestedEmail.trim().toLowerCase(java.util.Locale.ROOT);
+            if (user == null || (!"student".equals(role) && !"teacher".equals(role))) {
+                send(callback, error("Please sign in with your student or teacher account first."));
+                return;
+            }
+            if (!email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$") || email.length() > 120) {
+                send(callback, error("Enter a valid email address."));
+                return;
+            }
+            if (!isNetworkAvailable()) {
+                send(callback, error("Connect to the internet to submit your email address."));
+                return;
+            }
+            firestore.collection("emailUpdateRequests")
+                .whereEqualTo("ownerUid", user.getUid()).whereEqualTo("status", "pending").limit(1).get()
+                .addOnSuccessListener(existing -> {
+                    if (!existing.isEmpty()) {
+                        send(callback, error("You already have a pending email update request. Please wait for the administrator."));
+                        return;
+                    }
+                    Map<String, Object> request = new HashMap<>();
+                    request.put("ownerUid", user.getUid());
+                    request.put("role", role);
+                    request.put("requestedEmail", email);
+                    request.put("status", "pending");
+                    request.put("createdAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+                    firestore.collection("emailUpdateRequests").add(request)
+                        .addOnSuccessListener(ref -> {
+                            JSONObject out = new JSONObject();
+                            try { out.put("ok", true); out.put("message", "Your email address request has been sent to the administrator. It will be saved as a contact email after review. It is not yet verified for password recovery."); } catch (Exception ignored) { }
+                            send(callback, out);
+                        })
+                        .addOnFailureListener(e -> send(callback, error("Could not submit your request. Please check the latest Firestore rules and your internet connection.")));
+                })
+                .addOnFailureListener(e -> send(callback, error("Could not check your previous requests. Please try again.")));
+        }
+
+        @JavascriptInterface
+        public void getAdminEmailUpdateRequests(String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            if (current == null || current.getEmail() == null ||
+                    !"charlestoh1@gmail.com".equalsIgnoreCase(current.getEmail()) || !current.isEmailVerified()) {
+                send(callback, error("Verified administrator access is required."));
+                return;
+            }
+            firestore.collection("emailUpdateRequests").get()
+                .addOnSuccessListener(snapshot -> {
+                    try {
+                        org.json.JSONArray rows = new org.json.JSONArray();
+                        for (com.google.firebase.firestore.DocumentSnapshot doc : snapshot.getDocuments()) {
+                            JSONObject row = new JSONObject();
+                            row.put("id", doc.getId());
+                            row.put("uid", doc.getString("ownerUid") == null ? "" : doc.getString("ownerUid"));
+                            row.put("role", doc.getString("role") == null ? "" : doc.getString("role"));
+                            row.put("email", doc.getString("requestedEmail") == null ? "" : doc.getString("requestedEmail"));
+                            row.put("status", doc.getString("status") == null ? "pending" : doc.getString("status"));
+                            rows.put(row);
+                        }
+                        JSONObject out = new JSONObject();
+                        out.put("ok", true);
+                        out.put("requests", rows);
+                        send(callback, out);
+                    } catch (Exception e) { send(callback, error("Could not prepare email update requests.")); }
+                })
+                .addOnFailureListener(e -> send(callback, error("Could not read email update requests. Check the latest Firestore rules.")));
+        }
+
+        @JavascriptInterface
+        public void handleAdminEmailUpdateRequest(String requestId, String action, String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            if (current == null || current.getEmail() == null ||
+                    !"charlestoh1@gmail.com".equalsIgnoreCase(current.getEmail()) || !current.isEmailVerified()) {
+                send(callback, error("Verified administrator access is required."));
+                return;
+            }
+            if (requestId == null || requestId.trim().isEmpty() ||
+                    !("approve".equals(action) || "decline".equals(action))) {
+                send(callback, error("Invalid email update action."));
+                return;
+            }
+            com.google.firebase.firestore.DocumentReference requestRef =
+                    firestore.collection("emailUpdateRequests").document(requestId.trim());
+            requestRef.get().addOnSuccessListener(request -> {
+                if (!request.exists() || !"pending".equals(request.getString("status"))) {
+                    send(callback, error("This email update request is no longer pending."));
+                    return;
+                }
+                String uid = request.getString("ownerUid");
+                String email = request.getString("requestedEmail");
+                String role = request.getString("role");
+                if (uid == null || uid.trim().isEmpty() ||
+                        (!"student".equals(role) && !"teacher".equals(role)) ||
+                        email == null || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+                    send(callback, error("The request contains incomplete account details."));
+                    return;
+                }
+                if ("decline".equals(action)) {
+                    requestRef.update("status", "declined",
+                            "reviewedAt", com.google.firebase.firestore.FieldValue.serverTimestamp())
+                        .addOnSuccessListener(done -> {
+                            JSONObject out = new JSONObject();
+                            try { out.put("ok", true); out.put("message", "Email address request declined."); } catch (Exception ignored) { }
+                            send(callback, out);
+                        })
+                        .addOnFailureListener(e -> send(callback, error("Could not update the request.")));
+                    return;
+                }
+                Map<String, Object> profileUpdate = new HashMap<>();
+                profileUpdate.put("contactEmail", email);
+                profileUpdate.put("contactEmailStatus", "admin_approved_unverified");
+                profileUpdate.put("contactEmailUpdatedAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+                firestore.collection("users").document(uid).update(profileUpdate)
+                    .addOnSuccessListener(done -> requestRef.update("status", "approved_unverified",
+                            "reviewedAt", com.google.firebase.firestore.FieldValue.serverTimestamp())
+                        .addOnSuccessListener(updated -> {
+                            JSONObject out = new JSONObject();
+                            try { out.put("ok", true); out.put("message", "Contact email saved to the account. It is marked unverified and must not yet be used for password recovery."); } catch (Exception ignored) { }
+                            send(callback, out);
+                        })
+                        .addOnFailureListener(e -> send(callback, error("The contact email was saved, but the request status could not be updated. Refresh the admin dashboard."))))
+                    .addOnFailureListener(e -> send(callback, error("Could not save the contact email. Confirm that the account still exists.")));
+            }).addOnFailureListener(e -> send(callback, error("Could not read the email update request.")));
+        }
+
         @JavascriptInterface
         public void submitPasswordRecoveryRequest(String role, String fullName, String username, String phone, String school, String classLevel, String message, String callback) {
             String safeRole = role == null ? "" : role.trim().toLowerCase();
