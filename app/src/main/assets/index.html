@@ -5610,6 +5610,7 @@ function registerAccount() {
   if(!window.SnowFirebase){setRegisterStatus("Firebase is not available. Please update the app configuration.",true);return;}
   const role=document.getElementById("authRole").value;
   const username=document.getElementById("registerEmail").value.trim();
+  const studentFullName=document.getElementById("registerStudentFullName")?.value.trim()||"";
   const studentEmail=document.getElementById("registerStudentContactEmail")?.value.trim()||"";
   const email=role==="student"?studentEmail:username;
   const gender=document.getElementById("registerGender").value;
@@ -5621,6 +5622,7 @@ function registerAccount() {
   const password=document.getElementById("registerPassword").value;
   const confirmPassword=document.getElementById("confirmRegisterPassword").value;
   if(!email||!gender||!school||!password||!confirmPassword||(role==="student"&&(!stage||!username||!studentFullName))){setRegisterStatus("Please complete all required fields, including your full name where required, username, email address and stage. Age is optional.",true);return;}
+  if(studentFullName.length>120){setRegisterStatus("Student full name must be 120 characters or fewer.",true);return;}
   if(school.length>120){setRegisterStatus("School name must be 120 characters or fewer.",true);return;}
   if(location.length>120){setRegisterStatus("Location must be 120 characters or fewer.",true);return;}
   if(age!==null&&(!Number.isInteger(age)||age<5||age>100)){setRegisterStatus("Enter a valid age between 5 and 100, or leave Age blank.",true);return;}
