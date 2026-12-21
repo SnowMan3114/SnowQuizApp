@@ -711,8 +711,31 @@ public class MainActivity extends Activity {
                 return;
             }
             requestRef.get().addOnSuccessListener(request -> {
-                if (!request.exists() || !"student".equals(request.getString("role"))) {
-                    send(callback, error("Student recovery request was not found."));
+                if (!request.exists()) {
+                    send(callback, error("Password recovery request was not found."));
+                    return;
+                }
+                String requestRole = request.getString("role");
+                if ("teacher".equals(requestRole)) {
+                    String teacherEmail = request.getString("email");
+                    if (teacherEmail == null || !teacherEmail.trim().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+                        send(callback, error("The teacher's registered email address is missing or invalid."));
+                        return;
+                    }
+                    firebaseAuth.sendPasswordResetEmail(teacherEmail.trim())
+                        .addOnSuccessListener(unused -> requestRef.update("status", "email_sent",
+                                "emailSentAt", com.google.firebase.firestore.FieldValue.serverTimestamp())
+                            .addOnSuccessListener(done -> {
+                                JSONObject out = new JSONObject();
+                                try { out.put("ok", true); out.put("message", "Password-reset link sent to the teacher's registered email address."); } catch (Exception ignored) { }
+                                send(callback, out);
+                            })
+                            .addOnFailureListener(e -> send(callback, error("The email was sent, but the request status could not be updated. Refresh the dashboard."))))
+                        .addOnFailureListener(e -> send(callback, error(friendlyAuthError(e))));
+                    return;
+                }
+                if (!"student".equals(requestRole)) {
+                    send(callback, error("This recovery request has an unsupported account type."));
                     return;
                 }
                 String username = request.getString("username");
