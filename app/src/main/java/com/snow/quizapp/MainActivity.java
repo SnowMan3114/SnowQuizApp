@@ -559,9 +559,13 @@ public class MainActivity extends Activity {
                 return;
             }
             firestore.collection("emailUpdateRequests")
-                .whereEqualTo("ownerUid", user.getUid()).whereEqualTo("status", "pending").limit(1).get()
+                .whereEqualTo("ownerUid", user.getUid()).get()
                 .addOnSuccessListener(existing -> {
-                    if (!existing.isEmpty()) {
+                    boolean hasPending = false;
+                    for (com.google.firebase.firestore.DocumentSnapshot item : existing.getDocuments()) {
+                        if ("pending".equals(item.getString("status"))) { hasPending = true; break; }
+                    }
+                    if (hasPending) {
                         send(callback, error("You already have a pending email update request. Please wait for the administrator."));
                         return;
                     }
