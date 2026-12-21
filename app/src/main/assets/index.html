@@ -4115,6 +4115,15 @@ function showCreateAccountScreen() {
   }
   document.getElementById("accountPanel").classList.add("hidden");
   const createPanel=document.getElementById("createAccountPanel");
+  const isStudentRegistration = selectedAccountRole === "student";
+  document.getElementById("studentRegisterNameField")?.classList.toggle("hidden",!isStudentRegistration);
+  document.getElementById("teacherRegisterNameField")?.classList.toggle("hidden",isStudentRegistration);
+  document.getElementById("studentRegisterIdentityFields")?.classList.toggle("hidden",!isStudentRegistration);
+  document.getElementById("registerStageField")?.classList.toggle("hidden",!isStudentRegistration);
+  const studentNameInput=document.getElementById("registerStudentFullName");
+  const teacherNameInput=document.getElementById("registerTeacherFullName");
+  if(studentNameInput) studentNameInput.value="";
+  if(teacherNameInput) teacherNameInput.value="";
   createPanel.classList.remove("hidden","register-enter");
   void createPanel.offsetWidth;
   createPanel.classList.add("register-enter");
