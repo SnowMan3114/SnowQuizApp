@@ -49,6 +49,20 @@ service cloud.firestore {
       allow read, write: if isAdmin() || isTeacher();
     }
 
+
+    match /emailUpdateRequests/{requestId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['ownerUid', 'role', 'requestedEmail', 'status', 'createdAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.role in ['student', 'teacher']
+        && request.resource.data.requestedEmail is string
+        && request.resource.data.requestedEmail.size() >= 6
+        && request.resource.data.requestedEmail.size() <= 120
+        && request.resource.data.status == 'pending';
+      allow read: if isAdmin() || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
     match /passwordResetRequests/{requestId} {
       // Recovery forms are available before sign-in. Restrict public submissions
       // to small, pending student/teacher requests with bounded text fields.
