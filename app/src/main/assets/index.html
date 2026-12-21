@@ -332,12 +332,16 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
   <div class="auth-panel hidden" id="createAccountPanel">
     <h3>Create a new account</h3>
     <p class="small-note" id="registerAccountNote">Choose a username and create a password for your account.</p>
-    <label for="registerEmail" id="registerLoginLabel">Choose a username</label>
-    <input id="registerEmail" type="text" maxlength="120" autocomplete="username" autocapitalize="none" placeholder="Choose a username">
+    <div id="studentRegisterNameField">
+      <label for="registerStudentFullName">Student full name</label>
+      <input id="registerStudentFullName" type="text" maxlength="120" autocomplete="name" placeholder="Enter the student's full name">
+    </div>
     <div id="teacherRegisterNameField" class="hidden">
       <label for="registerTeacherFullName">Teacher full name</label>
       <input id="registerTeacherFullName" type="text" maxlength="120" autocomplete="name" placeholder="Enter your full name">
     </div>
+    <label for="registerEmail" id="registerLoginLabel">Choose a username</label>
+    <input id="registerEmail" type="text" maxlength="120" autocomplete="username" autocapitalize="none" placeholder="Choose a username">
     <div id="studentRegisterIdentityFields">
       <label for="registerStudentContactEmail">Student's email address</label>
       <input id="registerStudentContactEmail" type="email" maxlength="120" autocomplete="email" autocapitalize="none" placeholder="Enter an active email address">
@@ -5616,7 +5620,7 @@ function registerAccount() {
   const age=ageValue===""?null:Number(ageValue);
   const password=document.getElementById("registerPassword").value;
   const confirmPassword=document.getElementById("confirmRegisterPassword").value;
-  if(!email||!gender||!school||!password||!confirmPassword||(role==="student"&&(!stage||!username))){setRegisterStatus("Please complete all required fields, including your full name where required, username, email address and stage. Age is optional.",true);return;}
+  if(!email||!gender||!school||!password||!confirmPassword||(role==="student"&&(!stage||!username||!studentFullName))){setRegisterStatus("Please complete all required fields, including your full name where required, username, email address and stage. Age is optional.",true);return;}
   if(school.length>120){setRegisterStatus("School name must be 120 characters or fewer.",true);return;}
   if(location.length>120){setRegisterStatus("Location must be 120 characters or fewer.",true);return;}
   if(age!==null&&(!Number.isInteger(age)||age<5||age>100)){setRegisterStatus("Enter a valid age between 5 and 100, or leave Age blank.",true);return;}
@@ -5627,7 +5631,7 @@ function registerAccount() {
   if(typeof window.SnowFirebase.registerAccount!=="function"){setRegisterStatus("Account registration service is not connected. Please install the latest APK.",true);return;}
   setRegisterStatus(role==="teacher"?"Creating your teacher account and sending an email verification link...":"Creating your student account...");
   try {
-    window.SnowFirebase.registerAccount(role==="student"?username:email,password,role,gender,school,age===null?"":String(age),location,role==="student"?stage:"",role==="student"?email:"",role==="teacher"?teacherFullName:"",role==="teacher"?"handleTeacherEmailVerificationSent":"handleFirebaseAuthResult");
+    window.SnowFirebase.registerAccount(role==="student"?username:email,password,role,gender,school,age===null?"":String(age),location,role==="student"?stage:"",role==="student"?email:"",role==="student"?studentFullName:"",role==="teacher"?teacherFullName:"",role==="teacher"?"handleTeacherEmailVerificationSent":"handleFirebaseAuthResult");
   } catch(e) { setRegisterStatus("Could not start account creation. Close and reopen the app, then try again.",true); }
 }
 function handleTeacherEmailVerificationSent(raw) {
