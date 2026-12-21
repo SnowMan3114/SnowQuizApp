@@ -4202,6 +4202,8 @@ function chooseAccountType(role) {
   if (registerLabel) registerLabel.textContent = isStudent ? "Username" : "Email address";
   if (registerNote) registerNote.textContent = isStudent ? "Create your student account with a username and an active email address." : "Enter your email address and create a password. We will send you a verification link by email.";
   document.getElementById("studentRegisterIdentityFields")?.classList.toggle("hidden",!isStudent);
+  document.getElementById("studentRegisterNameField")?.classList.toggle("hidden",!isStudent);
+  document.getElementById("teacherRegisterNameField")?.classList.toggle("hidden",isStudent);
   // Stage is required for students and must be visible during student registration.
   document.getElementById("registerStageField")?.classList.toggle("hidden",!isStudent);
   if (registerInput) registerInput.type = isStudent ? "text" : "email";
