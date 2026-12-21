@@ -54,6 +54,8 @@ service cloud.firestore {
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['ownerUid', 'role', 'requestedEmail', 'status', 'createdAt'])
         && request.resource.data.ownerUid == request.auth.uid
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == request.resource.data.role
         && request.resource.data.role in ['student', 'teacher']
         && request.resource.data.requestedEmail is string
         && request.resource.data.requestedEmail.size() >= 6
