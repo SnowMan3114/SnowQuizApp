@@ -5096,6 +5096,76 @@ function seedBasic7PhysicalEducationHealthExpansion1(){
  return added;
 }
 
+
+function seedBasic8EnglishLanguageExpansion1() {
+  if(localStorage.getItem("snowQuizBasic8EnglishLanguageExpansion1V1")==="done")return 0;
+  const data={
+"Oral Language":[
+["During a class debate, Ama wants to disagree without offending her classmate. Which response is best?","I respect your view, but I would like to offer another opinion.","Your idea is foolish.","You should stop talking.","I will not listen to you."],
+["A learner is introducing a guest speaker at assembly. Which information should be included first?","The guest's name and relevant role","The guest's favourite colour","A rumour about the guest","An unrelated personal story"],
+["Kojo speaks too softly during a presentation. What should he improve?","Voice projection and clear articulation","Speaking faster without pauses","Turning his back to the audience","Using more difficult words"]
+],
+"Listening Comprehension":[
+["A headteacher announces that the quiz begins at 9:30 a.m. in the library. Which two details tell learners where and when to report?","9:30 a.m. and the library","The headteacher and the quiz","The school and the learners","The morning and the announcement"],
+["A speaker says, 'Although the road was flooded, the ambulance arrived.' What can a listener infer?","The ambulance reached its destination despite difficulty.","The ambulance caused the flood.","The road was completely dry.","The ambulance never travelled."],
+["A learner misses one step in an oral instruction. What is the most appropriate action?","Politely ask the speaker to repeat that step.","Guess and continue regardless.","Interrupt with an unrelated question.","Ignore the remaining instructions."]
+],
+"Reading Comprehension":[
+["A notice is pinned on a school board. You need to find the date of the sports festival quickly. Which reading strategy is most useful?","Scanning for the date","Reading every line aloud","Summarising before reading","Predicting the writer's age"],
+["A passage describes a farmer who saves part of each harvest for planting. What quality does this action demonstrate?","Planning ahead","Carelessness","Wastefulness","Impatience"],
+["A text gives several examples to support the claim that trees protect the environment. What should a reader identify?","The claim and its supporting evidence","Only the number of paragraphs","The writer's handwriting","The colour of the paper"]
+],
+"Grammar and Sentence Structure":[
+["The class captain reports, 'Neither the teacher nor the pupils __ absent.' Choose the correct verb.","were","was","is","be"],
+["A learner writes, 'The books was arranged neatly.' Which correction is accurate?","The books were arranged neatly.","The books is arranged neatly.","The books has arrange neatly.","The books be arranged neatly."],
+["Which sentence correctly combines the ideas 'It was raining' and 'We continued the match'?","Although it was raining, we continued the match.","It was raining because we continued the match.","It was raining, unless we continued the match.","We continued the match, therefore it was raining."]
+],
+"Vocabulary Development":[
+["In a report, a student writes that the results were 'inconsistent'. What does this mean?","They were not always the same.","They were perfectly identical.","They were impossible to read.","They were deliberately hidden."],
+["A sign says 'Visitors must comply with the rules.' What does 'comply' mean?","Obey","Forget","Question loudly","Rewrite"],
+["Which word best replaces 'examine' in the sentence 'The committee will examine the proposal'?","Assess","Destroy","Celebrate","Ignore"]
+],
+"Narrative Writing":[
+["A story begins with a student discovering an unfamiliar bag outside the classroom. Which detail would best build suspense?","A strange sound came from inside the bag.","The student ate breakfast yesterday.","The classroom walls were painted last year.","The school has many desks."],
+["In a narrative, a character lies and later loses the trust of friends. Which event would best develop the conflict?","Friends discover the lie and confront the character.","The weather becomes sunny.","A new school bell is installed.","The narrator lists the school subjects."],
+["A learner is writing the ending of a story about a lost child. What should the resolution mainly do?","Show how the child is found and the problem is settled.","Introduce several unrelated characters.","Begin a different story.","Repeat the opening word for word."]
+],
+"Descriptive Writing":[
+["A learner describes a busy lorry station. Which sentence creates the strongest sensory image?","Engines roared as traders called out beneath the hot afternoon sun.","The station was a place.","There were many things there.","It was good and interesting."],
+["Which revision makes 'The flower was nice' more precise?","The bright hibiscus had delicate red petals.","The flower was very, very nice.","The flower was something.","The flower was there."],
+["A writer wants readers to imagine the smell of a bakery. Which detail is most suitable?","The warm scent of freshly baked bread filled the room.","The oven was beside the door.","The baker wore an apron.","The shop opened at six."]
+],
+"Argumentative Writing":[
+["A learner argues that the school should provide more reading books. Which evidence would strengthen the claim most?","A survey showing learners lack suitable reading materials","A rumour that books are expensive","An unrelated story about football","A personal insult directed at the headteacher"],
+["An essay presents an opposing view before explaining why the writer disagrees. What is this opposing view called?","Counterargument","Conclusion","Greeting","Setting"],
+["Which sentence is the clearest thesis for an essay on school sanitation?","Every school should provide clean toilets and reliable handwashing facilities.","Sanitation is a word.","I saw a toilet yesterday.","Some people like school."]
+],
+"Formal and Informal Letters":[
+["A learner writes to the district director requesting repairs to a classroom roof. Which tone is most appropriate?","Respectful, clear and formal","Angry and insulting","Overly casual with slang","Threatening and demanding"],
+["You are writing an informal letter to a cousin about your holiday. Which opening is most suitable?","Dear Kofi, I hope you are doing well.","To Whom It May Concern:","Dear Sir or Madam,","I hereby submit this petition."],
+["A formal letter has a clear subject but no supporting details. What should the writer add to the body?","Relevant facts explaining the request","Unrelated jokes and stories","Only repeated greetings","A list of favourite songs"]
+],
+"Summary Writing":[
+["A passage explains three causes of flooding and gives several examples. What should a good summary contain?","The three main causes in concise language","Every example copied in full","The writer's unrelated opinion","Only the final sentence"],
+["A learner copies a whole paragraph into a summary. What is the best improvement?","Select key points and restate them briefly in own words.","Add more copied paragraphs.","Replace the main idea with a joke.","Include every minor detail."],
+["Two paragraphs describe the same central idea using different examples. What should the summariser do?","Combine the shared idea and omit repeated examples.","Write both paragraphs word for word.","Ignore the central idea.","Invent a new argument."]
+],
+"Literature":[
+["In a play, a character speaks alone on stage to reveal private thoughts. What is this speech commonly called?","Soliloquy","Stanza","Proverb","Narration"],
+["A poem repeats the same consonant sound at the beginning of nearby words. Which device is used?","Alliteration","Metaphor","Irony","Hyperbole"],
+["A story shows a greedy character losing friends because of selfish actions. What is the most likely theme?","The harmful effects of selfishness","The importance of expensive clothes","The value of avoiding work","The benefits of dishonesty"]
+]
+  };
+  let added=0;
+  Object.entries(data).forEach(([topic,rows])=>rows.forEach(([q,correct,w1,w2,w3])=>{
+    if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="English Language"&&x.topic===topic&&x.q===q)){
+      const opts=[correct,w1,w2,w3],order=shuffle([0,1,2,3]);
+      bank.push({className:"Basic 8",subject:"English Language",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+    }
+  }));
+  if(added)saveBank();localStorage.setItem("snowQuizBasic8EnglishLanguageExpansion1V1","done");return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -6773,6 +6843,7 @@ seedBasic8Mathematics();
 repairBasic8MathInequalities();
 seedBasic8Science();
 seedBasic8EnglishLanguage();
+seedBasic8EnglishLanguageExpansion1();
 seedBasic8SocialStudies();
 seedBasic8RME();
 seedBasic8CareerTechnology();
