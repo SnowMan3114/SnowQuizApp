@@ -3442,7 +3442,7 @@ const englishLanguageBECEExpansion1 = {
 };
 
 function seedEnglishLanguageBECE() {
-  if (localStorage.getItem("snowQuizEnglishLanguageBECEv1") === "done") return 0;
+  if (localStorage.getItem("snowQuizEnglishLanguageBECEv2") === "done") return 0;
   let added = 0;
   Object.entries({...englishLanguageBECE,...englishLanguageBECEExpansion1}).forEach(([topic, rows]) => rows.forEach(row => {
     const [q,a,b,c,d,answer] = row;
@@ -3453,7 +3453,7 @@ function seedEnglishLanguageBECE() {
     }
   }));
   if (added) saveBank();
-  localStorage.setItem("snowQuizEnglishLanguageBECEv1","done");
+  localStorage.setItem("snowQuizEnglishLanguageBECEv2","done");
   return added;
 }
 
