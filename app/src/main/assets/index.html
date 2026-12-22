@@ -5987,6 +5987,64 @@ function seedBasic8EnglishLanguageExpansion2(){
  if(added)saveBank();localStorage.setItem(key,"done");return added;
 }
 
+
+function seedBasic8MathematicsExpansion2(){
+ const key="snowQuizBasic8MathematicsExpansion2V1";
+ if(localStorage.getItem(key)==="done")return 0;
+ const rows=[
+ ["Number Operations","A school printer produces 125 worksheets each day for 8 days. How many worksheets does it produce?","1,000","900","1,025","850"],
+ ["Number Operations","A trader buys 36 cartons with 24 bottles in each carton. How many bottles are there altogether?","864","824","844","884"],
+ ["Number Operations","A water company has 3,600 litres to share equally among 12 tanks. How many litres go into each tank?","300","30","360","320"],
+ ["Fractions and Decimals","A tailor uses 0.375 metres of cloth from a 1-metre piece. What fraction of the metre remains?","5/8","3/8","1/2","7/8"],
+ ["Fractions and Decimals","A recipe needs 3/4 cup of flour per batch. How much flour is needed for 4 batches?","3 cups","2 cups","4 cups","2 1/2 cups"],
+ ["Fractions and Decimals","A learner's test score increases from 0.65 to 0.8 of the total marks. What is the increase in percentage points?","15 percentage points","1.5 percentage points","8 percentage points","35 percentage points"],
+ ["Integers","At 6 a.m. the temperature is -4°C. By noon it rises 11°C. What is the noon temperature?","7°C","-15°C","15°C","-7°C"],
+ ["Integers","A diver is 18 m below sea level and descends another 7 m. What is the diver's position?","-25 m","-11 m","25 m","11 m"],
+ ["Integers","A football team loses 3 points for each of 4 penalties. What integer represents the total change in its score?","-12","12","-7","7"],
+ ["Ratio and Proportion","A paint mixture uses 2 cups of blue paint for every 5 cups of white paint. How many cups of white paint are needed for 8 cups of blue paint?","20","13","16","25"],
+ ["Ratio and Proportion","A car travels 180 km using 15 litres of fuel. At the same rate, how far can it travel using 25 litres?","300 km","270 km","250 km","320 km"],
+ ["Ratio and Proportion","A map uses a scale of 1 cm to 5 km. Two towns are 7.5 cm apart on the map. What is their actual distance?","37.5 km","12.5 km","35 km","40 km"],
+ ["Percentages","A school has 800 learners and 35% participate in sports. How many learners participate?","280","260","300","320"],
+ ["Percentages","A phone costing GH₵1,200 is discounted by 10%. What is its new price?","GH₵1,080","GH₵1,100","GH₵1,020","GH₵1,120"],
+ ["Percentages","A farmer's harvest increases from 400 bags to 500 bags. What is the percentage increase?","25%","20%","100%","10%"],
+ ["Algebraic Expressions","A taxi fare is GH₵12 plus GH₵4 for every kilometre travelled. What is the fare for k kilometres?","12 + 4k","4 + 12k","16k","12k - 4"],
+ ["Algebraic Expressions","Evaluate 3a + 2b when a = 4 and b = 5.","22","20","24","17"],
+ ["Algebraic Expressions","A rectangle has length x + 3 and width x. Which expression represents its perimeter?","4x + 6","2x + 3","x² + 3","4x + 3"],
+ ["Linear Equations","A learner buys 4 identical pens and pays GH₵28. If each pen costs x cedis, which equation represents the purchase?","4x = 28","x + 4 = 28","4 + x = 28","28x = 4"],
+ ["Linear Equations","Solve 3(x + 2) = 21.","5","7","6","9"],
+ ["Linear Equations","A number is multiplied by 5 and then 8 is subtracted. The result is 27. What is the number?","7","5","8","9"],
+ ["Inequalities","A hall can hold at most 250 people. If n represents the number of people, which inequality is correct?","n ≤ 250","n ≥ 250","n > 250","n < 0"],
+ ["Inequalities","A learner needs more than 60 marks to qualify. Which score satisfies this condition?","61","60","59","50"],
+ ["Inequalities","Solve 2x + 5 ≤ 17 for x.","x ≤ 6","x ≥ 6","x ≤ 11","x ≥ 11"],
+ ["Sequences","A school saves GH₵15 in the first week and increases the saving by GH₵5 each week. How much is saved in the 7th week?","GH₵45","GH₵40","GH₵50","GH₵35"],
+ ["Sequences","The sequence 2, 6, 18, 54, ... follows a constant multiplication rule. What is the next term?","162","108","72","216"],
+ ["Sequences","The nth term of a sequence is 4n - 1. What is the 10th term?","39","40","41","35"],
+ ["Geometry","A triangle has angles 2x, 3x and 4x. What is the value of x?","20°","15°","25°","30°"],
+ ["Geometry","The exterior angle of a triangle equals the sum of its two opposite interior angles. If those angles are 45° and 65°, find the exterior angle.","110°","100°","120°","130°"],
+ ["Geometry","A quadrilateral has three angles of 90°, 85° and 105°. Find the fourth angle.","80°","70°","90°","100°"],
+ ["Transformations","Point P(-3, 4) is reflected in the y-axis. What are its new coordinates?","(3, 4)","(-3, -4)","(3, -4)","(4, -3)"],
+ ["Transformations","A point (2, 5) is translated 4 units right and 3 units down. What is its image?","(6, 2)","(-2, 8)","(6, 8)","(-2, 2)"],
+ ["Transformations","A shape is enlarged by scale factor 2. What happens to each of its side lengths?","Each side length doubles","Each side length halves","The side lengths remain unchanged","Each side length becomes zero"],
+ ["Mensuration","A rectangular field is 25 m long and 14 m wide. What is its area?","350 m²","78 m²","39 m²","175 m²"],
+ ["Mensuration","A cylindrical container has radius 7 cm and height 10 cm. Using π = 22/7, find its volume.","1,540 cm³","440 cm³","770 cm³","3,080 cm³"],
+ ["Mensuration","A prism has a cross-sectional area of 18 cm² and length 9 cm. What is its volume?","162 cm³","54 cm³","81 cm³","180 cm³"],
+ ["Statistics","The marks of five learners are 6, 8, 10, 12 and 14. What is their mean mark?","10","8","11","12"],
+ ["Statistics","A class records the number of books read: 2, 3, 3, 4, 8. What is the median?","3","4","3.5","8"],
+ ["Statistics","A learner records daily temperatures of 24°C, 27°C, 25°C, 30°C and 26°C. What is the range?","6°C","5°C","4°C","7°C"],
+ ["Probability","A bag contains 5 red, 3 blue and 2 green counters. What is the probability of selecting a green counter?","1/5","1/2","3/10","2/5"],
+ ["Probability","A fair coin is tossed twice. What is the probability of getting two heads?","1/4","1/2","1/3","3/4"],
+ ["Probability","A box contains 4 yellow and 6 black balls. What is the probability of not selecting a yellow ball?","3/5","2/5","1/5","4/5"]
+ ];
+ let added=0;
+ rows.forEach(([topic,q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Mathematics"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Mathematics",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ });
+ if(added)saveBank();localStorage.setItem(key,"done");return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -7663,6 +7721,7 @@ seedBasic8Computing();
 seedBasic8ComputingExpansion1();
 seedBasic8Mathematics();
 seedBasic8MathematicsExpansion1();
+seedBasic8MathematicsExpansion2();
 repairBasic8MathInequalities();
 seedBasic8Science();
 seedBasic8ScienceExpansion1();
