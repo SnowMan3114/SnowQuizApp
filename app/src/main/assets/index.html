@@ -6155,6 +6155,61 @@ function seedBasic8ScienceExpansion2() {
 }
 
 
+function seedBasic8SocialStudiesExpansion2() {
+ const key="snowQuizBasic8SocialStudiesExpansion2V1";
+ if(localStorage.getItem(key)==="done")return 0;
+ const rows=[
+ ["Environmental Issues","A community notices that a nearby stream has become brown after mining activities upstream. Which action would best address the source of the pollution?","Require mining operators to prevent and treat waste before discharge","Encourage residents to collect the polluted water","Dump household refuse into the stream","Remove all trees along the riverbank"],
+ ["Environmental Issues","After a cholera outbreak, health officers discover that residents drink water contaminated by human waste. Which measure is most effective for preventing a similar outbreak?","Protect water sources and provide proper sanitation","Allow open defecation near streams","Dispose of sewage in drains leading to the river","Stop boiling or treating drinking water"],
+ ["Environmental Issues","A school conducts an energy audit and finds that lights remain on in empty classrooms. Which recommendation is most suitable?","Switch off lights and appliances when they are not needed","Keep all lights on throughout the day","Use more appliances at the same time","Leave computers running overnight"],
+ ["Mapping Skills","A map has a scale of 1:50,000. What ground distance is represented by 4 cm on the map?","2 km","20 km","200 m","4 km"],
+ ["Mapping Skills","A learner is facing north and turns to the right. In which direction is the learner now facing?","East","West","South","North-west"],
+ ["Mapping Skills","A map uses a blue line to represent a river and a black line to represent a road. What explains the meaning of these signs?","The map key or legend","The map title only","The north arrow only","The scale statement"],
+ ["Understanding Our Natural World","A settlement is built on a steep slope where trees have been removed. Heavy rain causes soil to move downhill. Which hazard is occurring?","Landslide","Drought","Earthquake","Tsunami"],
+ ["Understanding Our Natural World","A district experiences flooding after several days of heavy rainfall. Which action can reduce future flood damage?","Keep waterways clear and avoid building on flood plains","Block streams to create footpaths","Remove vegetation from riverbanks","Dump refuse into storm drains"],
+ ["Understanding Our Natural World","A family prepares an emergency bag with a torch, water, first-aid supplies and a radio. What are they preparing for?","A possible disaster or emergency","A school sports competition","A routine market visit","A family celebration"],
+ ["The Family","A household includes parents and their children only. Which family system does this describe?","Nuclear family","Extended family","Clan council","Community association"],
+ ["The Family","A child receives care and guidance from grandparents, uncles and aunts as well as parents. Which feature is illustrated?","Support from the extended family","Absence of family relationships","A single-person household","A formal workplace"],
+ ["The Family","Two siblings disagree about sharing household chores. Which response best promotes healthy family relationships?","Discuss responsibilities fairly and listen to each other","Refuse to communicate","Allow one sibling to do every task","Use threats to settle the disagreement"],
+ ["Population","A country has a large proportion of children and young people. What may the government need to prioritise?","Schools, healthcare and future employment opportunities","Only retirement homes","Reducing all education facilities","Stopping all public health services"],
+ ["Population","A town's population grows rapidly but housing and sanitation do not improve. Which problem is likely to increase?","Overcrowding and pressure on public services","A complete disappearance of waste","Unlimited job opportunities","Automatic improvement in living conditions"],
+ ["Population","A population pyramid has a very broad base and a narrow top. What does this usually suggest?","A high proportion of young people","A population made up only of elderly people","No births over many years","Equal numbers in every age group"],
+ ["Adolescent Development","A teenager is pressured by friends to skip school and join an unsafe activity. What is the best response?","Make a responsible decision and seek support from a trusted adult","Follow the group to gain approval","Hide the activity from every responsible adult","Encourage younger pupils to join"],
+ ["Adolescent Development","A learner experiences rapid physical and emotional changes during adolescence. What is a healthy way to manage these changes?","Seek reliable guidance and practise healthy habits","Believe every rumour from peers","Avoid all communication with caregivers","Compare personal development with everyone else"],
+ ["Adolescent Development","A student is being mocked because of changes in appearance during puberty. What should classmates do?","Treat the student with respect and discourage teasing","Spread the story to other classes","Give the student insulting nicknames","Share private information online"],
+ ["Self-Identity","A learner lists personal strengths, interests and values when choosing a future career. What is the learner developing?","Self-awareness","Prejudice","Dependency","Peer pressure"],
+ ["Self-Identity","A student refuses to cheat in an examination even when friends insist. Which personal quality is demonstrated?","Integrity","Dishonesty","Intolerance","Carelessness"],
+ ["Self-Identity","A learner respects classmates from different backgrounds while being proud of Ghanaian culture. What does this show?","A positive identity with respect for diversity","Rejection of all other cultures","Lack of national identity","Disrespect for others"],
+ ["Citizenship","Residents elect an assembly member to represent their concerns. Which civic principle is demonstrated?","Democratic participation","Military rule","Private ownership","Traditional inheritance"],
+ ["Citizenship","A citizen notices that public property has been damaged. What is a responsible action?","Report the damage and help protect public property","Destroy another public facility","Ignore the damage and encourage others to do so","Take the property for personal use"],
+ ["Citizenship","During a community meeting, a young person respectfully shares an opinion about a local project. Which right is being exercised?","Freedom of expression","Right to seize public property","Right to avoid all laws","Right to threaten others"],
+ ["Human Rights","A school refuses to admit a qualified learner because of the learner's disability. Which principle is being violated?","Equality and non-discrimination","Responsible taxation","Environmental conservation","Freedom of movement only"],
+ ["Human Rights","A person is arrested and held without being informed of the reason. Which human-rights concern arises?","The right to fair treatment and due process","The right to own a business","The duty to pay utility bills","The right to travel abroad"],
+ ["Human Rights","A learner's classmates share a private photograph without permission. Which right should they respect?","The person's privacy and dignity","The right to damage property","The right to spread rumours","The right to exclude others"],
+ ["National Development","A district assembly consults residents before selecting a borehole project. Why is public participation useful?","It helps identify community needs and build ownership","It guarantees that no maintenance will be needed","It removes the need for planning","It prevents residents from asking questions"],
+ ["National Development","A community maintains a market and keeps it clean to attract traders and customers. Which development outcome is most likely?","Improved local economic activity","Reduced access to goods","An increase in abandoned facilities","A decline in community cooperation"],
+ ["National Development","A government invests in skills training for young people. How can this support national development?","It improves the skills and productivity of the workforce","It prevents people from gaining employment","It reduces the need for education","It makes public services unnecessary"],
+ ["Financial Literacy","A worker receives a salary and decides to save a fixed amount every month before spending the rest. Which habit is demonstrated?","Regular saving and budgeting","Impulse buying","Borrowing for every purchase","Ignoring financial goals"],
+ ["Financial Literacy","A learner compares the price, quality and usefulness of two school bags before buying one. Which skill is being practised?","Informed consumer decision-making","Wasteful spending","Avoiding all comparisons","Unplanned borrowing"],
+ ["Financial Literacy","A person promises to repay a loan but repeatedly spends the money on non-essential items. What is the likely consequence?","Difficulty meeting repayment obligations","Automatic increase in savings","Guaranteed financial security","No effect on the person's finances"],
+ ["Tourism","A village protects a waterfall and trains local guides to welcome visitors. How can tourism benefit the community?","Create jobs and income while supporting local businesses","Stop all cultural activities","Make conservation unnecessary","Prevent visitors from learning local history"],
+ ["Tourism","Visitors are asked not to litter or damage historic buildings. Which type of tourism practice is encouraged?","Responsible and sustainable tourism","Destructive tourism","Unregulated extraction","Mass littering"],
+ ["Ghana's Development","Ghana became a republic in 1960. What important constitutional change did this bring?","Ghana became a republic with a president as head of state","Ghana became a colony again","The country joined another country's parliament","The office of head of state was abolished"]
+ ];
+ let added=0;
+ rows.forEach(([topic,q,correct,w1,w2,w3])=>{
+  if(!bank.some(item=>item.className==="Basic 8"&&item.subject==="Social Studies"&&item.topic===topic&&item.q===q)){
+   const options=[correct,w1,w2,w3],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Social Studies",topic,q,options:order.map(i=>options[i]),answer:order.indexOf(0),starter:true});
+   added++;
+  }
+ });
+ if(added)saveBank();
+ localStorage.setItem(key,"done");
+ return added;
+}
+
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -7842,6 +7897,7 @@ seedBasic8EnglishLanguageExpansion1();
 seedBasic8EnglishLanguageExpansion2();
 seedBasic8SocialStudies();
 seedBasic8SocialStudiesExpansion1();
+seedBasic8SocialStudiesExpansion2();
 seedBasic8RME();
 seedBasic8RMEExpansion1();
 seedBasic8RMEExpansion2();
