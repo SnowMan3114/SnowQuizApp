@@ -4669,6 +4669,63 @@ function seedBasic7Expansion() {
   return added;
 }
 
+
+/* Additional scenario-based Basic 7 Social Studies questions. */
+function seedBasic7SocialStudiesExpansion1() {
+  const seedKey = "snowQuizBasic7SocialStudiesExpansion1V1";
+  if (localStorage.getItem(seedKey) === "done") return 0;
+  const rows = [
+    ["Environmental Issues","A community's gutters are blocked with plastic waste before the rainy season. What is the most likely danger?","Flooding","Improved drainage","Cleaner streams","More farmland",0],
+    ["Environmental Issues","Residents notice that a nearby stream has become dirty after people wash chemicals and dump refuse in it. What should the community do first?","Organise proper waste disposal and protect the stream","Encourage more dumping","Use the stream for drinking without treatment","Block the stream completely",0],
+    ["Environmental Issues","A farmer clears every tree on a steep slope before planting. Which problem is most likely to increase?","Soil erosion","Soil formation","Wildlife protection","Rainwater storage",0],
+    ["Environmental Issues","A school wants to reduce the amount of rubbish sent to the dumpsite. Which action is most helpful?","Separate reusable and recyclable materials","Mix all waste together","Burn plastics beside classrooms","Throw waste into drains",0],
+    ["Environmental Issues","During a clean-up exercise, learners remove stagnant water from containers around the school. Which health risk are they helping to reduce?","Mosquito breeding","Food preservation","Soil fertility","Air circulation",0],
+    ["Mapping Skills","A learner draws a map of the school and uses symbols for the library, office and classroom blocks. What helps readers understand the symbols?","A key or legend","A weather report","A population table","A time schedule",0],
+    ["Mapping Skills","On a map, the clinic is north of the market. In which direction is the market from the clinic?","South","North","East","West",0],
+    ["Mapping Skills","A map has a scale of 1 cm to 2 km. Two towns are 4 cm apart on the map. What is their actual distance?","8 km","2 km","4 km","6 km",0],
+    ["Mapping Skills","A student needs to locate Ghana's neighbouring countries on a map. Which tool will be most useful?","A map of West Africa","A thermometer","A barometer","A rainfall chart",0],
+    ["Understanding Our Natural World","A group compares the Akuapem-Togo Range with the Volta River. Which statement correctly identifies them?","The range is a mountain feature and the Volta is a river","Both are oceans","The range is a river and the Volta is a desert","Both are man-made features",0],
+    ["Understanding Our Natural World","A farmer observes that crops grow well where the soil is fertile and water is available. Which natural factors are supporting farming?","Soil and water","Plastic and glass","Roads and buildings","Machines and vehicles",0],
+    ["Understanding Our Natural World","A learner explains that the sun provides light and heat to Earth. What type of natural resource is sunlight?","Renewable resource","Non-renewable mineral","Manufactured resource","Human resource",0],
+    ["Adolescent Reproductive Health","A learner is worried about physical changes during puberty. What is the best first step?","Seek accurate guidance from a trusted adult or health professional","Believe every rumour from friends","Keep all concerns secret even when worried","Take medicine without advice",0],
+    ["Adolescent Reproductive Health","A friend pressures Ama to do something that makes her uncomfortable. What should Ama do?","Say no firmly and seek support from a trusted adult","Agree because friendship requires it","Keep quiet and blame herself","Follow the pressure to avoid questions",0],
+    ["Adolescent Reproductive Health","A student hears a false claim about puberty on social media. What should the student do?","Check reliable health information and ask a qualified person","Share it immediately","Treat every online post as fact","Use the claim to tease classmates",0],
+    ["Adolescent Reproductive Health","Which habit supports personal health during adolescence?","Maintaining good hygiene and a balanced diet","Skipping meals regularly","Avoiding all physical activity","Sharing personal medication",0],
+    ["Socialisation","Kojo learns to greet elders respectfully by observing his family. Which process is taking place?","Socialisation","Migration","Industrialisation","Urbanisation",0],
+    ["Socialisation","A new learner joins a school club and learns its rules and values. Which agent of socialisation is influencing the learner?","Peer group","Climate","Mineral deposit","Road network",0],
+    ["Socialisation","A child learns the local language and community customs at home. What does this show?","The family helps transmit culture","The family controls the weather","The family creates all natural resources","The family replaces every school",0],
+    ["Population","A town's population increases because many people move there for work. What is this movement called?","In-migration","Emigration","Drought","Deforestation",0],
+    ["Population","A district has many young children and few schools. Which service should planners consider expanding?","Basic education facilities","Luxury hotels only","Large stadiums only","More nightclubs",0],
+    ["Population","A community records the number of people living in each household. What information is it collecting?","Population data","Rainfall data","Soil data","Trade balance",0],
+    ["Self-Identity","Esi recognises her strengths, interests and areas she needs to improve. What is she developing?","Self-awareness","Prejudice","Dependence","Discrimination",0],
+    ["Self-Identity","A learner is mocked because of a disability but continues to participate and asks the school for support. Which quality is demonstrated?","Self-confidence and resilience","Dishonesty","Intolerance","Carelessness",0],
+    ["Self-Identity","Yaw respects classmates from different ethnic backgrounds while valuing his own culture. What does this show?","Positive identity and respect for diversity","Rejection of all cultures","Cultural superiority","Lack of self-awareness",0],
+    ["Citizenship and Human Rights","A school prefect listens fairly to both learners during a disagreement. Which right-related value is being practised?","Fairness and respect","Favouritism","Intimidation","Exclusion",0],
+    ["Citizenship and Human Rights","A community member sees public property being damaged. What is the responsible action?","Report it to the appropriate authority","Join in the destruction","Ignore it and encourage others","Sell the damaged property",0],
+    ["Citizenship and Human Rights","A learner disagrees with another person's opinion during a discussion. What should the learner do?","Express the disagreement respectfully","Threaten the speaker","Prevent the person from speaking","Spread rumours about the person",0],
+    ["Human Resource Development","A district trains young people in carpentry, catering and computer skills. What is the main purpose?","To improve people's skills and productivity","To reduce people's knowledge","To discourage employment","To waste community resources",0],
+    ["Human Resource Development","A company provides safety training before workers use new machines. Which benefit is most likely?","Workers become more competent and safer","Machines no longer need maintenance","Workers can ignore instructions","The company stops producing goods",0],
+    ["Financial and Investment Issues","Abena receives money for the school term and sets aside part of it for emergencies. What is she practising?","Saving","Overspending","Borrowing","Bartering",0],
+    ["Financial and Investment Issues","A family compares prices and makes a list before shopping. Which skill are they using?","Budgeting and planning","Impulse buying","Wasteful spending","Speculation",0],
+    ["Tourism","Visitors come to see a community's waterfall and buy food from local sellers. How can tourism benefit the community?","It creates income and employment","It stops all local businesses","It removes the need to protect nature","It guarantees that prices never change",0],
+    ["Tourism","A tour guide asks visitors not to litter at a heritage site. Why is this important?","It protects the attraction for future visitors","It makes the site less valuable","It encourages environmental damage","It prevents local people from working",0],
+    ["Independent Ghana","A school holds a programme to remember Ghana's independence. Which date is being commemorated?","6 March 1957","1 July 1960","25 May 1963","4 August 1947",0],
+    ["Independent Ghana","Learners discuss why independence was important to Ghana. Which outcome is most closely associated with independence?","Ghana gained freedom from British colonial rule","Ghana became part of another colony","Ghana stopped governing itself","Ghana abandoned its national identity",0]
+  ];
+  let added = 0;
+  rows.forEach(([topic,q,a,b,c,d,answer]) => {
+    const exists = bank.some(item => item.className === "Basic 7" && item.subject === "Social Studies" && item.topic === topic && item.q === q);
+    if (!exists) {
+      const options = [a,b,c,d], order = shuffle([0,1,2,3]);
+      bank.push({className:"Basic 7",subject:"Social Studies",topic,q,options:order.map(i=>options[i]),answer:order.indexOf(answer),starter:true,examType:"practice"});
+      added++;
+    }
+  });
+  if (added) saveBank();
+  localStorage.setItem(seedKey, "done");
+  return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -6319,6 +6376,7 @@ loadStudentProfiles();
 loadBank();
 seedStarterBank();
 seedBasic7Expansion();
+seedBasic7SocialStudiesExpansion1();
 seedBasic7RMEGodCreationTopic();
 seedAkuapemTwiBECE();
 seedComputingBECE();
