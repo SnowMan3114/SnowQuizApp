@@ -5456,6 +5456,60 @@ function seedBasic8AkuapemTwiExpansion1(){
  return added;
 }
 
+
+function seedBasic8FrenchExpansion1(){
+ const key="snowQuizBasic8FrenchExpansion1V1";
+ if(localStorage.getItem(key)==="done")return 0;
+ const rows=[
+ ["Communication","Tu téléphones à ton ami pour l'inviter à ton anniversaire. Quelle phrase utilises-tu ?","Je t'invite à mon anniversaire samedi.","Je ferme la porte.","Je suis à l'hôpital.","Il pleut beaucoup."],
+ ["Communication","Ton ami accepte ton invitation. Que dit-il ?","Avec plaisir, merci !","Je refuse poliment.","Je ne connais pas la route.","Il est huit heures."],
+ ["Communication","Tu ne peux pas assister à une fête. Quelle réponse est polie ?","Merci, mais je ne peux pas venir.","Je viens certainement.","Donne-moi ton livre.","Où est la gare ?"],
+ ["Communication","Au téléphone, tu veux parler à Madame Kofi. Que demandes-tu ?","Pourrais-je parler à Madame Kofi, s'il vous plaît ?","Combien coûte ce pain ?","Quel temps fait-il ?","Je voudrais une chemise."],
+ ["Communication","Quel mot peux-tu dire pour terminer poliment un appel téléphonique ?","Au revoir, bonne journée !","Ouvre la fenêtre !","Je m'appelle Paul.","Il fait chaud."],
+ ["Communication","Quel métier correspond à « un médecin » ?","Doctor","Farmer","Tailor","Driver"],
+ ["Communication","Ta sœur veut devenir enseignante. Comment dit-elle cela ?","Je veux devenir enseignante.","Je suis au marché.","Je téléphone à ma mère.","Je n'aime pas lire."],
+ ["Communication","Ton correspondant te demande ton numéro de téléphone. Quelle phrase convient ?","Mon numéro est le 024...","Mon adresse est grande.","Je suis très content.","Il est midi."],
+ ["Family and Relationships","Tu présentes ton oncle à un ami. Quelle phrase est correcte ?","Je te présente mon oncle.","Voici ma maison hier.","Je vais au marché demain.","Il fait beau aujourd'hui."],
+ ["Family and Relationships","« La fille de mon frère » est ma…","nièce","tante","grand-mère","mère"],
+ ["School Life","Un nouvel élève demande où se trouve la bibliothèque. Quelle réponse est utile ?","La bibliothèque est à côté de la salle de classe.","J'ai douze ans.","Mon père est médecin.","Je préfère le riz."],
+ ["School Life","Le professeur demande aux élèves d'ouvrir leurs livres. Quelle consigne est correcte ?","Ouvrez vos livres, s'il vous plaît.","Fermez la route.","Achetez des chaussures.","Appelez le médecin."],
+ ["Daily Activities","Kofi se réveille à six heures chaque matin. Comment dit-on cela ?","Kofi se réveille à six heures chaque matin.","Kofi a acheté six livres.","Kofi dort à l'école.","Kofi téléphone à midi."],
+ ["Daily Activities","Il est 7 h 30. Comment exprime-t-on cette heure ?","Il est sept heures et demie.","Il est midi.","Il est minuit.","Il est huit heures moins le quart."],
+ ["Daily Activities","Tu veux dire que tu fais tes devoirs après l'école. Quelle phrase est correcte ?","Je fais mes devoirs après l'école.","Je mange mes devoirs.","Je suis mon école.","Je dors mes livres."],
+ ["Food and Health","Au restaurant, tu veux commander du poisson avec du riz. Que dis-tu ?","Je voudrais du poisson avec du riz, s'il vous plaît.","Je voudrais une gare.","Je cherche un médecin hier.","Je téléphone à la pluie."],
+ ["Food and Health","Ton ami est malade et a de la fièvre. Quel conseil simple peux-tu lui donner ?","Tu devrais consulter un médecin.","Tu devrais courir sous le soleil.","Ne bois jamais d'eau.","Mange seulement des bonbons."],
+ ["Food and Health","Quel aliment est une source de vitamines ?","Les oranges","Le sel seulement","L'huile moteur","Le plastique"],
+ ["Travel","Tu demandes le chemin pour aller à la gare. Quelle question poses-tu ?","Où se trouve la gare, s'il vous plaît ?","Combien de frères as-tu ?","Quelle est ta profession ?","À quelle heure manges-tu ?"],
+ ["Travel","Le bus part à neuf heures. Comment dit-on cela ?","Le bus part à neuf heures.","Le bus est dans la cuisine.","Le bus mange à neuf heures.","Le bus est mon frère."],
+ ["Travel","Tu arrives dans une ville francophone et tu veux trouver un hôtel. Que demandes-tu ?","Où est l'hôtel le plus proche ?","Quel âge a ton père ?","Comment s'appelle ton professeur ?","Quel est ton plat préféré ?"],
+ ["Grammar","Choisis le bon article : « ___ école est grande. »","L'","Le","Un","Des"],
+ ["Grammar","Complète : « Nous ___ au marché le samedi. »","allons","allez","vais","va"],
+ ["Grammar","Choisis la forme correcte : « Elle ___ une lettre. »","écrit","écrivent","écris","écrivons"],
+ ["Grammar","Quel est le pluriel de « un cheval » ?","des chevaux","des chevals","un chevaux","les cheval"],
+ ["Grammar","Complète : « Hier, j'___ visité ma tante. »","ai","suis","est","ont"],
+ ["Grammar","Quel adjectif convient ? « Ama est une fille ___. »","intelligente","intelligent","intelligents","intelligentes"],
+ ["Reading Comprehension","Lis : « Paul habite à Kumasi. Il va à l'école à pied. » Comment Paul va-t-il à l'école ?","À pied","En avion","En bateau","En taxi"],
+ ["Reading Comprehension","Lis : « Awa téléphone à sa mère chaque dimanche. » À qui Awa téléphone-t-elle ?","À sa mère","À son professeur","À son médecin","À son voisin"],
+ ["Reading Comprehension","Lis : « Il fait très chaud aujourd'hui, alors les enfants boivent beaucoup d'eau. » Pourquoi boivent-ils de l'eau ?","Parce qu'il fait très chaud","Parce qu'il neige","Parce qu'ils vont dormir","Parce qu'ils ont un examen"],
+ ["Writing","Tu écris un SMS pour accepter une invitation. Quelle phrase convient ?","Merci pour l'invitation. Je viendrai avec plaisir.","Je n'ai pas de maison hier.","La gare est très loin.","Mon crayon est bleu."],
+ ["Writing","Tu écris une carte postale à un ami. Quelle information est appropriée ?","Les nouvelles de ton voyage et tes salutations","Un mot de passe secret","Une liste de médicaments inconnus","Le numéro bancaire d'un étranger"],
+ ["Writing","Quelle formule peut terminer une lettre amicale en français ?","À bientôt, ton ami","Monsieur le directeur seulement","Il est sept heures","Ouvre la porte"],
+ ["Writing","Tu écris pour demander un renseignement sur un emploi. Quelle formule est polie ?","Je voudrais obtenir des renseignements sur ce poste, s'il vous plaît.","Donne-moi le travail maintenant !","Je ne veux aucune information.","Tu es où hier ?"],
+ ["Travel","Pendant la saison des pluies, tu prends un parapluie. Quelle phrase décrit le temps ?","Il pleut.","Il neige toujours.","Il fait très sec.","Il y a du soleil toute la nuit."],
+ ["Communication","Ton ami refuse une invitation avec politesse. Quelle expression peut-il utiliser ?","Je suis désolé, je ne pourrai pas venir.","Je viens avec plaisir.","Merci, j'accepte.","À quelle heure commence le film ?"]
+ ];
+ let added=0;
+ rows.forEach(([topic,q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="French Language"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"French Language",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ });
+ if(added)saveBank();
+ localStorage.setItem(key,"done");
+ return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -7144,6 +7198,7 @@ seedBasic8CareerTechnology();
 seedBasic8PEHealth();
 seedBasic8CreativeArts();
 seedBasic8FrenchLanguage();
+seedBasic8FrenchExpansion1();
 seedBasic8Arabic();
 seedBasic8GhanaianLanguage();
 seedBasic8AkuapemTwiExpansion1();
