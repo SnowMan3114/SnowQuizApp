@@ -5916,6 +5916,77 @@ function seedBasic8AkuapemTwiExpansion2(){
  if(added)saveBank();localStorage.setItem(key,"done");return added;
 }
 
+
+function seedBasic8EnglishLanguageExpansion2(){
+ const key="snowQuizBasic8EnglishLanguageExpansion2V1";
+ if(localStorage.getItem(key)==="done")return 0;
+ const data={
+ "Oral Language":[
+ ["At a school meeting, you are asked to invite a district officer to speak. Which expression is most appropriate?","We would be honoured if you could address our school community.","Hey, come and talk to us.","You must show up and speak.","Come if you have nothing else to do."],
+ ["During a discussion about peace, a learner asks, 'Why should communities resolve conflicts peacefully?' What kind of question is this?","An open-ended question that invites explanation","A question requiring only yes or no","A command","An unrelated question"],
+ ["A classmate gives a different opinion during a debate. What is the best way to respond?","Acknowledge the point and explain your own view with reasons","Interrupt and insult the speaker","Shout until the class agrees","Refuse to consider the point"]
+ ],
+ "Listening Comprehension":[
+ ["A teacher says, 'Submit your project by Friday, but bring your outline on Wednesday.' What must learners bring on Wednesday?","The project outline","The completed project","A permission letter","A library book"],
+ ["A radio announcement says the water supply will be interrupted because engineers are repairing a pipe. What is the main reason for the interruption?","Repair work on a pipe","A school examination","A sports competition","A change in school uniform"],
+ ["A speaker says, 'The team did not win, nevertheless they played courageously.' What does nevertheless signal?","A contrast between the result and the team's effort","A reason for the match","A sequence of instructions","A comparison of two players"]
+ ],
+ "Reading Comprehension":[
+ ["A passage states that a town planted trees along its riverbanks and later experienced less soil erosion. What conclusion is best supported?","Trees can help hold soil together and reduce erosion","Trees always stop every flood","Planting trees makes rivers disappear","Soil erosion is unrelated to vegetation"],
+ ["You need to locate the writer's main argument in a long article. Which approach is most effective?","Read the introduction and conclusion carefully and track repeated key ideas","Count the pages only","Read the final word of each paragraph","Ignore topic sentences"],
+ ["A passage describes a learner who returned a lost wallet even though nobody saw the act. Which inference is strongest?","The learner values honesty","The learner wants public praise","The learner dislikes wallets","The learner is afraid of school"]
+ ],
+ "Grammar and Sentence Structure":[
+ ["Choose the sentence with correct subject-verb agreement.","Each of the players has a numbered shirt.","Each of the players have a numbered shirt.","Each players has a numbered shirt.","Each of the player have numbered shirt."],
+ ["A learner wants to join two independent clauses correctly: 'The rain stopped. The match resumed.' Which sentence is correct?","The rain stopped, and the match resumed.","The rain stopped, the match resumed.","The rain stopped because the match resumed.","The rain stopped although, the match resumed."],
+ ["Which sentence uses the past perfect correctly?","The bus had left before we reached the station.","The bus has leave before we reached the station.","The bus had leaving before we reach the station.","The bus leave before we had reached."]
+ ],
+ "Vocabulary Development":[
+ ["A report says the community made a 'significant' improvement in sanitation. What does significant mean here?","Important or noticeable","Impossible","Temporary and hidden","Unrelated"],
+ ["A learner is writing about a 'scarce' resource. Which word is closest in meaning to scarce?","Limited","Plentiful","Ordinary","Cheap"],
+ ["In the sentence 'The headteacher urged learners to conserve water', what does conserve mean?","Use carefully and avoid waste","Pour away quickly","Make dirty","Sell immediately"]
+ ],
+ "Narrative Writing":[
+ ["You are writing a story about a girl who discovers a mysterious letter. What will make the opening engaging?","Introduce the character and an intriguing situation","Reveal every event in the ending","List unrelated facts","Begin with a dictionary page"],
+ ["A story has many events but no clear climax. What should the writer develop?","A turning point where the main conflict reaches its highest tension","More unrelated characters","A longer list of settings","A repeated title"],
+ ["A learner writes a narrative in which the events are confusing. Which revision will help most?","Arrange events in a clear sequence using suitable time expressions","Remove all paragraphs","Change the characters' names in every sentence","Add unrelated descriptions"]
+ ],
+ "Descriptive Writing":[
+ ["You are describing a busy market to a reader who has never visited it. Which details will make the description vivid?","Sounds, smells, colours and movement","Only the market's name","A list of dates unrelated to the market","Only the writer's examination score"],
+ ["Which sentence creates the clearest sensory image?","The spicy aroma drifted from the sizzling food stalls.","The market was a place.","There were many things there.","People went somewhere."],
+ ["A description of a beach repeats the word beautiful many times. What is the best improvement?","Use precise details about the waves, sand, breeze and colours","Repeat beautiful in every sentence","Remove all adjectives and details","Add unrelated facts about a classroom"]
+ ],
+ "Argumentative Writing":[
+ ["You are arguing that schools should provide more reading materials. Which evidence is strongest?","Examples showing how access to books improves reading practice and achievement","A rumour about a learner","An unrelated football score","A statement that books look attractive"],
+ ["A writer includes an opposing view in an argumentative essay. Why can this be useful?","It shows awareness of other views and allows a reasoned response","It makes the essay automatically incorrect","It removes the need for evidence","It changes the essay into a story"],
+ ["Which sentence presents a clear argument supported by a reason?","Schools should organise reading clubs because regular practice builds fluency and vocabulary.","Reading clubs are things in schools.","Everybody must agree with me.","Books are sometimes blue."]
+ ],
+ "Formal and Informal Letters":[
+ ["You are writing to the Municipal Assembly to report a broken streetlight near your school. Which tone should you use?","Polite, formal and factual","Slang and jokes","Angry insults","Unclear abbreviations"],
+ ["Which closing is most suitable for a formal letter that begins 'Dear Sir or Madam'?","Yours faithfully,","See you later,","Lots of love,","Cheers, buddy!"],
+ ["A learner is writing an informal letter to a cousin about a school trip. Which feature is suitable?","A friendly conversational tone","A legal warning","A formal business reference number","A demand written in official language"]
+ ],
+ "Summary Writing":[
+ ["A passage gives five examples of water pollution but explains only two main causes. What should a summary prioritise?","The two main causes","All five examples in full detail","The writer's biography","An unrelated personal story"],
+ ["Why should a summary avoid adding personal opinions?","It should represent the source's main ideas accurately","It must persuade readers to agree with the summariser","It should introduce new arguments","It should change the writer's meaning"],
+ ["A learner's summary is almost as long as the original passage. What should the learner do?","Remove supporting details and repeated ideas while keeping key points","Copy the passage again","Add more examples","Delete the main idea"]
+ ],
+ "Literature":[
+ ["In a story, the weather becomes dark and stormy just before a major conflict. What literary technique may this be?","Foreshadowing","Alliteration","Rhyme","Dialogue tag"],
+ ["A character says one thing but clearly means the opposite to mock a situation. Which device is being used?","Sarcasm or verbal irony","Simile","Onomatopoeia","Personification"],
+ ["When studying a poem, why should a reader consider the speaker's tone?","It helps reveal the speaker's attitude towards the subject","It tells the number of pages in the poem","It identifies the printer","It replaces the poem's meaning"]
+ ]
+ };
+ let added=0;
+ Object.entries(data).forEach(([topic,rows])=>rows.forEach(([q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="English Language"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"English Language",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ }));
+ if(added)saveBank();localStorage.setItem(key,"done");return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -7597,6 +7668,7 @@ seedBasic8Science();
 seedBasic8ScienceExpansion1();
 seedBasic8EnglishLanguage();
 seedBasic8EnglishLanguageExpansion1();
+seedBasic8EnglishLanguageExpansion2();
 seedBasic8SocialStudies();
 seedBasic8SocialStudiesExpansion1();
 seedBasic8RME();
