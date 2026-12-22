@@ -788,6 +788,17 @@ public class MainActivity extends Activity {
                             row.put("role", role);
                             row.put("email", doc.getString("email") == null ? "" : doc.getString("email"));
                             row.put("username", doc.getString("username") == null ? "" : doc.getString("username"));
+                            row.put("fullName", doc.getString("fullName") == null ? "" : doc.getString("fullName"));
+                            row.put("gender", doc.getString("gender") == null ? "" : doc.getString("gender"));
+                            row.put("school", doc.getString("school") == null ? "" : doc.getString("school"));
+                            row.put("stage", doc.getString("stage") == null ? "" : doc.getString("stage"));
+                            row.put("location", doc.getString("location") == null ? "" : doc.getString("location"));
+                            Object accountAge = doc.get("age");
+                            if (accountAge != null) row.put("age", accountAge);
+                            Object createdAt = doc.get("createdAt");
+                            if (createdAt instanceof Number) row.put("createdAt", ((Number) createdAt).longValue());
+                            else if (createdAt instanceof com.google.firebase.Timestamp) row.put("createdAt", ((com.google.firebase.Timestamp) createdAt).toDate().getTime());
+                            row.put("emailVerificationRequired", Boolean.TRUE.equals(doc.getBoolean("emailVerificationRequired")));
                             userRows.add(row);
                         } catch (Exception ignored) { }
                     }
