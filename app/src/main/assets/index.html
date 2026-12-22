@@ -5741,6 +5741,67 @@ function seedBasic8CreativeArtsExpansion1(){
  return added;
 }
 
+
+function seedBasic8CareerTechnologyExpansion1(){
+ const key="snowQuizBasic8CareerTechnologyExpansion1V1";
+ if(localStorage.getItem(key)==="done")return 0;
+ const rows=[
+ ["Food and Nutrition","A food vendor prepares salad for customers. Which action should be taken before handling the vegetables?","Wash hands with soap and clean water","Wipe hands on an apron","Taste the vegetables first","Use the same board for raw meat without cleaning"],
+ ["Food and Nutrition","A learner prepares chicken and vegetables on one chopping board without washing it. What is the main risk?","Cross-contamination","Improved nutrition","Faster cooking","Better flavour"],
+ ["Food and Nutrition","A family plans meals for an active teenager. Which combination is most balanced?","Rice, beans, vegetables and fruit","Only sweets and soft drinks","Only fried snacks","Only cooking oil"],
+ ["Food and Nutrition","A person with little time chooses packaged food. What should they check to make an informed choice?","Ingredients, nutrition information and expiry date","The colour of the wrapper only","The size of the shop","The brand logo only"],
+ ["Food and Nutrition","A cook needs to thicken a soup. Which ingredient can be used for thickening?","Cornflour","Table salt only","Vinegar only","Water only"],
+ ["Food Preservation","A household has excess tomatoes that may spoil. Which method can help preserve them?","Drying or processing into a properly stored product","Leaving them in direct rain","Mixing them with dirty water","Keeping them in a warm sealed bag"],
+ ["Food Preservation","A student stores cooked rice at room temperature for many hours. What is the safer practice?","Cool promptly and refrigerate in a covered container","Leave it uncovered overnight","Place it beside raw meat","Reheat it repeatedly throughout the day"],
+ ["Food Preservation","A fish seller dries fish before storage. What is the main purpose of drying?","Reduce moisture available for spoilage microorganisms","Increase water content","Make the fish absorb dirt","Remove all protein"],
+ ["Food Preservation","A jar of home-preserved food has a damaged seal. What should the family do?","Avoid eating it and check safe disposal guidance","Taste it to test safety","Mix it with fresh food","Store it for another month"],
+ ["Food Preservation","A learner compares refrigeration and drying. Which statement is correct?","Both can slow spoilage, but they work in different ways","Both add moisture to food","Both guarantee food lasts forever","Neither affects spoilage"],
+ ["Tools and Equipment","A learner needs to mark a straight line across a wooden board. Which tool is most suitable?","Steel rule and pencil","Cooking spoon","Pliers","Paint brush"],
+ ["Tools and Equipment","A workshop student must check whether a board edge is at a right angle. Which tool should be used?","Try square","Screwdriver","Hacksaw","File"],
+ ["Tools and Equipment","A loose screw is found on a wooden stool. What is the appropriate tool to tighten it?","Screwdriver","Chisel","Tape measure","Mallet"],
+ ["Tools and Equipment","A metal file has a loose handle. What should the learner do before using it?","Report it and have the handle fixed or the tool replaced","Use it carefully without a handle","Wrap it loosely with paper","Ask a friend to hold the file"],
+ ["Tools and Equipment","After using a saw, a student leaves it on the floor. What is the best corrective action?","Clean it and store it safely in its proper place","Hide it under a bench","Leave it for the next class","Place it in a sink"],
+ ["Tools and Equipment","A learner is cutting a piece of timber. Which practice improves safety?","Secure the timber and keep hands clear of the blade","Hold the timber loosely in the air","Cut towards the supporting hand","Allow classmates to stand close"],
+ ["Tools and Equipment","A cook needs to measure liquid ingredients accurately. Which equipment is suitable?","Measuring jug","Wooden try square","Sewing gauge","Spirit level"],
+ ["Tools and Equipment","A student is using a kitchen knife. Which action is safest?","Use a stable chopping board and cut away from fingers","Catch a falling knife","Leave the knife in a sink of soapy water","Run while holding the knife"],
+ ["Tools and Equipment","A measuring tape has a damaged end hook. What should the learner do?","Report it and use a suitable accurate tape","Guess all measurements","Stretch the tape by force","Continue without checking"],
+ ["Tools and Equipment","Why should electrical tools be unplugged before cleaning or changing attachments?","To reduce the risk of electric shock or accidental starting","To make them heat faster","To increase their power","To prevent the need for maintenance"],
+ ["Materials and Processing","A student must make a flexible waterproof cover. Which material property is most important?","Flexibility and water resistance","Brittleness","Absorbency only","Solubility in water"],
+ ["Materials and Processing","A builder selects steel bars to reinforce concrete. Which property makes steel useful?","High tensile strength","Ability to dissolve in water","Softness like cotton","Transparency"],
+ ["Materials and Processing","A learner compares wood and plastic for a kitchen chopping board. What should guide the choice?","Durability, hygiene, safety and intended use","Colour alone","The heaviest material always","Which material is hardest to clean"],
+ ["Materials and Processing","A product needs a lightweight frame that resists rust. Which material may be suitable?","Aluminium","Untreated iron","Wet paper","Raw clay"],
+ ["Materials and Processing","A class uses discarded plastic bottles to make a plant watering device. What principle is demonstrated?","Reuse of materials","Food contamination","Deforestation","Metal casting"],
+ ["Materials and Processing","A student is choosing a finish for an outdoor wooden bench. What should be considered?","Protection against moisture and weather","Whether it dissolves in rain","Whether it attracts termites","How quickly it washes away"],
+ ["Materials and Processing","A learner uses a material that changes shape when heated and returns to its original shape when cooled. Which type may demonstrate this behaviour?","A shape-memory material","A raw food commodity","A paper pattern","A natural fibre only"],
+ ["Materials and Processing","A cook chooses fresh fish for a meal. Which sign suggests the fish is fresher?","Clear eyes and a fresh smell","Strong unpleasant odour","Soft collapsing flesh","Dull sunken eyes"],
+ ["Design and Planning","A client wants a low-cost shoe rack for a small room. What should the designer do before making it?","Identify the client's needs, available space and budget","Buy the most expensive timber","Start cutting without measurements","Ignore the room size"],
+ ["Design and Planning","A learner draws a front view and side view of a proposed stool. Why are these drawings useful?","They communicate the shape and dimensions of the product","They show the selling price only","They replace the need for measurements","They are used only for decoration"],
+ ["Design and Planning","A group prepares a list of materials, tools and steps before making a storage box. What are they developing?","A production plan","A food label","A sales receipt","A dance programme"],
+ ["Design and Planning","A prototype of a lunch container leaks during testing. What should the design team do?","Identify the cause, improve the seal and test again","Ignore the leak","Sell it immediately","Blame the user"],
+ ["Design and Planning","A student is asked to make a product for a person with limited hand strength. What design feature may help?","A large easy-grip handle","A tiny slippery handle","Sharp exposed edges","A very heavy lid"],
+ ["Design and Planning","A learner makes a scale drawing of a table. What does the scale show?","The relationship between drawing measurements and actual size","The weight of the table","The colour of the wood","The cost of the tools"],
+ ["Design and Planning","A team is making a simple shelf. Why should they calculate material quantities first?","To reduce waste and ensure enough materials are available","To make the project more expensive","To avoid accurate cutting","To hide the design"],
+ ["Clothing and Textiles","A learner is making a skirt for a customer. Why should the waist and hip measurements be taken accurately?","To achieve a comfortable and suitable fit","To use more fabric than needed","To avoid choosing a pattern","To make the garment uneven"],
+ ["Clothing and Textiles","A student notices the edge of woven fabric fraying. Which finish can help prevent it?","Overlocking or zigzag stitching","Leaving the edge loose","Cutting more threads","Washing it repeatedly"],
+ ["Clothing and Textiles","A sewing machine skips stitches. What should the learner check first?","Correct needle fitting, threading and suitable needle condition","The colour of the table","The size of the classroom","The garment price tag"],
+ ["Clothing and Textiles","A customer wants a simple repair to a torn seam. Which action is most appropriate?","Align the edges and stitch the seam securely","Cut away more fabric","Cover the tear with loose paper","Ignore the seam allowance"],
+ ["Entrepreneurship","A learner wants to sell handmade bags at school. What should be calculated to set a sensible price?","Material, labour and other production costs","Only the learner's favourite colour","The number of school subjects","The height of the classroom"],
+ ["Entrepreneurship","A small food business receives customer complaints about late orders. What is the best response?","Review the work process and improve time management","Ignore every complaint","Reduce food hygiene","Blame all customers"],
+ ["Entrepreneurship","A student compares two career options in Career Technology. Which factors should guide the decision?","Interests, abilities, values and opportunities","Peer pressure only","The job title alone","Rumours about income"],
+ ["Entrepreneurship","A group starts a small enterprise and records sales and expenses daily. Why is this important?","To monitor performance and manage money responsibly","To conceal losses","To avoid planning","To prevent customers from asking questions"]
+ ];
+ let added=0;
+ rows.forEach(([topic,q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Career Technology"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Career Technology",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ });
+ if(added)saveBank();
+ localStorage.setItem(key,"done");
+ return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -7428,6 +7489,7 @@ seedBasic8RME();
 seedBasic8RMEExpansion1();
 seedBasic8RMEExpansion2();
 seedBasic8CareerTechnology();
+seedBasic8CareerTechnologyExpansion1();
 seedBasic8PEHealth();
 seedBasic8CreativeArts();
 seedBasic8CreativeArtsExpansion1();
