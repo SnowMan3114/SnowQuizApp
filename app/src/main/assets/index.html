@@ -3402,10 +3402,49 @@ function seedFrenchLanguageBECE() {
   return added;
 }
 
+/* Scenario-based Basic 9 English Language expansion batch 1. */
+const englishLanguageBECEExpansion1 = {
+"Oral Communication":[
+["During a class discussion, Kojo disagrees with Ama's suggestion. Which response is most respectful?","Your idea is useless.","I see your point, but may I suggest another approach?","You never think well.","Stop talking immediately.",1],
+["A learner is asked to introduce a guest speaker at assembly. What should the learner do first?","Greet the audience and welcome the guest politely","Tell jokes about the guest","Ask the audience to leave","Start arguing with the guest",0],
+["Yaw notices that his friend has not understood his explanation. What should he do?","Speak louder angrily","Repeat the explanation more clearly and give an example","Blame his friend","Change the topic without explanation",1],
+["A chairperson notices that one member dominates a group discussion. What is the best action?","End the meeting","Invite other members to contribute","Allow only the loudest person to speak","Ignore the quiet members",1],
+["During a presentation, a learner forgets a point. What should the learner do?","Panic and leave","Pause briefly, check the notes and continue","Blame the audience","Read an unrelated paragraph",1]
+],
+"Listening Comprehension":[
+["A teacher announces that the quiz will begin after the break and asks learners to bring pencils. What two details should learners remember?","The quiz time and the item to bring","The teacher's clothes and shoes","The classroom colour and size","The names of absent learners only",0],
+["While listening to a radio report, Esi hears that heavy rain caused flooding in three communities. Which statement is a fact from the report?","The rain caused flooding in three communities","The reporter must dislike rain","The communities are the worst in Ghana","Nobody should travel again",0],
+["A speaker gives instructions in four steps. What should a listener do to carry them out correctly?","Follow the steps in the order given","Begin with the last step every time","Ignore the middle steps","Guess the instructions",0],
+["During a speech, the speaker repeats the phrase 'protect our water sources'. Why might the speaker do this?","To emphasise an important message","To show that the speech has ended","To confuse the listeners","To introduce an unrelated topic",0],
+["A learner hears an unfamiliar name during an announcement. What is the best action?","Ask politely for the name to be repeated or spelt","Invent a name","Ignore the whole announcement","Laugh at the speaker",0]
+],
+"Reading and Interpretation":[
+["A passage explains how a community built a library through donations and volunteer work. What is the most likely main idea?","Community cooperation can provide useful facilities","Libraries are built without effort","Donations should never be used","Volunteers cannot help communities",0],
+["A notice says, 'Applicants must submit forms by 4 p.m. on Friday.' Kofi arrives at 4:30 p.m. on Friday. What can he conclude?","He has arrived after the stated deadline","He has arrived early","The deadline is next month","The notice has no deadline",0],
+["A story describes a girl who practises reading daily and gradually reads faster. What lesson is best supported?","Regular practice can improve a skill","Skills improve without effort","Reading is impossible to learn","Practice always wastes time",0],
+["A writer gives statistics and examples to support a claim about road safety. What should a careful reader examine?","Whether the evidence supports the claim","Only the writer's name","The number of pages","The colour of the book cover",0],
+["A passage says a farmer stored harvested maize in a dry, clean store to prevent spoilage. What does this suggest?","Proper storage helps protect harvested crops","Maize should always be stored wet","Storage has no effect on crops","All crops spoil immediately",0]
+],
+"Grammar and Usage":[
+["The class captain says, 'Each of the players ___ a numbered shirt.' Which word completes the sentence?","have","has","are","were",1],
+["A report reads, 'The letters ___ yesterday.' Choose the correct verb.","was posted","were posted","is posting","has post",1],
+["Ama wrote, 'If I had enough time, I ___ the library.' Choose the correct completion.","will visit","would visit","visits","visited yesterday",1],
+["The teacher asked, 'Where ___ you put the books?' Choose the correct word.","has","have","is","does",1],
+["A learner wants to join two ideas: 'It was raining. We continued the match.' Which connector best shows contrast?","because","although","therefore","so that",1]
+],
+"Vocabulary":[
+["In a passage, a learner reads: 'The villagers collaborated to repair the bridge.' What does collaborated mean?","Worked together","Worked secretly against one another","Refused to help","Travelled separately",0],
+["A notice describes a meeting as compulsory. What does compulsory mean?","Required","Optional","Cancelled","Unimportant",0],
+["A student is described as diligent because she revises every evening. What does diligent mean?","Hard-working and careful","Careless and lazy","Angry and noisy","Confused and forgetful",0],
+["A report says the river was contaminated. What does contaminated mean?","Made impure or unsafe","Made deeper","Made wider","Made colder",0],
+["A speaker calls a plan practical. What does practical mean in this context?","Useful and workable","Impossible to use","Very expensive only","Unrelated to the problem",0]
+]
+};
+
 function seedEnglishLanguageBECE() {
   if (localStorage.getItem("snowQuizEnglishLanguageBECEv1") === "done") return 0;
   let added = 0;
-  Object.entries(englishLanguageBECE).forEach(([topic, rows]) => rows.forEach(row => {
+  Object.entries({...englishLanguageBECE,...englishLanguageBECEExpansion1}).forEach(([topic, rows]) => rows.forEach(row => {
     const [q,a,b,c,d,answer] = row;
     if (!bank.some(item => item.className === "Basic 9" && item.subject === "English Language" && item.topic === topic && item.q === q)) {
       const options = [a,b,c,d], order = shuffle([0,1,2,3]);
