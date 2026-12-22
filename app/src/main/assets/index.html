@@ -4952,6 +4952,63 @@ function seedBasic7ArabicExpansion1() {
   return added;
 }
 
+
+/* Basic 7 Religious and Moral Education scenario-based practice questions. */
+function seedBasic7RMEExpansion1() {
+  const seedKey = "snowQuizBasic7RMEExpansion1V1";
+  if (localStorage.getItem(seedKey) === "done") return 0;
+  const rows = [
+    ["God, His Creation and Attributes","A learner sees a beautiful forest and reflects on its origin. Which belief is taught in RME?","God is the creator of the universe","Forests have no value","People created all living things","Nature should be destroyed",0],
+    ["God, His Creation and Attributes","Kofi says that God knows what people do even when nobody sees them. Which attribute is he describing?","Omniscience","Weakness","Forgetfulness","Dishonesty",0],
+    ["God, His Creation and Attributes","A community protects a river because it supports life. Which idea does this demonstrate?","Respect for God's creation","Wastefulness","Selfishness","Disobedience",0],
+    ["Creation Stories","During a lesson, learners compare creation accounts from Christianity, Islam and African Traditional Religion. What should they practise?","Respectful listening and fair comparison","Mocking beliefs that differ","Forcing everyone to agree","Ignoring the lesson",0],
+    ["Creation Stories","A learner is asked why creation stories are important in religions. Which answer is best?","They explain beliefs about the origin of the world and human responsibility","They teach people to waste resources","They are only stories about sports","They discourage good behaviour",0],
+    ["Creation Stories","Two classmates have different religious explanations of creation. What is the best response?","Respect each other's beliefs while discussing them politely","Insult one another","Stop being friends","Destroy each other's books",0],
+    ["Religious Practices","A student attends a worship service with a friend from another faith. What behaviour is appropriate?","Observe respectfully and follow the host's guidance","Make noise during prayers","Interrupt the worshippers","Laugh at the participants",0],
+    ["Religious Practices","A family observes a religious practice at home. What should children do when unsure of its meaning?","Ask respectfully for an explanation","Ridicule the family","Disrupt the practice","Spread false stories",0],
+    ["Worship","A learner wants to show devotion during a worship period. Which action is suitable?","Participate sincerely and respectfully","Disturb others","Use the time to insult people","Damage the place of worship",0],
+    ["Worship","During a prayer session, Ama's friend is speaking loudly. What should Ama encourage?","Quiet and respectful conduct","More shouting and disturbance","Mocking the worship leader","Leaving rubbish behind",0],
+    ["Rites of Passage","A family prepares a ceremony to welcome a newborn child. Which type of rite is this?","A birth-related rite of passage","A retirement ceremony","A funeral rite","A harvest sale",0],
+    ["Rites of Passage","A young person is guided by elders as they move into adult responsibilities. What is the purpose of such rites?","To mark a life transition and teach responsibilities","To encourage disrespect","To prevent learning","To create unnecessary conflict",0],
+    ["Religious Festivals","A town is preparing for a religious festival. Which action promotes peaceful celebration?","Respecting visitors and keeping public places clean","Fighting people of other faiths","Damaging public property","Making others participate by force",0],
+    ["Religious Festivals","Your friend invites you to learn about a festival you do not celebrate. What should you do?","Learn about it with an open and respectful attitude","Insult the festival","Spread rumours about it","Refuse to respect the hosts",0],
+    ["Family Systems","A child lives with parents, grandparents and cousins. What kind of family arrangement may this describe?","Extended family","Only-child household","Single-person household","Unrelated work team",0],
+    ["Family Systems","A family shares chores so that everyone contributes. What value is being demonstrated?","Cooperation and responsibility","Laziness","Selfishness","Dishonesty",0],
+    ["Family Systems","A learner is cared for by an aunt after a parent's illness. What lesson does this show?","Family members can support and care for one another","Only parents can show kindness","Relatives should never help","Children should reject guidance",0],
+    ["Authority and Obedience","A school prefect gives a fair instruction to keep the corridor clear. What should learners do?","Cooperate with the reasonable instruction","Push others into the corridor","Destroy school property","Ignore every school rule",0],
+    ["Authority and Obedience","A child is told to do something dangerous by an older person. What is the wisest response?","Refuse politely and seek help from a trusted adult","Obey without thinking","Keep it secret","Encourage friends to do it",0],
+    ["Authority and Obedience","Why should people obey fair rules at home and school?","Rules help maintain order, safety and respect","Rules are meant to cause harm","Rules remove all responsibilities","Rules encourage fighting",0],
+    ["Moral Teachings","Ama finds money in the classroom. Which action shows honesty?","Hand it to the teacher to help find its owner","Keep it secretly","Share it with friends","Hide it in a desk",0],
+    ["Moral Teachings","A learner sees a classmate being bullied. Which response reflects compassion and justice?","Support the learner and report the bullying safely","Join the bullying","Film it for entertainment","Encourage others to laugh",0],
+    ["Moral Teachings","A friend apologises after hurting you. Which response can help restore peace?","Consider the apology and encourage better behaviour","Plan revenge","Spread the disagreement","Threaten the friend",0],
+    ["Moral Teachings","A shopkeeper gives you too much change by mistake. What should you do?","Return the extra money","Keep it because nobody noticed","Give it to a friend","Hide it from the shopkeeper",0],
+    ["Personal Safety","An unknown adult asks a learner to follow them to an isolated place. What should the learner do?","Decline and tell a trusted adult","Go with the stranger secretly","Share personal details","Keep the request secret",0],
+    ["Personal Safety","A student receives an uncomfortable message online from a stranger. What is the safest action?","Do not respond; block and report it to a trusted adult","Send personal photographs","Arrange to meet the stranger","Share the message with everyone",0],
+    ["Personal Safety","A classmate pressures you to do something that makes you feel unsafe. What should you say?","No, and seek help from a trusted adult","Yes, to avoid disagreement","Keep quiet and accept it","Invite younger children to join",0],
+    ["Substance Abuse","A friend offers a learner an unknown drug at a party. What is the safest response?","Refuse it and move to a safe place","Try it to impress friends","Take it home for younger children","Mix it with a drink",0],
+    ["Substance Abuse","A learner notices that substance misuse is affecting a relative. What is a helpful response?","Encourage the person to seek support from a qualified professional","Shame the person publicly","Supply more substances","Ignore immediate danger",0],
+    ["Substance Abuse","Why should young people avoid misusing alcohol, tobacco and other harmful substances?","They can damage health, judgement and relationships","They always improve memory","They guarantee good grades","They remove every problem",0],
+    ["Work and Entrepreneurship","A learner helps a parent arrange goods neatly in a shop. Which value is demonstrated?","Diligence","Wastefulness","Dishonesty","Carelessness",0],
+    ["Work and Entrepreneurship","A student makes reusable shopping bags and sells them at a fair price. What is this an example of?","Entrepreneurship","Vandalism","Bribery","Truancy",0],
+    ["Work and Entrepreneurship","A worker completes an assigned task carefully and on time. Which quality does this show?","Responsibility","Negligence","Laziness","Disrespect",0],
+    ["Work and Entrepreneurship","A young entrepreneur earns money from selling fruit. What is a wise use of part of the profit?","Save some and plan for business needs","Spend all of it immediately","Hide the accounts","Use it to cheat customers",0],
+    ["Work and Entrepreneurship","A learner is offered money to give another student an unfair advantage in a class election. What should the learner do?","Reject the offer and act fairly","Accept the money secretly","Change the results","Encourage others to take bribes",0],
+    ["Work and Entrepreneurship","A group has homework, chores and recreation to organise. What will help them use time well?","Make a timetable and follow priorities","Delay every task","Spend all the time playing","Ignore deadlines",0]
+  ];
+  let added = 0;
+  rows.forEach(([topic,q,a,b,c,d,answer]) => {
+    const exists = bank.some(item => item.className === "Basic 7" && item.subject === "Religious and Moral Education" && item.topic === topic && item.q === q);
+    if (!exists) {
+      const options = [a,b,c,d], order = shuffle([0,1,2,3]);
+      bank.push({className:"Basic 7",subject:"Religious and Moral Education",topic,q,options:order.map(i=>options[i]),answer:order.indexOf(answer),starter:true,examType:"practice"});
+      added++;
+    }
+  });
+  if (added) saveBank();
+  localStorage.setItem(seedKey, "done");
+  return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -6607,6 +6664,7 @@ seedBasic7ComputingExpansion1();
 seedBasic7AkuapemTwiExpansion1();
 seedBasic7FrenchExpansion1();
 seedBasic7ArabicExpansion1();
+seedBasic7RMEExpansion1();
 seedBasic7RMEGodCreationTopic();
 seedAkuapemTwiBECE();
 seedComputingBECE();
