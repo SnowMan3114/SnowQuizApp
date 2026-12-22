@@ -4838,6 +4838,63 @@ function seedBasic7AkuapemTwiExpansion1() {
   return added;
 }
 
+
+/* Basic 7 French scenario-based practice questions. */
+function seedBasic7FrenchExpansion1() {
+  const seedKey = "snowQuizBasic7FrenchExpansion1V1";
+  if (localStorage.getItem(seedKey) === "done") return 0;
+  const rows = [
+    ["Greetings","Tu arrives à l'école le matin. Que dis-tu à ton professeur ?","Bonjour, Monsieur.","Bonsoir, Monsieur.","Au revoir, Monsieur.","Bonne nuit, Monsieur.",0],
+    ["Greetings","Il est 20 heures et tu rencontres ton voisin. Quelle salutation convient ?","Bonsoir !","Bonjour !","Bonne nuit !","À demain matin !",0],
+    ["Greetings","Ton ami part après les cours. Que lui dis-tu ?","Au revoir !","Bienvenue !","Bonjour !","Merci beaucoup !",0],
+    ["Greetings","Tu veux demander poliment comment va une personne. Quelle phrase utilises-tu ?","Comment allez-vous ?","Où habitez-vous ?","Quel âge avez-vous ?","Comment vous appelez-vous ?",0],
+    ["Introducing Oneself","Un nouvel élève te demande ton nom. Quelle réponse est correcte ?","Je m'appelle Ama.","J'ai dix ans.","J'habite à Accra.","Je vais à l'école.",0],
+    ["Introducing Oneself","Pendant une présentation, tu veux dire que tu viens du Ghana. Que dis-tu ?","Je viens du Ghana.","Je mange au Ghana.","Je parle à Ghana.","Je suis à Ghana hier.",0],
+    ["Introducing Oneself","Ton correspondant demande ta nationalité. Tu es ghanéen. Que réponds-tu ?","Je suis ghanéen.","Je suis français.","Je suis anglais.","Je suis sénégalais.",0],
+    ["Introducing Oneself","Tu présentes ton ami Kofi à une visiteuse. Quelle phrase convient ?","Je te présente mon ami Kofi.","Je m'appelle Kofi.","Voici mon école.","Je vais chez Kofi.",0],
+    ["Family","Tu présentes ta mère en français. Quelle phrase dis-tu ?","Voici ma mère.","Voici mon frère.","Voici mon père.","Voici ma sœur.",0],
+    ["Family","La sœur de ton père est ta tante. Quel mot français désigne-t-elle ?","La tante","La cousine","La grand-mère","La mère",0],
+    ["Family","Tu expliques que tu as deux frères. Quelle phrase est correcte ?","J'ai deux frères.","Je suis deux frères.","Je deux frère ai.","Mes frère deux.",0],
+    ["Family","Un ami te demande qui est le père de ta mère. Que réponds-tu ?","C'est mon grand-père.","C'est mon cousin.","C'est mon oncle.","C'est mon frère.",0],
+    ["School","Tu veux dire que tu es élève dans une école. Quelle phrase est correcte ?","Je suis élève.","Je suis professeur.","Je suis médecin.","Je suis chauffeur.",0],
+    ["School","Ton professeur te demande le nom de ton établissement. Quelle question comprendras-tu ?","Comment s'appelle ton école ?","Quel âge as-tu ?","Où est ta maison ?","Quelle heure est-il ?",0],
+    ["School","Tu demandes un stylo à ton camarade. Quelle phrase est polie ?","Peux-tu me prêter un stylo, s'il te plaît ?","Donne stylo maintenant !","Je suis un stylo.","Où est ton frère ?",0],
+    ["School","Dans la salle de classe, le professeur écrit au tableau. Quel mot signifie 'tableau' ?","Le tableau","La fenêtre","La porte","Le cahier",0],
+    ["Numbers","Tu achètes trois cahiers. Quel nombre français correspond à trois ?","Trois","Deux","Quatre","Cinq",0],
+    ["Numbers","Le professeur demande d'écrire le nombre 15 en lettres. Quelle réponse est correcte ?","Quinze","Cinquante","Cinq","Dix",0],
+    ["Numbers","Tu as vingt élèves dans ton groupe. Comment écris-tu 20 en français ?","Vingt","Douze","Trente","Quatorze",0],
+    ["Numbers","Une vendeuse demande le prix : 8 francs. Quel nombre dit-elle ?","Huit","Dix-huit","Quatre","Onze",0],
+    ["Time and Dates","Il est 7 heures du matin. Comment dis-tu l'heure ?","Il est sept heures.","Il est huit heures.","Il est midi.","Il est minuit.",0],
+    ["Time and Dates","Ton anniversaire est le 4 mai. Quelle phrase est correcte ?","Mon anniversaire est le quatre mai.","Mon anniversaire est quatre juin.","Mon anniversaire est le cinq mai.","Mon anniversaire est le quatre mars.",0],
+    ["Time and Dates","Ton ami te demande le jour après lundi. Que réponds-tu ?","Mardi","Dimanche","Jeudi","Samedi",0],
+    ["Time and Dates","Le cours commence à 9 h 30. Comment dis-tu 9 h 30 ?","Il est neuf heures et demie.","Il est neuf heures moins le quart.","Il est dix heures et demie.","Il est midi et demi.",0],
+    ["Food and Drinks","Au marché, tu demandes de l'eau. Quel mot français utilises-tu ?","De l'eau","Du pain","Du riz","Du lait",0],
+    ["Food and Drinks","Au déjeuner, tu manges du riz. Quel est le mot français pour rice ?","Le riz","Le poisson","La viande","Le sucre",0],
+    ["Food and Drinks","Tu as soif et tu veux boire du lait. Que demandes-tu ?","Je voudrais du lait, s'il vous plaît.","Je voudrais un livre, s'il vous plaît.","Je voudrais une chaise, s'il vous plaît.","Je voudrais du pain à boire.",0],
+    ["Food and Drinks","Ton ami ne mange pas de viande. Quel mot signifie 'meat' ?","La viande","Le fruit","Le jus","Le sel",0],
+    ["Common Verbs","Tu parles de ton activité habituelle : tu vas à l'école. Quel verbe signifie 'to go' ?","Aller","Manger","Dormir","Lire",0],
+    ["Common Verbs","Tu dis que tu aimes le français. Quelle phrase est correcte ?","J'aime le français.","Je suis le français.","Je vais le français.","J'ai le français hier.",0],
+    ["Common Verbs","Le professeur demande ce que tu fais maintenant : tu lis. Que réponds-tu ?","Je lis.","Je dors.","Je cours hier.","Je mange demain.",0],
+    ["Sentence Construction","Choisis la phrase correcte pour dire 'Kofi is a student'.","Kofi est élève.","Kofi élève est un.","Est Kofi élève.","Kofi suis élève.",0],
+    ["Sentence Construction","Tu veux dire 'I live in Accra'. Quelle phrase est correcte ?","J'habite à Accra.","Je habite Accra à.","J'habites de Accra.","Moi habiter Accra.",0],
+    ["Reading and Writing","Tu lis le message : « Je m'appelle Awa et j'habite à Kumasi. » Où habite Awa ?","À Kumasi","À Accra","À Tamale","À Cape Coast",0],
+    ["Reading and Writing","Tu écris une courte carte à ton ami. Quelle formule convient à la fin ?","À bientôt !","Je m'appelle…","Quel âge as-tu ?","Où habites-tu ?",0],
+    ["Reading and Writing","Dans un petit texte, tu veux relier deux idées avec 'and'. Quel mot français utilises-tu ?","Et","Mais","Ou","Parce que",0]
+  ];
+  let added = 0;
+  rows.forEach(([topic,q,a,b,c,d,answer]) => {
+    const exists = bank.some(item => item.className === "Basic 7" && item.subject === "French" && item.topic === topic && item.q === q);
+    if (!exists) {
+      const options = [a,b,c,d], order = shuffle([0,1,2,3]);
+      bank.push({className:"Basic 7",subject:"French",topic,q,options:order.map(i=>options[i]),answer:order.indexOf(answer),starter:true,examType:"practice"});
+      added++;
+    }
+  });
+  if (added) saveBank();
+  localStorage.setItem(seedKey, "done");
+  return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -6491,6 +6548,7 @@ seedBasic7Expansion();
 seedBasic7SocialStudiesExpansion1();
 seedBasic7ComputingExpansion1();
 seedBasic7AkuapemTwiExpansion1();
+seedBasic7FrenchExpansion1();
 seedBasic7RMEGodCreationTopic();
 seedAkuapemTwiBECE();
 seedComputingBECE();
