@@ -5282,6 +5282,65 @@ function seedBasic8ComputingExpansion1() {
   return added;
 }
 
+
+function seedBasic8ScienceExpansion1() {
+  const key = "snowQuizBasic8ScienceExpansion1V1";
+  if (localStorage.getItem(key) === "done") return 0;
+  const rows = [
+    ["Matter and Materials","A learner compares copper wire and plastic tubing for household wiring. Why is copper used inside the wire?","It conducts electricity well","It is a good insulator","It dissolves in water","It is transparent"],
+    ["Matter and Materials","A metal spoon feels colder than a wooden spoon in the same room. What best explains this?","Metal conducts heat away from the hand faster","Wood has a lower temperature always","Metal contains ice","Wood produces heat"],
+    ["Matter and Materials","A blacksmith heats a metal ring until it expands and fits over a wooden wheel. What property is demonstrated?","Thermal expansion","Magnetism","Solubility","Evaporation"],
+    ["Mixtures and Separation","A learner mixes sand, salt and water. Which sequence can recover both sand and salt?","Filter first, then evaporate the filtrate","Evaporate first, then use a magnet","Use a magnet, then sieve the water","Freeze the mixture and pour away everything"],
+    ["Mixtures and Separation","A farmer wants to separate stones from harvested beans. Which method is most suitable?","Hand picking","Distillation","Chromatography","Evaporation"],
+    ["Mixtures and Separation","A student wants to obtain pure water from salty seawater. Which process is appropriate?","Simple distillation","Sieving","Magnetic separation","Hand sorting"],
+    ["Living Organisms","A learner observes a single-celled organism under a microscope. Which statement is correct?","One cell carries out all its life processes","It must have many organs","It cannot reproduce","It is not living"],
+    ["Living Organisms","A gardener notices that plants in a shaded corner grow weakly. Which process is most directly affected by lack of light?","Photosynthesis","Excretion","Hearing","Digestion"],
+    ["Living Organisms","A mushroom grows on a fallen log and obtains nutrients from it. Which role does it play in the ecosystem?","Decomposer","Producer","Primary consumer","Pollinator"],
+    ["Reproduction in Plants","A farmer transfers pollen from the anther of one flower to the stigma of another flower of the same species. What is this?","Cross-pollination","Germination","Dispersal","Vegetative propagation"],
+    ["Reproduction in Plants","A bean seedling emerges after receiving water, air and suitable warmth. What process has occurred?","Germination","Pollination","Fertilisation","Transpiration"],
+    ["Reproduction in Plants","A plant produces light, winged seeds. Which method of seed dispersal is most likely?","Wind","Water only","Animal digestion only","Explosion of the fruit"],
+    ["Human Reproduction","A health educator explains that fertilisation normally occurs when sperm meets an egg in which structure?","Oviduct","Uterus","Cervix","Vagina"],
+    ["Human Reproduction","Which practice helps adolescents maintain reproductive health?","Seeking accurate health information from trusted professionals","Sharing private images online","Taking unknown medicines","Ignoring signs of infection"],
+    ["Human Reproduction","A pregnant woman attends regular antenatal visits. What is a major purpose of these visits?","Monitoring the health of mother and developing baby","Determining the baby's school","Preventing all physical activity","Replacing all balanced meals with supplements"],
+    ["Ecosystems","In a grassland, grass is eaten by grasshoppers, which are eaten by frogs. What is the grass?","Producer","Secondary consumer","Decomposer","Predator"],
+    ["Ecosystems","If most frogs disappear from the food chain grass → grasshopper → frog → snake, what may happen first?","Grasshopper numbers may increase","Grass will immediately disappear","Snakes will become producers","All organisms will stop reproducing"],
+    ["Ecosystems","A community plants trees along a riverbank to reduce erosion and provide habitats. Which ecosystem benefit is supported?","Soil protection and biodiversity","Increased soil pollution","Destruction of habitats","Removal of all decomposers"],
+    ["Cells and Tissues","A learner views onion cells under a microscope. Which structure gives plant cells support and a more regular shape?","Cell wall","Cell membrane only","Cytoplasm","Nucleus only"],
+    ["Cells and Tissues","Which cell structure controls many activities of a typical plant or animal cell?","Nucleus","Cell wall","Vacuole only","Cell membrane"],
+    ["Cells and Tissues","A group of similar cells working together to perform a particular function forms a…","tissue","system","population","species"],
+    ["Human Body Systems","A learner runs a race and begins breathing faster. What is the main reason?","The body needs more oxygen and must remove more carbon dioxide","The lungs are storing food","The heart has stopped working","The muscles no longer need energy"],
+    ["Human Body Systems","A person eats rice and beans. Where does most absorption of digested nutrients occur?","Small intestine","Mouth","Oesophagus","Large intestine"],
+    ["Human Body Systems","After exercise, sweat evaporates from the skin. How does this help the body?","It cools the body","It increases body temperature","It stops blood circulation","It digests food"],
+    ["Force and Motion","A passenger moves forward when a moving bus stops suddenly. Which principle explains this?","Inertia","Reflection","Evaporation","Magnetism"],
+    ["Force and Motion","A learner pushes a box with a force of 20 N to the right while friction acts with 5 N to the left. What is the resultant force?","15 N to the right","25 N to the right","15 N to the left","25 N to the left"],
+    ["Force and Motion","A cyclist travels 120 metres in 20 seconds. What is the average speed?","6 m/s","4 m/s","10 m/s","12 m/s"],
+    ["Energy Transformation","An electric fan is switched on. Which energy conversion mainly occurs?","Electrical energy to kinetic energy","Chemical energy to sound only","Light energy to electrical energy","Heat energy to nuclear energy"],
+    ["Energy Transformation","A solar panel powers a small calculator. Which energy conversion takes place?","Light energy to electrical energy","Sound energy to heat energy","Chemical energy to light energy","Kinetic energy to sound energy"],
+    ["Energy Transformation","A student raises a book from the floor onto a shelf. What happens to the book's gravitational potential energy?","It increases","It becomes zero","It changes into mass","It decreases to negative"],
+    ["Electricity and Magnetism","Two bulbs are connected in series. If one bulb is removed and the circuit breaks, what happens to the other bulb?","It goes off","It becomes brighter","It remains on at the same brightness","It changes into a motor"],
+    ["Electricity and Magnetism","A learner wants to make an electromagnet stronger. Which action is suitable?","Increase the number of turns of wire around the core","Remove the battery","Use a plastic core instead of iron","Disconnect the wire"],
+    ["Electricity and Magnetism","A household fuse melts when excessive current flows. What is its safety purpose?","To break the circuit and prevent damage or fire","To increase the current","To store electricity","To make appliances use more power"],
+    ["Environmental Conservation","A community separates plastic bottles from food waste before disposal. Which practice is being used?","Waste sorting","Open dumping","Bush burning","Water pollution"],
+    ["Environmental Conservation","A farmer plants cover crops on a slope. How can this help the environment?","It reduces soil erosion","It increases runoff","It removes all soil organisms","It makes the slope steeper"],
+    ["Environmental Conservation","A school starts composting vegetable peels and dry leaves. What useful product can be made?","Organic manure","Plastic fuel","Metal sheets","Glass"],
+    ["Matter and Materials","A tailor chooses a fabric that absorbs sweat for a school sports shirt. Which property is most useful?","Absorbency","Electrical conductivity","Magnetism","Transparency"],
+    ["Mixtures and Separation","A learner separates gari from larger pieces of unwanted material using a mesh. Which method is used?","Sieving","Distillation","Evaporation","Decanting"],
+    ["Ecosystems","A pond receives too much fertiliser runoff, causing rapid algal growth. What may happen when the algae die and decompose?","Dissolved oxygen may decrease","Water becomes pure distilled water","All fish gain more oxygen","The pond stops receiving sunlight permanently"],
+    ["Human Body Systems","A learner touches a hot pot and quickly withdraws the hand. Which system coordinates this rapid response?","Nervous system","Digestive system","Skeletal system only","Reproductive system"]
+  ];
+  let added = 0;
+  rows.forEach(([topic,q,correct,w1,w2,w3]) => {
+    if (!bank.some(item => item.className === "Basic 8" && item.subject === "Science" && item.topic === topic && item.q === q)) {
+      const options = [correct,w1,w2,w3], order = shuffle([0,1,2,3]);
+      bank.push({className:"Basic 8",subject:"Science",topic,q,options:order.map(i=>options[i]),answer:order.indexOf(0),starter:true});
+      added++;
+    }
+  });
+  if (added) saveBank();
+  localStorage.setItem(key,"done");
+  return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -6960,6 +7019,7 @@ seedBasic8Mathematics();
 seedBasic8MathematicsExpansion1();
 repairBasic8MathInequalities();
 seedBasic8Science();
+seedBasic8ScienceExpansion1();
 seedBasic8EnglishLanguage();
 seedBasic8EnglishLanguageExpansion1();
 seedBasic8SocialStudies();
