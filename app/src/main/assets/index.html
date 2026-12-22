@@ -5227,6 +5227,61 @@ function seedBasic8MathematicsExpansion1() {
   return added;
 }
 
+
+function seedBasic8ComputingExpansion1() {
+  const key = "snowQuizBasic8ComputingExpansion1V1";
+  if (localStorage.getItem(key) === "done") return 0;
+  const rows = [
+    ["Computer Systems","A school wants to scan printed marksheets directly into a computer. Which device is most suitable?","Scanner","Speaker","Projector","Plotter"],
+    ["Computer Systems","A learner uses a QR reader to open a school website from a printed code. What type of device is the reader?","Direct data-entry device","Output device","Storage device","Processing device"],
+    ["Computer Systems","A hospital uses an RFID reader to identify tagged files without touching them. What does RFID use?","Radio waves","Sound waves","Water pressure","Visible ink only"],
+    ["Data and Information","A class teacher records learners' raw test scores before calculating averages. The raw scores are examples of what?","Data","Information","Knowledge","Instructions"],
+    ["Data and Information","After sorting and summarising attendance figures, the headteacher sees the monthly absence pattern. The summary is best described as what?","Information","Raw data","Hardware","A password"],
+    ["Data and Information","A learner wants to make a chart from a table of weekly rainfall readings. Which quality is most important for useful data?","Accuracy","Bright screen colour","Large font size","Fast typing"],
+    ["Word Processing","A learner is preparing a report and wants every main heading to have the same appearance. Which feature should be used?","Heading styles","Word count","Find and replace","Page zoom"],
+    ["Word Processing","A teacher wants the school name to appear at the top of every page of a long document. Which feature is appropriate?","Header","Footnote","Text box","Spell check"],
+    ["Word Processing","A learner notices repeated spelling mistakes in an assignment. Which tool can help identify them?","Spell checker","Slide sorter","Formula bar","Crop tool"],
+    ["Spreadsheets","In a spreadsheet, cell B2 contains 12 and B3 contains 8. Which formula adds them?","=B2+B3","B2 plus B3","ADD(B2:B3)","=B2-B3"],
+    ["Spreadsheets","A shopkeeper enters prices in column C and wants the total of C2 to C10. Which formula is suitable?","=SUM(C2:C10)","=COUNT(C2:C10)","=MAX(C2:C10)","=AVERAGE(C2)"],
+    ["Spreadsheets","A learner copies a formula down a column and wants the cell references to adjust automatically. Which type of reference is normally used?","Relative reference","Absolute reference","Fixed text","Merged cell"],
+    ["Presentation Software","A learner presents a science project to classmates. What should each slide contain for clear communication?","Brief points and relevant visuals","Whole chapters in tiny text","Many unrelated animations","Only decorative backgrounds"],
+    ["Presentation Software","A presenter wants the same logo and background layout on every slide. Which feature helps maintain consistency?","Slide master or theme","Spell checker","Formula bar","Mail merge"],
+    ["Presentation Software","During a presentation, the speaker wants to move from one slide to another using a visual effect. What is this called?","Transition","Cell reference","Page margin","Data validation"],
+    ["Computer Networks","Computers in the school library are connected so they can share a printer. What is this arrangement called?","Computer network","Standalone computer","Search engine","Operating system"],
+    ["Computer Networks","A school connects computers within one building. Which network type is most suitable?","LAN","WAN","PAN across countries","Satellite television"],
+    ["Computer Networks","A school office needs to connect its local network to the internet. Which device commonly directs traffic between networks?","Router","Keyboard","Webcam","Microphone"],
+    ["Data Communication","A learner sends a file from a tablet to a nearby phone using Bluetooth. What kind of communication is taking place?","Wireless data communication","Printed communication","Analogue broadcasting only","Mechanical transfer"],
+    ["Data Communication","A video call keeps freezing because the connection has a long delay. Which factor is most directly involved?","Latency","Screen brightness","File name","Printer resolution"],
+    ["Data Communication","A message is broken into smaller units before being sent across a network and reassembled at the destination. What are these units commonly called?","Packets","Folders","Icons","Cells"],
+    ["Internet Services","A learner wants to find information about malaria prevention from several websites. Which internet service is useful?","Search engine","Spreadsheet","Calculator","Desktop publisher"],
+    ["Internet Services","A teacher stores lesson files online so they can be accessed from home and school. What service is being used?","Cloud storage","Local printing","Screen recording","Defragmentation"],
+    ["Internet Services","A learner receives an email with a document attached. What should the learner do before opening an unexpected attachment?","Verify the sender and scan it safely","Forward it to everyone","Disable all security tools","Share account passwords"],
+    ["Digital Citizenship","A class group shares a photograph of a learner without permission. What is the most responsible response?","Ask for consent and remove the unauthorised post","Share it on more groups","Add insulting comments","Save it for public posting"],
+    ["Digital Citizenship","A learner finds a useful article online and includes its ideas in an assignment. What should the learner do?","Acknowledge the source","Claim the ideas as original","Delete the author's name","Copy the whole article without credit"],
+    ["Digital Citizenship","A learner posts an angry message and later regrets it. What lesson does this demonstrate?","Think carefully before posting because a digital footprint can remain","Online posts always disappear immediately","Only adults have digital footprints","Passwords erase public posts"],
+    ["Algorithms","A learner writes ordered steps for preparing a cup of tea. What makes the steps an algorithm?","They are clear and arranged to solve a task","They are random words","They contain no starting point","They must be written in a foreign language"],
+    ["Algorithms","A flowchart uses a diamond-shaped symbol to ask whether a condition is true or false. What does the symbol represent?","Decision","Start or end","Input or output","Processing"],
+    ["Algorithms","A program repeats an instruction until a learner enters the correct password. Which algorithm structure is being used?","Iteration or looping","Sequence only","Selection without repetition","Data storage"],
+    ["Programming","A learner wants a program to display the sum of two numbers. Which operation should the program perform?","Addition","Subtraction only","Sorting","Printing"],
+    ["Programming","In a program, a variable named score stores a learner's mark. What is a variable?","A named storage location for a value","A physical computer cable","A type of printer","A permanent internet address"],
+    ["Programming","A program should display 'Pass' when a mark is at least 50 and 'Try again' otherwise. Which programming concept is needed?","Selection using a condition","Looping without a condition","Sound recording","File compression"],
+    ["Cyber Safety","A message claims that a learner has won a prize and asks for their password through a link. What is this likely to be?","Phishing attempt","A system update","A normal school timetable","A spreadsheet formula"],
+    ["Cyber Safety","A learner uses the same simple password for every online account. What is the safest improvement?","Use strong, unique passwords for different accounts","Share the password with friends","Write the password on a public noticeboard","Use the learner's first name only"],
+    ["Cyber Safety","A computer displays a warning that files have been encrypted and money is demanded to unlock them. What type of threat may this be?","Ransomware","A presentation theme","A printer driver","A search result"]
+  ];
+  let added = 0;
+  rows.forEach(([topic,q,correct,w1,w2,w3]) => {
+    if (!bank.some(item => item.className === "Basic 8" && item.subject === "Computing" && item.topic === topic && item.q === q)) {
+      const options = [correct,w1,w2,w3], order = shuffle([0,1,2,3]);
+      bank.push({className:"Basic 8",subject:"Computing",topic,q,options:order.map(i=>options[i]),answer:order.indexOf(0),starter:true});
+      added++;
+    }
+  });
+  if (added) saveBank();
+  localStorage.setItem(key,"done");
+  return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -6900,6 +6955,7 @@ seedRmeBECE();
 seedPEHealthBECE();
 seedArabicBECE();
 seedBasic8Computing();
+seedBasic8ComputingExpansion1();
 seedBasic8Mathematics();
 seedBasic8MathematicsExpansion1();
 repairBasic8MathInequalities();
