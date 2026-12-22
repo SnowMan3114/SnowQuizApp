@@ -6045,6 +6045,61 @@ function seedBasic8MathematicsExpansion2(){
  if(added)saveBank();localStorage.setItem(key,"done");return added;
 }
 
+function seedBasic8ComputingExpansion2() {
+  const key = "snowQuizBasic8ComputingExpansion2V1";
+  if (localStorage.getItem(key) === "done") return 0;
+  const rows = [
+    ["Computer Systems","A school library wants to identify books quickly without scanning each barcode one by one. Which technology can read tagged books using radio waves?","RFID reader","Plotter","Speaker","Joystick"],
+    ["Computer Systems","A learner creates a QR code that opens the school website when scanned. What does the QR code provide?","Encoded information that a reader can interpret","A physical storage disk","A computer's processing speed","A type of monitor"],
+    ["Computer Systems","A research centre uses a computer to perform many calculations at the same time. Which concept allows several processors or cores to work on tasks simultaneously?","Parallel processing","Word wrapping","Screen mirroring","File compression"],
+    ["Data and Information","A teacher records learners' marks as 12, 15, 18 and 20, then calculates the class average. The original marks are best described as what?","Raw data","Processed information","A computer program","A network protocol"],
+    ["Data and Information","A farmer studies a chart showing rainfall totals for six months before deciding when to plant. The chart is useful because it presents what?","Processed data in an understandable form","Unrelated computer commands","Only the names of storage devices","An unformatted password"],
+    ["Data and Information","A school is entering parents' contact details. Which action will improve the accuracy of the stored information?","Check entries against the original forms","Guess missing telephone digits","Allow several people to overwrite records","Delete the field headings"],
+    ["Word Processing","A learner is preparing a long report and wants the same heading style throughout. Which feature should be used?","Styles","Spell-check only","Find and replace only","Page zoom"],
+    ["Word Processing","A teacher wants to replace every occurrence of 'pupil' with 'learner' in a document. Which tool is most suitable?","Find and Replace","Word Count","Print Preview","Page Colour"],
+    ["Word Processing","A report must show the school name at the top of every page and page numbers at the bottom. Which features should be inserted?","Header and footer","Footnotes and comments","Bullets and borders","Clipboard and font size"],
+    ["Spreadsheets","A shopkeeper enters prices in cells B2 to B8 and wants their total. Which formula is appropriate?","=SUM(B2:B8)","=ADD(B2-B8)","=TOTAL(B2;B8)","=COUNT(B2:B8)"],
+    ["Spreadsheets","A teacher copies a formula down a column, but one reference must always point to cell B1. Which reference should be used?","$B$1","B1","B$","$1B"],
+    ["Spreadsheets","A class teacher wants to compare the number of boys and girls in each class visually. Which chart is suitable?","A bar or column chart","A text box","A page border","A slide transition"],
+    ["Presentation Software","A learner is presenting a science project and wants to show the same school logo on every slide. What is the most efficient approach?","Use the slide master","Insert the logo separately by typing its name","Add a sound effect to every slide","Change the computer wallpaper"],
+    ["Presentation Software","During a presentation, a learner wants a diagram to appear only after explaining the first point. Which feature can control how an object appears?","Animation","Word count","Mail merge","Cell formatting"],
+    ["Presentation Software","A presenter uses very small text and long paragraphs on every slide. What is the best improvement?","Use brief points and readable text","Add more paragraphs to each slide","Use several unrelated fonts","Remove all headings"],
+    ["Computer Networks","A school connects computers in the same laboratory so they can share a printer and files. What type of network is most likely being used?","Local Area Network (LAN)","Wide Area Network (WAN)","Personal Area Network (PAN) only","Satellite television network"],
+    ["Computer Networks","A company has offices in Accra and Kumasi connected for communication. Which network can link computers over a large geographical area?","Wide Area Network (WAN)","Local Area Network (LAN)","A single-computer system","A keyboard network"],
+    ["Computer Networks","A technician draws a network plan showing how computers and other devices are connected. What is this arrangement called?","Network topology","Data validation","Word processing","File extension"],
+    ["Data Communication","A learner sends a file from a laptop to a phone using Bluetooth. Which communication medium is used?","Wireless radio waves","A paper cable","Water signals","Printed ink"],
+    ["Data Communication","A message travels from a sender to a receiver through a communication channel. Which component helps the receiver understand the message?","A shared communication protocol","A larger monitor","A printer cartridge","A computer desk"],
+    ["Data Communication","A school sends a video lesson over the internet. The video is divided into smaller units for transmission and reassembled at the destination. What are these units commonly called?","Packets","Pixels only","Folders","Worksheets"],
+    ["Internet Services","A learner needs to find information about malaria prevention from several websites. Which internet service is most useful for locating relevant pages?","A search engine","A calculator app","A desktop publishing ruler","A file compressor"],
+    ["Internet Services","A teacher stores lesson files online so learners can access them from different devices. What service is being used?","Cloud storage","A local printer queue","A computer fan","A keyboard shortcut"],
+    ["Internet Services","A learner attends a live lesson and communicates with the teacher using audio and video over the internet. Which service supports this activity?","Video conferencing","Offline formatting","Disk defragmentation","Screen calibration"],
+    ["Digital Citizenship","A learner sees an insulting comment about a classmate on a class group. What is the most responsible response?","Do not forward it; report it and support the affected learner","Share it with more groups","Reply with another insult","Publish the classmate's private details"],
+    ["Digital Citizenship","A student uses an online photograph in a project. What should the student do to respect the creator's rights?","Check the licence and acknowledge the source","Remove the creator's name and claim ownership","Assume every online image is free to use","Sell the image as an original work"],
+    ["Digital Citizenship","A learner joins a class discussion online. Which behaviour demonstrates respectful digital communication?","Use polite language and consider others' views","Use capital letters to shout at classmates","Post unrelated messages repeatedly","Share another learner's private messages"],
+    ["Algorithms","A learner writes steps for preparing a cup of tea, placing them in the correct order. What quality makes the steps an algorithm?","They are clear and arranged in a logical sequence","They contain random instructions","They have no starting point","They cannot produce an outcome"],
+    ["Algorithms","A school wants a program to print 'Pass' when a mark is 50 or more and 'Try again' otherwise. Which control structure is needed?","Selection","Sequence only","Repetition only","Data storage"],
+    ["Algorithms","A learner repeats an instruction until a correct password is entered. Which algorithm structure is being applied?","Iteration","Selection only","A straight-line sequence only","Output formatting"],
+    ["Programming","A learner wants to store the age of a student so it can be used in a program. Which programming element is appropriate?","A variable","A printer","A slide transition","A network cable"],
+    ["Programming","A program should calculate the area of a rectangle using length multiplied by width. Which expression is correct?","area = length * width","area = length + width","area = length / width","area = length - width"],
+    ["Programming","A learner tests a program, finds that it produces the wrong result, and corrects the mistake. What is the correction process called?","Debugging","Formatting","Browsing","Downloading"],
+    ["Cyber Safety","A learner receives an email claiming that an account will be closed unless a password is entered on a linked page. What should the learner suspect?","A phishing attempt","A normal software update","A spreadsheet formula","A computer animation"],
+    ["Cyber Safety","A school computer displays a message demanding payment to restore access to encrypted files. Which threat is most likely involved?","Ransomware","Adware-free presentation","A firewall rule","A file extension"],
+    ["Cyber Safety","A learner uses a public Wi-Fi network to access a sensitive account. Which action offers better protection?","Use a trusted secure connection and avoid sensitive transactions on unsafe public Wi-Fi","Share the password with nearby users","Disable all account security","Save the password in a public document"]
+  ];
+  let added = 0;
+  rows.forEach(([topic,q,correct,w1,w2,w3]) => {
+    if (!bank.some(item => item.className === "Basic 8" && item.subject === "Computing" && item.topic === topic && item.q === q)) {
+      const options = [correct,w1,w2,w3], order = shuffle([0,1,2,3]);
+      bank.push({className:"Basic 8",subject:"Computing",topic,q,options:order.map(i=>options[i]),answer:order.indexOf(0),starter:true});
+      added++;
+    }
+  });
+  if (added) saveBank();
+  localStorage.setItem(key,"done");
+  return added;
+}
+
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -7719,6 +7774,7 @@ seedPEHealthBECE();
 seedArabicBECE();
 seedBasic8Computing();
 seedBasic8ComputingExpansion1();
+seedBasic8ComputingExpansion2();
 seedBasic8Mathematics();
 seedBasic8MathematicsExpansion1();
 seedBasic8MathematicsExpansion2();
