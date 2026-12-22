@@ -5166,6 +5166,67 @@ function seedBasic8EnglishLanguageExpansion1() {
   if(added)saveBank();localStorage.setItem("snowQuizBasic8EnglishLanguageExpansion1V1","done");return added;
 }
 
+
+function seedBasic8MathematicsExpansion1() {
+  const key = "snowQuizBasic8MathematicsExpansion1V1";
+  if (localStorage.getItem(key) === "done") return 0;
+  const rows = [
+    ["Number Operations","A school buys 18 boxes of pencils. Each box contains 24 pencils. How many pencils are bought?", "432","422","442","412"],
+    ["Number Operations","A water tank contains 950 litres. If 375 litres are used, how many litres remain?","575","585","565","625"],
+    ["Number Operations","A trader shares GH₵1,260 equally among 9 workers. How much does each worker receive?","GH₵140","GH₵130","GH₵150","GH₵120"],
+    ["Fractions and Decimals","Ama used 3/8 of a bag of rice in the morning and 2/8 in the evening. What fraction did she use altogether?","5/8","1/8","5/16","6/8"],
+    ["Fractions and Decimals","A 2.5-metre ribbon is cut into pieces of 0.5 metre each. How many pieces are obtained?","5","4","6","10"],
+    ["Fractions and Decimals","A learner scores 0.75 of the total marks. What percentage is this?","75%","7.5%","25%","we cannot tell"],
+    ["Integers","At dawn the temperature was -3°C. It rose by 8°C. What was the new temperature?","5°C","-11°C","11°C","-5°C"],
+    ["Integers","A diver is 12 metres below sea level and rises 7 metres. What is the diver's new position relative to sea level?","-5 metres","5 metres","-19 metres","19 metres"],
+    ["Integers","A bank account has a balance of -GH₵45. A deposit of GH₵70 is made. What is the new balance?","GH₵25","-GH₵25","GH₵115","-GH₵115"],
+    ["Ratio and Proportion","The ratio of boys to girls in a club is 3:5. If there are 24 boys, how many girls are there?","40","32","35","45"],
+    ["Ratio and Proportion","Four notebooks cost GH₵36. At the same rate, what is the cost of 7 notebooks?","GH₵63","GH₵56","GH₵72","GH₵54"],
+    ["Ratio and Proportion","A drink is mixed using concentrate and water in the ratio 1:4. How many cups of water are needed for 3 cups of concentrate?","12","7","9","15"],
+    ["Percentages","A school bag marked GH₵240 is sold at a 15% discount. What is the discount?","GH₵36","GH₵24","GH₵40","GH₵204"],
+    ["Percentages","A class has 40 learners. If 30% are absent, how many learners are absent?","12","10","14","18"],
+    ["Percentages","A farmer harvested 500 oranges and sold 60% of them. How many oranges were sold?","300","200","250","350"],
+    ["Algebraic Expressions","A taxi charges GH₵8 plus GH₵3 for each kilometre. Which expression gives the cost for k kilometres?","8 + 3k","3 + 8k","11k","8k - 3"],
+    ["Algebraic Expressions","Find the value of 4a - 5 when a = 6.","19","24","29","11"],
+    ["Algebraic Expressions","A number n is increased by 7 and the result is doubled. Which expression represents this?","2(n + 7)","2n + 7","n + 14","7n + 2"],
+    ["Linear Equations","Three identical exercise books and a GH₵4 pen cost GH₵25. If each book costs x cedis, which equation is correct?","3x + 4 = 25","3 + 4x = 25","3x - 4 = 25","x + 4 = 25"],
+    ["Linear Equations","Solve 5x - 7 = 18.","5","4","6","3"],
+    ["Linear Equations","A mother is 4 times as old as her child. Their ages add up to 50 years. How old is the child?","10 years","12 years","8 years","14 years"],
+    ["Inequalities","A learner needs at least 50 marks to pass and has scored m marks. Which inequality represents passing?","m ≥ 50","m ≤ 50","m < 50","m > 60"],
+    ["Inequalities","Which whole number satisfies 3x + 2 < 14?","3","4","5","6"],
+    ["Inequalities","A bus can carry no more than 40 passengers. If p is the number of passengers, which statement is correct?","p ≤ 40","p ≥ 40","p < 0","p > 40"],
+    ["Sequences","A savings plan increases by GH₵5 each week: 10, 15, 20, 25, ... What is the 8th term?","45","40","50","55"],
+    ["Sequences","A pattern starts 3, 6, 12, 24, ... What is the next term?","48","36","30","42"],
+    ["Sequences","The rule for a sequence is add 4, starting at 2. What is the 6th term?","22","20","24","26"],
+    ["Geometry","Two angles on a straight line are (3x)° and (2x)°. What is the value of x?","36","30","45","60"],
+    ["Geometry","A regular hexagon has how many sides?","6","5","7","8"],
+    ["Geometry","A triangle has angles 48° and 67°. Find the third angle.","65°","55°","75°","85°"],
+    ["Transformations","Point A(2, -1) is reflected in the x-axis. What are its new coordinates?","(2, 1)","(-2, -1)","(-2, 1)","(1, 2)"],
+    ["Transformations","A point (4, 3) is translated 2 units left and 5 units down. Where does it move?","(2, -2)","(6, 8)","(2, 8)","(6, -2)"],
+    ["Transformations","A shape is rotated through 90° about a fixed centre. What remains unchanged?","Its size and shape","Its orientation","Its perimeter always doubles","Its area becomes zero"],
+    ["Mensuration","A rectangular garden is 12 m long and 7 m wide. What is its perimeter?","38 m","84 m","19 m","42 m"],
+    ["Mensuration","A square floor has side length 9 m. What is its area?","81 m²","36 m²","18 m²","72 m²"],
+    ["Mensuration","A cuboid has length 5 cm, width 3 cm and height 4 cm. Find its volume.","60 cm³","12 cm³","47 cm³","20 cm³"],
+    ["Statistics","The scores of five learners are 4, 6, 6, 8 and 11. What is the mode?","6","7","8","11"],
+    ["Statistics","A learner records 12, 15, 18 and 19 books read. What is the range?","7","6","8","64"],
+    ["Statistics","The mean of 5, 7, 8 and x is 7. What is x?","8","7","6","9"],
+    ["Probability","A bag contains 3 red balls and 2 blue balls. What is the probability of picking a blue ball?","2/5","3/5","1/2","2/3"],
+    ["Probability","A fair six-sided die is rolled. What is the probability of getting an even number?","1/2","1/3","1/6","2/3"],
+    ["Probability","A box contains only green counters. What is the probability of picking a green counter?","1","0","1/2","2"]
+  ];
+  let added = 0;
+  rows.forEach(([topic,q,correct,w1,w2,w3]) => {
+    if (!bank.some(item => item.className === "Basic 8" && item.subject === "Mathematics" && item.topic === topic && item.q === q)) {
+      const options = [correct,w1,w2,w3], order = shuffle([0,1,2,3]);
+      bank.push({className:"Basic 8",subject:"Mathematics",topic,q,options:order.map(i=>options[i]),answer:order.indexOf(0),starter:true});
+      added++;
+    }
+  });
+  if (added) saveBank();
+  localStorage.setItem(key,"done");
+  return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -6840,6 +6901,7 @@ seedPEHealthBECE();
 seedArabicBECE();
 seedBasic8Computing();
 seedBasic8Mathematics();
+seedBasic8MathematicsExpansion1();
 repairBasic8MathInequalities();
 seedBasic8Science();
 seedBasic8EnglishLanguage();
