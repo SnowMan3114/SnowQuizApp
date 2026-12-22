@@ -5009,6 +5009,63 @@ function seedBasic7RMEExpansion1() {
   return added;
 }
 
+
+/* Basic 7 Creative Arts and Design scenario-based practice questions. */
+function seedBasic7CreativeArtsExpansion1() {
+  const seedKey = "snowQuizBasic7CreativeArtsExpansion1V1";
+  if (localStorage.getItem(seedKey) === "done") return 0;
+  const rows = [
+    ["Visual Arts","A learner observes the veins of a leaf before drawing it. Which skill is being practised?","Careful observation","Blind guessing","Memorising numbers","Sound recording",0],
+    ["Visual Arts","Your class plans an exhibition of local artworks. What should the learners do before displaying the works?","Prepare and arrange the artworks carefully","Hide all the artworks","Damage the frames","Mix wet paint with finished works",0],
+    ["Visual Arts","A student wants to show a story through pictures rather than words. Which art form is most suitable?","Visual art","Athletics","Debate","Mathematics",0],
+    ["Visual Arts","During an art lesson, Ama uses recycled paper to create a collage. What does this demonstrate?","Creative use of materials","Wastefulness","Poor observation","Avoiding practical work",0],
+    ["Design Principles","A poster has text and pictures placed evenly on both sides. Which design principle is shown?","Balance","Noise","Speed","Volume",0],
+    ["Design Principles","A learner repeats the same shape several times to decorate a border. Which principle is used?","Repetition","Contrast in sound","Perspective only","Random movement",0],
+    ["Design Principles","A designer uses a sequence of repeated lines to guide the viewer's eyes across a page. Which principle is demonstrated?","Rhythm","Silence","Weight","Temperature",0],
+    ["Design Principles","A school badge uses simple shapes that are easy to recognise. Which design element is most directly used?","Shape","Smell","Taste","Sound",0],
+    ["Design Principles","A learner studies the pattern on a butterfly's wings before designing fabric. What is the learner using as inspiration?","Design in nature","A traffic rule","A musical scale","A chemical reaction",0],
+    ["Drawing and Painting","A student draws the outline of a clay pot before adding details. What is the first drawing stage?","Outline drawing","Final varnishing","Sculpture casting","Sound mixing",0],
+    ["Drawing and Painting","Kojo wants one side of a ball to look darker and rounded. Which technique should he use?","Shading","Cutting","Weaving","Singing",0],
+    ["Drawing and Painting","A learner mixes blue and yellow paint to make green. What is the learner practising?","Colour mixing","Paper folding","Clay firing","Dance notation",0],
+    ["Drawing and Painting","During still-life drawing, the class arranges a bottle, cup and fruit on a table. What should they observe?","Shapes, sizes, positions and light","Only the names of the objects","The classroom timetable","The sound of the objects",0],
+    ["Drawing and Painting","A learner needs a clean, firm surface for a pencil drawing. Which material is most suitable?","Drawing paper","Water in a bowl","A drum skin","A piece of cloth soaked in oil",0],
+    ["Sculpture","A group moulds wet clay into a small animal. Which art form are they practising?","Modelling","Singing","Print reading","Essay writing",0],
+    ["Sculpture","A learner makes a figure using papier-mâché. Which material is commonly needed?","Paper pieces and adhesive paste","Only dry sand","Metal wire alone","Fresh leaves only",0],
+    ["Sculpture","The clay model cracks because it dries too quickly. What can help prevent this problem?","Work the clay evenly and control drying","Place it directly in strong heat immediately","Add stones to every part","Pour paint into the cracks while wet",0],
+    ["Sculpture","A student creates a free-standing artwork that can be viewed from different sides. What type of artwork is it?","Three-dimensional sculpture","A flat paragraph","A sound recording","A two-line poem",0],
+    ["Textiles","A learner repeats coloured shapes on cloth to make a decorative design. What is being created?","Textile pattern","A musical chord","A clay pot","A stage direction",0],
+    ["Textiles","A torn school bag needs repair. Which skill is most useful?","Sewing","Drumming","Shading","Acting",0],
+    ["Textiles","A group uses strips of raffia to make a mat. Which technique are they using?","Weaving","Carving stone","Painting with water","Casting metal",0],
+    ["Textiles","A learner wants to print a repeated motif on fabric. What should be prepared first?","A simple design or printing block","A musical instrument","A dance costume only","A written examination",0],
+    ["Music","A student sings a note higher than the note sung before it. What musical feature has changed?","Pitch","Texture of paper","Shape","Cost",0],
+    ["Music","The music teacher draws five horizontal lines for learners to write notes. What is this called?","A staff","A stage","A palette","A loom",0],
+    ["Music","A learner hears a steady pattern of beats and claps along. Which musical concept is being practised?","Rhythm","Shading","Perspective","Modelling",0],
+    ["Music","A group prepares a performance using a local Ghanaian drum. What should they do to produce a good ensemble?","Listen to one another and keep a steady beat","Play as loudly and quickly as possible","Ignore the leader","Change the rhythm without coordination",0],
+    ["Music","A learner wants to show respect when classmates perform a song. What should the learner do?","Listen attentively and applaud appropriately","Talk loudly throughout","Interrupt the performers","Leave rubbish on the stage",0],
+    ["Dance","A group uses coordinated body movements to communicate a story. Which art form are they using?","Dance","Still-life drawing","Textile printing","Clay modelling",0],
+    ["Dance","Before a dance performance, learners practise movements in sequence. Why is rehearsal important?","It improves coordination and confidence","It makes the performance less organised","It removes the need for music","It prevents teamwork",0],
+    ["Dance","A learner performs a traditional dance at a cultural event. What should the learner understand?","The cultural meaning and context of the dance","Only the colour of the stage","The price of the costumes","The number of chairs in the hall",0],
+    ["Drama","Learners act out a scene about keeping the community clean. What are they using?","Drama to communicate a message","A geometry proof","A textile loom","A weather instrument",0],
+    ["Drama","During a play, one learner speaks as the character while others listen. What is the learner delivering?","Dialogue","A colour wheel","A sculpture","A pattern repeat",0],
+    ["Drama","A group plans a short play about honesty. What should they prepare before performing?","A simple script and roles","Only the audience's names","A list of unrelated numbers","A finished painting",0],
+    ["Creative Performance","A class combines singing, dance and acting for a cultural day. What kind of activity is this?","A combined creative performance","A written test only","A science experiment","A silent reading exercise",0],
+    ["Creative Performance","After an exhibition, learners discuss what worked well and what could improve. What are they doing?","Appraising and reflecting on creative work","Destroying their work","Avoiding feedback","Copying without thinking",0],
+    ["Creative Performance","A group is preparing an artwork for a community exhibition. Which action shows teamwork?","Sharing tasks and helping one another","One learner does everything while others interfere","Refusing to communicate","Hiding materials from the group",0]
+  ];
+  let added = 0;
+  rows.forEach(([topic,q,a,b,c,d,answer]) => {
+    const exists = bank.some(item => item.className === "Basic 7" && item.subject === "Creative Arts and Design" && item.topic === topic && item.q === q);
+    if (!exists) {
+      const options = [a,b,c,d], order = shuffle([0,1,2,3]);
+      bank.push({className:"Basic 7",subject:"Creative Arts and Design",topic,q,options:order.map(i=>options[i]),answer:order.indexOf(answer),starter:true,examType:"practice"});
+      added++;
+    }
+  });
+  if (added) saveBank();
+  localStorage.setItem(seedKey, "done");
+  return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -6665,6 +6722,7 @@ seedBasic7AkuapemTwiExpansion1();
 seedBasic7FrenchExpansion1();
 seedBasic7ArabicExpansion1();
 seedBasic7RMEExpansion1();
+seedBasic7CreativeArtsExpansion1();
 seedBasic7RMEGodCreationTopic();
 seedAkuapemTwiBECE();
 seedComputingBECE();
