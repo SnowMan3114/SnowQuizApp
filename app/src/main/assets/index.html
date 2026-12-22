@@ -5398,6 +5398,64 @@ function seedBasic8SocialStudiesExpansion1() {
  return added;
 }
 
+
+function seedBasic8AkuapemTwiExpansion1(){
+ const key="snowQuizBasic8AkuapemTwiExpansion1V1";
+ if(localStorage.getItem(key)==="done")return 0;
+ const rows=[
+ ["Customs and Institutions","Abofra bi adu mpanyin afe so, na abusua no rebɔ wɔn amanneɛ. Dɛn na ɛkyerɛ?","Ɛyɛ amanneɛ a ɛfa mpanyin afe so ho","Ɛyɛ aduan ho dwumadi","Ɛyɛ aguadi ho nhyehyɛe","Ɛyɛ agorɔ bi"],
+ ["Customs and Institutions","Abusua bi rehwɛ sɛnea wɔbɛma abofra din. Ade bɛn na ebetumi aka din a wɔde ma no?","Da a wɔwoo no anaa tebea a ɛbae wɔ n'awo mu","Sukuu dan kɛse","Osuani no mpaboa kɔla","N'adidie bere"],
+ ["Customs and Institutions","Abusua bi rekyerɛ abofra abusua mufoɔ. Dɛn nti na eyi ho hia?","Ɛma ohu n'abusuabɔ ne n'abusua abakɔsɛm","Ɛma ɔpo n'abusua","Ɛma ɔnnya nnamfo","Ɛma ɔntumi nkenkan"],
+ ["Customs and Institutions","Ahemfo ne mpanyimfoɔ hyia sɛ wɔbɛka ɔhene bi suban ho asɛm. Ade bɛn na ɛsɛ sɛ wɔyɛ?","Di amanneɛ ne mmara a ɛfa destoolment ho akyi","Fa basabasayɛ si ananmu","Yi obiara fi abusua mu","Si gyinae a wɔmfa adanseɛ nni dwuma"],
+ ["Listening and Speaking","Wore ne panyin rekasa wɔ amanneɛ ase. Ɔkwan bɛn na ɛfata?","Fa obu kasa na twɛn wo bere","Ka gu ne so","Teɛteɛm ma obiara","Fa kasafĩ di dwuma"],
+ ["Listening and Speaking","Wo tie amanneɛbɔ bi wɔ radio so. Sɛ wopɛ sɛ wote mu yiye a, dɛn na ɛsɛ sɛ woyɛ?","Tie nsɛm titiriw no na kyerɛw nsɛntitiriw","Di agorɔ bere a wɔrekasa","Fa w'adwene kɔ baabi foforo","Ka asɛm biara a wuhu"],
+ ["Listening and Speaking","Wɔ bisa wo adwene wɔ sukuu nhyiam ase. Dɛn na ɛbɛma wo mmuae ayɛ papa?","Fa adanse ne nsɛm a ɛfata kyerɛkyerɛ w'adwene mu","Bɔ obi din na kasa tia no","Mmuae a enni nsɛm mu","Kasa ntɛmntɛm a wonni nhyehyɛe"],
+ ["Listening and Speaking","Worekyerɛkyerɛ wo da bi dwumadi akyerɛ kuw bi. Dɛn na ɛbɛboa atiefoɔ?","Fa nsɛm toatoa so wɔ nhyehyɛe pa mu","Dannan asɛm no bere nyinaa","Gyae nsɛm a ɛho hia","Kasa komm a obiara rente"],
+ ["Reading and Translation","Wokenkan asɛm bi a ɛfa Ghana ahofadi ho. Dɛn na ɛsɛ sɛ woyɛ ansa na woabua nsɛmmisa?","Hwehwɛ adwene titiriw ne nsɛm a ɛboa no","Hwɛ n'asɛmti nko ara na gyae","Bu mmuae biara a wopɛ","Twe adwene si mfonini no so nko ara"],
+ ["Reading and Translation","Wɔka sɛ 'nokwaredi yɛ suban pa'. Dɛn na 'nokwaredi' kyerɛ?","Sɛ obi ka nokwasɛm na ɔyɛ ade wɔ nokware mu","Sɛ obi daadaa afoforo","Sɛ obi fa ade a ɛnyɛ ne dea","Sɛ obi bu mmara"],
+ ["Reading and Translation","Worekyerɛ Twi kasasin bi ase akɔ Borɔfo mu. Dɛn na ɛsɛ sɛ woyɛ?","Kora nteaseɛ no na fa kasa a ɛfata di dwuma","Kyerɛ aseɛ sɛnea nkyerɛwde no te nko ara","Yi nsɛmfua titiriw no fi mu","Fa nsɛmfua a ɛne no nni hwee ka ho"],
+ ["Reading and Translation","Sɛ nkyerɛkyerɛmu bi mu nsɛm abien bɔ abira a, dɛn na ɛsɛ sɛ ɔkenkanfoɔ yɛ?","San kenkan na fa nsɛm a ɛwɔ asɛm no mu sɔ hwɛ","Paw nea ɔpɛ a ɔnhwɛ","Gyae akenkan no","Fa asɛm foforo si ananmu"],
+ ["Language and Usage","Wɔ kasamu 'Kofi ne Ama kɔɔ gua' mu, nsɛmfua bɛn na ɛyɛ din?","Kofi ne Ama","ne nko ara","kɔɔ","gua nko ara"],
+ ["Language and Usage","Sɛ wopɛ sɛ wosan de din si ɔno ananmu wɔ kasamu mu a, dɛn na wode di dwuma?","Edin ananmusɛm","Adeyɛ asɛm","Nkyerɛwde","Nsɛmfua a ɛkyerɛ bere"],
+ ["Language and Usage","Wɔ kasamu bi mu, asɛmfua 'kɛse' kyerɛ ade no su. Asɛmfua no yɛ dɛn?","Su kyerɛkyerɛfoɔ (adjective)","Edin","Adeyɛ asɛm","Nkitahodi asɛmfua"],
+ ["Language and Usage","Kasamu bi ka sɛ 'Ɔkɔɔ sukuu efisɛ na ɔpɛ sɛ osua ade.' Asɛmfua 'efisɛ' yɛ adwuma bɛn?","Ɛka nsɛm abien bom na ɛkyerɛ nea enti","Ɛyɛ din","Ɛkyerɛ kɔla","Ɛyɛ kasamu awiei"],
+ ["Composition Writing","Worekyerɛw krataa a ɛfa ɔman ho dɔ ho. Dɛn na ɛsɛ sɛ woyɛ kan?","Boaboa adwene ano na yɛ nhyehyɛe","Kyerɛw nsɛm a ɛnni nhyehyɛe","Yi asɛmti no fi hɔ","Gyae nkyekyɛmu nyinaa"],
+ ["Composition Writing","Nkyekyɛmu pa biara wɔ adwene titiriw biako. Dɛn na ɛboa ma nkyekyɛmu no yɛ biako?","Nsɛm a ɛfa adwene titiriw no ho","Nsɛm a ɛsono emu biara","Nsɛmfua a wɔde abɔ mu kwa","Mfonini a enni nkyerɛkyerɛmu"],
+ ["Composition Writing","Worewie w'adesua asɛm bi. Dɛn na awiei pa yɛ?","Ɛsan ka adwene titiriw no na ɛma asɛm no wie yie","Ɛde asɛm foforo pii a ɛnni abusuabɔ ba","Ɛsan kyerɛw asɛm no nyinaa","Ɛyi asɛmti no fi hɔ"],
+ ["Composition Writing","Worekyerɛw amanneɛbɔ a ɛfa sukuu akwantu ho. Nsɛm bɛn na ɛsɛ sɛ wode ka ho?","Bere, beaeɛ, nea esii ne nea wosuaa","Nkasafĩ ne nsɛm a wɔnnim","Nnipa din a ɛnka ho","Nsɛm a ɛnni adanseɛ"],
+ ["Literature","Wɔ anansesɛm bi mu, aboa bi kasa te sɛ onipa. Dɛn na eyi boa ma ɔkenkanfoɔ hu?","Ɔkwan a wɔfa so de aboa ma ɔyɛ sɛ onipa","Sɛ aboa no yɛ nokware onipa","Sɛ asɛm no yɛ abakɔsɛm pɛpɛɛpɛ","Sɛ asɛm no nni nteaseɛ"],
+ ["Literature","Anansesɛm bi de asɛm bi kyerɛ sɛ adifudepɛ nyɛ papa. Dɛn na eyi yɛ?","Asuadeɛ anaa abrabɔ mu adesua","Asɛmti a enni nteaseɛ","Nkyerɛwde","Bere a wɔde kyerɛw asɛm"],
+ ["Literature","Worekenkan anwensɛm bi a ɛsan de nsɛmfua bi di dwuma. Dɛn na nsɛm a wɔsan ka no betumi ayɛ?","Ama nnyigyei ne adwene titiriw no ada adi","Ama asɛm no ayɛ basaa bere nyinaa","Yi nteaseɛ nyinaa fi hɔ","Si kasamu biara ananmu"],
+ ["Literature","Wɔ agodie bi mu, obiara wɔ dwumadi pɔtee. Dɛn na saa dwumadi no frɛ?","Ɔyɛkyerɛfoɔ no role","Asɛmti","Nkyekyɛmu","Nkyerɛwde"],
+ ["Customs and Institutions","Abusua bi resiesie ayeforɔ dwumadi. Dɛn na ɛsɛ sɛ mmusua abien no yɛ?","Di nkɔmmɔ na di amanneɛ a ɛfata akyi","Sisi wɔn ho wɔn ho","Po obu ne nkitahodi","Fa nsɛm a ɛnyɛ nokware di dwuma"],
+ ["Customs and Institutions","Abusua bi rekyerɛ mmofra wɔn abusua agyapadeɛ ne wɔn nananom din. Dɛn na wɔrehyɛ mu den?","Abusua abakɔsɛm ne abusua mu nkabom","Akasakasa","Nnipa ntam mpaapaemu","Sukuu mmara"],
+ ["Listening and Speaking","Wɔma wo nsɛm bi a ɛfa ɔmanfoɔ agyapadeɛ ho. Dɛn na ɛsɛ sɛ woyɛ wɔ nkɔmmɔ no mu?","Tie afoforo na fa obu ma wɔn adwene","Twa wɔn ano bere nyinaa","Kasa tia wɔn a wɔwɔ hɔ","Gyae wɔn a wɔrekasa no"],
+ ["Listening and Speaking","Worebisa obi kwan wɔ Twi mu. Ɔkwan bɛn na ɛfata?","Mepa wo kyɛw, ɛhe na kwan yi kɔ?","Kɔ hɔ ntɛm!","Mma me kwan!","Wo nnim hwee!"],
+ ["Reading and Translation","Worekenkan nkrataa abien a ɛfa asɛm koro ho. Dɛn na ɛsɛ sɛ wode toto ho?","Adwene, nsɛm a wɔde aka ho ne nteaseɛ","Krataa no kɔla nko ara","Nkyerɛwde dodow nko ara","Din a ɛwɔ ase no"],
+ ["Reading and Translation","Worekyerɛ asɛm bi ase na kasasin bi nni asekyerɛ tee. Dɛn na ɛsɛ sɛ woyɛ?","Hwehwɛ ne nteaseɛ wɔ kasamu no mu","Paw asekyerɛ biara","Yi kasasin no fi mu bere nyinaa","Fa Borɔfo asɛmfua biara si ananmu"],
+ ["Language and Usage","Wɔ kasamu mu, adeyɛ asɛm kyerɛ dɛn?","Ade a obi yɛ anaa nea ɛrekɔ so","Onipa din","Beaeɛ din","Ade no kɔla"],
+ ["Language and Usage","Sɛ wopɛ sɛ wode nsɛm abien a ɛne wɔn ho hyia bom a, nsɛmfua bɛn na ebetumi aboa?","Nkitahodi nsɛmfua te sɛ 'na' ne 'nanso'","Edin nko ara","Nkyerɛwde a wɔmpɛ","Nnipa din"],
+ ["Language and Usage","Woreyɛ Twi kasamu na wode asɛmfua a ɛkyerɛ bere di dwuma. Dɛn na ɛboa ma ɔkenkanfoɔ hu?","Bere a adeyɛ no sii anaa ɛbɛsi","Onipa a ɔyɛɛ ade no kɔla","Beaeɛ no boɔ","Asɛm no tenten"],
+ ["Composition Writing","Worekyerɛw asɛm a ɛfa ɔkwan a wɔfa so bɔ ɔman ho ban ho. Dɛn na ɛma wo nsɛm no yɛ nea ɛda adi?","Fa nhwɛsoɔ ne adanseɛ a ɛfata boa w'adwene","Fa nsɛm a ɛnyɛ nokware ka ho","Sesa asɛmti no bere nyinaa","Yi nsɛm a ɛho hia no fi mu"],
+ ["Literature","Wɔ anansesɛm mu, ɔkɔmfoɔ bi bɔ mmɔden sɛ ɔbɛdaadaa afoforo na ɔhwere. Asuadeɛ bɛn na ɛfata?","Daadaafoɔ betumi ahwere ahotosoɔ ne mfasoɔ","Daadaa yɛ ade pa bere nyinaa","Nokwaredi nni mfasoɔ","Obiara nni asɛdeɛ"],
+ ["Literature","Woreyɛ agodie bi ho nsusuwii. Ade bɛn na ɛsɛ sɛ wususuw ho?","Nnipa a wɔwɔ mu, asɛmti ne asuadeɛ","Atadeɛ kɔla nko ara","Bere a wɔbɔɔ dawuro nko ara","Nkyerɛwde dodow"],
+ ["Customs and Institutions","Wɔ abusua bi mu, wɔka sɛ mmofra nyinaa nyɛ wɔn abusua no mufoɔ ho adwuma. Dɛn na eyi kyerɛ?","Nkabom ne asɛdeɛ a wɔkyɛ","Obiara nni asɛdeɛ","Mpaapaemu","Obiara nni hokwan"],
+ ["Listening and Speaking","Wɔyɛ nsɛm ho amanneɛbɔ wɔ radio so. Dɛn na ɔkasafoɔ pa bɛyɛ?","Bɛma nsɛm no mu ada hɔ na ɔmfa adanseɛ nka ho","Bɛka nsɛm a ɔnnim","Bɛtwa atiefoɔ ano","Bɛka nsɛm a ɛsono asɛmti no"],
+ ["Reading and Translation","Worekenkan abakɔsɛm a ɛfa UGCC ne Ghana ahofadi ho. Dɛn na ɛsɛ sɛ wode yɛ adwuma?","Hwehwɛ bere, nnipa ne nsɛm titiriw a esii","Fa nsɛm a w'ani gye ho nko ara","Yi bere ne nnipa din nyinaa fi mu","Fa anansesɛm si abakɔsɛm ananmu"],
+ ["Composition Writing","Wo kyerɛwfoɔ bisa wo sɛ yɛ nsakraeɛ wɔ wo composition mu. Dɛn na ɛsɛ sɛ wohwɛ?","Kasamu nhyehyɛeɛ, nkyerɛwdeɛ ne nsɛm a ɛda adi","Krataa no kɛseɛ nko ara","Wo din kɛseɛ","Mfonini dodow"]
+ ];
+ let added=0;
+ rows.forEach(([topic,q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Ghanaian Language (Akuapem Twi)"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Ghanaian Language (Akuapem Twi)",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ });
+ if(added)saveBank();
+ localStorage.setItem(key,"done");
+ return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -7088,6 +7146,7 @@ seedBasic8CreativeArts();
 seedBasic8FrenchLanguage();
 seedBasic8Arabic();
 seedBasic8GhanaianLanguage();
+seedBasic8AkuapemTwiExpansion1();
 if (typeof window.seedSnowQuestionExpansion === "function") window.seedSnowQuestionExpansion();
 classifyQuestionBankEntries();
 refreshPublicBankSubjects();
