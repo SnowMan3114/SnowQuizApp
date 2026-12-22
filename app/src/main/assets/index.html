@@ -5802,6 +5802,72 @@ function seedBasic8CareerTechnologyExpansion1(){
  return added;
 }
 
+
+function seedBasic8PEHealthExpansion1(){
+ const seedKey="snowQuizBasic8PEHealthExpansion1V1";
+ if(localStorage.getItem(seedKey)==="done")return 0;
+ const sets={
+ "Physical Fitness":[
+ ["Ama wants to improve her stamina for a school sports day. Which weekly activity is most suitable?","Regular brisk walking and jogging with rest days","Lifting the heaviest load once a month","Avoiding all movement","Playing video games for long hours"],
+ ["A learner can do many sit-ups but becomes breathless after a short run. Which fitness component needs the most improvement?","Cardiorespiratory endurance","Flexibility","Balance","Reaction time"],
+ ["Kojo begins a fitness programme. Why should he increase exercise intensity gradually?","To allow the body to adapt and reduce injury risk","To make every session painful","To avoid warming up","To remove the need for rest"],
+ ["A student records her pulse before and after jogging. What is she mainly monitoring?","Heart-rate response to exercise","Body height","Visual sharpness","Lung size"],
+ ["Which plan best develops flexibility safely?","Performing controlled stretches regularly without bouncing","Forcing a joint beyond its comfortable range","Stretching only after an injury","Holding the breath during every stretch"]
+ ],
+ "Athletics":[
+ ["During a relay race, a runner drops the baton. What should the team do?","Follow the event rules and recover the baton safely","Push another runner to retrieve it","Continue pretending the baton was passed","Leave the track immediately"],
+ ["A long jumper consistently lands with feet apart and falls backwards. What should the learner practise?","Landing with legs forward and bringing the body safely over the feet","Closing the eyes before landing","Taking off from outside the board","Landing on straight locked knees"],
+ ["A sprinter keeps looking sideways at competitors. What is the best advice?","Maintain focus and run through the finish line","Slow down to watch others","Change lanes repeatedly","Stop before the finish"],
+ ["Why do athletes use a proper warm-up before sprinting?","To prepare muscles and the body for vigorous activity","To guarantee a medal","To replace training","To make the track shorter"],
+ ["A school wants a fair 4-by-100-metre relay. What is essential?","Practising safe baton exchange within the exchange zone","Allowing runners to choose different distances","Starting each team at different times","Passing the baton by throwing it"]
+ ],
+ "Games and Sports":[
+ ["In a netball match, a player holds the ball and moves several steps without bouncing or passing. What should the referee call?","A footwork violation","A goal","A throw-in for the same player","A substitution"],
+ ["A volleyball team loses points because players collide while receiving a serve. What should they improve?","Communication and calling for the ball","Ignoring teammates","Standing in one crowded spot","Turning away from the server"],
+ ["A football captain notices the opposing team leaves space on the wings. What is a sensible team tactic?","Use wide passes and coordinated movement into space","Keep every player in the centre","Stop passing","Allow only the goalkeeper to attack"],
+ ["During a game, an opponent falls. What shows good sportsmanship?","Pause when appropriate and check whether help is needed","Mock the opponent","Hide the ball","Argue with the injured player"],
+ ["Why should players learn and follow the rules of a game?","To support safety, fairness and orderly play","To make the game unfair","To prevent teamwork","To ensure one team always wins"]
+ ],
+ "Movement Skills":[
+ ["A learner struggles to catch a ball because she closes her eyes. Which skill should she practise?","Watching the ball and coordinating hands to receive it","Kicking the ball away","Turning her back","Keeping both hands behind her"],
+ ["In a movement lesson, learners move forward, backward and sideways on a signal. Which concept is being practised?","Direction","Nutrition","Hydration","Scoring"],
+ ["A student must jump over a low obstacle and land safely. What is the best technique?","Bend the knees on landing and keep balance","Land with locked knees","Close the eyes and lean backwards","Land on one foot without control"],
+ ["A dance group changes from a slow movement to a fast one when the drumbeat changes. Which movement element changes?","Time","Colour","Weight of clothing","Temperature"],
+ ["Why is body control important when changing direction during a game?","It helps maintain balance and avoid collisions","It makes players ignore teammates","It removes the need for practice","It guarantees that nobody will ever fall"]
+ ],
+ "Health Education":[
+ ["A learner often skips breakfast and feels weak during PE lessons. What is the best advice?","Choose a suitable nutritious meal before activity","Avoid food throughout the day","Drink only sugary drinks","Exercise harder when feeling weak"],
+ ["Two students disagree about a food choice because of religious and health considerations. What should they do?","Respect differences and consider safe, balanced choices","Force everyone to eat the same food","Make fun of each other's beliefs","Ignore food safety"],
+ ["A student exercises outdoors on a hot day and feels dizzy. What should happen first?","Stop activity, move to a cooler safe place and seek help","Continue running to build stamina","Wear extra layers and sprint","Avoid telling anyone"],
+ ["Which habit helps reduce the spread of communicable diseases at school?","Wash hands with soap at appropriate times","Share used towels","Ignore cough and sneeze hygiene","Drink from the same unwashed cup"],
+ ["A learner spends most evenings sitting and gaming. Which change would support better health?","Add regular enjoyable physical activity and reduce long sitting periods","Replace sleep with gaming","Avoid outdoor activities","Skip meals to save time"]
+ ],
+ "Personal Hygiene":[
+ ["After a football practice, Kofi shares his sweaty towel with a friend. What is the better hygiene practice?","Use personal towels and wash them regularly","Share towels only when tired","Keep the towel damp in a bag","Use the towel without washing indefinitely"],
+ ["A student notices a strong smell from sports shoes after training. What should the student do?","Air and clean the shoes and wear clean socks","Keep them wet in a closed bag","Share socks with classmates","Spray perfume without cleaning them"],
+ ["Why should learners wash their hands after using the toilet and before eating?","To reduce transfer of germs","To increase the spread of germs","To replace bathing","To improve running speed"],
+ ["A learner has a small cut and wants to continue a game. What hygiene step is important?","Clean and cover the wound appropriately before returning when safe","Leave it uncovered and touch other players","Share the same dressing","Rub soil into the cut"],
+ ["Which action supports good oral hygiene?","Brush teeth regularly with fluoride toothpaste","Share toothbrushes","Avoid cleaning teeth after meals","Use sweets to clean the teeth"]
+ ],
+ "Safety and Injury Prevention":[
+ ["During a school match, a player twists an ankle and cannot bear weight. What should teammates do?","Stop play, protect the injured person and get appropriate adult or medical help","Force the player to walk it off","Massage hard and restart immediately","Ask the player to sprint"],
+ ["A learner sees a damaged goalpost leaning over the playing area. What is the safest action?","Keep people away and report it so it can be repaired","Continue playing beneath it","Try to climb and straighten it alone","Ignore it until someone is hurt"],
+ ["A classmate has a nosebleed during exercise. What is a suitable first-aid response?","Sit the person leaning slightly forward and apply gentle pressure to the soft part of the nose","Tilt the head far backwards","Make the person lie flat and swallow blood","Ask the person to blow the nose forcefully"],
+ ["A student suspects a teammate has a serious head injury after a fall. What should be done?","Stop activity, avoid unnecessary movement and seek urgent medical assistance","Allow the teammate to return to play","Give food and drink immediately","Leave the teammate alone"],
+ ["Why should a first-aid kit be checked regularly?","To ensure supplies are clean, suitable and available when needed","To use all items during every lesson","To replace trained first aiders","To keep expired materials for emergencies"]
+ ]
+ };
+ let added=0;
+ Object.entries(sets).forEach(([topic,rows])=>rows.forEach(([q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Physical Education and Health"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Physical Education and Health",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ }));
+ if(added)saveBank();
+ localStorage.setItem(seedKey,"done");return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -7491,6 +7557,7 @@ seedBasic8RMEExpansion2();
 seedBasic8CareerTechnology();
 seedBasic8CareerTechnologyExpansion1();
 seedBasic8PEHealth();
+seedBasic8PEHealthExpansion1();
 seedBasic8CreativeArts();
 seedBasic8CreativeArtsExpansion1();
 seedBasic8FrenchLanguage();
