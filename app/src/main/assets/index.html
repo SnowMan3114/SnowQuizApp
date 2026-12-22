@@ -5626,6 +5626,64 @@ function seedBasic8RMEExpansion1(){
  return added;
 }
 
+
+function seedBasic8RMEExpansion2(){
+ const key="snowQuizBasic8RMEExpansion2V1";
+ if(localStorage.getItem(key)==="done")return 0;
+ const rows=[
+ ["Creation Stories of the Three Major Religions in Ghana","A class compares accounts of creation in Christianity, Islam and African traditional religion. What is a respectful way to study them?","Identify similarities and differences without insulting any belief","Declare one community inferior","Ignore all the accounts","Mix details without checking"],
+ ["Creation Stories of the Three Major Religions in Ghana","In a Christian creation account, what is described as God's action?","Creating the heavens and the earth","Building a modern city","Writing a constitution","Inventing electricity"],
+ ["Creation Stories of the Three Major Religions in Ghana","A learner asks why creation stories matter to believers. Which answer is most appropriate?","They explain beliefs about the origin of the world and humanity","They are only market stories","They teach that nature has no value","They replace every scientific subject"],
+ ["Creation Stories of the Three Major Religions in Ghana","A group discusses the Islamic belief in creation. Which central belief should guide their discussion?","Allah is the Creator of the universe","The universe created Allah","Creation has no meaning","Only human beings created the world"],
+ ["Creation Stories of the Three Major Religions in Ghana","An elder explains that traditional beliefs connect the Supreme Being with creation. What should students do?","Listen respectfully and ask relevant questions","Laugh at the explanation","Refuse to learn about other traditions","Spread false versions"],
+ ["Rites of Passage","A naming ceremony welcomes a newborn into a family and community. Which stage of life does it mark?","Beginning of life","Retirement","Old age","Completion of schooling"],
+ ["Rites of Passage","A young person undergoes a ceremony recognising the transition to adulthood. This is an example of…","a rite of passage","a market day","a sports festival","a business meeting"],
+ ["Rites of Passage","At a funeral, relatives gather to mourn and support one another. Which transition is being marked?","Death","Birth","Marriage","School admission"],
+ ["Rites of Passage","A couple takes part in a marriage ceremony. Which social purpose can the rite serve?","Recognising a marital union and family responsibilities","Ending all family relationships","Removing community support","Avoiding responsibilities"],
+ ["Rites of Passage","A student is comparing rites of passage in different communities. What should the student remember?","Practices may differ while marking important life transitions","Every community performs identical ceremonies","All ceremonies have no meaning","Only one culture has family rites"],
+ ["Authority and Obedience","A school prefect is given responsibility to maintain order. What should the prefect do?","Use authority fairly and follow school rules","Punish students for personal reasons","Ignore the headteacher","Demand gifts from classmates"],
+ ["Authority and Obedience","A parent gives safety instructions before a child crosses a busy road. Why should the child obey?","The instruction helps protect the child from danger","The parent wants to stop learning","Obedience means never asking questions","Road safety is unimportant"],
+ ["Authority and Obedience","A community leader asks residents to join a lawful sanitation exercise. What is a responsible response?","Cooperate and participate willingly","Dump more rubbish","Threaten the leader","Damage sanitation tools"],
+ ["Authority and Obedience","A leader orders a student to bully a classmate. What should the student do?","Refuse the harmful instruction and report it appropriately","Obey because every order is right","Join the bullying","Keep quiet and encourage it"],
+ ["Authority and Obedience","Which quality makes authority trustworthy?","Fairness and accountability","Favouritism","Dishonesty","Threats"],
+ ["Prophets and Caliphs","In Islam, what is a prophet understood to be?","A person chosen by Allah to convey guidance","A market trader elected by customers","A king of every country","A person who rejects revelation"],
+ ["Prophets and Caliphs","Muslims regard Muhammad as…","the final prophet","the first caliph","an angel","the founder of Christianity"],
+ ["Prophets and Caliphs","What was the role of the early caliphs in Islamic history?","Leading the Muslim community after Prophet Muhammad","Writing the New Testament","Ruling every African kingdom","Creating the Arabic alphabet"],
+ ["Prophets and Caliphs","A student studies the lives of prophets. Which lesson is commonly emphasised?","Faithfulness, patience and obedience to God","Greed and dishonesty","Cruelty to neighbours","Avoiding responsibility"],
+ ["Prophets and Caliphs","Why should learners study religious personalities from different traditions?","To understand their contributions and promote respect","To create rivalry among classmates","To prove that other people deserve no rights","To memorise rumours"],
+ ["Moral Teachings in the Three Major Religions in Ghana","A student finds a lost purse and returns it to its owner. Which moral value is shown?","Honesty","Greed","Revenge","Pride"],
+ ["Moral Teachings in the Three Major Religions in Ghana","A neighbour is sick, so a family takes food to help. Which shared moral principle is demonstrated?","Compassion and care for others","Selfishness","Discrimination","Dishonesty"],
+ ["Moral Teachings in the Three Major Religions in Ghana","Two classmates disagree about religion. What action reflects moral teachings?","Discuss respectfully and avoid insults","Spread hateful messages","Damage each other's property","Force one another to convert"],
+ ["Moral Teachings in the Three Major Religions in Ghana","A shopkeeper gives the correct change even when the customer is distracted. What value is shown?","Integrity","Deceit","Envy","Laziness"],
+ ["Moral Teachings in the Three Major Religions in Ghana","A learner apologises after hurting a friend's feelings and changes the behaviour. What does this show?","Repentance and responsibility","Pride and stubbornness","Dishonesty","Carelessness"],
+ ["Money","A student receives pocket money for the week. What is the wisest first step?","Plan spending and set aside some savings","Spend everything immediately","Borrow without a plan","Buy only unnecessary items"],
+ ["Money","Ama compares prices before buying a school bag. What money skill is she using?","Making informed spending decisions","Bribery","Wasteful borrowing","Counterfeiting"],
+ ["Money","A family saves a small amount every month for emergencies. Why is this useful?","It provides funds for unexpected needs","It guarantees unlimited wealth","It removes the need for budgeting","It encourages waste"],
+ ["Money","A class treasurer records every contribution and expense. Why?","To keep transparent and accurate financial records","To hide missing money","To confuse contributors","To spend without approval"],
+ ["Money","A learner wants an expensive phone but has little savings. What is a responsible choice?","Save towards it and consider needs before buying","Take money secretly","Borrow from everyone without repayment plans","Stop paying school expenses"],
+ ["Bribery and Corruption","A driver offers an officer money to avoid a lawful penalty. What is this action?","Bribery","Charity","Saving","Investment"],
+ ["Bribery and Corruption","A school official demands money before providing a service that should be fair to all. What is the concern?","Abuse of office and corruption","Responsible leadership","Fair competition","Community service"],
+ ["Bribery and Corruption","A witness is offered a gift to give false evidence. What should the witness do?","Reject the offer and tell the truth","Accept the gift and lie","Hide the incident","Ask for a larger gift"],
+ ["Bribery and Corruption","Public funds meant for a clinic are used for a private house. This is an example of…","misappropriation of public funds","honest budgeting","charitable giving","fair taxation"],
+ ["Bribery and Corruption","Which practice can help reduce corruption in a community?","Transparency, accountability and reporting wrongdoing","Keeping public accounts secret","Rewarding dishonest officials","Ignoring misuse of funds"],
+ ["Bribery and Corruption","A student sees a class leader collecting money unfairly for personal use. What is the best response?","Report the matter through a trusted teacher or authority","Join in taking the money","Threaten other students","Destroy the class records"],
+ ["Money","A family prepares a budget before a festive season. What does a budget help them do?","Match planned spending to available income","Spend without limits","Avoid recording expenses","Guarantee that prices never change"],
+ ["Authority and Obedience","A child believes an adult's instruction is unsafe. What is the best action?","Ask questions and seek help from a trusted responsible adult","Follow it secretly","Never tell anyone","Encourage other children to do it"],
+ ["Creation Stories of the Three Major Religions in Ghana","A community organises a tree-planting exercise after discussing creation. What idea does this put into practice?","Humans have a responsibility to care for creation","Natural resources should be wasted","Only leaders should protect nature","Trees have no benefit"],
+ ["Moral Teachings in the Three Major Religions in Ghana","A learner refuses to share a classmate's private photo to embarrass them. Which value is shown?","Respect for dignity and privacy","Jealousy","Revenge","Greed"]
+ ];
+ let added=0;
+ rows.forEach(([topic,q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Religious and Moral Education"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Religious and Moral Education",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ });
+ if(added)saveBank();
+ localStorage.setItem(key,"done");
+ return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -7311,6 +7369,7 @@ seedBasic8SocialStudies();
 seedBasic8SocialStudiesExpansion1();
 seedBasic8RME();
 seedBasic8RMEExpansion1();
+seedBasic8RMEExpansion2();
 seedBasic8CareerTechnology();
 seedBasic8PEHealth();
 seedBasic8CreativeArts();
