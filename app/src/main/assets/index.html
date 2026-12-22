@@ -5684,6 +5684,63 @@ function seedBasic8RMEExpansion2(){
  return added;
 }
 
+
+function seedBasic8CreativeArtsExpansion1(){
+ const key="snowQuizBasic8CreativeArtsExpansion1V1";
+ if(localStorage.getItem(key)==="done")return 0;
+ const rows=[
+ ["Design in Nature and the Manmade Environment","A student designs a poster showing a forest and a concrete building. Which element can help communicate the rough bark and smooth wall?","Texture","Tempo","Pitch","Melody"],
+ ["Design in Nature and the Manmade Environment","A school badge uses colours and shapes that work well together. Which principle is most clearly shown?","Unity","Noise","Speed","Perspective"],
+ ["Design in Nature and the Manmade Environment","A designer uses several different shapes and colours to make a poster lively but organised. Which principle is used?","Variety","Silence","Casting","Shading"],
+ ["Design in Nature and the Manmade Environment","A learner observes the rough surface of a tree trunk before drawing it. Which design element is being studied?","Texture","Tempo","Rhythm in music","Proportion of sound"],
+ ["Design in Nature and the Manmade Environment","A fabric pattern combines colours that create a pleasing overall effect. What should the designer consider?","How colours relate and create unity","Only the cost of the fabric","The weight of the sewing machine","The number of people watching"],
+ ["Drawing, Shading, Colouring and Modelling for Design","A student draws a cube but it looks flat. What can make it appear three-dimensional?","Use light and dark shading to show form","Erase every visible edge","Use only one flat outline","Draw without observing"],
+ ["Drawing, Shading, Colouring and Modelling for Design","When drawing a still-life arrangement, why should the learner observe the objects from one position?","To judge shapes, proportions and relative positions accurately","To avoid noticing shadows","To make every object the same size","To remove perspective"],
+ ["Drawing, Shading, Colouring and Modelling for Design","A learner wants to create a neat circular template for a package. Which tool is most suitable?","Compass","Sewing needle","Paint roller","Wood chisel"],
+ ["Drawing, Shading, Colouring and Modelling for Design","A student is colouring a design and wants a smooth transition from light to dark. Which technique is useful?","Gradual blending","Random scratching","Folding the paper","Removing all colour"],
+ ["Drawing, Shading, Colouring and Modelling for Design","A learner makes a model of a triangular prism from cardboard. What should be prepared first?","An accurate net or template","A musical score","A dance costume","A clay kiln"],
+ ["Drawing, Shading, Colouring and Modelling for Design","A cardboard model keeps opening at its edges. What should the learner improve?","Tabs, folds and secure joining","The tempo of the music","The colour names only","The stage lighting"],
+ ["Creativity, Innovation and the Design Process","Students identify that the classroom waste bin is too small. What should they do first in a design project?","Define the problem and identify users' needs","Buy materials without planning","Copy any product without thinking","Decorate before understanding the problem"],
+ ["Creativity, Innovation and the Design Process","A group sketches three possible bin designs before choosing one. Which stage are they carrying out?","Generating and exploring ideas","Final exhibition","Disposing of tools","Evaluating audience applause"],
+ ["Creativity, Innovation and the Design Process","A prototype of a desk organiser falls over during testing. What should the group do?","Improve its stability and test it again","Hide the prototype","Stop considering feedback","Blame the user"],
+ ["Creativity, Innovation and the Design Process","A designer asks classmates to test a model and comment on it. Why is this useful?","Feedback reveals strengths and areas for improvement","It guarantees that no changes are needed","It replaces planning","It prevents innovation"],
+ ["Media and Techniques","A learner makes a print by applying ink to a carved surface and pressing paper onto it. Which technique is used?","Relief printing","Weaving","Tie-dye","Modelling"],
+ ["Media and Techniques","A student wants to print the same motif several times on paper. Which method is suitable?","Block printing","Freehand sculpture","Clay firing","Live singing"],
+ ["Media and Techniques","A class creates fabric by passing one set of yarns over and under another. What technique are they using?","Weaving","Casting","Carving","Collage"],
+ ["Media and Techniques","A learner decorates cloth by tying parts before placing it in dye. Which technique is this?","Tie-dye","Etching metal","Paper marbling only","Pottery"],
+ ["Media and Techniques","A student uses wax to prevent dye from colouring selected areas of cloth. Which process is demonstrated?","Batik","Weaving","Carving","Casting"],
+ ["Media and Techniques","A group uses recycled paper, glue and paint to make a mask. Which technique combines materials to form an artwork?","Papier-mâché","Stone carving","Wood turning","Engraving metal"],
+ ["Media and Techniques","A learner wants to make a print with a sponge and repeated shapes. What should be done to achieve a clear result?","Apply an even amount of paint and press consistently","Soak the paper until it tears","Move the sponge randomly while pressing","Use too much paint"],
+ ["Creative and Aesthetic Expression","A student performs a song and gradually increases its loudness. Which musical element is changing?","Dynamics","Texture in drawing","Colour harmony","Perspective"],
+ ["Creative and Aesthetic Expression","A dance group performs movements that match the beat of a drum. What are they responding to?","Rhythm","Paper texture","Colour value","Print registration"],
+ ["Creative and Aesthetic Expression","A drama group uses facial expressions and gestures to show fear without speaking. Which performance skill is used?","Non-verbal communication","Weaving","Shading","Casting"],
+ ["Creative and Aesthetic Expression","A dancer changes movement from slow to fast as the music changes. Which musical feature guides the change?","Tempo","Texture","Colour","Form in sculpture"],
+ ["Creative and Aesthetic Expression","A student arranges colours, shapes and images in a poster to draw attention to a health message. What is the purpose of the composition?","Communicate an idea clearly and attract attention","Make the message difficult to read","Fill every space without order","Hide the main information"],
+ ["Creative and Aesthetic Expression","A drama team rehearses before presenting a play. Why is rehearsal important?","It improves timing, coordination and confidence","It removes the need for a script","It guarantees that props are unnecessary","It prevents teamwork"],
+ ["Creative and Aesthetic Expression","A choir sings together but some members enter at the wrong time. What should they practise?","Keeping the beat and following cues","Changing costumes repeatedly","Drawing a landscape","Mixing paint"],
+ ["Creative and Aesthetic Expression","A group stages a dance and assigns one learner to manage music cues. What does this support?","Organised performance","Unplanned interruption","Individual competition only","Improper tool storage"],
+ ["Connections in Local and Global Cultures","A learner studies Adowa and compares it with a dance from another country. What can this activity develop?","Understanding and respect for cultural diversity","Belief that cultures must be identical","Dislike for local traditions","Refusal to learn from others"],
+ ["Connections in Local and Global Cultures","A student researches a Ghanaian visual artist and presents the artist's work. Why is this valuable?","It recognises local artistic contributions and heritage","It proves local art has no value","It replaces practical art making","It discourages cultural learning"],
+ ["Connections in Local and Global Cultures","A class invites a traditional drummer to demonstrate rhythms. What is the best way to learn from the guest?","Listen, observe and ask respectful questions","Interrupt every demonstration","Mock unfamiliar rhythms","Ignore the cultural background"],
+ ["Connections in Local and Global Cultures","A learner sees a design inspired by kente patterns used on a modern product. What does this show?","Traditional visual ideas can inspire contemporary design","Traditional patterns cannot be adapted","Modern design must reject culture","Patterns have no meaning"],
+ ["Connections in Local and Global Cultures","A group exhibits artworks about local environmental challenges. What connection are they making?","Using creative arts to communicate community issues","Separating art from everyday life","Copying unrelated images only","Avoiding public discussion"],
+ ["Media and Techniques","A student uses a computer drawing application to create a poster. What should guide the choice of digital tools?","The design task and the tools' suitability","The newest tool regardless of purpose","The number of buttons on the screen","The colour of the computer case"],
+ ["Drawing, Shading, Colouring and Modelling for Design","A learner's drawing has shadows falling in different directions. What should be corrected?","Use a consistent light source","Remove all shadows","Make every object transparent","Change the paper size only"],
+ ["Creative and Aesthetic Expression","During a performance, an actor forgets a line. What should the actor do?","Stay in character and continue appropriately","Stop and blame the audience","Leave the stage immediately","Laugh at the other performers"],
+ ["Creativity, Innovation and the Design Process","After improving a prototype, a group records what changed and why. Which stage does this support?","Evaluation and documentation","Ignoring results","Random decoration","Avoiding feedback"]
+ ];
+ let added=0;
+ rows.forEach(([topic,q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Creative Arts and Design"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Creative Arts and Design",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ });
+ if(added)saveBank();
+ localStorage.setItem(key,"done");
+ return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -7373,6 +7430,7 @@ seedBasic8RMEExpansion2();
 seedBasic8CareerTechnology();
 seedBasic8PEHealth();
 seedBasic8CreativeArts();
+seedBasic8CreativeArtsExpansion1();
 seedBasic8FrenchLanguage();
 seedBasic8FrenchExpansion1();
 seedBasic8Arabic();
