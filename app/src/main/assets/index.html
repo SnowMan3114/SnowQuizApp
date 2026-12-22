@@ -6455,6 +6455,58 @@ function seedBasic8PEHealthExpansion2(){
  localStorage.setItem(seedKey,"done");return added;
 }
 
+function seedBasic8CreativeArtsExpansion2(){
+ const key="snowQuizBasic8CreativeArtsExpansion2V1";
+ if(localStorage.getItem(key)==="done")return 0;
+ const rows=[
+ ["Design in Nature and the Manmade Environment","A learner designs a school noticeboard and wants the heading to stand out from the background. Which design principle should be used?","Emphasis","Camouflage","Silence","Tempo"],
+ ["Design in Nature and the Manmade Environment","A poster uses dark lettering on a pale background so the words are easy to read. Which design idea is applied?","Contrast","Casting","Weaving","Rhythm in dance"],
+ ["Design in Nature and the Manmade Environment","A student studies the repeated veins on leaves before creating a pattern. What is the main benefit?","Observing nature can provide ideas for original designs","It removes the need to plan","It guarantees every design will be identical","It prevents the use of colour"],
+ ["Design in Nature and the Manmade Environment","A community centre wants a wall design that reflects its local environment. What should the designer do first?","Observe and research local features and the intended message","Choose random images without research","Copy an unrelated design exactly","Ignore the people who will use the centre"],
+ ["Design in Nature and the Manmade Environment","A learner creates a pattern with repeated shapes arranged in a balanced way. What makes the design effective?","The elements are organised to create visual unity","Every shape is placed without a plan","All colours are removed","The pattern has no relationship between parts"],
+ ["Design in Nature and the Manmade Environment","A designer uses a rough pattern in one area and a smooth pattern in another. Which element is being explored?","Texture","Pitch","Tempo","Melody"],
+ ["Drawing, Shading, Colouring and Modelling for Design","A learner draws a cylinder and wants the curved surface to look rounded. What technique will help?","Use shading that follows the form and light source","Draw a second flat rectangle over it","Erase the outline and add no tone","Colour every part with the same intensity"],
+ ["Drawing, Shading, Colouring and Modelling for Design","A student prepares a cardboard template for a box. Why should the measurements be checked before cutting?","To make sure the parts fit and the model can be assembled accurately","To make the cardboard heavier","To avoid using folds","To change the subject of the design"],
+ ["Drawing, Shading, Colouring and Modelling for Design","A model made from clay has cracks because it dries unevenly. What should the learner do?","Prepare and handle the clay properly and allow controlled drying","Add dry dust after firing","Throw the model away without checking it","Paint the cracks while the clay is wet and ignore them"],
+ ["Drawing, Shading, Colouring and Modelling for Design","A learner wants a drawing to show which object is nearest. Which technique can help create depth?","Use relative size and overlapping with suitable perspective","Make all objects exactly the same size","Remove every background detail","Use only decorative borders"],
+ ["Drawing, Shading, Colouring and Modelling for Design","A student makes a paper model with inaccurate folds. What is the best way to improve it?","Measure, score and fold carefully along the template lines","Fold randomly after gluing","Cut away all joining tabs","Use water to soften every fold"],
+ ["Drawing, Shading, Colouring and Modelling for Design","A learner is selecting materials for a model that must be lightweight. Which factor should guide the choice?","The material's properties and the purpose of the model","The material's colour alone","The size of the classroom","The number of learners watching"],
+ ["Creativity, Innovation and the Design Process","A group is asked to design a low-cost handwashing station for the school. What should guide their first investigation?","The users, available resources and actual problem","The most expensive design they can find","The colour of the teacher's clothing","The final decoration only"],
+ ["Creativity, Innovation and the Design Process","Two prototype handwashing stations are tested. One is cheaper but unstable; the other is stable and affordable. What should the group do?","Compare both against agreed needs and safety criteria","Choose the unstable one because it is cheaper","Ignore the users' needs","Select without testing"],
+ ["Creativity, Innovation and the Design Process","A learner receives feedback that a product is difficult to use. What is the most useful response?","Review the design and make improvements based on the feedback","Reject every comment without consideration","Hide the product from users","Stop recording the design process"],
+ ["Creativity, Innovation and the Design Process","A group records sketches, material choices and test results for its project. Why is this documentation important?","It explains how the solution was developed and improved","It replaces the finished product","It prevents other people from understanding the design","It is useful only for decoration"],
+ ["Creativity, Innovation and the Design Process","A student chooses a digital drawing tool because it makes precise repeated shapes. What does this demonstrate?","Selecting a tool that suits the design task","Choosing tools only because they are popular","Avoiding all creative decisions","Using technology without a purpose"],
+ ["Creativity, Innovation and the Design Process","A prototype solves a problem but uses too much material. What should the designer investigate?","Ways to reduce material use while keeping the product functional","How to make it heavier","How to remove its useful features","How to avoid testing it again"],
+ ["Media and Techniques","A learner wants to join two pieces of fabric neatly for a reusable bag. Which technique is appropriate?","Stitching","Carving stone","Relief printing","Clay modelling"],
+ ["Media and Techniques","A student wants to create a textured surface by pressing objects into soft clay. Which process is being used?","Impressing or stamping","Batik dyeing","Weaving","Digital animation"],
+ ["Media and Techniques","A class makes a collage from fabric scraps, paper and photographs. What should learners consider when arranging the materials?","Composition, balance and the intended message","The loudness of the materials","The running speed of the group","The weight of the classroom furniture"],
+ ["Media and Techniques","A learner uses a sharp cutting tool during a craft activity. Which practice is safest?","Cut away from the body on a suitable cutting surface","Cut towards the supporting hand","Leave the blade open on the floor","Pass the tool with its sharp edge facing a friend"],
+ ["Media and Techniques","A group prints a design but the first copies appear smudged. What should they check?","Ink amount, pressure and cleanliness of the printing surface","The volume of background music","The colour of the classroom walls","The number of spectators"],
+ ["Media and Techniques","A student creates a fabric pattern by stitching small folded pieces onto a base cloth. Which technique is closest to this process?","Appliqué","Pottery throwing","Wood carving","Relief casting"],
+ ["Creative and Aesthetic Expression","A learner creates an artwork about keeping the community clean. What should the images and colours do?","Support and communicate the intended message","Make the message confusing","Distract from the main idea","Hide the subject completely"],
+ ["Creative and Aesthetic Expression","During a drama presentation, performers speak so softly that the audience cannot hear. Which skill needs improvement?","Voice projection","Paper folding","Colour mixing","Clay preparation"],
+ ["Creative and Aesthetic Expression","A dance group repeats a movement phrase at regular intervals. Which feature is most clearly demonstrated?","Rhythmic pattern","Perspective drawing","Texture contrast","Print registration"],
+ ["Creative and Aesthetic Expression","A choir follows a conductor who signals when to begin and stop. What is the conductor helping to coordinate?","Timing and performance of the group","The colour of costumes","The shape of the stage","The price of instruments"],
+ ["Creative and Aesthetic Expression","A student evaluates a poster and notices that the main message is hidden by decoration. What revision is appropriate?","Give the message greater emphasis and simplify distracting details","Add more decoration over the message","Reduce the letter size further","Remove the title and key information"],
+ ["Creative and Aesthetic Expression","A drama group uses props that are relevant to the story. What do the props help to achieve?","Make the setting and action clearer to the audience","Replace every actor","Remove the need for rehearsal","Change the rules of the performance"],
+ ["Connections in Local and Global Cultures","A learner compares motifs in kente cloth with patterns from another culture. What is a respectful approach?","Identify similarities and differences without claiming one culture is superior","Describe one culture as having no value","Assume all patterns mean the same thing","Avoid learning the history of either design"],
+ ["Connections in Local and Global Cultures","A group creates an artwork inspired by a local festival. What should they do when using cultural symbols?","Research their meanings and represent them respectfully","Use them without understanding their meaning","Change them to insult the community","Claim the symbols belong to another group"],
+ ["Connections in Local and Global Cultures","A student studies how contemporary musicians combine traditional instruments with modern sounds. What does this illustrate?","Cultural creativity can develop through respectful innovation","Traditional music cannot change","Modern music must reject all heritage","Instruments have no cultural connections"],
+ ["Connections in Local and Global Cultures","A class displays artworks from different Ghanaian communities. What should visitors be encouraged to do?","Appreciate the variety of artistic traditions and their meanings","Rank communities as better or worse","Ignore the artists' explanations","Assume every community has identical customs"],
+ ["Connections in Local and Global Cultures","A learner wants to adapt a traditional symbol for a school project. What is the most responsible first step?","Find out its cultural meaning and consider whether its use is appropriate","Copy it without checking its meaning","Use it to mock the community","Remove all information about its origin"],
+ ["Connections in Local and Global Cultures","An art exhibition includes works about sanitation, local history and environmental protection. What role of art is shown?","Art can express cultural identity and respond to social issues","Art has no connection to society","Art should avoid communicating ideas","Art is only for decoration"]
+ ];
+ let added=0;
+ rows.forEach(([topic,q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Creative Arts and Design"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Creative Arts and Design",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ });
+ if(added)saveBank();
+ localStorage.setItem(key,"done");return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -8155,6 +8207,7 @@ seedBasic8PEHealthExpansion1();
 seedBasic8PEHealthExpansion2();
 seedBasic8CreativeArts();
 seedBasic8CreativeArtsExpansion1();
+seedBasic8CreativeArtsExpansion2();
 seedBasic8FrenchLanguage();
 seedBasic8FrenchExpansion1();
 seedBasic8FrenchExpansion2();
