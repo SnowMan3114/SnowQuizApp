@@ -6210,6 +6210,61 @@ function seedBasic8SocialStudiesExpansion2() {
 }
 
 
+function seedBasic8FrenchExpansion2(){
+ const key="snowQuizBasic8FrenchExpansion2V1";
+ if(localStorage.getItem(key)==="done")return 0;
+ const rows=[
+ ["Communication","Tu téléphones à une amie pour l'inviter à une fête samedi. Quelle phrase est correcte ?","Je t'invite à ma fête samedi.","Je suis allé à l'école hier.","Il fait très froid.","Nous avons un examen."],
+ ["Communication","Ton ami accepte ton invitation. Que répond-il ?","Avec plaisir, merci pour l'invitation !","Je ne peux jamais venir.","Je cherche mon cahier.","La maison est grande."],
+ ["Communication","Tu refuses poliment une invitation parce que tu es malade. Que dis-tu ?","Merci, mais je ne peux pas venir parce que je suis malade.","Oui, je serai certainement là.","Je t'attends devant l'école.","Je prends le bus chaque matin."],
+ ["Communication","Au téléphone, tu veux parler à la directrice. Quelle formule est la plus polie ?","Pourrais-je parler à la directrice, s'il vous plaît ?","Donne-moi la directrice !","La directrice est un livre.","Je mange avec la directrice."],
+ ["Communication","Quel mot français utilise-t-on généralement pour terminer un appel téléphonique de façon polie ?","Au revoir","Bonjour","Merci d'avance","Bienvenue"],
+ ["Communication","Un camarade te demande ton numéro de téléphone. Quelle réponse convient ?","Mon numéro est le 024 123 4567.","Je m'appelle un téléphone.","Il est onze heures.","Je suis au marché hier."],
+ ["Family and Relationships","La mère de ton père est ta ...","grand-mère","tante","cousine","sœur"],
+ ["Family and Relationships","Le frère de ta mère est ton ...","oncle","neveu","grand-père","petit-fils"],
+ ["Family and Relationships","Awa présente sa famille : « Voici mon père et voici ma mère. » Quel mot signifie « parents » ?","Les parents","Les voisins","Les élèves","Les collègues"],
+ ["Family and Relationships","Ton cousin est le fils de ...","ton oncle ou ta tante","ton professeur","ton voisin","ton médecin"],
+ ["Family and Relationships","Choisis la phrase correcte pour présenter ta sœur.","Voici ma sœur.","Voici mon sœur.","Voici mes sœur.","Voici le sœur."],
+ ["School Life","Un élève demande où se trouve la bibliothèque. Quelle question pose-t-il ?","Où se trouve la bibliothèque ?","Combien coûte la bibliothèque ?","Qui mange la bibliothèque ?","Quand est la bibliothèque hier ?"],
+ ["School Life","Le professeur demande aux élèves d'ouvrir leurs livres. Quelle phrase correspond à cette instruction ?","Ouvrez vos livres !","Fermez la fenêtre hier !","Écoutez la radio demain !","Achetez du pain !"],
+ ["School Life","Ama écrit avec un stylo et prend des notes dans son ...","cahier","réfrigérateur","oreiller","four"],
+ ["School Life","Tu veux emprunter une règle à ton camarade. Quelle formule est polie ?","Est-ce que je peux emprunter ta règle, s'il te plaît ?","Donne la règle maintenant !","Je mange ta règle.","Où habite la règle ?"],
+ ["Daily Activities","Kojo se lève à six heures chaque matin. Quelle phrase exprime cette habitude ?","Il se lève à six heures tous les matins.","Il s'est levé demain.","Il se lèvera hier.","Il est lever maintenant."],
+ ["Daily Activities","Après le petit déjeuner, une élève va à l'école. Quel connecteur indique l'ordre des actions ?","Après","Parce que","Mais","Jamais"],
+ ["Daily Activities","Tu décris ta routine : « Je me brosse les dents ... » Quel complément convient ?","après le repas","dans le ciel","sous la rivière","avec le tableau"],
+ ["Daily Activities","Quelle phrase est au passé composé ?","J'ai fait mes devoirs.","Je fais mes devoirs.","Je ferai mes devoirs.","Je faisais mes devoirs chaque jour."],
+ ["Food and Health","Au restaurant, tu veux commander de l'eau. Que dis-tu ?","Je voudrais de l'eau, s'il vous plaît.","Je voudrais une chaussure.","Je mange un cahier.","Je bois une chaise."],
+ ["Food and Health","Un médecin conseille à un enfant de manger des fruits et des légumes. Quel est le but de ce conseil ?","Rester en bonne santé","Éviter toute activité physique","Remplacer l'eau par du sucre","Ne jamais dormir"],
+ ["Food and Health","Quel aliment est une source importante de protéines ?","Le poisson","Le sucre","L'huile seulement","Le sel"],
+ ["Food and Health","Avant de manger, que faut-il faire pour prévenir les maladies ?","Se laver les mains avec du savon","Partager une serviette sale","Manger sans laver les mains","Laisser les aliments découverts"],
+ ["Travel","Tu demandes où se trouve la gare routière. Quelle phrase utilises-tu ?","Où est la gare routière, s'il vous plaît ?","Combien de frères as-tu ?","Quelle est ta matière préférée ?","Qui prépare le dîner ?"],
+ ["Travel","Un voyageur achète un billet pour Kumasi. Quel mot désigne le billet en français ?","Un billet","Une fenêtre","Une assiette","Un crayon"],
+ ["Travel","Le bus part à huit heures et arrive à midi. Combien de temps dure le voyage ?","Quatre heures","Deux heures","Huit heures","Douze heures"],
+ ["Travel","Tu veux demander le prix d'un billet. Quelle question est correcte ?","Combien coûte le billet ?","Où est ton cahier ?","Quel âge a le bus ?","Comment s'appelle la gare hier ?"],
+ ["Grammar","Choisis l'article correct : « ___ école est grande. »","L'","Le","La","Les"],
+ ["Grammar","Complète : « Nous ___ au marché le samedi. »","allons","allez","va","vais"],
+ ["Grammar","Choisis la forme correcte : « Les filles sont ... »","intelligentes","intelligent","intelligente","intelligents"],
+ ["Grammar","Complète avec le pronom approprié : « Kofi et Ama, ___ sont élèves. »","ils","elle","tu","je"],
+ ["Grammar","Quelle phrase exprime une obligation ?","Il faut respecter les règles.","Je préfère le riz.","La maison est blanche.","Nous jouons au football."],
+ ["Reading Comprehension","Lis : « Amina habite à Akosombo. Elle va à l'école à pied chaque matin. » Comment Amina va-t-elle à l'école ?","À pied","En avion","En bateau","En taxi"],
+ ["Reading Comprehension","Lis : « Il pleut aujourd'hui. Kofi prend son parapluie avant de sortir. » Pourquoi prend-il son parapluie ?","Parce qu'il pleut","Parce qu'il fait très chaud","Parce qu'il veut nager","Parce qu'il va dormir"],
+ ["Writing","Tu écris une courte lettre à ton ami pour l'inviter à ton anniversaire. Quelle information est essentielle ?","La date et le lieu de la fête","Le prix de tous les livres de l'école","Le numéro de série d'un ordinateur","La météo de l'année dernière"],
+ ["Writing","Quelle formule convient pour commencer une lettre amicale en français ?","Cher ami,","Veuillez agréer, Monsieur le Ministre,","Fin de la lettre","Au revoir définitivement"]
+ ];
+ let added=0;
+ rows.forEach(([topic,q,correct,w1,w2,w3])=>{
+  if(!bank.some(item=>item.className==="Basic 8"&&item.subject==="French Language"&&item.topic===topic&&item.q===q)){
+   const options=[correct,w1,w2,w3],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"French Language",topic,q,options:order.map(i=>options[i]),answer:order.indexOf(0),starter:true});
+   added++;
+  }
+ });
+ if(added)saveBank();
+ localStorage.setItem(key,"done");
+ return added;
+}
+
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -7909,6 +7964,7 @@ seedBasic8CreativeArts();
 seedBasic8CreativeArtsExpansion1();
 seedBasic8FrenchLanguage();
 seedBasic8FrenchExpansion1();
+seedBasic8FrenchExpansion2();
 seedBasic8Arabic();
 seedBasic8ArabicExpansion1();
 seedBasic8GhanaianLanguage();
