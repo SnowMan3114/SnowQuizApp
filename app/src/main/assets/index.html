@@ -3602,10 +3602,62 @@ function seedBasic8GhanaianLanguage(){
  }));
  if(added)saveBank();localStorage.setItem("snowQuizBasic8GhanaianLanguageBECEv1","done");return added;
 }
+/* Basic 9 Career Technology: scenario-based NaCCA-aligned expansion batch 1. */
+const careerTechBECEExpansion1 = {
+"Workshop Safety and First Aid":[
+["Ama notices that a learner's sleeve is caught near a moving machine. What should she do first?","Use the emergency stop and alert the teacher","Pull the sleeve while the machine runs","Pour water on the machine","Ask the learner to continue"],
+["A classmate gets a small cut while working in the workshop. What is the best first response?","Inform the teacher and give appropriate first aid","Hide the injury","Apply workshop oil to the cut","Continue working"],
+["Kofi finds a frayed electrical cable on a tool. What should he do?","Stop using it and report it for repair","Cover it with paper and continue","Touch the bare wire to test it","Lend it to another learner"],
+["A bottle of cleaning chemical has no label. What is the safest action?","Do not use it; report it to the responsible adult","Smell it closely to identify it","Mix it with another chemical","Pour it into a drinking bottle"],
+["After sanding wood, dust covers the workbench. What should learners do?","Clean it using a safe method and suitable protection","Blow the dust towards others","Leave it for the next class","Brush it into their eyes"],
+["During practical work, a learner sees a spill on the floor. What should happen?","Warn others and clean it safely at once","Walk over it quickly","Cover it with loose paper and ignore it","Wait until someone falls"]
+],
+"Food Hygiene and Preparation":[
+["Abena is preparing salad for customers. Which action best prevents contamination?","Wash hands and use clean utensils and surfaces","Use the same unwashed board for raw meat and vegetables","Leave the salad uncovered","Taste it with fingers"],
+["A cook has handled raw chicken and must chop tomatoes. What should be done?","Wash hands and clean or change the board and knife","Wipe the knife on an apron","Chop tomatoes on the same unwashed board","Rinse only the tomatoes"],
+["A school canteen has cooked rice left over. How should it be handled?","Cool and store it promptly at a safe temperature","Leave it uncovered overnight","Keep it beside raw meat","Warm it only after several days"],
+["A customer says a meal contains an ingredient that causes an allergy. What should the food seller do?","Check ingredients carefully and prevent cross-contact","Remove the visible ingredient and promise it is safe","Ignore the customer","Use the same contaminated serving spoon"],
+["A learner prepares a meal for a person doing heavy physical work. Which meal choice is most suitable?","A balanced meal with adequate energy, protein and vegetables","Only sweets and soft drinks","Only cooking oil","Only salt and water"],
+["A food package is swollen and has an unusual smell when opened. What should the learner do?","Avoid eating it and dispose of it safely","Taste it to confirm spoilage","Serve it after adding spices","Mix it with fresh food"]
+],
+"Textile Production and Garment Making":[
+["A customer needs a uniform that fits properly. What should the tailor do before cutting fabric?","Take accurate body measurements","Guess the measurements","Cut the fabric immediately","Choose a pattern for another person"],
+["Yaw's fabric frays badly when cut. Which action can help finish the edge?","Use a suitable seam finish such as zigzag stitching","Pull out all the threads","Leave every edge unfinished","Soak it in cooking oil"],
+["A learner is sewing a garment and the thread keeps breaking. What should be checked first?","Threading, needle condition and machine tension","The colour of the table","The price of the fabric only","The size of the classroom"],
+["A skirt pattern has to be placed on patterned fabric. Why should the tailor align the pattern carefully?","To match the design and avoid awkward placement","To make the skirt heavier","To remove the need for seams","To waste more fabric"],
+["A learner burns a small area of fabric while ironing. What practice could prevent this?","Check the fabric care instructions and use the correct heat setting","Use the highest heat for every fabric","Leave the iron face down","Pull the cord while ironing"],
+["A customer wants a durable school bag. Which material feature is most important?","Strong fabric and reinforced seams","A very weak seam","Fabric that tears easily","Decorative colour alone"]
+],
+"Building Materials and Construction Practice":[
+["A team is mixing mortar for blockwork. Why should they follow the specified mix proportions?","To achieve suitable strength and workability","To use up all the water available","To make the mortar colourful","To avoid measuring materials"],
+["A builder notices a wall is not vertical. Which tool can help check vertical alignment?","Plumb bob","Tape measure only","Paintbrush","Hand saw"],
+["A roof leaks after heavy rain. Which design feature should be checked?","Roof covering, joints and drainage details","The colour of the interior paint","The number of classroom chairs","The garden fence"],
+["A learner is asked to choose a material for a window frame exposed to rain. What should guide the choice?","Durability and resistance to weathering","The material's name only","How quickly it absorbs water","Its ability to rust"],
+["Before concrete is poured, the formwork is loose. What should the workers do?","Secure and inspect the formwork first","Pour concrete and hope it holds","Remove all supports","Stand beneath the loose formwork"],
+["A construction site has offcuts of timber that are still usable. What is the best sustainable action?","Sort and reuse suitable offcuts","Burn all the offcuts","Dump them in a stream","Leave them scattered"]
+],
+"Product Design, Testing and Improvement":[
+["A community needs a low-cost device to carry water. What should learners do before choosing a design?","Find out users' needs and the conditions of use","Select the most expensive design","Start building without information","Copy an unrelated product"],
+["A prototype stool wobbles during testing. What should the team do?","Identify the cause and strengthen or adjust the joints","Sell it immediately","Ignore the test result","Remove one more leg"],
+["A product works but is too expensive for its users. What is the best next step?","Review materials and processes while maintaining safety and quality","Increase the price without analysis","Use unsafe materials","Stop listening to users"],
+["A learner draws a product but omits measurements. What problem may arise?","The maker may not know the required sizes","The product becomes automatically stronger","The drawing becomes a finished product","The materials become cheaper"],
+["Two designs solve the same problem. Which method helps select the better one?","Compare them against agreed criteria and user needs","Choose randomly","Select the one with more decoration only","Avoid testing both"],
+["After a product is made, customers suggest that its handle is uncomfortable. What should the maker do?","Use the feedback to improve the handle design","Blame the customers","Ignore all comments","Remove the handle"]
+],
+"Entrepreneurship and Business Calculations":[
+["Esi makes 20 key holders at GH₵5 each and sells all for GH₵8 each. What is her gross profit before other expenses?","GH₵60","GH₵40","GH₵100","GH₵160"],
+["A learner spends GH₵120 on materials and GH₵30 on transport. If sales bring GH₵200, what is the profit?","GH₵50","GH₵80","GH₵150","GH₵350"],
+["A customer orders 15 aprons, but the workshop can make only 10 by the agreed date. What should the owner do?","Communicate honestly and agree on a realistic delivery plan","Promise all 15 without checking","Ignore the customer","Deliver fewer without explanation"],
+["A small food business has many sales but little money left. Which record should the owner examine?","Income and expense records","The owner's favourite songs","The colour of the shop","The number of nearby trees"],
+["A maker wants to know which product customers prefer. What is a useful method?","Ask potential customers and analyse their responses","Choose based only on a guess","Avoid talking to customers","Copy a random business"],
+["A business uses more packaging than necessary. Which change is most responsible?","Use safe, suitable packaging with less material and less waste","Double the packaging","Use non-recyclable material for every item","Throw packaging into drains"]
+]
+};
+
 function seedCareerTechBECE() {
-  if (localStorage.getItem("snowQuizCareerTechBECEv1") === "done") return 0;
+  if (localStorage.getItem("snowQuizCareerTechBECEv2") === "done") return 0;
   let added = 0;
-  Object.entries(careerTechBECE).forEach(([topic, rows]) => rows.forEach(([q,correct,w1,w2,w3]) => {
+  Object.entries({...careerTechBECE,...careerTechBECEExpansion1}).forEach(([topic, rows]) => rows.forEach(([q,correct,w1,w2,w3]) => {
     if (!bank.some(item => item.className === "Basic 9" && item.subject === "Career Technology" && item.topic === topic && item.q === q)) {
       const options=[correct,w1,w2,w3], order=shuffle([0,1,2,3]);
       bank.push({className:"Basic 9",subject:"Career Technology",topic,q,options:order.map(i=>options[i]),answer:order.indexOf(0),starter:true});
@@ -3613,7 +3665,7 @@ function seedCareerTechBECE() {
     }
   }));
   if (added) saveBank();
-  localStorage.setItem("snowQuizCareerTechBECEv1","done");
+  localStorage.setItem("snowQuizCareerTechBECEv2","done");
   return added;
 }
 
