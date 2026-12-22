@@ -6320,6 +6320,60 @@ function seedBasic8ArabicExpansion2(){
 }
 
 
+
+function seedBasic8RMEExpansion3(){
+ const key="snowQuizBasic8RMEExpansion3V1";
+ if(localStorage.getItem(key)==="done")return 0;
+ const rows=[
+ ["Creation Stories of the Three Major Religions in Ghana","A learner compares the creation accounts of Christianity, Islam and Indigenous African Religion. Which approach shows critical understanding?","Describe each account accurately and compare respectfully","Claim that all accounts use identical details","Mock beliefs that differ from personal views","Replace religious accounts with rumours"],
+ ["Creation Stories of the Three Major Religions in Ghana","During a class discussion, a student says creation stories can shape how people treat the natural world. Which example supports this idea?","A community protects rivers and forests as part of its responsibility","Residents dump refuse into streams","Farmers burn every tree on their land","People waste water because it is free"],
+ ["Creation Stories of the Three Major Religions in Ghana","A Christian learner refers to the opening chapters of Genesis when explaining creation. Which book is being used?","The Bible","The Qur'an","The Hadith collection","A traditional festival programme"],
+ ["Creation Stories of the Three Major Religions in Ghana","A Muslim learner explains that Allah created the heavens and the earth. Which source is most appropriate for studying this belief?","The Qur'an","A football rulebook","A business receipt","A weather chart"],
+ ["Creation Stories of the Three Major Religions in Ghana","An elder shares an Indigenous African account of the origin of a community. What should learners do when recording it?","Listen carefully, ask respectful questions and identify it as an oral tradition","Change the story to make it humorous","Dismiss it without listening","Present guesses as the elder's exact words"],
+ ["Creation Stories of the Three Major Religions in Ghana","A group notices that creation accounts may differ in details but address origins and humanity's place in the world. What skill are they using?","Comparison and interpretation","Mechanical drawing","Financial auditing","Athletic measurement"],
+ ["Rites of Passage","A family organises a naming ceremony for a newborn. Which purpose does the ceremony commonly serve?","Welcoming the child and recognising the child's place in the family and community","Celebrating the child's retirement","Marking the end of the family's responsibilities","Selecting a school prefect"],
+ ["Rites of Passage","A young person takes part in a culturally recognised ceremony marking a transition to adulthood. What is this ceremony called?","A rite of passage","A trade fair","A political campaign","A sporting trial"],
+ ["Rites of Passage","During a marriage ceremony, both families discuss the responsibilities of the couple. What does this illustrate?","Marriage involves social and family responsibilities","Marriage removes all duties to others","Marriage is only a financial transaction","Marriage ends community relationships"],
+ ["Rites of Passage","Relatives gather to mourn a deceased family member and support the bereaved. Which rite of passage is being observed?","Funeral rites","Naming rites","Puberty rites","Marriage rites"],
+ ["Rites of Passage","A student is asked to compare marriage customs in two Ghanaian communities. Which conclusion is most accurate?","Forms of celebration may differ while recognising a marital union","Every community must perform exactly the same ceremony","One community's customs have no value","Marriage has no social meaning"],
+ ["Rites of Passage","A friend is attending a rite of passage from a culture unfamiliar to them. What is the most respectful behaviour?","Follow the hosts' guidance and avoid mocking the customs","Interrupt the ceremony for jokes","Touch sacred items without permission","Insist that everyone follows the visitor's customs"],
+ ["Authority and Obedience","A headteacher asks learners to follow a fire-drill procedure. Why should learners cooperate?","The procedure helps protect lives during an emergency","It is designed to waste learning time","Safety rules apply only to teachers","It gives learners permission to panic"],
+ ["Authority and Obedience","A class prefect is responsible for collecting exercise books. Which action shows proper use of authority?","Treat everyone fairly and account for all the books","Keep books belonging to friends","Punish learners who ask questions","Use the role to demand gifts"],
+ ["Authority and Obedience","A community leader asks residents to obey lawful sanitation rules. What is a likely benefit?","A cleaner and healthier community","More blocked drains","Greater spread of disease","Damage to public facilities"],
+ ["Authority and Obedience","A learner is told by a senior student to steal another person's property. What should the learner do?","Refuse and report the instruction to a trusted adult","Obey because senior students are always right","Steal only a small item","Encourage others to join"],
+ ["Authority and Obedience","A parent gives advice based on experience, but a child does not understand the reason. What is the best response?","Ask politely for an explanation and listen carefully","Insult the parent","Ignore every future instruction","Spread false stories about the parent"],
+ ["Authority and Obedience","Which situation shows that authority is being exercised responsibly?","A leader explains decisions and accepts accountability","A leader uses public resources for personal gain","A leader applies rules only to opponents","A leader threatens anyone who asks questions"],
+ ["Prophets and Caliphs","A learner is researching the role of prophets in Islam. Which description is accurate?","Prophets are understood by Muslims as people chosen by Allah to deliver guidance","Prophets are elected market supervisors","Prophets are rulers of every nation","Prophets are people who reject divine guidance"],
+ ["Prophets and Caliphs","Who is regarded by Muslims as the final prophet?","Prophet Muhammad","Prophet Ibrahim","Prophet Musa","Prophet Isa"],
+ ["Prophets and Caliphs","A class studies Abu Bakr, Umar, Uthman and Ali in Islamic history. What leadership role links these figures?","They were among the early caliphs","They were founders of the Christian churches","They were Ghanaian traditional chiefs","They were authors of the Torah"],
+ ["Prophets and Caliphs","A learner reads about a prophet who remained patient while facing hardship. Which lesson can be applied at school?","Persevere and remain committed to doing what is right","Give up whenever work becomes difficult","Treat classmates unfairly","Avoid taking responsibility"],
+ ["Prophets and Caliphs","Why should a learner use reliable sources when studying prophets and caliphs?","To distinguish documented teachings and history from unsupported claims","To make every story sound dramatic","To repeat social-media rumours","To avoid checking information"],
+ ["Prophets and Caliphs","A discussion about religious personalities becomes heated. What should the teacher encourage?","Evidence-based discussion and respect for different beliefs","Insults and competition","Ridicule of minority traditions","Pressure on learners to change religion"],
+ ["Moral Teachings in the Three Major Religions in Ghana","A shop assistant notices that a customer has been given too much change. What action demonstrates honesty?","Return the extra money","Keep it because the customer did not notice","Share it with friends","Hide the cash from the owner"],
+ ["Moral Teachings in the Three Major Religions in Ghana","A learner sees a new student being excluded because of religion. Which response reflects tolerance?","Welcome the student and treat them fairly","Join the exclusion","Spread insulting messages","Prevent the student from joining group work"],
+ ["Moral Teachings in the Three Major Religions in Ghana","A student breaks a neighbour's window while playing and admits the mistake. What should happen next?","Apologise and help make amends","Blame an innocent child","Hide the damage","Threaten the neighbour"],
+ ["Moral Teachings in the Three Major Religions in Ghana","A group has limited food for a community activity. One learner suggests sharing it fairly. Which value is shown?","Generosity and fairness","Greed and selfishness","Dishonesty","Revenge"],
+ ["Moral Teachings in the Three Major Religions in Ghana","A friend spreads a false accusation about a classmate. What should a responsible learner do?","Avoid spreading it and encourage checking the facts","Forward it to more groups","Add invented details","Use it to embarrass the classmate"],
+ ["Moral Teachings in the Three Major Religions in Ghana","A learner feels angry after losing a competition. Which action best demonstrates self-control?","Calm down and congratulate the winner","Damage the winner's belongings","Start a fight","Insult the judges"],
+ ["Money","A student receives GH₵80 as weekly allowance and plans to spend GH₵50 on needs and save GH₵20. How much remains unallocated?","GH₵10","GH₵5","GH₵15","GH₵20"],
+ ["Money","A family compares the prices and quality of two bags before buying one. Which money-management skill are they practising?","Making informed purchasing decisions","Bribery","Counterfeiting","Unplanned borrowing"],
+ ["Money","A class treasurer records every contribution and payment and shows the records to members. What does this promote?","Transparency and accountability","Secret spending","Misappropriation","Favouritism"],
+ ["Money","A trader earns a profit and keeps some money to replace equipment later. What is the trader demonstrating?","Saving and reinvestment","Wasteful spending","Bribery","Avoidance of work"],
+ ["Money","A student wants a costly phone but has not saved enough. Which decision is most responsible?","Prepare a savings plan and consider whether the phone is a need","Borrow from strangers without a repayment plan","Take money from a family member secretly","Spend money set aside for school needs"],
+ ["Money","A public officer asks for an unofficial payment before providing a service. What should a citizen do?","Refuse the bribe and report the demand through proper channels","Pay quietly to encourage the practice","Offer an even larger amount","Ask the officer to hide the payment"]
+ ];
+ let added=0;
+ rows.forEach(([topic,q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Religious and Moral Education"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Religious and Moral Education",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ });
+ if(added)saveBank();
+ localStorage.setItem(key,"done");
+ return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -8011,6 +8065,7 @@ seedBasic8SocialStudiesExpansion2();
 seedBasic8RME();
 seedBasic8RMEExpansion1();
 seedBasic8RMEExpansion2();
+seedBasic8RMEExpansion3();
 seedBasic8CareerTechnology();
 seedBasic8CareerTechnologyExpansion1();
 seedBasic8PEHealth();
