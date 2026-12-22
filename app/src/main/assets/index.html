@@ -5569,6 +5569,63 @@ function seedBasic8ArabicExpansion1(){
  return added;
 }
 
+
+function seedBasic8RMEExpansion1(){
+ const key="snowQuizBasic8RMEExpansion1V1";
+ if(localStorage.getItem(key)==="done")return 0;
+ const rows=[
+ ["God and His Attributes","During a drought, a family prays for rain and also conserves water. Which belief is reflected in their prayer?","Trust in God's power and care","Belief that people control all nature","Rejection of responsibility","Worship of wealth"],
+ ["God and His Attributes","A learner says God knows people's actions and intentions. Which attribute is being described?","Omniscience","Omnipresence","Omnipotence","Mortality"],
+ ["Creation and the Environment","A community notices plastic waste blocking a stream. Which action best reflects care for creation?","Organise a clean-up and proper waste disposal","Add more refuse to the stream","Burn plastics beside the water","Ignore the problem"],
+ ["Creation and the Environment","Farmers clear all trees on a steep hill and erosion follows. What responsible action could prevent further damage?","Plant trees and maintain vegetation","Remove remaining plants","Dump refuse on the slope","Dig channels into homes"],
+ ["Creation and the Environment","A school starts a tree-planting project for future generations. What value does this demonstrate?","Stewardship","Greed","Wastefulness","Dishonesty"],
+ ["Religious Practices","A classmate observes a religious fast. What is the most respectful response?","Respect the practice and avoid mocking the learner","Force the learner to eat","Make jokes about the learner","Prevent the learner from worshipping"],
+ ["Religious Practices","A family gives food to neighbours who are struggling during a religious season. Which practice is shown?","Charity","Vandalism","Bribery","Discrimination"],
+ ["Religious Practices","A learner visits a sacred site with a school group. What should the learner do?","Follow the site's rules and show respect","Damage objects as souvenirs","Shout during prayers","Ignore instructions"],
+ ["Worship","During a worship service, a visitor's phone rings loudly. What should the visitor do next time?","Silence the phone before the service","Play music during prayers","Keep answering calls","Distract worshippers"],
+ ["Worship","A group from different faiths visits a place of worship. What is the best conduct?","Observe respectfully and follow guidance","Insult the worshippers","Touch sacred objects without permission","Interrupt the service"],
+ ["Religious Festivals","A town is preparing for a religious festival. Which activity can strengthen community relations?","Invite neighbours to share in peaceful celebrations","Exclude people of other faiths","Spread rumours about other groups","Damage public property"],
+ ["Religious Festivals","After a festival, a community organises a sanitation exercise. What lesson does this show?","Celebrations should include responsibility for the environment","Festivals encourage littering","Public spaces belong to nobody","Cleanliness is unnecessary"],
+ ["Religious Festivals","A student asks why festivals are celebrated. Which answer is most appropriate?","They commemorate important events and strengthen faith and identity","They are only for buying new clothes","They exist to create disputes","They replace all school activities"],
+ ["Family and Community","A child disagrees with a parent but speaks calmly and explains the concern. Which value is shown?","Respectful communication","Disobedience through insults","Dishonesty","Violence"],
+ ["Family and Community","A family shares household duties among its members. What does this encourage?","Cooperation and responsibility","Selfishness","Conflict","Laziness"],
+ ["Family and Community","Two neighbours from different religions disagree over a boundary. What should they do?","Seek peaceful dialogue and a fair solution","Threaten one another","Spread false stories","Destroy the boundary markers"],
+ ["Family and Community","An elder gives a young person advice about a harmful activity. What is the best response?","Listen respectfully and consider the advice","Insult the elder","Ignore every warning","Encourage others to fight"],
+ ["Religious Leaders","A religious leader encourages members to help people affected by floods. Which role is demonstrated?","Guiding the community towards service","Encouraging selfishness","Promoting corruption","Creating hostility"],
+ ["Religious Leaders","A learner hears a religious leader make a claim that seems unclear. What is a responsible response?","Ask respectful questions and seek reliable explanation","Spread an unverified rumour","Insult the leader","Pretend to know the answer"],
+ ["Religious Leaders","A community invites women to take part in religious leadership discussions. Which principle does this support?","Recognition of women's contributions and leadership","Exclusion from community life","Disrespect","Unfair treatment"],
+ ["Religious Leaders","A Muslim learner is studying the role of the caliphs after Prophet Muhammad. What should guide the study?","Use reliable historical and religious sources","Rely only on jokes","Invent stories","Avoid evidence"],
+ ["Moral Life","A learner finds money in the classroom and hands it to the teacher. Which moral quality is shown?","Honesty","Greed","Pride","Revenge"],
+ ["Moral Life","A friend is being bullied online. What is the most ethical action?","Support the friend and report the bullying responsibly","Share the hurtful messages","Join in the insults","Threaten the victim"],
+ ["Moral Life","A shopkeeper gives a customer the wrong change by mistake. What should the customer do?","Return the extra money","Keep it secretly","Demand more money","Accuse the shopkeeper publicly without checking"],
+ ["Moral Life","A learner damages a neighbour's property and admits the mistake. What should the learner do next?","Apologise and make amends","Blame an innocent person","Hide the damage","Repeat the behaviour"],
+ ["Moral Life","A group pressures a student to take an unknown drug. What is the safest and most responsible response?","Refuse and seek help from a trusted adult","Accept it to impress friends","Share it with others","Try it secretly"],
+ ["Moral Life","A classmate spreads a false story about another student. Which moral teaching should guide the class?","Avoid falsehood and protect people's dignity","Spread the story further","Add insulting details","Punish the victim"],
+ ["Moral Life","A learner becomes angry during an argument. What action best demonstrates self-control?","Pause, calm down and discuss the issue respectfully","Start a fight","Break classroom items","Threaten everyone"],
+ ["Peace and Social Cohesion","A new family moves into a community and follows a different religion. What should neighbours do?","Welcome them and respect their beliefs","Refuse all contact","Mock their worship","Prevent their children from attending school"],
+ ["Peace and Social Cohesion","Two youth groups disagree during a football match. Which action can restore peace?","Use dialogue and agreed rules to settle the dispute","Fight after the match","Destroy the field","Spread threats online"],
+ ["Peace and Social Cohesion","A school celebrates the different religious backgrounds of learners. What is being promoted?","Mutual respect and unity","Religious discrimination","Hostility","Forced conversion"],
+ ["Peace and Social Cohesion","A rumour about a religious group begins circulating. What should a responsible student do?","Check facts and avoid forwarding the rumour","Share it widely","Add false details","Encourage retaliation"],
+ ["Work and Economic Life","A trader records daily sales and expenses honestly. Which value is demonstrated?","Integrity in business","Fraud","Bribery","Wastefulness"],
+ ["Work and Economic Life","An official asks a student for money to provide a service that should be free. What should the student do?","Refuse the bribe and report it through proper channels","Pay and encourage the practice","Ask for a larger amount","Keep quiet and recruit others"],
+ ["Work and Economic Life","A young person uses free time to learn sewing from a skilled relative. What benefit may result?","Development of useful skills and future work opportunities","Loss of all abilities","Avoidance of responsibility","Encouragement of idleness"],
+ ["Work and Economic Life","A small business owner sets aside part of the profit to replace damaged tools. What does this show?","Planning and responsible use of money","Careless spending","Dishonesty","Refusal to work"],
+ ["Work and Economic Life","A worker completes assigned tasks carefully and on time. Which value is shown?","Diligence","Laziness","Corruption","Disrespect"],
+ ["Work and Economic Life","A student balances homework, recreation and rest. What does this demonstrate?","Wise use of time","Waste of time","Avoidance of learning","Irresponsibility"],
+ ["Work and Economic Life","A group starts making reusable shopping bags to reduce plastic waste and earn income. What does this combine?","Entrepreneurship and environmental responsibility","Fraud and pollution","Idleness and waste","Discrimination"]
+ ];
+ let added=0;
+ rows.forEach(([topic,q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Religious and Moral Education"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Religious and Moral Education",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ });
+ if(added)saveBank();
+ localStorage.setItem(key,"done");
+ return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -7253,6 +7310,7 @@ seedBasic8EnglishLanguageExpansion1();
 seedBasic8SocialStudies();
 seedBasic8SocialStudiesExpansion1();
 seedBasic8RME();
+seedBasic8RMEExpansion1();
 seedBasic8CareerTechnology();
 seedBasic8PEHealth();
 seedBasic8CreativeArts();
