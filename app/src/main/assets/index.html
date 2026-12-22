@@ -6390,6 +6390,71 @@ function seedBasic8CareerTechnologyExpansion2(){
  return added;
 }
 
+function seedBasic8PEHealthExpansion2(){
+ const seedKey="snowQuizBasic8PEHealthExpansion2V1";
+ if(localStorage.getItem(seedKey)==="done")return 0;
+ const sets={
+ "Physical Fitness":[
+ ["A learner wants to improve muscular endurance for repeated skipping. Which practice is most suitable?","Practise repeated skipping in manageable sets with recovery","Attempt one maximum lift and stop training","Avoid all exercise for a month","Only practise handwriting"],
+ ["During a fitness lesson, Esi can bend easily but tires quickly during continuous jogging. Which component should she develop?","Cardiorespiratory endurance","Flexibility only","Static balance only","Reaction to colour"],
+ ["A coach asks learners to record exercise, duration and how they feel after each session. What is the main benefit?","It helps monitor progress and adjust the programme safely","It guarantees immediate athletic success","It removes the need for rest","It replaces all practical lessons"],
+ ["A student exercises hard every day and feels constantly exhausted. What adjustment is sensible?","Include recovery days and vary exercise intensity","Increase intensity every session","Stop drinking water","Ignore persistent pain"],
+ ["A learner performs a standing long jump test. Which fitness ability is mainly assessed?","Explosive leg power","Flexibility of the fingers","Reaction to sound only","Static balance alone"]
+ ],
+ "Athletics":[
+ ["At a school athletics meet, two runners start before the signal. Why may the official recall the race?","To ensure a fair start under the event rules","To reward the fastest false start","To change the race into a relay","To allow runners to choose new distances"],
+ ["A learner loses speed near the end of an 800-metre race. Which training approach can help improve performance over time?","Appropriate endurance training with planned recovery","Only practising one explosive jump","Avoiding all aerobic activity","Training at maximum effort without rest"],
+ ["A shot-put learner throws from outside the throwing circle. What is the likely consequence?","The attempt may be ruled a foul under the event rules","The throw automatically counts double","The learner wins the event","The landing area becomes shorter"],
+ ["During a high jump lesson, a learner notices the landing mat has moved away from the bar. What should happen?","Stop the attempt and ask the teacher to secure the landing area","Jump anyway to save time","Ask another learner to hold the mat while jumping","Remove the mat completely"],
+ ["A relay team repeatedly drops the baton during exchanges. What is the best improvement?","Practise timing, communication and hand placement in the exchange zone","Throw the baton to the next runner","Run in different lanes without checking rules","Avoid practising exchanges"]
+ ],
+ "Games and Sports":[
+ ["A basketball team keeps losing possession because players crowd around the ball. Which tactic is likely to help?","Spread out, create passing options and move into open space","All stand beside the player with the ball","Stop communicating","Pass only to the tallest player"],
+ ["During a badminton match, a player touches the net with the racket while the shuttle is in play. What should the player do?","Accept the official's decision and continue according to the rules","Claim the point regardless of the rules","Stop the match permanently","Change the score secretly"],
+ ["A football team is leading by one goal near the end of a match. Which approach is responsible and fair?","Keep organised team shape and follow the rules","Deliberately injure opponents","Hide the ball to waste time","Argue with the referee"],
+ ["A volleyball player is unsure whether a teammate will receive the ball. What can reduce collisions?","Call clearly and communicate who will play the ball","Remain silent and move into the same space","Turn away from the ball","Push teammates aside"],
+ ["A learner is selected as captain. Which action best demonstrates leadership?","Encourage all teammates and model respect for rules","Allow only close friends to participate","Blame others after every mistake","Ignore the coach's safety instructions"]
+ ],
+ "Movement Skills":[
+ ["In a dance sequence, learners repeat a movement in a circular pathway. Which movement concept are they applying?","Pathway","Nutrition","Scorekeeping","Equipment maintenance"],
+ ["A learner changes from a wide stance to a narrow stance while keeping balance. Which body concept is being explored?","Body shape and base of support","Food preservation","Race timing","Sports officiating"],
+ ["A player receives a pass while moving and turns quickly to face the goal. Which abilities work together in this action?","Coordination, balance and agility","Only flexibility of the fingers","Only muscular size","Only listening comprehension"],
+ ["During a rhythm activity, the teacher asks learners to move in time with a steady drumbeat. What should learners match?","The timing and rhythm of their movements to the beat","The colour of the drum","The weight of their shoes","The number of spectators"],
+ ["A learner practises landing after a jump. Why should the knees bend on landing?","To help absorb impact and maintain control","To make the body completely rigid","To increase the force on the joints","To prevent the feet from touching the ground"]
+ ],
+ "Health Education":[
+ ["Before a long school hike, a learner chooses only sweets and a fizzy drink. Which advice is best?","Choose a balanced meal or snack and drink safe water","Eat only sweets for sustained energy","Avoid all fluids until the hike ends","Skip meals to feel lighter"],
+ ["A family has different food preferences due to culture, religion and cost. What is the best way to plan meals?","Respect preferences while choosing affordable, safe and balanced foods","Insist that every person eats exactly the same food","Ignore nutrition when planning","Choose food only by its colour"],
+ ["A learner spends most of the day sitting and feels less energetic. Which change is practical?","Break up long sitting periods with regular movement","Replace sleep with more screen time","Avoid walking whenever possible","Exercise only once a year"],
+ ["During hot weather, a player becomes unusually thirsty and weak. What should the player do?","Stop, move to a cooler place, drink safe water as appropriate and tell the teacher","Continue intense play without a break","Wear extra clothing and run faster","Ignore the symptoms"],
+ ["Why is regular physical activity important even for learners who are not athletes?","It supports health, fitness and everyday functioning","It is useful only for winning competitions","It removes the need for balanced meals","It guarantees that illness is impossible"]
+ ],
+ "Personal Hygiene":[
+ ["After a PE lesson, several learners leave muddy sports clothes in a closed bag for days. What is the best practice?","Wash the clothes and dry them thoroughly before reuse","Keep them damp in the bag","Share the clothes with friends","Cover the smell with perfume only"],
+ ["A learner uses a shared water bottle during a school match. What is a safer hygiene choice?","Use a personal clean bottle and avoid sharing mouth-contact items","Share the bottle with the whole team","Drink from any unwashed container","Leave the bottle open on the ground"],
+ ["A student develops blisters after wearing tight sports shoes. What should the student do?","Use properly fitting footwear and keep affected skin clean and protected","Continue wearing the tight shoes without care","Burst every blister with an unclean pin","Share shoes with classmates"],
+ ["Why should sports equipment such as mouthguards and towels be kept clean?","To reduce the spread of germs and support personal health","To make equipment heavier","To replace warm-ups","To improve the colour of the equipment"],
+ ["A learner coughs repeatedly during a class activity. Which action shows good respiratory hygiene?","Cover the cough with a tissue or elbow and clean hands","Cough directly towards classmates","Share used tissues","Wipe the nose on shared sportswear"]
+ ],
+ "Safety and Injury Prevention":[
+ ["A player falls and reports severe pain in the neck after a collision. What is the safest response?","Keep the player still, avoid unnecessary movement and seek urgent medical help","Help the player stand and stretch the neck","Give the player a vigorous massage","Ask the player to finish the match"],
+ ["A learner has a minor sprain during a game. Which action is most appropriate initially?","Stop activity, protect the injured area and seek the teacher's first-aid guidance","Force the joint to keep moving","Return immediately to intense play","Apply heat and continue running without assessment"],
+ ["A teacher explains the P.R.I.C.E. approach for an appropriate soft-tissue injury. What does the letter C represent?","Compression","Competition","Coordination","Conditioning"],
+ ["A first aider uses an ice pack for a soft-tissue injury. How should it be applied safely?","Wrap it in a cloth and use it for short periods as advised","Place ice directly on skin for a very long time","Press it hard until the skin becomes numb","Use it instead of seeking help for a serious injury"],
+ ["A learner notices broken glass on the playing field before a match. What should happen?","Keep others away and report it so the area can be made safe","Kick the glass to the side with bare feet","Start playing and avoid looking down","Ask younger learners to collect it by hand"]
+ ]
+ };
+ let added=0;
+ Object.entries(sets).forEach(([topic,rows])=>rows.forEach(([q,a,b,c,d])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Physical Education and Health"&&x.topic===topic&&x.q===q)){
+   const opts=[a,b,c,d],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Physical Education and Health",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ }));
+ if(added)saveBank();
+ localStorage.setItem(seedKey,"done");return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -8087,6 +8152,7 @@ seedBasic8CareerTechnologyExpansion1();
 seedBasic8CareerTechnologyExpansion2();
 seedBasic8PEHealth();
 seedBasic8PEHealthExpansion1();
+seedBasic8PEHealthExpansion2();
 seedBasic8CreativeArts();
 seedBasic8CreativeArtsExpansion1();
 seedBasic8FrenchLanguage();
