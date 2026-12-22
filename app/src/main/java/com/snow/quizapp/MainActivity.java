@@ -882,9 +882,13 @@ public class MainActivity extends Activity {
                             send(callback, error("No registered student account matches this username."));
                             return;
                         }
-                        String email = matches.getDocuments().get(0).getString("email");
+                        com.google.firebase.firestore.DocumentSnapshot studentProfile = matches.getDocuments().get(0);
+                        String email = studentProfile.getString("email");
+                        // Older student profiles may have the real email stored in the username field.
+                        if (email == null || email.trim().isEmpty()) email = studentProfile.getString("username");
+                        if (email != null) email = email.trim().toLowerCase(java.util.Locale.ROOT);
                         if (email == null || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$") ||
-                                email.toLowerCase().endsWith("@students.snowquiz.app")) {
+                                email.toLowerCase(java.util.Locale.ROOT).endsWith("@students.snowquiz.app")) {
                             send(callback, error("This student account has no active email address. Ask the parent or guardian to provide one, then update the account email before sending a reset link."));
                             return;
                         }
