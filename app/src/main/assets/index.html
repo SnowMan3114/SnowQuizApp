@@ -5341,6 +5341,63 @@ function seedBasic8ScienceExpansion1() {
   return added;
 }
 
+
+function seedBasic8SocialStudiesExpansion1() {
+ const key="snowQuizBasic8SocialStudiesExpansion1V1";
+ if(localStorage.getItem(key)==="done")return 0;
+ const rows=[
+ ["Environmental Issues","A town's drains are blocked by plastic waste and heavy rain causes flooding. What should residents do first?","Dispose of waste properly and organise regular drain clearing","Dump more waste into the drains","Build houses over the drains","Burn plastic beside the river"],
+ ["Environmental Issues","A mining company releases untreated waste into a stream used by a village. Which problem is most likely?","Water pollution and harm to aquatic life","Improved drinking-water quality","More dissolved oxygen for fish","Prevention of all waterborne diseases"],
+ ["Environmental Issues","A school replaces old bulbs with energy-saving bulbs. What environmental benefit can result?","Lower electricity demand and reduced emissions","Increased fuel consumption","More smoke from power stations","Greater use of non-renewable resources"],
+ ["Mapping Skills","On a map, 1 cm represents 5 km. Two towns are 7 cm apart on the map. What is their ground distance?","35 km","12 km","25 km","50 km"],
+ ["Mapping Skills","A visitor is at the school and wants to travel east to the market. Which map feature helps identify east correctly?","North arrow or compass direction","Map title only","Map border","Scale bar only"],
+ ["Mapping Skills","A learner uses grid references to identify a clinic on a community map. What is the main advantage?","It gives a systematic way to locate the clinic","It measures the clinic's temperature","It shows the clinic's opening hours","It calculates the clinic's cost"],
+ ["Understanding Our Natural World","A farmer observes that the rainy season begins at different times in different years. Which factor is being observed?","Variation in weather patterns","The daily rotation of the Earth only","The shape of the Moon","The fixed height of mountains"],
+ ["Understanding Our Natural World","A community experiences a long period of unusually low rainfall. Which condition may result?","Drought","Earthquake","Tsunami","Volcanic eruption"],
+ ["Understanding Our Natural World","After heavy rainfall, a river overflows its banks and covers nearby farms. What natural hazard has occurred?","Flood","Drought","Landslide caused by drought","Earth tremor"],
+ ["The Family","A family shares household duties so that children can study and adults can work. Which family function is demonstrated?","Cooperation and mutual support","Competition for basic needs","Avoidance of responsibility","Discrimination"],
+ ["The Family","A child is cared for by an aunt after the parents travel for work. What does this illustrate?","The support role of the extended family","The end of family relationships","A nuclear family without relatives","The absence of socialisation"],
+ ["The Family","A family discusses its budget before spending money. Which skill are they practising?","Planning and responsible decision-making","Wasteful consumption","Avoiding communication","Uncontrolled borrowing"],
+ ["Population","A district has many young people and relatively few elderly people. What does this suggest about its population structure?","A youthful population","An ageing population only","A population with no children","A population with equal numbers in every age group"],
+ ["Population","A town's population increases rapidly but schools and clinics remain unchanged. What is a likely consequence?","Pressure on social services","Automatic improvement in service quality","Reduced demand for housing","Less need for employment"],
+ ["Population","A population pyramid has a very wide base. What does this commonly indicate?","A high proportion of children and a high birth rate","A very small child population","No population growth","Only elderly residents"],
+ ["Adolescent Development","A teenager experiences emotional changes and wants more independence. What is a healthy response from caregivers?","Listen respectfully and provide appropriate guidance","Use insults to stop discussion","Ignore the teenager completely","Prevent all communication"],
+ ["Adolescent Development","A student is pressured by friends to engage in risky behaviour. What is the best response?","Refuse confidently and seek support from a trusted adult","Agree to avoid being laughed at","Keep the pressure secret in every situation","Blame another student"],
+ ["Adolescent Development","An adolescent wants to make informed decisions about personal wellbeing. Which source is most appropriate?","Qualified health professionals and trusted educational materials","Unverified social-media rumours","People selling unknown medicines","Anonymous messages from strangers"],
+ ["Self-Identity","A learner is proud of speaking a Ghanaian language while respecting other languages. What does this show?","Positive cultural identity and respect for diversity","Rejection of all other cultures","Lack of national identity","Disrespect for family traditions"],
+ ["Self-Identity","A student recognises personal strengths and areas for improvement before choosing a career. Which quality is being demonstrated?","Self-awareness","Prejudice","Dependency","Dishonesty"],
+ ["Self-Identity","Two learners have different cultural backgrounds but work well together. What attitude supports their relationship?","Tolerance and mutual respect","Stereotyping","Exclusion","Intolerance"],
+ ["Citizenship","A resident attends a community meeting and contributes ideas about sanitation. Which civic responsibility is shown?","Participating in community affairs","Damaging public property","Avoiding community decisions","Refusing to obey local rules"],
+ ["Citizenship","A citizen sees a public facility being vandalised and reports it to the proper authority. What value is demonstrated?","Responsible citizenship","Disregard for the law","Selfishness","Abuse of public property"],
+ ["Citizenship","During an election, a voter studies the candidates and votes freely. Which democratic principle is being exercised?","Free choice and participation","Hereditary leadership","Military command","Denial of representation"],
+ ["Human Rights","A school allows every learner to express an opinion respectfully. Which right is being respected?","Freedom of expression","Right to destroy property","Freedom from all school rules","Right to threaten others"],
+ ["Human Rights","A child is denied access to school because of disability. Which principle is being violated?","Equality and non-discrimination","Responsible taxation","Freedom of movement only","Environmental protection"],
+ ["Human Rights","A person believes their rights have been violated. What is a responsible first step?","Seek help through lawful complaint and redress procedures","Use violence immediately","Damage public property","Spread unverified accusations"],
+ ["National Development","A district improves roads linking farmers to markets. How can this support development?","It can reduce transport difficulties and improve trade","It prevents farmers from selling produce","It increases isolation of communities","It stops access to services"],
+ ["National Development","A community trains young people in practical skills. What is a likely long-term benefit?","A more capable workforce","A permanent shortage of skilled workers","Reduced productivity in every sector","An end to innovation"],
+ ["National Development","Citizens pay lawful taxes and public funds are used transparently to build clinics. What is illustrated?","Public revenue supporting social development","Private spending with no public benefit","Misuse of public resources","Avoidance of civic duties"],
+ ["Financial Literacy","Ama saves part of her weekly allowance for school supplies. Which financial habit is she developing?","Regular saving","Impulse buying","Excessive borrowing","Wasteful spending"],
+ ["Financial Literacy","A family compares prices and quality before buying a refrigerator. What are they practising?","Informed consumer decision-making","Unplanned spending","Avoiding value for money","Buying only on impulse"],
+ ["Financial Literacy","A small business owner records daily sales and expenses. Why is this useful?","It helps monitor profit, loss and cash flow","It guarantees that costs disappear","It removes the need for customers","It prevents all competition"],
+ ["Tourism","A community protects a waterfall and keeps the surroundings clean for visitors. What is a likely benefit?","Sustainable tourism and local income","Destruction of the attraction","Increased littering","Loss of community jobs"],
+ ["Tourism","A visitor learns local customs before attending a traditional festival. Which behaviour is being shown?","Cultural respect","Cultural exploitation","Disrespect for hosts","Environmental neglect"],
+ ["Tourism","A tourism business employs local guides and buys food from nearby farmers. What benefit does this create?","Income and employment within the community","All profits leave the area","Reduced demand for local products","No interaction with residents"],
+ ["Ghana's Development","A student learns about Ghana's transition from colonial rule to self-government. Why is this history important?","It helps explain the country's political development and national identity","It proves citizens have no role in governance","It removes the need to study current affairs","It means Ghana has no neighbours"],
+ ["Ghana's Development","A community celebrates Ghana's national day and reflects on civic duties. Which outcome can this encourage?","Patriotism and responsible citizenship","Disrespect for national symbols","Division among citizens","Avoidance of national responsibilities"],
+ ["Ghana's Development","A local assembly consults residents before choosing a development project. What principle is demonstrated?","Participation in local governance","Decision-making without accountability","Exclusion of community voices","Centralisation of every household decision"]
+ ];
+ let added=0;
+ rows.forEach(([topic,q,correct,w1,w2,w3])=>{
+  if(!bank.some(x=>x.className==="Basic 8"&&x.subject==="Social Studies"&&x.topic===topic&&x.q===q)){
+   const opts=[correct,w1,w2,w3],order=shuffle([0,1,2,3]);
+   bank.push({className:"Basic 8",subject:"Social Studies",topic,q,options:order.map(i=>opts[i]),answer:order.indexOf(0),starter:true});added++;
+  }
+ });
+ if(added)saveBank();
+ localStorage.setItem(key,"done");
+ return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -7023,6 +7080,7 @@ seedBasic8ScienceExpansion1();
 seedBasic8EnglishLanguage();
 seedBasic8EnglishLanguageExpansion1();
 seedBasic8SocialStudies();
+seedBasic8SocialStudiesExpansion1();
 seedBasic8RME();
 seedBasic8CareerTechnology();
 seedBasic8PEHealth();
