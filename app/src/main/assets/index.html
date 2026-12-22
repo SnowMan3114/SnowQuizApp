@@ -4726,6 +4726,63 @@ function seedBasic7SocialStudiesExpansion1() {
   return added;
 }
 
+
+/* Scenario-based Basic 7 Computing practice questions aligned to NaCCA strands. */
+function seedBasic7ComputingExpansion1() {
+  const seedKey = "snowQuizBasic7ComputingExpansion1V1";
+  if (localStorage.getItem(seedKey) === "done") return 0;
+  const rows = [
+    ["Introduction to Computing","A school computer will not start because its power cable is loose. Which part should be checked first?","Power connection","Desktop wallpaper","Mouse pointer","Printer paper",0],
+    ["Introduction to Computing","A learner wants to type a report and print it. Which combination is most suitable?","Keyboard and printer","Speaker and joystick","Microphone and webcam","Scanner and projector",0],
+    ["Introduction to Computing","A computer technician replaces a damaged keyboard. What type of computer component is the keyboard?","Input device","Output device","Storage device","Processing device",0],
+    ["Introduction to Computing","A teacher saves a lesson on a USB drive to use on another computer. What is the USB drive mainly used for?","Storing and transferring data","Displaying images","Processing calculations","Producing sound",0],
+    ["Introduction to Computing","A learner uses a tablet to read an e-book. Which feature makes the tablet useful for this task?","Its screen displays digital text","It prints paper automatically","It works only as a keyboard","It stores data only on paper",0],
+    ["Technology in the Community","A farmer receives weather updates on a mobile phone before planting. How is technology helping the farmer?","Providing information for decision-making","Replacing the need for rainfall","Guaranteeing every harvest","Removing the need to plan",0],
+    ["Technology in the Community","A clinic uses a computer to keep patient records. What is a major advantage?","Records can be organised and retrieved more easily","Patients never need consultation","All records become public","The clinic no longer needs trained staff",0],
+    ["Technology in the Community","A trader receives payment through mobile money. Which benefit does this service provide?","Convenient electronic transactions","Automatic increase in product quality","Free goods for every customer","Removal of all transaction risks",0],
+    ["Technology in the Community","A learner attends an online lesson from home. Which technology makes remote learning possible?","Internet communication tools","A paper stapler","A weighing scale","A cooking stove",0],
+    ["Technology in the Community","A community information centre offers computer training to young people. What is one likely benefit?","Improved digital skills and opportunities","Less access to information","Increased computer damage","Reduced ability to communicate",0],
+    ["Health and Safety in the Use of ICT Tools","After using a computer for a long time, Kofi's eyes feel tired. What should he do?","Take regular breaks and look away from the screen","Move closer to the screen","Increase screen brightness to the maximum","Continue without resting",0],
+    ["Health and Safety in the Use of ICT Tools","A learner notices a frayed electrical cable in the computer laboratory. What is the safest action?","Stop using it and report it to the teacher","Touch the exposed wire to test it","Cover it with paper and continue","Pour water on the cable",0],
+    ["Health and Safety in the Use of ICT Tools","Ama places a drink beside the desktop computer. Why is this unsafe?","Liquid may spill and damage electrical equipment","It makes the computer faster","It improves ventilation","It protects the keyboard",0],
+    ["Health and Safety in the Use of ICT Tools","A learner sits with a bent back while typing. Which adjustment promotes good posture?","Sit upright with feet supported","Lie across the desk","Keep the screen behind the chair","Type while twisting the neck",0],
+    ["Health and Safety in the Use of ICT Tools","Before cleaning a computer, what should a learner do?","Switch it off and follow the teacher's safety instructions","Spray water directly into the keyboard","Pull cables forcefully","Clean it while it is running",0],
+    ["Productivity Software","A class secretary needs to prepare a neat letter with paragraphs and a title. Which software is most suitable?","Word processor","Spreadsheet","Calculator only","Media player",0],
+    ["Productivity Software","A teacher wants to calculate learners' total marks automatically. Which application should be used?","Spreadsheet","Drawing program","Audio player","Web browser only",0],
+    ["Productivity Software","A learner wants to make a presentation with pictures and short points. Which tool is appropriate?","Presentation software","Antivirus software","File compressor","Operating system settings",0],
+    ["Productivity Software","Kojo accidentally deletes a sentence while editing a document. Which command can restore the previous action?","Undo","Print","Save As","Zoom",0],
+    ["Productivity Software","A student wants every heading in a report to have the same appearance. Which feature is useful?","Consistent heading styles","Changing each letter randomly","Using spaces to draw letters","Deleting all formatting",0],
+    ["Communication Networks","Two computers in the school laboratory are connected to share files and a printer. What is this arrangement called?","Computer network","Search engine","Word document","Operating system",0],
+    ["Communication Networks","A school wants computers in different buildings to access the same network. Which device helps connect network segments?","Network switch","Microphone","Projector","Plotter",0],
+    ["Communication Networks","A learner sends an email to a teacher using the internet. What is email an example of?","Digital communication","Computer cooling","Data storage hardware","Screen resolution",0],
+    ["Communication Networks","A learner connects a phone to a wireless network without using a cable. Which technology is commonly used?","Wi-Fi","VGA","HDMI","USB printing",0],
+    ["Internet and Web Technologies","A learner wants to find information about Ghana's regions online. Which tool is most suitable?","Search engine","Spreadsheet formula","Screen saver","File manager",0],
+    ["Internet and Web Technologies","A website address begins with HTTPS. What does this generally indicate?","The connection is encrypted","The website has no owner","The page is always correct","The computer has no virus",0],
+    ["Internet and Web Technologies","A learner finds two websites giving different facts. What should the learner do?","Compare reliable sources and check the evidence","Believe the first result automatically","Copy both without checking","Share the claims immediately",0],
+    ["Internet and Web Technologies","A pop-up says a learner has won a prize and asks for a password. What is the safest response?","Close it and do not share the password","Enter the password quickly","Forward it to every contact","Download every file it offers",0],
+    ["Computational Thinking","A learner breaks a big class project into research, writing, editing and presentation tasks. Which problem-solving method is being used?","Decomposition","Guessing","Formatting","Printing",0],
+    ["Computational Thinking","A learner notices that several maths problems are solved using the same steps. What is the learner recognising?","A pattern","A computer virus","A storage device","A network cable",0],
+    ["Algorithms and Programming","A recipe lists steps in the correct order for preparing a meal. How is it similar to an algorithm?","Both give ordered instructions to complete a task","Both are computer hardware","Both store pictures","Both require internet access",0],
+    ["Algorithms and Programming","A flowchart uses a diamond shape to ask whether a condition is true or false. What does the diamond represent?","A decision","A start or end","A printed document","A storage location",0],
+    ["Algorithms and Programming","A learner writes instructions for a character to move forward five steps and turn right. What is the learner creating?","A simple program or algorithm","A computer monitor","A network cable","A spreadsheet chart",0],
+    ["Online Safety and Security","A stranger online asks a learner for their home address and school name. What should the learner do?","Keep personal information private and tell a trusted adult","Send the details immediately","Post the details publicly","Arrange to meet the stranger alone",0],
+    ["Online Safety and Security","A learner receives a message with an unfamiliar attachment. What is the safest action?","Do not open it until its source is verified","Open it to see what happens","Forward it to classmates","Disable security software",0],
+    ["Online Safety and Security","A classmate shares an embarrassing photo of another learner without permission. What should a responsible digital citizen do?","Avoid sharing it and report the harmful behaviour","Forward it to more groups","Add insulting comments","Save it for public posting",0]
+  ];
+  let added = 0;
+  rows.forEach(([topic,q,a,b,c,d,answer]) => {
+    const exists = bank.some(item => item.className === "Basic 7" && item.subject === "Computing" && item.topic === topic && item.q === q);
+    if (!exists) {
+      const options = [a,b,c,d], order = shuffle([0,1,2,3]);
+      bank.push({className:"Basic 7",subject:"Computing",topic,q,options:order.map(i=>options[i]),answer:order.indexOf(answer),starter:true,examType:"practice"});
+      added++;
+    }
+  });
+  if (added) saveBank();
+  localStorage.setItem(seedKey, "done");
+  return added;
+}
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -6377,6 +6434,7 @@ loadBank();
 seedStarterBank();
 seedBasic7Expansion();
 seedBasic7SocialStudiesExpansion1();
+seedBasic7ComputingExpansion1();
 seedBasic7RMEGodCreationTopic();
 seedAkuapemTwiBECE();
 seedComputingBECE();
