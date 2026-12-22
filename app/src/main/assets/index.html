@@ -6100,6 +6100,61 @@ function seedBasic8ComputingExpansion2() {
 }
 
 
+function seedBasic8ScienceExpansion2() {
+  const key = "snowQuizBasic8ScienceExpansion2V1";
+  if (localStorage.getItem(key) === "done") return 0;
+  const rows = [
+    ["Matter and Materials","A learner mixes oil and water in a transparent jar. After shaking, the liquids separate into layers. What does this show?","The liquids are immiscible","The liquids have formed a pure compound","The oil has evaporated","The water has become a solid"],
+    ["Matter and Materials","A science group dissolves sugar in water and obtains a clear mixture. Which component is the solvent?","Water","Sugar","The glass","The spoon"],
+    ["Matter and Materials","A learner observes that a substance keeps the same composition throughout and cannot be separated by simple physical methods. Which description best fits it?","A pure substance","A heterogeneous mixture","A suspension","A temporary solution"],
+    ["Mixtures and Separation","A student is given a mixture of iron filings and sulphur. Which method can separate the iron from the mixture?","Using a magnet","Filtering through ordinary paper","Evaporating the mixture","Using a separating funnel"],
+    ["Mixtures and Separation","A learner wants to obtain clean water from muddy water for an experiment. Which first step is most appropriate?","Allow the mud to settle and decant or filter","Add more soil","Use a magnet on the water","Boil until all the water disappears"],
+    ["Mixtures and Separation","A laboratory technician separates coloured dyes in ink on filter paper using a suitable solvent. Which technique is used?","Chromatography","Sieving","Magnetic separation","Hand picking"],
+    ["Living Organisms","A learner views onion epidermis under a microscope and sees a regular outer boundary around each cell. Which structure is being observed?","Cell wall","Chloroplast","Flagellum","Nucleus only"],
+    ["Living Organisms","A plant cell is placed in a concentrated salt solution and its cell membrane pulls away from the cell wall. What has happened?","Water has moved out of the cell by osmosis","The cell has gained water by diffusion","The cell has produced extra food","The cell wall has dissolved"],
+    ["Living Organisms","A student compares a leaf cell with a cheek cell. Which structure is normally present in the leaf cell but absent in the cheek cell?","Chloroplast","Cell membrane","Cytoplasm","Nucleus"],
+    ["Reproduction in Plants","A farmer notices that maize seeds do not germinate in a waterlogged field. Which condition is most likely lacking around the seeds?","Sufficient oxygen","Sunlight for photosynthesis","Pollinating insects","A mature flower"],
+    ["Reproduction in Plants","A learner transfers pollen from the anther of one flower to the stigma of another flower of the same species. What process is this?","Cross-pollination","Germination","Fertilisation in the ovary","Vegetative propagation"],
+    ["Reproduction in Plants","A gardener grows new cassava plants from stem cuttings. Which type of reproduction is involved?","Asexual reproduction","Sexual reproduction","Pollination","Seed dispersal"],
+    ["Human Reproduction","A health educator explains that fertilisation in humans usually occurs in the oviduct. What happens when fertilisation takes place?","A sperm cell fuses with an ovum","An embryo leaves the uterus","An egg is released from the ovary","The placenta is shed"],
+    ["Human Reproduction","A pregnant woman attends antenatal visits to monitor her health and the development of the baby. What is a major purpose of these visits?","To detect problems early and support a healthy pregnancy","To determine the baby's future occupation","To stop all normal body changes","To replace the need for balanced meals"],
+    ["Human Reproduction","A teenager asks how HIV can be prevented during sexual activity. Which response is medically appropriate?","Abstinence is the surest way to avoid sexual transmission; condoms reduce risk when used correctly","Sharing sharp objects prevents infection","HIV spreads through ordinary handshakes","Antibiotics prevent HIV infection"],
+    ["Ecosystems","In a grassland, grass is eaten by grasshoppers, which are eaten by frogs. What role does grass play in this food chain?","Producer","Primary consumer","Secondary consumer","Decomposer"],
+    ["Ecosystems","A pesticide reduces the number of insects in a farm ecosystem. What may happen to birds that depend mainly on those insects for food?","Their population may decrease","Their food supply will increase","They will become producers","They will stop needing energy"],
+    ["Ecosystems","A learner finds fungi growing on a fallen tree trunk. What is the main ecological role of the fungi?","Breaking down dead organic matter","Making sunlight","Hunting all herbivores","Producing minerals from rocks"],
+    ["Cells and Tissues","A student explains that muscle tissue is made of similar cells working together to perform a function. What is a tissue?","A group of similar cells performing a particular function","A group of unrelated organs","A single complete organism","A mixture of cells and soil"],
+    ["Cells and Tissues","A microscope has a low-power objective lens and a high-power objective lens. Why should a learner begin focusing with the low-power lens?","It gives a wider field of view and makes locating the specimen easier","It always gives the largest image","It prevents light from entering","It removes the need for focusing"],
+    ["Cells and Tissues","A learner places a specimen under a microscope but sees a dark field. Which adjustment is most likely to improve visibility?","Adjust the light source or diaphragm","Remove the eyepiece","Close both eyes","Turn the objective lens away from the specimen"],
+    ["Human Body Systems","A learner eats rice and beans. Which organ produces bile that helps in the digestion of fats?","Liver","Heart","Lungs","Kidney"],
+    ["Human Body Systems","During a race, a learner breathes faster than when sitting quietly. Why does the breathing rate increase?","The muscles need more oxygen and produce more carbon dioxide","The lungs stop exchanging gases","The body no longer needs energy","The heart stops pumping blood"],
+    ["Human Body Systems","A patient has difficulty filtering wastes from the blood. Which organs may not be functioning properly?","Kidneys","Lungs","Stomach","Salivary glands"],
+    ["Force and Motion","A bus moving along a road stops suddenly and passengers move forward. Which law explains this tendency of the passengers to keep moving?","Newton's first law of motion","The law of reflection","The law of conservation of mass","The law of flotation"],
+    ["Force and Motion","A learner pushes a box with a force of 20 N, while friction acts in the opposite direction with 8 N. What is the resultant force?","12 N forward","28 N forward","12 N backward","8 N forward"],
+    ["Force and Motion","A cyclist covers 150 metres in 30 seconds at a steady speed. What is the cyclist's speed?","5 m/s","30 m/s","120 m/s","4,500 m/s"],
+    ["Energy Transformation","A solar panel powers a small fan in a classroom. Which energy change takes place first in the panel?","Light energy to electrical energy","Sound energy to chemical energy","Heat energy to nuclear energy","Mechanical energy to light energy"],
+    ["Energy Transformation","A learner rubs both palms together and they become warm. Which energy transformation mainly explains this?","Mechanical energy to heat energy","Chemical energy to sound energy","Light energy to electrical energy","Heat energy to gravitational energy"],
+    ["Energy Transformation","A hydroelectric dam generates electricity as falling water turns a turbine. Which energy change occurs in the water before electrical energy is produced?","Gravitational potential energy to kinetic energy","Sound energy to chemical energy","Electrical energy to nuclear energy","Light energy to elastic energy"],
+    ["Electricity and Magnetism","A torch does not light because its switch is open. What should be done to allow current to flow in a simple circuit?","Close the switch to complete the circuit","Remove the battery","Break the connecting wire","Use an insulator between the battery and lamp"],
+    ["Electricity and Magnetism","A learner connects two identical bulbs in series. One bulb is removed and the other goes off. Why?","Removing one bulb breaks the single path for current","The battery changes into an insulator","The remaining bulb uses magnetic energy","The circuit becomes a parallel circuit"],
+    ["Electricity and Magnetism","A technician fits a fuse in a household appliance. What is the main safety function of the fuse?","It melts and breaks the circuit when excessive current flows","It increases the supply voltage","It stores electrical energy","It prevents the appliance from being switched off"],
+    ["Environmental Conservation","A community separates plastic bottles from food waste before collection. Which environmental practice is being applied?","Waste sorting for recycling","Open dumping","Bush burning"," indiscriminate littering"],
+    ["Environmental Conservation","A farmer plants trees along a stream to reduce soil erosion and protect the water source. Which practice is demonstrated?","Afforestation and watershed protection","Overgrazing","Deforestation","Uncontrolled mining"],
+    ["Environmental Conservation","A town experiences frequent flooding because drains are blocked with rubbish. Which action addresses the cause most directly?","Regularly clear drains and dispose of waste properly","Dump more waste into the drains","Remove vegetation from riverbanks","Build houses across waterways"]
+  ];
+  let added = 0;
+  rows.forEach(([topic,q,correct,w1,w2,w3]) => {
+    if (!bank.some(item => item.className === "Basic 8" && item.subject === "Science" && item.topic === topic && item.q === q)) {
+      const options = [correct,w1,w2,w3], order = shuffle([0,1,2,3]);
+      bank.push({className:"Basic 8",subject:"Science",topic,q,options:order.map(i=>options[i]),answer:order.indexOf(0),starter:true});
+      added++;
+    }
+  });
+  if (added) saveBank();
+  localStorage.setItem(key,"done");
+  return added;
+}
+
+
 function seedStarterBank() {
   if (localStorage.getItem("snowQuizStarterBankV2") === "done") return 0;
   let added = 0;
@@ -7781,6 +7836,7 @@ seedBasic8MathematicsExpansion2();
 repairBasic8MathInequalities();
 seedBasic8Science();
 seedBasic8ScienceExpansion1();
+seedBasic8ScienceExpansion2();
 seedBasic8EnglishLanguage();
 seedBasic8EnglishLanguageExpansion1();
 seedBasic8EnglishLanguageExpansion2();
