@@ -39,6 +39,58 @@ service cloud.firestore {
       allow delete: if isAdmin() || isTeacher();
     }
 
+    match /leaderboard/{studentUid} {
+      // Signed-in students may view public learning statistics. Email addresses and
+      // other account details are deliberately not stored in this collection.
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.auth.uid == studentUid
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          'ownerUid', 'displayName', 'className', 'totalPoints',
+          'quizzesCompleted', 'scoreTotal', 'averageScore', 'updatedAt'
+        ])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 80
+        && request.resource.data.className is string
+        && request.resource.data.className.size() <= 30
+        && request.resource.data.totalPoints is int
+        && request.resource.data.totalPoints >= 0
+        && request.resource.data.totalPoints <= 100
+        && request.resource.data.quizzesCompleted == 1
+        && request.resource.data.scoreTotal is int
+        && request.resource.data.scoreTotal >= 0
+        && request.resource.data.scoreTotal <= 100
+        && request.resource.data.averageScore is int
+        && request.resource.data.averageScore >= 0
+        && request.resource.data.averageScore <= 100;
+      allow update: if signedIn()
+        && request.auth.uid == studentUid
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.keys().hasOnly([
+          'ownerUid', 'displayName', 'className', 'totalPoints',
+          'quizzesCompleted', 'scoreTotal', 'averageScore', 'updatedAt'
+        ])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 80
+        && request.resource.data.className is string
+        && request.resource.data.className.size() <= 30
+        && request.resource.data.totalPoints is int
+        && request.resource.data.totalPoints >= resource.data.totalPoints
+        && request.resource.data.totalPoints <= resource.data.totalPoints + 100
+        && request.resource.data.quizzesCompleted == resource.data.quizzesCompleted + 1
+        && request.resource.data.scoreTotal is int
+        && request.resource.data.scoreTotal >= resource.data.scoreTotal
+        && request.resource.data.scoreTotal <= resource.data.scoreTotal + 100
+        && request.resource.data.averageScore is int
+        && request.resource.data.averageScore >= 0
+        && request.resource.data.averageScore <= 100;
+      allow delete: if false;
+    }
+
     match /quizResults/{resultId} {
       allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
       allow read: if signedIn() && (resource.data.ownerUid == request.auth.uid || isTeacher() || isAdmin());
