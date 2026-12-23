@@ -926,7 +926,7 @@ public class MainActivity extends Activity {
                         send(callback, error("Your student class could not be verified."));
                         return;
                     }
-                    firestore.collection("classChatMessages").whereEqualTo("className", stage).orderBy("createdAt", com.google.firebase.firestore.Query.Direction.DESCENDING).limit(100).get()
+                    firestore.collection("classChatMessages").whereEqualTo("className", stage).get()
                         .addOnSuccessListener(snapshot -> {
                             try {
                                 java.util.ArrayList<com.google.firebase.firestore.DocumentSnapshot> docs =
@@ -938,6 +938,7 @@ public class MainActivity extends Activity {
                                     return Long.compare(bt, at);
                                 });
                                 org.json.JSONArray rows = new org.json.JSONArray();
+                                if (docs.size() > 100) docs.subList(100, docs.size()).clear();
                                 java.util.Collections.reverse(docs);
                                 for (com.google.firebase.firestore.DocumentSnapshot doc : docs) addChatMessageJson(rows, doc);
                                 JSONObject out = new JSONObject();
