@@ -926,7 +926,7 @@ public class MainActivity extends Activity {
                         send(callback, error("Your student class could not be verified."));
                         return;
                     }
-                    firestore.collection("classChatMessages").whereEqualTo("className", stage).limit(100).get()
+                    firestore.collection("classChatMessages").whereEqualTo("className", stage).orderBy("createdAt", com.google.firebase.firestore.Query.Direction.DESCENDING).limit(100).get()
                         .addOnSuccessListener(snapshot -> {
                             try {
                                 java.util.ArrayList<com.google.firebase.firestore.DocumentSnapshot> docs =
@@ -935,9 +935,10 @@ public class MainActivity extends Activity {
                                     Object av = a.get("createdAt"), bv = b.get("createdAt");
                                     long at = av instanceof com.google.firebase.Timestamp ? ((com.google.firebase.Timestamp) av).toDate().getTime() : 0L;
                                     long bt = bv instanceof com.google.firebase.Timestamp ? ((com.google.firebase.Timestamp) bv).toDate().getTime() : 0L;
-                                    return Long.compare(at, bt);
+                                    return Long.compare(bt, at);
                                 });
                                 org.json.JSONArray rows = new org.json.JSONArray();
+                                java.util.Collections.reverse(docs);
                                 for (com.google.firebase.firestore.DocumentSnapshot doc : docs) addChatMessageJson(rows, doc);
                                 JSONObject out = new JSONObject();
                                 out.put("ok", true); out.put("className", stage); out.put("messages", rows);
@@ -1190,7 +1191,7 @@ public class MainActivity extends Activity {
             Runnable resolve = () -> reportRef.update("status", "resolved",
                     "resolvedAt", com.google.firebase.firestore.FieldValue.serverTimestamp())
                 .addOnSuccessListener(unused -> {
-                    JSONObject out = new JSONObject(); try { out.put("ok", true, "message", "Report reviewed."); } catch (Exception ignored) { }
+                    JSONObject out = new JSONObject(); try { out.put("ok", true); out.put("message", "Report reviewed."); } catch (Exception ignored) { }
                     send(callback, out);
                 })
                 .addOnFailureListener(e -> send(callback, error("Could not update the report status.")));
