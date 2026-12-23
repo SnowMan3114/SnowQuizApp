@@ -39,6 +39,77 @@ service cloud.firestore {
       allow delete: if isAdmin() || isTeacher();
     }
 
+    // Class group chat: students can read and post only in their own Basic 7–9 room.
+    match /classChatMessages/{messageId} {
+      allow read: if isAdmin()
+        || (signedIn()
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student'
+          && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.stage == resource.data.className);
+      allow create: if signedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student'
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.stage == request.resource.data.className
+        && request.resource.data.className in ['Basic 7', 'Basic 8', 'Basic 9']
+        && request.resource.data.senderUid == request.auth.uid
+        && request.resource.data.senderRole == 'student'
+        && request.resource.data.senderName is string
+        && request.resource.data.senderName.size() > 0
+        && request.resource.data.senderName.size() <= 80
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 500
+        && request.resource.data.keys().hasOnly(['className', 'senderUid', 'senderRole', 'senderName', 'text', 'createdAt']);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // One private conversation per student with the verified administrator.
+    match /adminChats/{studentUid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == studentUid);
+      allow create: if signedIn()
+        && request.auth.uid == studentUid
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student'
+        && request.resource.data.ownerUid == studentUid
+        && request.resource.data.keys().hasOnly(['ownerUid', 'studentName', 'className', 'lastMessage', 'updatedAt'])
+        && request.resource.data.studentName is string
+        && request.resource.data.studentName.size() > 0
+        && request.resource.data.studentName.size() <= 80
+        && request.resource.data.className is string
+        && request.resource.data.className.size() <= 30
+        && request.resource.data.lastMessage is string
+        && request.resource.data.lastMessage.size() <= 500;
+      allow update: if (isAdmin() || (signedIn() && request.auth.uid == studentUid))
+        && request.resource.data.ownerUid == studentUid
+        && request.resource.data.keys().hasOnly(['ownerUid', 'studentName', 'className', 'lastMessage', 'updatedAt'])
+        && request.resource.data.lastMessage is string
+        && request.resource.data.lastMessage.size() <= 500;
+      allow delete: if isAdmin();
+
+      match /messages/{messageId} {
+        allow read: if isAdmin() || (signedIn() && request.auth.uid == studentUid);
+        allow create: if (
+            signedIn()
+            && request.auth.uid == studentUid
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student'
+            && request.resource.data.senderUid == request.auth.uid
+            && request.resource.data.senderRole == 'student'
+          ) || (
+            isAdmin()
+            && request.resource.data.senderUid == request.auth.uid
+            && request.resource.data.senderRole == 'admin'
+          )
+          && request.resource.data.ownerUid == studentUid
+          && request.resource.data.senderName is string
+          && request.resource.data.senderName.size() > 0
+          && request.resource.data.senderName.size() <= 80
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500
+          && request.resource.data.keys().hasOnly(['ownerUid', 'senderUid', 'senderRole', 'senderName', 'text', 'createdAt']);
+        allow update: if false;
+        allow delete: if isAdmin();
+      }
+    }
+
     match /leaderboard/{studentUid} {
       // Signed-in students may view public learning statistics. Email addresses and
       // other account details are deliberately not stored in this collection.
