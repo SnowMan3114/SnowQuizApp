@@ -835,6 +835,277 @@ public class MainActivity extends Activity {
                     send(callback, error("Could not load the leaderboard. Please check your internet connection and Firestore rules.")));
         }
 
+
+        private boolean isVerifiedAdmin(FirebaseUser user) {
+            return user != null && user.getEmail() != null
+                    && "charlestoh1@gmail.com".equalsIgnoreCase(user.getEmail())
+                    && user.isEmailVerified()
+                    && "admin".equals(authPrefs.getString("role", ""));
+        }
+
+        private boolean isStudent(FirebaseUser user) {
+            return user != null && "student".equals(authPrefs.getString("role", ""));
+        }
+
+        private String safeChatText(String value) {
+            if (value == null) return "";
+            String clean = value.trim();
+            return clean.length() > 500 ? clean.substring(0, 500) : clean;
+        }
+
+        private void addChatMessageJson(org.json.JSONArray rows,
+                                        com.google.firebase.firestore.DocumentSnapshot doc) throws Exception {
+            JSONObject row = new JSONObject();
+            row.put("id", doc.getId());
+            row.put("senderUid", doc.getString("senderUid") == null ? "" : doc.getString("senderUid"));
+            row.put("senderRole", doc.getString("senderRole") == null ? "" : doc.getString("senderRole"));
+            row.put("senderName", doc.getString("senderName") == null ? "Student" : doc.getString("senderName"));
+            row.put("text", doc.getString("text") == null ? "" : doc.getString("text"));
+            Object created = doc.get("createdAt");
+            if (created instanceof com.google.firebase.Timestamp) {
+                row.put("createdAt", ((com.google.firebase.Timestamp) created).toDate().getTime());
+            } else if (created instanceof Number) {
+                row.put("createdAt", ((Number) created).longValue());
+            } else {
+                row.put("createdAt", 0);
+            }
+            rows.put(row);
+        }
+
+        @JavascriptInterface
+        public void sendClassChatMessage(String message, String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            String clean = safeChatText(message);
+            if (!isStudent(current) || clean.isEmpty()) {
+                send(callback, error("Sign in as a student and enter a message first."));
+                return;
+            }
+            if (clean.length() > 500) {
+                send(callback, error("Messages must be 500 characters or fewer."));
+                return;
+            }
+            firestore.collection("users").document(current.getUid()).get()
+                .addOnSuccessListener(profile -> {
+                    String stage = profile.getString("stage");
+                    String name = profile.getString("fullName");
+                    if (!profile.exists() || !"student".equals(profile.getString("role"))
+                            || stage == null || !stage.matches("Basic [789]")) {
+                        send(callback, error("Your student class could not be verified. Please contact the administrator."));
+                        return;
+                    }
+                    Map<String, Object> row = new HashMap<>();
+                    row.put("className", stage);
+                    row.put("senderUid", current.getUid());
+                    row.put("senderRole", "student");
+                    row.put("senderName", name == null || name.trim().isEmpty() ? "Student" : name.trim());
+                    row.put("text", clean);
+                    row.put("createdAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+                    firestore.collection("classChatMessages").add(row)
+                        .addOnSuccessListener(ref -> {
+                            JSONObject out = new JSONObject();
+                            try { out.put("ok", true); } catch (Exception ignored) { }
+                            send(callback, out);
+                        })
+                        .addOnFailureListener(e -> send(callback, error("Message not sent. Check your internet connection and the latest Firestore rules.")));
+                })
+                .addOnFailureListener(e -> send(callback, error("Could not verify your student account. Please try again.")));
+        }
+
+        @JavascriptInterface
+        public void getClassChatMessages(String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            if (!isStudent(current)) {
+                send(callback, error("Student sign-in is required to open the class chat."));
+                return;
+            }
+            firestore.collection("users").document(current.getUid()).get()
+                .addOnSuccessListener(profile -> {
+                    String stage = profile.getString("stage");
+                    if (!profile.exists() || !"student".equals(profile.getString("role"))
+                            || stage == null || !stage.matches("Basic [789]")) {
+                        send(callback, error("Your student class could not be verified."));
+                        return;
+                    }
+                    firestore.collection("classChatMessages").whereEqualTo("className", stage).limit(100).get()
+                        .addOnSuccessListener(snapshot -> {
+                            try {
+                                java.util.ArrayList<com.google.firebase.firestore.DocumentSnapshot> docs =
+                                        new java.util.ArrayList<>(snapshot.getDocuments());
+                                java.util.Collections.sort(docs, (a, b) -> {
+                                    Object av = a.get("createdAt"), bv = b.get("createdAt");
+                                    long at = av instanceof com.google.firebase.Timestamp ? ((com.google.firebase.Timestamp) av).toDate().getTime() : 0L;
+                                    long bt = bv instanceof com.google.firebase.Timestamp ? ((com.google.firebase.Timestamp) bv).toDate().getTime() : 0L;
+                                    return Long.compare(at, bt);
+                                });
+                                org.json.JSONArray rows = new org.json.JSONArray();
+                                for (com.google.firebase.firestore.DocumentSnapshot doc : docs) addChatMessageJson(rows, doc);
+                                JSONObject out = new JSONObject();
+                                out.put("ok", true); out.put("className", stage); out.put("messages", rows);
+                                send(callback, out);
+                            } catch (Exception e) { send(callback, error("Could not prepare class chat messages.")); }
+                        })
+                        .addOnFailureListener(e -> send(callback, error("Could not load your class chat. Check the latest Firestore rules.")));
+                })
+                .addOnFailureListener(e -> send(callback, error("Could not verify your student class.")));
+        }
+
+        @JavascriptInterface
+        public void sendAdminChatMessage(String message, String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            String clean = safeChatText(message);
+            if (!isStudent(current) || clean.isEmpty()) {
+                send(callback, error("Sign in as a student and enter a message first."));
+                return;
+            }
+            if (clean.length() > 500) {
+                send(callback, error("Messages must be 500 characters or fewer."));
+                return;
+            }
+            firestore.collection("users").document(current.getUid()).get()
+                .addOnSuccessListener(profile -> {
+                    String name = profile.getString("fullName");
+                    String stage = profile.getString("stage");
+                    if (!profile.exists() || !"student".equals(profile.getString("role"))) {
+                        send(callback, error("Your student account could not be verified."));
+                        return;
+                    }
+                    String safeName = name == null || name.trim().isEmpty() ? "Student" : name.trim();
+                    String safeStage = stage == null ? "" : stage;
+                    com.google.firebase.firestore.DocumentReference thread =
+                            firestore.collection("adminChats").document(current.getUid());
+                    Map<String, Object> summary = new HashMap<>();
+                    summary.put("ownerUid", current.getUid());
+                    summary.put("studentName", safeName);
+                    summary.put("className", safeStage);
+                    summary.put("lastMessage", clean);
+                    summary.put("updatedAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+                    thread.set(summary, com.google.firebase.firestore.SetOptions.merge())
+                        .addOnSuccessListener(unused -> {
+                            Map<String, Object> row = new HashMap<>();
+                            row.put("ownerUid", current.getUid());
+                            row.put("senderUid", current.getUid());
+                            row.put("senderRole", "student");
+                            row.put("senderName", safeName);
+                            row.put("text", clean);
+                            row.put("createdAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+                            thread.collection("messages").add(row)
+                                .addOnSuccessListener(ref -> {
+                                    JSONObject out = new JSONObject();
+                                    try { out.put("ok", true); } catch (Exception ignored) { }
+                                    send(callback, out);
+                                })
+                                .addOnFailureListener(e -> send(callback, error("Your message could not be sent to the administrator.")));
+                        })
+                        .addOnFailureListener(e -> send(callback, error("Could not open your private chat with the administrator.")));
+                })
+                .addOnFailureListener(e -> send(callback, error("Could not verify your student account.")));
+        }
+
+        @JavascriptInterface
+        public void getAdminChatMessages(String studentUid, String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            if (current == null || (!isStudent(current) && !isVerifiedAdmin(current))) {
+                send(callback, error("Sign in to open this conversation."));
+                return;
+            }
+            String targetUid = isVerifiedAdmin(current) ? (studentUid == null ? "" : studentUid.trim()) : current.getUid();
+            if (targetUid.isEmpty() || (!isVerifiedAdmin(current) && !targetUid.equals(current.getUid()))) {
+                send(callback, error("You can only view your own private conversation."));
+                return;
+            }
+            firestore.collection("adminChats").document(targetUid).collection("messages")
+                .orderBy("createdAt", com.google.firebase.firestore.Query.Direction.ASCENDING).limit(100).get()
+                .addOnSuccessListener(snapshot -> {
+                    try {
+                        org.json.JSONArray rows = new org.json.JSONArray();
+                        for (com.google.firebase.firestore.DocumentSnapshot doc : snapshot.getDocuments()) addChatMessageJson(rows, doc);
+                        JSONObject out = new JSONObject();
+                        out.put("ok", true); out.put("messages", rows); out.put("studentUid", targetUid);
+                        send(callback, out);
+                    } catch (Exception e) { send(callback, error("Could not prepare private chat messages.")); }
+                })
+                .addOnFailureListener(e -> send(callback, error("Could not load the private chat. Check your internet connection and Firestore rules.")));
+        }
+
+        @JavascriptInterface
+        public void getAdminChatThreads(String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            if (!isVerifiedAdmin(current)) {
+                send(callback, error("Verified administrator access is required."));
+                return;
+            }
+            firestore.collection("adminChats").orderBy("updatedAt", com.google.firebase.firestore.Query.Direction.DESCENDING).limit(100).get()
+                .addOnSuccessListener(snapshot -> {
+                    try {
+                        org.json.JSONArray rows = new org.json.JSONArray();
+                        for (com.google.firebase.firestore.DocumentSnapshot doc : snapshot.getDocuments()) {
+                            JSONObject row = new JSONObject();
+                            row.put("uid", doc.getId());
+                            row.put("studentName", doc.getString("studentName") == null ? "Student" : doc.getString("studentName"));
+                            row.put("className", doc.getString("className") == null ? "" : doc.getString("className"));
+                            row.put("lastMessage", doc.getString("lastMessage") == null ? "" : doc.getString("lastMessage"));
+                            Object updated = doc.get("updatedAt");
+                            row.put("updatedAt", updated instanceof com.google.firebase.Timestamp ? ((com.google.firebase.Timestamp) updated).toDate().getTime() : 0);
+                            rows.put(row);
+                        }
+                        JSONObject out = new JSONObject(); out.put("ok", true); out.put("threads", rows);
+                        send(callback, out);
+                    } catch (Exception e) { send(callback, error("Could not prepare administrator chat inbox.")); }
+                })
+                .addOnFailureListener(e -> send(callback, error("Could not load student conversations. Check the latest Firestore rules.")));
+        }
+
+        @JavascriptInterface
+        public void sendAdminChatReply(String studentUid, String message, String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            String clean = safeChatText(message);
+            String targetUid = studentUid == null ? "" : studentUid.trim();
+            if (!isVerifiedAdmin(current) || targetUid.isEmpty() || clean.isEmpty() || clean.length() > 500) {
+                send(callback, error("Administrator access and a message of 1–500 characters are required."));
+                return;
+            }
+            com.google.firebase.firestore.DocumentReference thread = firestore.collection("adminChats").document(targetUid);
+            thread.get().addOnSuccessListener(parent -> {
+                if (!parent.exists() || !targetUid.equals(parent.getString("ownerUid"))) {
+                    send(callback, error("This student conversation was not found."));
+                    return;
+                }
+                Map<String, Object> summary = new HashMap<>();
+                summary.put("lastMessage", clean);
+                summary.put("updatedAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+                thread.update(summary).addOnSuccessListener(unused -> {
+                    Map<String, Object> row = new HashMap<>();
+                    row.put("ownerUid", targetUid);
+                    row.put("senderUid", current.getUid());
+                    row.put("senderRole", "admin");
+                    row.put("senderName", "Sir Snow");
+                    row.put("text", clean);
+                    row.put("createdAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+                    thread.collection("messages").add(row)
+                        .addOnSuccessListener(ref -> {
+                            JSONObject out = new JSONObject(); try { out.put("ok", true); } catch (Exception ignored) { }
+                            send(callback, out);
+                        })
+                        .addOnFailureListener(e -> send(callback, error("Your reply could not be sent.")));
+                }).addOnFailureListener(e -> send(callback, error("Could not update the student conversation.")));
+            }).addOnFailureListener(e -> send(callback, error("Could not open the student conversation.")));
+        }
+
+        @JavascriptInterface
+        public void deleteClassChatMessage(String messageId, String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            if (!isVerifiedAdmin(current) || messageId == null || !messageId.matches("[A-Za-z0-9_-]{1,150}")) {
+                send(callback, error("Verified administrator access is required to remove a message."));
+                return;
+            }
+            firestore.collection("classChatMessages").document(messageId).delete()
+                .addOnSuccessListener(unused -> {
+                    JSONObject out = new JSONObject(); try { out.put("ok", true); out.put("message", "Message removed."); } catch (Exception ignored) { }
+                    send(callback, out);
+                })
+                .addOnFailureListener(e -> send(callback, error("Could not remove this message. Check the latest Firestore rules.")));
+        }
+
         @JavascriptInterface
         public void getAdminDashboard(String callback) {
             FirebaseUser current = firebaseAuth.getCurrentUser();
