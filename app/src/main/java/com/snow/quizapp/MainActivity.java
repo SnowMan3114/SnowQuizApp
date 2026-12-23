@@ -750,6 +750,92 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void submitLeaderboardResult(String displayName, String className, int points,
+                                             int totalQuestions, int percent, String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            if (current == null || !"student".equals(authPrefs.getString("role", ""))) {
+                send(callback, error("Please sign in with a student account to submit a leaderboard result."));
+                return;
+            }
+            if (displayName == null || displayName.trim().isEmpty() || displayName.length() > 80 ||
+                    className == null || className.length() > 30 || totalQuestions < 1 ||
+                    totalQuestions > 100 || points < 0 || points > totalQuestions ||
+                    percent < 0 || percent > 100) {
+                send(callback, error("The quiz result contains invalid leaderboard information."));
+                return;
+            }
+            final String uid = current.getUid();
+            final String safeName = displayName.trim();
+            final String safeClass = className.trim();
+            final int safePoints = points;
+            final int safePercent = percent;
+            com.google.firebase.firestore.DocumentReference ref = firestore.collection("leaderboard").document(uid);
+            firestore.runTransaction(transaction -> {
+                com.google.firebase.firestore.DocumentSnapshot previous = transaction.get(ref);
+                long oldPoints = previous.exists() && previous.getLong("totalPoints") != null
+                        ? previous.getLong("totalPoints") : 0L;
+                long oldQuizzes = previous.exists() && previous.getLong("quizzesCompleted") != null
+                        ? previous.getLong("quizzesCompleted") : 0L;
+                long oldScoreTotal = previous.exists() && previous.getLong("scoreTotal") != null
+                        ? previous.getLong("scoreTotal") : 0L;
+                long nextQuizzes = oldQuizzes + 1L;
+                long nextScoreTotal = oldScoreTotal + safePercent;
+                Map<String, Object> entry = new HashMap<>();
+                entry.put("ownerUid", uid);
+                entry.put("displayName", safeName);
+                entry.put("className", safeClass);
+                entry.put("totalPoints", oldPoints + safePoints);
+                entry.put("quizzesCompleted", nextQuizzes);
+                entry.put("scoreTotal", nextScoreTotal);
+                entry.put("averageScore", Math.round((double) nextScoreTotal / (double) nextQuizzes));
+                entry.put("updatedAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+                transaction.set(ref, entry);
+                return null;
+            }).addOnSuccessListener(unused -> {
+                JSONObject out = new JSONObject();
+                try { out.put("ok", true); out.put("message", "Quiz result added to the leaderboard."); }
+                catch (Exception ignored) { }
+                send(callback, out);
+            }).addOnFailureListener(e ->
+                send(callback, error("Could not update the leaderboard. Check your internet connection and the latest Firestore rules.")));
+        }
+
+        @JavascriptInterface
+        public void getLeaderboard(String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            if (current == null) {
+                send(callback, error("Please sign in to view the student leaderboard."));
+                return;
+            }
+            firestore.collection("leaderboard")
+                .orderBy("totalPoints", com.google.firebase.firestore.Query.Direction.DESCENDING)
+                .limit(100)
+                .get()
+                .addOnSuccessListener(snapshot -> {
+                    try {
+                        org.json.JSONArray entries = new org.json.JSONArray();
+                        for (com.google.firebase.firestore.DocumentSnapshot doc : snapshot.getDocuments()) {
+                            JSONObject row = new JSONObject();
+                            row.put("displayName", doc.getString("displayName") == null ? "Student" : doc.getString("displayName"));
+                            row.put("className", doc.getString("className") == null ? "" : doc.getString("className"));
+                            row.put("totalPoints", doc.getLong("totalPoints") == null ? 0L : doc.getLong("totalPoints"));
+                            row.put("quizzesCompleted", doc.getLong("quizzesCompleted") == null ? 0L : doc.getLong("quizzesCompleted"));
+                            row.put("averageScore", doc.getLong("averageScore") == null ? 0L : doc.getLong("averageScore"));
+                            entries.put(row);
+                        }
+                        JSONObject out = new JSONObject();
+                        out.put("ok", true);
+                        out.put("entries", entries);
+                        send(callback, out);
+                    } catch (Exception e) {
+                        send(callback, error("Could not prepare leaderboard information."));
+                    }
+                })
+                .addOnFailureListener(e ->
+                    send(callback, error("Could not load the leaderboard. Please check your internet connection and Firestore rules.")));
+        }
+
+        @JavascriptInterface
         public void getAdminDashboard(String callback) {
             FirebaseUser current = firebaseAuth.getCurrentUser();
             if (current == null || current.getEmail() == null ||
