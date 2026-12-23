@@ -96,7 +96,7 @@ service cloud.firestore {
             isAdmin()
             && request.resource.data.senderUid == request.auth.uid
             && request.resource.data.senderRole == 'admin'
-          )
+          ))
           && request.resource.data.ownerUid == studentUid
           && request.resource.data.senderName is string
           && request.resource.data.senderName.size() > 0
