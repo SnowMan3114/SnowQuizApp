@@ -443,6 +443,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <button class="dashboard-tile tile-teacher" onclick="showSection('teacher')"><span>👨‍🏫</span><b>Teacher Corner</b><small>Add and manage questions</small></button>
         <button class="dashboard-tile tile-bank" onclick="showSection('questionBank')"><span>📚</span><b>Question Bank</b><small>Browse available questions</small></button>
         <button class="dashboard-tile tile-results" onclick="showSection('performance')"><span>🏆</span><b>Performance</b><small>Track learning progress</small></button>
+        <button class="dashboard-tile tile-bece" type="button" onclick="showSection('leaderboard')"><span>🥇</span><b>Leaderboard</b><small>See your effort and class rankings</small></button>
         <button class="dashboard-tile tile-bece" onclick="openBECEExam()"><span>🎓</span><b>BECE Mode</b><small>Start BECE practice examination</small></button>
          <button class="dashboard-tile tile-results" type="button" onclick="showSection('about')"><span>👤</span><b>Meet Sir Snow</b><small>Learn about the app developer</small></button>
       </div>
@@ -640,6 +641,24 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <div id="quizHistory"><p class="muted">No quiz results saved yet.</p></div>
       </div>
       <button class="dark full" onclick="showSection('exam')">← BACK TO HOME</button>
+    </section>
+
+    <section id="leaderboardSection" class="hidden">
+      <div class="dashboard-intro">
+        <h2>🏆 Student Leaderboard</h2>
+        <div>Celebrate effort. Keep improving.</div>
+        <p style="margin:9px 0 0;color:#dceaff;font-size:13px">Students are ranked by total points earned in completed quizzes. Only display names and learning statistics are shown.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <h3 style="margin:0">🏅 Top Learners</h3>
+          <button class="secondary" type="button" onclick="renderLeaderboard()">↻ REFRESH</button>
+        </div>
+        <p id="leaderboardStatus" class="muted" aria-live="polite">Loading student rankings...</p>
+        <div id="leaderboardList"><p class="muted">Connect to the internet to view the leaderboard.</p></div>
+      </div>
+      <p class="small-note">New quiz results completed after this update will count towards the shared leaderboard. Older results saved only on this device are not automatically added.</p>
+      <button class="dark full" type="button" onclick="showSection('home')">← BACK TO DASHBOARD</button>
     </section>
 
     <section id="questionBankSection" class="hidden">
@@ -7250,7 +7269,7 @@ function showSection(name) {
     showWelcome();
     return;
   }
-  ["home","teacherHome","exam","bece","beceAbout","quiz","result","performance","questionBank","teacher","about","admin"].forEach(section => {
+  ["home","teacherHome","exam","bece","beceAbout","quiz","result","performance","leaderboard","questionBank","teacher","about","admin"].forEach(section => {
     const el = document.getElementById(section + "Section");
     if (el) {
       el.classList.toggle("hidden", section !== name);
@@ -7275,6 +7294,7 @@ function showSection(name) {
     renderPublicBank();
   }
   if (name === "performance") renderPerformanceDashboard();
+  if (name === "leaderboard") renderLeaderboard();
   if (name === "beceAbout") { const b=document.getElementById("beceTabAbout"); if(b)b.classList.add("active"); }
 }
 
@@ -7591,6 +7611,94 @@ function saveQuizResult(record) {
     return false;
   }
 }
+function syncLeaderboardResult(record) {
+  const session = window.snowAuthSession;
+  if (!session || session.role !== "student" || !window.SnowFirebase ||
+      typeof window.SnowFirebase.submitLeaderboardResult !== "function" || !record) return;
+  window.SnowFirebase.submitLeaderboardResult(
+    String(record.studentName || getActiveStudentProfile().name || "Student"),
+    String(record.className || ""),
+    Number(record.score || 0),
+    Number(record.total || 0),
+    Number(record.percent || 0),
+    "handleLeaderboardSubmitResult"
+  );
+}
+function handleLeaderboardSubmitResult(raw) {
+  let result = raw;
+  try { result = typeof raw === "string" ? JSON.parse(raw) : raw; } catch (_) {}
+  if (result && result.ok) {
+    const status = document.getElementById("leaderboardStatus");
+    if (status && !document.getElementById("leaderboardSection")?.classList.contains("hidden")) {
+      status.textContent = "Your latest quiz result has been added to the leaderboard.";
+      renderLeaderboard();
+    }
+  }
+}
+function renderLeaderboard() {
+  const list = document.getElementById("leaderboardList");
+  const status = document.getElementById("leaderboardStatus");
+  if (!list || !status) return;
+  const session = window.snowAuthSession;
+  if (!session || session.role !== "student") {
+    status.textContent = "Sign in with a student account to view the leaderboard.";
+    list.textContent = "";
+    return;
+  }
+  if (!window.SnowFirebase || typeof window.SnowFirebase.getLeaderboard !== "function") {
+    status.textContent = "Please install the updated app to view the leaderboard.";
+    return;
+  }
+  status.textContent = "Loading student rankings...";
+  list.innerHTML = '<p class="muted">Please wait...</p>';
+  window.SnowFirebase.getLeaderboard("handleLeaderboardResult");
+}
+function handleLeaderboardResult(raw) {
+  let result = raw;
+  try { result = typeof raw === "string" ? JSON.parse(raw) : raw; } catch (_) {}
+  const list = document.getElementById("leaderboardList");
+  const status = document.getElementById("leaderboardStatus");
+  if (!list || !status) return;
+  if (!result || !result.ok) {
+    status.textContent = result && result.message ? result.message : "Could not load the leaderboard. Check your internet connection and Firestore rules.";
+    list.textContent = "";
+    return;
+  }
+  const rows = Array.isArray(result.entries) ? result.entries.slice() : [];
+  rows.sort((a,b) => Number(b.totalPoints || 0) - Number(a.totalPoints || 0) ||
+                     Number(b.averageScore || 0) - Number(a.averageScore || 0));
+  list.innerHTML = "";
+  if (!rows.length) {
+    status.textContent = "No students have recorded a quiz result yet. Be the first to appear here!";
+    return;
+  }
+  status.textContent = "Showing " + rows.length + " student" + (rows.length === 1 ? "" : "s") + " ranked by total points.";
+  rows.forEach((entry,index) => {
+    const row = document.createElement("div");
+    row.className = "performance-history-item";
+    row.style.cssText = "display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;margin:9px 0;padding:13px;border-radius:13px;background:#f3f7fc;color:#17345a";
+    const rank = document.createElement("strong");
+    rank.textContent = index === 0 ? "🥇" : index === 1 ? "🥈" : index === 2 ? "🥉" : "#" + (index + 1);
+    rank.style.fontSize = "19px";
+    const details = document.createElement("div");
+    const name = document.createElement("strong");
+    name.textContent = String(entry.displayName || "Student");
+    const meta = document.createElement("div");
+    meta.className = "small-note";
+    meta.textContent = String(entry.className || "Class not set") + " • " + Number(entry.quizzesCompleted || 0) + " quizzes";
+    details.append(name,meta);
+    const score = document.createElement("div");
+    score.style.textAlign = "right";
+    const points = document.createElement("strong");
+    points.textContent = Number(entry.totalPoints || 0) + " pts";
+    const average = document.createElement("div");
+    average.className = "small-note";
+    average.textContent = Number(entry.averageScore || 0) + "% avg";
+    score.append(points,average);
+    row.append(rank,details,score);
+    list.appendChild(row);
+  });
+}
 function renderPerformanceDashboard() {
  const profile = getActiveStudentProfile();
  const allResults = loadQuizResults();
@@ -7730,6 +7838,8 @@ function submitQuiz() {
     unanswered,
     timestamp: Date.now()
   });
+  const completedRecord = loadQuizResults()[0];
+  if (completedRecord) syncLeaderboardResult(completedRecord);
   if (!resultSaved) {
     appAlert("Your quiz was marked, but this device could not save the result. Check available storage and try again.", "Progress not saved");
   }
