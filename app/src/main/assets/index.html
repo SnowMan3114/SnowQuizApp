@@ -7838,8 +7838,10 @@ function submitQuiz() {
     unanswered,
     timestamp: Date.now()
   });
-  const completedRecord = loadQuizResults()[0];
-  if (completedRecord) syncLeaderboardResult(completedRecord);
+  if (resultSaved) {
+    const completedRecord = loadQuizResults()[0];
+    if (completedRecord) syncLeaderboardResult(completedRecord);
+  }
   if (!resultSaved) {
     appAlert("Your quiz was marked, but this device could not save the result. Check available storage and try again.", "Progress not saved");
   }
