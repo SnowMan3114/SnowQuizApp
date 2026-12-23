@@ -850,7 +850,7 @@ public class MainActivity extends Activity {
         private String safeChatText(String value) {
             if (value == null) return "";
             String clean = value.trim();
-            return clean.length() > 500 ? clean.substring(0, 500) : clean;
+            return clean;
         }
 
         private void addChatMessageJson(org.json.JSONArray rows,
@@ -1104,6 +1104,104 @@ public class MainActivity extends Activity {
                     send(callback, out);
                 })
                 .addOnFailureListener(e -> send(callback, error("Could not remove this message. Check the latest Firestore rules.")));
+        }
+
+
+        @JavascriptInterface
+        public void reportClassChatMessage(String messageId, String reason, String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            String cleanReason = reason == null ? "" : reason.trim();
+            if (!isStudent(current) || messageId == null || !messageId.matches("[A-Za-z0-9_-]{1,150}")
+                    || cleanReason.isEmpty() || cleanReason.length() > 300) {
+                send(callback, error("Choose a message and provide a short reason for reporting it."));
+                return;
+            }
+            firestore.collection("users").document(current.getUid()).get().addOnSuccessListener(profile -> {
+                String stage = profile.getString("stage");
+                String name = profile.getString("fullName");
+                if (!profile.exists() || !"student".equals(profile.getString("role"))
+                        || stage == null || !stage.matches("Basic [789]")) {
+                    send(callback, error("Your student class could not be verified."));
+                    return;
+                }
+                com.google.firebase.firestore.DocumentReference messageRef = firestore.collection("classChatMessages").document(messageId);
+                messageRef.get().addOnSuccessListener(message -> {
+                    if (!message.exists() || !stage.equals(message.getString("className"))) {
+                        send(callback, error("That message is not available in your class chat."));
+                        return;
+                    }
+                    Map<String, Object> report = new HashMap<>();
+                    report.put("reporterUid", current.getUid());
+                    report.put("reporterName", name == null ? "Student" : name);
+                    report.put("messageId", messageId);
+                    report.put("className", stage);
+                    report.put("messageText", message.getString("text") == null ? "" : message.getString("text"));
+                    report.put("messageSender", message.getString("senderName") == null ? "Student" : message.getString("senderName"));
+                    report.put("reason", cleanReason);
+                    report.put("status", "pending");
+                    report.put("createdAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+                    firestore.collection("chatReports").add(report)
+                        .addOnSuccessListener(ref -> {
+                            JSONObject out = new JSONObject(); try { out.put("ok", true); out.put("message", "Report sent to the administrator."); } catch (Exception ignored) { }
+                            send(callback, out);
+                        })
+                        .addOnFailureListener(e -> send(callback, error("Could not send the report. Check the latest Firestore rules.")));
+                }).addOnFailureListener(e -> send(callback, error("Could not check the reported message.")));
+            }).addOnFailureListener(e -> send(callback, error("Could not verify your student account.")));
+        }
+
+        @JavascriptInterface
+        public void getChatReports(String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            if (!isVerifiedAdmin(current)) {
+                send(callback, error("Verified administrator access is required."));
+                return;
+            }
+            firestore.collection("chatReports").whereEqualTo("status", "pending").limit(100).get()
+                .addOnSuccessListener(snapshot -> {
+                    try {
+                        org.json.JSONArray rows = new org.json.JSONArray();
+                        for (com.google.firebase.firestore.DocumentSnapshot doc : snapshot.getDocuments()) {
+                            JSONObject row = new JSONObject();
+                            row.put("id", doc.getId());
+                            row.put("messageId", doc.getString("messageId") == null ? "" : doc.getString("messageId"));
+                            row.put("className", doc.getString("className") == null ? "" : doc.getString("className"));
+                            row.put("reporterName", doc.getString("reporterName") == null ? "Student" : doc.getString("reporterName"));
+                            row.put("messageSender", doc.getString("messageSender") == null ? "Student" : doc.getString("messageSender"));
+                            row.put("messageText", doc.getString("messageText") == null ? "" : doc.getString("messageText"));
+                            row.put("reason", doc.getString("reason") == null ? "" : doc.getString("reason"));
+                            rows.put(row);
+                        }
+                        JSONObject out = new JSONObject(); out.put("ok", true); out.put("reports", rows);
+                        send(callback, out);
+                    } catch (Exception e) { send(callback, error("Could not prepare chat reports.")); }
+                })
+                .addOnFailureListener(e -> send(callback, error("Could not load chat reports. Check the latest Firestore rules.")));
+        }
+
+        @JavascriptInterface
+        public void resolveChatReport(String reportId, String messageId, boolean removeMessage, String callback) {
+            FirebaseUser current = firebaseAuth.getCurrentUser();
+            if (!isVerifiedAdmin(current) || reportId == null || !reportId.matches("[A-Za-z0-9_-]{1,150}")) {
+                send(callback, error("Verified administrator access is required."));
+                return;
+            }
+            com.google.firebase.firestore.DocumentReference reportRef = firestore.collection("chatReports").document(reportId);
+            Runnable resolve = () -> reportRef.update("status", "resolved",
+                    "resolvedAt", com.google.firebase.firestore.FieldValue.serverTimestamp())
+                .addOnSuccessListener(unused -> {
+                    JSONObject out = new JSONObject(); try { out.put("ok", true, "message", "Report reviewed."); } catch (Exception ignored) { }
+                    send(callback, out);
+                })
+                .addOnFailureListener(e -> send(callback, error("Could not update the report status.")));
+            if (!removeMessage) { resolve.run(); return; }
+            if (messageId == null || !messageId.matches("[A-Za-z0-9_-]{1,150}")) {
+                send(callback, error("The reported message could not be identified."));
+                return;
+            }
+            firestore.collection("classChatMessages").document(messageId).delete()
+                .addOnSuccessListener(unused -> resolve.run())
+                .addOnFailureListener(e -> send(callback, error("Could not remove the reported message.")));
         }
 
         @JavascriptInterface
