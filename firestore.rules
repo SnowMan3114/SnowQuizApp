@@ -110,6 +110,35 @@ service cloud.firestore {
       }
     }
 
+    match /chatReports/{reportId} {
+      allow create: if signedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student'
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.stage == request.resource.data.className
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.className in ['Basic 7', 'Basic 8', 'Basic 9']
+        && request.resource.data.reporterName is string
+        && request.resource.data.reporterName.size() <= 80
+        && request.resource.data.messageId is string
+        && request.resource.data.messageId.size() <= 150
+        && request.resource.data.messageText is string
+        && request.resource.data.messageText.size() <= 500
+        && request.resource.data.messageSender is string
+        && request.resource.data.messageSender.size() <= 80
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() > 0
+        && request.resource.data.reason.size() <= 300
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly([
+          'reporterUid', 'reporterName', 'messageId', 'className',
+          'messageText', 'messageSender', 'reason', 'status', 'createdAt'
+        ]);
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'resolvedAt'])
+        && request.resource.data.status == 'resolved';
+      allow delete: if false;
+    }
+
     match /leaderboard/{studentUid} {
       // Signed-in students may view public learning statistics. Email addresses and
       // other account details are deliberately not stored in this collection.
