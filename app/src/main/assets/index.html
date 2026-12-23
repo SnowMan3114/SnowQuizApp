@@ -67,6 +67,7 @@ label{font-weight:bold;font-size:14px}
 .modal-actions button{flex:1;min-height:48px}
 
 @media(max-width:420px){.page{padding:12px}.card{padding:16px}.topbar{padding:13px}}
+.chat-message{max-width:92%;margin:8px 0;padding:10px 12px;border-radius:13px;background:#fff;border:1px solid #e1e8f2;color:#17345a;overflow-wrap:anywhere}.chat-message.mine{margin-left:auto;background:#e7f4ff;border-color:#b8d9f5}.chat-message strong{display:block;font-size:12px;color:#174f91;margin-bottom:4px}.chat-message small{display:block;margin-top:5px;color:#75869b;font-size:10px}.chat-empty{padding:22px 10px;text-align:center;color:#718096;font-size:13px}
 /* Snow Quiz visual refresh */
 body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f83);padding:17px 20px;box-shadow:0 5px 18px #07152e22}.topbar strong{font-size:19px}.topbar-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}.topbar-actions button{padding:10px 12px;font-size:12px}.topbar-actions .danger{background:linear-gradient(120deg,#ef6a70,#c83d4b);color:#fff;box-shadow:0 4px 12px #0002}@media(max-width:380px){.topbar{gap:7px;padding:12px 10px}.topbar strong{font-size:15px}.topbar-actions{gap:5px}.topbar-actions button{padding:9px 8px;font-size:10px}}.tabs{background:#fff;box-shadow:0 4px 15px #07152e0c;padding:12px 16px}.tabs button{border-radius:12px;background:#edf2fa;color:#24456f}.tabs button.active{background:linear-gradient(135deg,#092653,#1760a8);color:#fff}.card{border:1px solid #e4eaf3;box-shadow:0 8px 25px #0b2a5010;border-radius:20px}h2{color:#0b2853}#welcome{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 10%,#2464ad 0,#102f64 42%,#06142f 100%)}.welcome-logo{width:116px;height:116px;border-radius:30px;border:2px solid #f5c451;background:linear-gradient(145deg,#1e69bd,#071b43);box-shadow:0 12px 32px #0006;display:grid;place-items:center;margin-bottom:14px;font-size:54px}.brand{font-size:clamp(29px,7vw,43px);text-shadow:0 3px 14px #0008;margin:4px 0}.tagline{font-weight:bold;color:#f8d77e}.portrait{background:linear-gradient(145deg,#f5c451,#fff0b6);color:#092653}#welcome button{border-radius:15px;background:linear-gradient(120deg,#ffdc76,#f3b92e);color:#092653;box-shadow:0 8px 22px #0005}.dashboard-support{max-width:100%;padding:0;margin:8px auto 0}
 .account-dashboard-profile{width:100%;max-width:760px;margin:0 auto 20px;padding:16px 18px;display:flex;align-items:center;gap:15px;text-align:left;border:1px solid #ffffff30;border-radius:24px;background:linear-gradient(120deg,#263442,#202a36);box-shadow:0 10px 28px #0003}.account-dashboard-avatar-wrap{position:relative;flex:0 0 112px;width:112px;height:112px}.account-dashboard-avatar{cursor:pointer;touch-action:manipulation;transition:transform .15s ease,box-shadow .15s ease;width:100%;height:100%;border:0;border-radius:50%;background:#303b4b;color:#dce8f7;display:grid;place-items:center;font-size:48px;overflow:hidden;box-shadow:0 3px 12px #0004}.account-dashboard-avatar:active{transform:scale(.95)}.account-dashboard-avatar:focus-visible{outline:3px solid #1769c2;outline-offset:3px}.account-dashboard-avatar img{width:100%;height:100%;object-fit:cover;display:block}.account-avatar-edit{position:absolute;right:-3px;bottom:-3px;width:43px;height:43px;padding:0;border:4px solid #202a36;border-radius:50%;background:#354457;color:#e8f1ff;font-size:22px;display:grid;place-items:center}.account-dashboard-identity{display:flex;flex-direction:column;gap:7px;min-width:0;flex:1}.account-dashboard-identity strong{font-size:clamp(19px,4vw,28px);font-weight:500;color:#fff;overflow-wrap:anywhere}.account-dashboard-identity .account-email{font-size:clamp(13px,3vw,18px);letter-spacing:.3px;color:#c3cedb;font-weight:400;overflow-wrap:anywhere}.account-dashboard-identity .account-role{align-self:flex-start;padding:7px 15px;border:1px solid #4a8061;border-radius:13px;background:#244b3a;color:#77c88d;font-size:15px;letter-spacing:.4px;font-weight:500}.account-profile-edit{flex:0 0 48px;width:48px;height:48px;padding:0;background:transparent;color:#a9cfff;font-size:31px;display:grid;place-items:center}.teacher-account-profile{max-width:760px;margin-bottom:18px}.teacher-account-profile .account-dashboard-identity strong{color:#fff}.teacher-account-profile .account-dashboard-identity .account-email{color:#c3cedb}.teacher-account-profile .account-dashboard-identity .account-role{color:#77c88d}@media(max-width:420px){.account-dashboard-profile{padding:12px;gap:10px;border-radius:20px}.account-dashboard-avatar-wrap{width:82px;height:82px;flex-basis:82px}.account-avatar-edit{width:34px;height:34px;font-size:18px}.account-profile-edit{width:36px;flex-basis:36px;font-size:26px}.account-dashboard-identity .account-role{font-size:12px;padding:6px 11px}}.dashboard-intro{background:linear-gradient(120deg,#082452,#1760a8);color:#fff;border-radius:19px;padding:19px;margin:0 0 16px}.dashboard-intro h2{color:#fff}.tile-bece{background:linear-gradient(135deg,#9a6a12,#d9a62f)!important;color:#fff!important;border:1px solid #f6d77b!important;box-shadow:0 8px 18px rgba(116,77,9,.22)}
@@ -432,9 +433,28 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 <div class="card"><h3>👥 Registered accounts</h3><div id="adminAccountList"><p class="muted">Account information will appear here.</p></div></div>
 <div class="card"><h3>📧 Email address update requests</h3><p class="small-note">Review addresses submitted by existing students and teachers. Approval saves a contact email only; it does not verify ownership or change sign-in details.</p><div id="adminEmailUpdateList"><p class="muted">Email update requests will appear here.</p></div></div>
 <div class="card"><h3>🔑 Password-reset requests</h3><div id="adminResetList"><p class="muted">Reset requests will appear here when submitted.</p></div></div>
+<div class="card"><h3>💬 Student messages</h3><p class="small-note">Private messages sent directly to you by students. Select a conversation to reply.</p><p id="adminChatStatus" class="small-note" aria-live="polite">Loading student conversations...</p><div id="adminChatThreads"><p class="muted">No conversations loaded yet.</p></div><div id="adminChatConversation" class="hidden" style="border-top:1px solid #e5ebf3;margin-top:14px;padding-top:14px"><h4 id="adminChatStudentTitle">Student conversation</h4><div id="adminChatMessages" style="max-height:320px;overflow:auto;padding:8px;background:#f4f7fb;border-radius:12px"></div><label for="adminChatReply">Reply to student</label><textarea id="adminChatReply" rows="3" maxlength="500" placeholder="Write a helpful reply..."></textarea><button class="primary full" type="button" onclick="sendAdminChatReply()">SEND REPLY</button></div></div>
 <div class="card"><h3>📊 Performance reports</h3><p class="muted">Quiz results are currently stored on individual devices. Cloud-based class and student reports will become available after quiz-result syncing is added.</p></div>
 <div class="card"><h3>🛡️ Administrator permissions</h3><p class="muted">Only the verified administrator account can open this dashboard. Student and teacher registration cannot create administrator accounts.</p></div>
 </section>
+    <section id="chatSection" class="hidden">
+      <div class="dashboard-intro"><h2>💬 Student Chat</h2><div>Connect, learn and ask for help.</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Keep messages respectful. Never share passwords, phone numbers or private information.</p></div>
+      <div class="card">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+          <button id="studentClassChatTab" class="primary" type="button" onclick="setStudentChatMode('class')">🏫 My Class</button>
+          <button id="studentAdminChatTab" class="secondary" type="button" onclick="setStudentChatMode('admin')">❄️ Chat with Sir Snow</button>
+        </div>
+        <h3 id="studentChatTitle" style="margin-top:18px">My Class Chat</h3>
+        <p id="studentChatDescription" class="small-note">Messages are visible only to students in your class.</p>
+        <p id="studentChatStatus" class="small-note" aria-live="polite">Connecting to chat...</p>
+        <div id="studentChatMessages" aria-live="polite" style="max-height:52vh;min-height:180px;overflow:auto;padding:10px;background:#f3f7fc;border:1px solid #e0e8f2;border-radius:14px"></div>
+        <label for="studentChatMessage">Your message</label>
+        <textarea id="studentChatMessage" rows="3" maxlength="500" placeholder="Write a respectful message..."></textarea>
+        <button class="primary full" type="button" onclick="sendStudentChatMessage()">SEND MESSAGE</button>
+        <p class="small-note">Messages are limited to 500 characters. Chat requires an internet connection.</p>
+      </div>
+      <button class="dark full" type="button" onclick="showSection('home')">← BACK TO DASHBOARD</button>
+    </section>
     <section id="homeSection">
       <div id="studentLoginGreeting" class="dashboard-intro hidden"><h2 id="studentLoginGreetingText">Welcome Back!</h2><p style="margin:8px 0 0;color:#dceaff;font-size:13px">Great to have you back. Continue learning and improving!</p></div>
       <div class="dashboard-intro"><h2>SNOW QUIZ APP</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose where you would like to go.</p></div>
@@ -444,6 +464,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <button class="dashboard-tile tile-bank" onclick="showSection('questionBank')"><span>📚</span><b>Question Bank</b><small>Browse available questions</small></button>
         <button class="dashboard-tile tile-results" onclick="showSection('performance')"><span>🏆</span><b>Performance</b><small>Track learning progress</small></button>
         <button class="dashboard-tile tile-bece" type="button" onclick="showSection('leaderboard')"><span>🥇</span><b>Leaderboard</b><small>See your effort and class rankings</small></button>
+        <button class="dashboard-tile tile-teacher" type="button" onclick="openStudentChat()"><span>💬</span><b>Student Chat</b><small>Chat with your class or Sir Snow</small></button>
         <button class="dashboard-tile tile-bece" onclick="openBECEExam()"><span>🎓</span><b>BECE Mode</b><small>Start BECE practice examination</small></button>
          <button class="dashboard-tile tile-results" type="button" onclick="showSection('about')"><span>👤</span><b>Meet Sir Snow</b><small>Learn about the app developer</small></button>
       </div>
@@ -7263,13 +7284,15 @@ function showSection(name) {
   if (name === "home" || name === "teacherHome" || name === "exam" || name === "teacher" || name === "admin") beceModeActive = false;
   if (name === "admin" && (!window.snowAuthSession || window.snowAuthSession.role !== "admin")) { alert("Administrator access is restricted."); showWelcome(); return; }
   if (name === "admin") { renderAccountDashboardProfile("admin"); refreshAdminDashboard(); }
+  if (name === "admin") refreshAdminChatThreads();
+  if (name === "chat" && (!window.snowAuthSession || window.snowAuthSession.role !== "student")) { alert("Student Chat is available to signed-in students."); return; }
   if (name === "teacherHome") renderAccountDashboardProfile("teacher");
   if ((name === "teacher" || name === "teacherHome") && (!window.snowAuthSession || !["teacher","admin"].includes(window.snowAuthSession.role))) {
     alert("Teacher Corner is available to signed-in teachers and administrators.");
     showWelcome();
     return;
   }
-  ["home","teacherHome","exam","bece","beceAbout","quiz","result","performance","leaderboard","questionBank","teacher","about","admin"].forEach(section => {
+  ["home","teacherHome","exam","bece","beceAbout","quiz","result","performance","leaderboard","questionBank","teacher","about","admin","chat"].forEach(section => {
     const el = document.getElementById(section + "Section");
     if (el) {
       el.classList.toggle("hidden", section !== name);
@@ -7635,6 +7658,180 @@ function handleLeaderboardSubmitResult(raw) {
     }
   }
 }
+
+let studentChatMode = "class";
+let activeAdminChatUid = "";
+let chatRefreshTimer = null;
+
+function openStudentChat() {
+  showSection("chat");
+  setStudentChatMode("class");
+}
+function setStudentChatMode(mode) {
+  studentChatMode = mode === "admin" ? "admin" : "class";
+  const classTab = document.getElementById("studentClassChatTab");
+  const adminTab = document.getElementById("studentAdminChatTab");
+  const title = document.getElementById("studentChatTitle");
+  const description = document.getElementById("studentChatDescription");
+  if (classTab) classTab.className = studentChatMode === "class" ? "primary" : "secondary";
+  if (adminTab) adminTab.className = studentChatMode === "admin" ? "primary" : "secondary";
+  if (title) title.textContent = studentChatMode === "class" ? "My Class Chat" : "Private Chat with Sir Snow";
+  if (description) description.textContent = studentChatMode === "class"
+    ? "Only students registered in your class can read these messages."
+    : "This is a private conversation between you and the administrator.";
+  loadStudentChat();
+}
+function chatTime(value) {
+  const time = Number(value || 0);
+  return time > 0 ? new Date(time).toLocaleString() : "Just now";
+}
+function renderChatMessageList(targetId, messages, currentUid) {
+  const target = document.getElementById(targetId);
+  if (!target) return;
+  target.textContent = "";
+  if (!Array.isArray(messages) || !messages.length) {
+    const empty = document.createElement("div");
+    empty.className = "chat-empty";
+    empty.textContent = "No messages yet. Start a friendly conversation.";
+    target.appendChild(empty);
+    return;
+  }
+  messages.forEach(message => {
+    const item = document.createElement("div");
+    item.className = "chat-message" + (message.senderUid === currentUid ? " mine" : "");
+    const name = document.createElement("strong");
+    name.textContent = (message.senderName || "Student") + (message.senderRole === "admin" ? " • Administrator" : "");
+    const body = document.createElement("div");
+    body.textContent = message.text || "";
+    const time = document.createElement("small");
+    time.textContent = chatTime(message.createdAt);
+    item.append(name, body, time);
+    target.appendChild(item);
+  });
+  target.scrollTop = target.scrollHeight;
+}
+function loadStudentChat() {
+  const status = document.getElementById("studentChatStatus");
+  if (!window.snowAuthSession || window.snowAuthSession.role !== "student") {
+    if (status) status.textContent = "Please sign in with a student account.";
+    return;
+  }
+  if (!window.SnowFirebase) {
+    if (status) status.textContent = "Please install the updated app to use chat.";
+    return;
+  }
+  if (status) status.textContent = "Loading messages...";
+  if (studentChatMode === "class") window.SnowFirebase.getClassChatMessages("handleClassChatResult");
+  else window.SnowFirebase.getAdminChatMessages("", "handleStudentAdminChatResult");
+  scheduleStudentChatRefresh();
+}
+function handleClassChatResult(raw) {
+  let result = raw; try { result = typeof raw === "string" ? JSON.parse(raw) : raw; } catch (_) {}
+  const status = document.getElementById("studentChatStatus");
+  if (!result || !result.ok) { if (status) status.textContent = result && result.message ? result.message : "Could not load class chat."; return; }
+  if (status) status.textContent = result.className + " • Messages refresh while this chat is open.";
+  renderChatMessageList("studentChatMessages", result.messages, window.snowAuthSession.uid);
+}
+function handleStudentAdminChatResult(raw) {
+  let result = raw; try { result = typeof raw === "string" ? JSON.parse(raw) : raw; } catch (_) {}
+  const status = document.getElementById("studentChatStatus");
+  if (!result || !result.ok) { if (status) status.textContent = result && result.message ? result.message : "Could not load your private chat."; return; }
+  if (status) status.textContent = "Private conversation with Sir Snow • Messages refresh while this chat is open.";
+  renderChatMessageList("studentChatMessages", result.messages, window.snowAuthSession.uid);
+}
+function sendStudentChatMessage() {
+  const input = document.getElementById("studentChatMessage");
+  const status = document.getElementById("studentChatStatus");
+  const message = input ? input.value.trim() : "";
+  if (!message) { if (status) status.textContent = "Type a message first."; return; }
+  if (!window.SnowFirebase) { if (status) status.textContent = "Please update the app to enable chat."; return; }
+  if (status) status.textContent = "Sending message...";
+  if (studentChatMode === "class") window.SnowFirebase.sendClassChatMessage(message, "handleStudentChatSendResult");
+  else window.SnowFirebase.sendAdminChatMessage(message, "handleStudentChatSendResult");
+}
+function handleStudentChatSendResult(raw) {
+  let result = raw; try { result = typeof raw === "string" ? JSON.parse(raw) : raw; } catch (_) {}
+  const status = document.getElementById("studentChatStatus");
+  if (!result || !result.ok) { if (status) status.textContent = result && result.message ? result.message : "Message could not be sent."; return; }
+  const input = document.getElementById("studentChatMessage");
+  if (input) input.value = "";
+  if (status) status.textContent = "Message sent.";
+  loadStudentChat();
+}
+function scheduleStudentChatRefresh() {
+  if (chatRefreshTimer) clearTimeout(chatRefreshTimer);
+  if (document.getElementById("chatSection")?.classList.contains("hidden")) return;
+  chatRefreshTimer = setTimeout(() => {
+    if (!document.getElementById("chatSection")?.classList.contains("hidden")) loadStudentChat();
+  }, 5000);
+}
+function refreshAdminChatThreads() {
+  const status = document.getElementById("adminChatStatus");
+  if (!window.snowAuthSession || window.snowAuthSession.role !== "admin" || !window.SnowFirebase) {
+    if (status) status.textContent = "Verified administrator access is required.";
+    return;
+  }
+  if (status) status.textContent = "Loading student conversations...";
+  window.SnowFirebase.getAdminChatThreads("handleAdminChatThreadsResult");
+}
+function handleAdminChatThreadsResult(raw) {
+  let result = raw; try { result = typeof raw === "string" ? JSON.parse(raw) : raw; } catch (_) {}
+  const status = document.getElementById("adminChatStatus");
+  const list = document.getElementById("adminChatThreads");
+  if (!result || !result.ok) { if (status) status.textContent = result && result.message ? result.message : "Could not load student messages."; return; }
+  const threads = Array.isArray(result.threads) ? result.threads : [];
+  if (status) status.textContent = threads.length + " student conversation(s). Refresh the dashboard to check for new messages.";
+  if (!list) return;
+  list.textContent = "";
+  if (!threads.length) { list.textContent = "No student messages yet."; return; }
+  threads.forEach(thread => {
+    const button = document.createElement("button");
+    button.type = "button"; button.className = "secondary full"; button.style.cssText = "text-align:left;margin:6px 0";
+    const title = document.createElement("strong");
+    title.textContent = (thread.studentName || "Student") + " • " + (thread.className || "Class not set");
+    const preview = document.createElement("div");
+    preview.style.cssText = "font-size:12px;font-weight:400;margin-top:4px;white-space:normal";
+    preview.textContent = thread.lastMessage || "Open conversation";
+    button.append(title, preview);
+    button.onclick = () => openAdminChatThread(thread.uid, thread.studentName, thread.className);
+    list.appendChild(button);
+  });
+}
+function openAdminChatThread(uid, name, className) {
+  activeAdminChatUid = uid || "";
+  const panel = document.getElementById("adminChatConversation");
+  const title = document.getElementById("adminChatStudentTitle");
+  if (panel) panel.classList.remove("hidden");
+  if (title) title.textContent = (name || "Student") + " • " + (className || "");
+  if (activeAdminChatUid) window.SnowFirebase.getAdminChatMessages(activeAdminChatUid, "handleAdminChatMessagesResult");
+}
+function handleAdminChatMessagesResult(raw) {
+  let result = raw; try { result = typeof raw === "string" ? JSON.parse(raw) : raw; } catch (_) {}
+  if (!result || !result.ok) {
+    const box = document.getElementById("adminChatMessages");
+    if (box) box.textContent = result && result.message ? result.message : "Could not load this conversation.";
+    return;
+  }
+  renderChatMessageList("adminChatMessages", result.messages, window.snowAuthSession.uid);
+}
+function sendAdminChatReply() {
+  const input = document.getElementById("adminChatReply");
+  const status = document.getElementById("adminChatStatus");
+  const message = input ? input.value.trim() : "";
+  if (!activeAdminChatUid || !message) { if (status) status.textContent = "Select a student and enter your reply."; return; }
+  window.SnowFirebase.sendAdminChatReply(activeAdminChatUid, message, "handleAdminChatReplyResult");
+}
+function handleAdminChatReplyResult(raw) {
+  let result = raw; try { result = typeof raw === "string" ? JSON.parse(raw) : raw; } catch (_) {}
+  const status = document.getElementById("adminChatStatus");
+  if (!result || !result.ok) { if (status) status.textContent = result && result.message ? result.message : "Reply could not be sent."; return; }
+  const input = document.getElementById("adminChatReply");
+  if (input) input.value = "";
+  if (status) status.textContent = "Reply sent.";
+  refreshAdminChatThreads();
+  if (activeAdminChatUid) window.SnowFirebase.getAdminChatMessages(activeAdminChatUid, "handleAdminChatMessagesResult");
+}
+
 function renderLeaderboard() {
   const list = document.getElementById("leaderboardList");
   const status = document.getElementById("leaderboardStatus");
