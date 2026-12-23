@@ -851,7 +851,7 @@ public class MainActivity extends Activity {
                         try { out.put("ok", true); out.put("message", "Request marked as resolved."); } catch (Exception ignored) { }
                         send(callback, out);
                     })
-                    .addOnFailureListener(e -> send(callback, error("Could not update the request. Check Firestore rules.")));
+                    .addOnFailureListener(e -> send(callback, error("Could not mark this request as resolved: " + (e.getMessage() == null ? "Firestore rejected the update. Please check that the latest firestore.rules are published." : e.getMessage()))));
                 return;
             }
             requestRef.get().addOnSuccessListener(request -> {
