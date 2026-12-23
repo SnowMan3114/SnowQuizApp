@@ -693,6 +693,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <select id="bankClassFilter"><option>All Classes</option><option>Basic 7</option><option>Basic 8</option><option>Basic 9</option></select>
         <label for="bankSubjectFilter">Subject</label><select id="bankSubjectFilter"><option value="All Subjects">All Subjects</option></select>
         <label for="bankTopicFilter">Topic</label><select id="bankTopicFilter"><option value="All Topics">All Topics</option></select>
+        <label for="bankQuestionCount">Question Bank Size</label><select id="bankQuestionCount"><option value="5">5 Question Bank</option><option value="10">10 Question Bank</option><option value="20">20 Question Bank</option><option value="40">40 Question Bank</option></select>
         <label for="bankSearch">Search questions</label><input id="bankSearch" placeholder="Type a word or phrase">
       </div>
       <div id="publicBankList"></div>
@@ -8372,13 +8373,15 @@ function renderPublicBank() {
     return;
   }
   const builtIn = bank.filter(item => item.starter && (publicBankMode === "bece" ? isBECEQuestion(item) : !isBECEQuestion(item)) && item.className === className && item.subject === subject && (item.topic || "General") === topic && (!search || (item.q + " " + item.options.join(" ") + " " + item.topic + " " + item.subject).toLowerCase().includes(search)));
-  const totalPages = Math.max(1, Math.ceil(builtIn.length / PUBLIC_BANK_PAGE_SIZE)); publicBankPage = Math.min(publicBankPage, totalPages - 1);
-  const start = publicBankPage * PUBLIC_BANK_PAGE_SIZE;
-  count.textContent = builtIn.length + (publicBankMode === "bece" ? " BECE question(s) available for this selection" : " practice question(s) available for this selection");
-  document.getElementById("bankPageLabel").textContent = builtIn.length ? "Page " + (publicBankPage + 1) + " of " + totalPages : "No questions";
+  const selectedSize = Number(document.getElementById("bankQuestionCount")?.value || 5);
+  const totalPages = Math.max(1, Math.ceil(builtIn.length / selectedSize)); publicBankPage = Math.min(publicBankPage, totalPages - 1);
+  const start = publicBankPage * selectedSize;
+  count.textContent = builtIn.length + (publicBankMode === "bece" ? " BECE question(s) available" : " practice question(s) available") + " • " + selectedSize + " Question Bank selected";
+  document.getElementById("bankPageLabel").textContent = builtIn.length ? "Set " + (publicBankPage + 1) + " of " + totalPages : "No questions";
   document.getElementById("bankPrevPage").disabled = publicBankPage === 0; document.getElementById("bankNextPage").disabled = publicBankPage >= totalPages - 1;
+  if (builtIn.length < selectedSize) { list.innerHTML = '<div class="card"><p class="muted">This topic currently has ' + builtIn.length + ' matching question(s). The ' + selectedSize + ' Question Bank needs at least ' + selectedSize + '. More questions must be added to this topic before this bank size is complete.</p></div>'; return; }
   if (!builtIn.length) { list.innerHTML = '<div class="card"><p class="muted">No ' + (publicBankMode === "bece" ? "BECE" : "general practice") + ' questions match this selection yet.</p></div>'; return; }
-  list.innerHTML = builtIn.slice(start, start + PUBLIC_BANK_PAGE_SIZE).map((item,index) => {
+  list.innerHTML = builtIn.slice(start, start + selectedSize).map((item,index) => {
     const answerIndex = Number(item.answer);
     return '<div class="card bank-item"><b>' + escapeHtml(item.className) + ' • ' + escapeHtml(item.subject) + ' • ' + escapeHtml(item.topic || "General") + '</b>' +
       '<p><b>Question ' + (start + index + 1) + ':</b> ' + escapeHtml(item.q) + '</p>' +
@@ -8580,6 +8583,7 @@ fillSubjectSelect("newSubject");
 document.getElementById("bankClassFilter").addEventListener("change", () => { publicBankPage=0; refreshPublicBankSubjects(); renderPublicBank(); });
 document.getElementById("bankSubjectFilter").addEventListener("change", () => { publicBankPage=0; refreshPublicBankTopics(); renderPublicBank(); });
 document.getElementById("bankTopicFilter").addEventListener("change", () => { publicBankPage=0; renderPublicBank(); });
+document.getElementById("bankQuestionCount").addEventListener("change", () => { publicBankPage=0; renderPublicBank(); });
 document.getElementById("bankSearch").addEventListener("input", () => { publicBankPage=0; renderPublicBank(); });
 loadStudentProfiles();
 loadBank();
