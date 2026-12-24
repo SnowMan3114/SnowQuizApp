@@ -871,8 +871,7 @@ let currentSettings = {className:"",subject:"",topic:"All Topics",minutes:0,coun
 function canonicalSubjectName(subject) {
   const aliases = {
     "French": "French Language",
-    "Ghanaian Language (Akuapem Twi)": "Ghanaian Language",
-    "Ghanaian Language": "Ghanaian Language (Akuapem Twi)"
+    "Ghanaian Language (Akuapem Twi)": "Ghanaian Language"
   };
   return aliases[subject] || subject;
 }
@@ -929,7 +928,7 @@ function loadTopics() {
     const option = document.createElement("option");
     const available = topicCounts.get(topic) || 0;
     option.value = topic;
-    option.textContent = topic + " (" + available + " available" + ")";
+    const requested = Number(document.getElementById("questionCount").value || 0);\n    option.textContent = topic + " (" + available + " available" + (requested ? (available >= requested ? " · enough for " : " · needs ") + requested : "") + ")";
     topicSelect.appendChild(option);
   });
 
