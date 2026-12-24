@@ -459,6 +459,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
     <section id="homeSection">
       <div id="studentLoginGreeting" class="dashboard-intro hidden"><h2 id="studentLoginGreetingText">Welcome Back!</h2><p style="margin:8px 0 0;color:#dceaff;font-size:13px">Great to have you back. Continue learning and improving!</p></div>
       <div class="dashboard-intro"><h2>SNOW QUIZ APP</h2><div>Learn • Practise • Test • Improve</div><p style="margin:9px 0 0;color:#dceaff;font-size:13px">Choose where you would like to go.</p></div>
+      <button class="secondary full" type="button" style="margin:0 0 16px" onclick="returnStudentToWelcome()">↩ BACK TO STUDENT WELCOME SCREEN</button>
       <div class="dashboard-grid">
         <button class="dashboard-tile tile-quiz" onclick="showSection('exam')"><span>▶️</span><b>Start a Quiz</b><small>Go to Exam Room</small></button>
         <button class="dashboard-tile tile-teacher" onclick="showSection('teacher')"><span>👨‍🏫</span><b>Teacher Corner</b><small>Add and manage questions</small></button>
@@ -6800,6 +6801,15 @@ function openMeetSirSnowFromTeacherWelcome() {
   document.getElementById("teacherWelcomeScreen")?.classList.add("hidden");
   document.getElementById("mainApp")?.classList.remove("hidden");
   showSection("about");
+}
+function returnStudentToWelcome() {
+  const session=window.snowAuthSession;
+  if(!session||!session.uid||String(session.role||"").toLowerCase()!=="student") {
+    showLoginScreen();
+    setAuthStatus("Please sign in with your student account.");
+    return;
+  }
+  showStudentWelcome(session);
 }
 function continueStudentToDashboard() {
   if (!window.snowAuthSession || !window.snowAuthSession.uid ||
