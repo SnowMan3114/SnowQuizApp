@@ -868,16 +868,21 @@ let studentProfiles = [];
 let activeStudentProfileId = "";
 let currentSettings = {className:"",subject:"",topic:"All Topics",minutes:0,count:5,mode:"practice"};
 
+function canonicalSubjectName(subject) {
+  const aliases = {
+    "French": "French Language",
+    "Ghanaian Language (Akuapem Twi)": "Ghanaian Language",
+    "Ghanaian Language": "Ghanaian Language (Akuapem Twi)"
+  };
+  return aliases[subject] || subject;
+}
+function subjectsMatch(first, second) {
+  return first === second || canonicalSubjectName(first) === canonicalSubjectName(second);
+}
 function getTopics(className, subject) {
   const classTopics = curriculumTopics[className] || {};
-  const aliases = {
-    "English Language": "English Language",
-    "French": "French Language",
-    "Creative Arts and Design": "Creative Arts and Design",
-    "Ghanaian Language (Akuapem Twi)": "Ghanaian Language"
-  };
-  const key = aliases[subject] || subject;
-  return classTopics[key] || [];
+  const key = canonicalSubjectName(subject);
+  return classTopics[key] || classTopics[subject] || [];
 }
 
 function fillSubjectSelect(selectId) {
@@ -896,19 +901,41 @@ function loadTopics() {
   const className = document.getElementById("classSelect").value;
   const subject = document.getElementById("subjectSelect").value;
   const topicSelect = document.getElementById("topicSelect");
+  const previousTopic = topicSelect.value;
   topicSelect.innerHTML = '<option value="">-- Select topic --</option>';
   if (!className || !subject) return;
-  const topics = getTopics(className, subject);
+
+  // Build the list from the questions actually stored in the bank. Curriculum-only
+  // topic names can differ slightly from imported question labels and show false zeroes.
+  const matchingQuestions = bank.filter(item =>
+    item.className === className && subjectsMatch(item.subject, subject)
+  );
+  const topicCounts = new Map();
+  matchingQuestions.forEach(item => {
+    const topic = String(item.topic || "General").trim() || "General";
+    topicCounts.set(topic, (topicCounts.get(topic) || 0) + 1);
+  });
+
+  const topics = [...new Set([
+    ...getTopics(className, subject),
+    ...topicCounts.keys()
+  ])].sort((a,b) => a.localeCompare(b));
+  const allCount = matchingQuestions.length;
   const allOption = document.createElement("option");
   allOption.value = "All Topics";
-  allOption.textContent = "All Topics";
+  allOption.textContent = "All Topics (" + allCount + " available)";
   topicSelect.appendChild(allOption);
   topics.forEach(topic => {
     const option = document.createElement("option");
+    const available = topicCounts.get(topic) || 0;
     option.value = topic;
-    option.textContent = topic;
+    option.textContent = topic + " (" + available + " available" + ")";
     topicSelect.appendChild(option);
   });
+
+  if (previousTopic && Array.from(topicSelect.options).some(option => option.value === previousTopic)) {
+    topicSelect.value = previousTopic;
+  }
 }
 
 function loadTeacherTopics() {
@@ -7434,8 +7461,8 @@ async function startQuiz(mode = "practice") {
   }
   const available = bank.filter(item =>
     item.className === className &&
-    item.subject === subject &&
-    (selectedTopic === "All Topics" || item.topic === selectedTopic)
+    subjectsMatch(item.subject, subject) &&
+    (selectedTopic === "All Topics" || String(item.topic || "General").trim() === selectedTopic)
   );
   if (mode === "bece" && available.length < 40) {
     alert("This subject currently has only " + available.length + " question(s) for Basic 9. BECE Exam Mode needs at least 40 questions. Please add more questions in Teacher Corner.");
@@ -8717,7 +8744,7 @@ if (typeof window.seedSnowQuestionExpansion === "function") window.seedSnowQuest
 classifyQuestionBankEntries();
 refreshPublicBankSubjects();
 document.getElementById("classSelect").addEventListener("change",loadTopics);
-document.getElementById("subjectSelect").addEventListener("change",loadTopics);
+document.getElementById("subjectSelect").addEventListener("change",loadTopics);\ndocument.getElementById("questionCount").addEventListener("change",loadTopics);
 document.getElementById("newClass").addEventListener("change",loadTeacherTopics);
 document.getElementById("newSubject").addEventListener("change",loadTeacherTopics);
 loadTopics();
