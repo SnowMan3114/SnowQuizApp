@@ -928,7 +928,8 @@ function loadTopics() {
     const option = document.createElement("option");
     const available = topicCounts.get(topic) || 0;
     option.value = topic;
-    const requested = Number(document.getElementById("questionCount").value || 0);\n    option.textContent = topic + " (" + available + " available" + (requested ? (available >= requested ? " · enough for " : " · needs ") + requested : "") + ")";
+    const requested = Number(document.getElementById("questionCount").value || 0);
+    option.textContent = topic + " (" + available + " available" + (requested ? (available >= requested ? " · enough for " : " · needs ") + requested : "") + ")";
     topicSelect.appendChild(option);
   });
 
