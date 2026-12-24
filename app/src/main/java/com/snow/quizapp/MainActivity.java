@@ -542,6 +542,41 @@ public class MainActivity extends Activity {
 
 
         @JavascriptInterface
+        public void getStudentStage(String callback) {
+            FirebaseUser user = firebaseAuth.getCurrentUser();
+            if (user == null || !"student".equals(authPrefs.getString("role", ""))) {
+                send(callback, error("Please sign in with your student account.")); return;
+            }
+            if (!isNetworkAvailable()) { send(callback, error("Connect to the internet to check your class.")); return; }
+            firestore.collection("users").document(user.getUid()).get()
+                .addOnSuccessListener(doc -> {
+                    String stage = doc.exists() && doc.getString("stage") != null ? doc.getString("stage") : "";
+                    JSONObject out = new JSONObject();
+                    try { out.put("ok", true); out.put("stage", stage); } catch (Exception ignored) { }
+                    send(callback, out);
+                })
+                .addOnFailureListener(e -> send(callback, error("Could not check your class. Please try again.")));
+        }
+
+        @JavascriptInterface
+        public void updateStudentStage(String requestedStage, String callback) {
+            FirebaseUser user = firebaseAuth.getCurrentUser();
+            String role = authPrefs.getString("role", "");
+            String stage = requestedStage == null ? "" : requestedStage.trim();
+            if (user == null || !"student".equals(role)) { send(callback, error("Please sign in with your student account.")); return; }
+            if (!java.util.Arrays.asList("Basic 7", "Basic 8", "Basic 9").contains(stage)) { send(callback, error("Choose Basic 7, Basic 8 or Basic 9.")); return; }
+            if (!isNetworkAvailable()) { send(callback, error("Connect to the internet to save your class.")); return; }
+            firestore.collection("users").document(user.getUid())
+                .update("stage", stage, "stageUpdatedAt", com.google.firebase.firestore.FieldValue.serverTimestamp())
+                .addOnSuccessListener(unused -> {
+                    JSONObject out = new JSONObject();
+                    try { out.put("ok", true); out.put("stage", stage); out.put("message", "Your class has been saved successfully."); } catch (Exception ignored) { }
+                    send(callback, out);
+                })
+                .addOnFailureListener(e -> send(callback, error("Could not save your class. Please contact Sir Snow if this continues.")));
+        }
+
+        @JavascriptInterface
         public void submitEmailUpdateRequest(String requestedEmail, String callback) {
             FirebaseUser user = firebaseAuth.getCurrentUser();
             String role = authPrefs.getString("role", "");
