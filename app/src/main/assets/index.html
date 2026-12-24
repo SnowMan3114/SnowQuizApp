@@ -142,7 +142,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
 @media(prefers-reduced-motion:reduce){.auth-panel.register-enter,.auth-panel.register-enter *{animation:none!important}}
 .auth-panel input,.auth-panel select{margin-bottom:10px}.password-field{display:flex;align-items:center;gap:8px}.password-field input{flex:1;min-width:0}.password-toggle{width:52px;height:48px;flex:0 0 52px;margin:7px 0 14px;padding:0;border:1px solid #ccd5e2;border-radius:10px;background:#edf3fc;color:#123d70;font-size:21px}.password-toggle:focus{outline:3px solid #f5c451;outline-offset:2px}
 .auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.student-mode .tile-teacher{display:none!important}
+.student-mode .tile-teacher:not(.tile-chat){display:none!important}
 .signout-loading{position:fixed;inset:0;z-index:100000;background:rgba(5,18,42,.88);display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center}
 .signout-loading.hidden{display:none!important}
 .signout-loading-card{width:min(340px,100%);padding:30px 24px;border:1px solid #ffffff30;border-radius:22px;background:linear-gradient(145deg,#123f83,#071a35);box-shadow:0 18px 55px #0008}
@@ -465,7 +465,7 @@ body{background:#eef3fb}.topbar{background:linear-gradient(115deg,#061638,#123f8
         <button class="dashboard-tile tile-bank" onclick="showSection('questionBank')"><span>📚</span><b>Question Bank</b><small>Browse available questions</small></button>
         <button class="dashboard-tile tile-results" onclick="showSection('performance')"><span>🏆</span><b>Performance</b><small>Track learning progress</small></button>
         <button class="dashboard-tile tile-bece" type="button" onclick="showSection('leaderboard')"><span>🥇</span><b>Leaderboard</b><small>See your effort and class rankings</small></button>
-        <button class="dashboard-tile tile-teacher" type="button" onclick="openStudentChat()"><span>💬</span><b>Student Chat</b><small>Chat with your class or Sir Snow</small></button>
+        <button class="dashboard-tile tile-teacher tile-chat" type="button" onclick="openStudentChat()"><span>💬</span><b>Student Chat</b><small>Chat with your class or Sir Snow</small></button>
         <button class="dashboard-tile tile-bece" onclick="openBECEExam()"><span>🎓</span><b>BECE Mode</b><small>Start BECE practice examination</small></button>
          <button class="dashboard-tile tile-results" type="button" onclick="showSection('about')"><span>👤</span><b>Meet Sir Snow</b><small>Learn about the app developer</small></button>
       </div>
