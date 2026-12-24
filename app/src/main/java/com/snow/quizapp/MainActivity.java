@@ -890,11 +890,21 @@ public class MainActivity extends Activity {
 
         private void addChatMessageJson(org.json.JSONArray rows,
                                         com.google.firebase.firestore.DocumentSnapshot doc) throws Exception {
+            addChatMessageJson(rows, doc, "Student");
+        }
+
+        private void addChatMessageJson(org.json.JSONArray rows,
+                                        com.google.firebase.firestore.DocumentSnapshot doc,
+                                        String fallbackStudentName) throws Exception {
             JSONObject row = new JSONObject();
             row.put("id", doc.getId());
             row.put("senderUid", doc.getString("senderUid") == null ? "" : doc.getString("senderUid"));
             row.put("senderRole", doc.getString("senderRole") == null ? "" : doc.getString("senderRole"));
-            row.put("senderName", doc.getString("senderName") == null ? "Student" : doc.getString("senderName"));
+            String storedName = doc.getString("senderName");
+            if (storedName == null || storedName.trim().isEmpty() || "Student".equalsIgnoreCase(storedName.trim())) {
+                storedName = fallbackStudentName;
+            }
+            row.put("senderName", storedName == null || storedName.trim().isEmpty() ? "Student" : storedName.trim());
             row.put("text", doc.getString("text") == null ? "" : doc.getString("text"));
             Object created = doc.get("createdAt");
             if (created instanceof com.google.firebase.Timestamp) {
@@ -1050,18 +1060,28 @@ public class MainActivity extends Activity {
                 send(callback, error("You can only view your own private conversation."));
                 return;
             }
-            firestore.collection("adminChats").document(targetUid).collection("messages")
-                .orderBy("createdAt", com.google.firebase.firestore.Query.Direction.ASCENDING).limit(100).get()
-                .addOnSuccessListener(snapshot -> {
-                    try {
-                        org.json.JSONArray rows = new org.json.JSONArray();
-                        for (com.google.firebase.firestore.DocumentSnapshot doc : snapshot.getDocuments()) addChatMessageJson(rows, doc);
-                        JSONObject out = new JSONObject();
-                        out.put("ok", true); out.put("messages", rows); out.put("studentUid", targetUid);
-                        send(callback, out);
-                    } catch (Exception e) { send(callback, error("Could not prepare private chat messages.")); }
+            firestore.collection("users").document(targetUid).get()
+                .addOnSuccessListener(profile -> {
+                    String fallbackName = profile.getString("fullName");
+                    if (fallbackName == null || fallbackName.trim().isEmpty()) fallbackName = "Student";
+                    final String studentName = fallbackName.trim();
+                    firestore.collection("adminChats").document(targetUid).collection("messages")
+                        .orderBy("createdAt", com.google.firebase.firestore.Query.Direction.ASCENDING).limit(100).get()
+                        .addOnSuccessListener(snapshot -> {
+                            try {
+                                org.json.JSONArray rows = new org.json.JSONArray();
+                                for (com.google.firebase.firestore.DocumentSnapshot doc : snapshot.getDocuments()) {
+                                    addChatMessageJson(rows, doc, studentName);
+                                }
+                                JSONObject out = new JSONObject();
+                                out.put("ok", true); out.put("messages", rows); out.put("studentUid", targetUid);
+                                out.put("studentName", studentName);
+                                send(callback, out);
+                            } catch (Exception e) { send(callback, error("Could not prepare private chat messages.")); }
+                        })
+                        .addOnFailureListener(e -> send(callback, error("Could not load the private chat. Check your internet connection and Firestore rules.")));
                 })
-                .addOnFailureListener(e -> send(callback, error("Could not load the private chat. Check your internet connection and Firestore rules.")));
+                .addOnFailureListener(e -> send(callback, error("Could not load the student's registered name.")));
         }
 
         @JavascriptInterface
@@ -1074,8 +1094,15 @@ public class MainActivity extends Activity {
             firestore.collection("adminChats").orderBy("updatedAt", com.google.firebase.firestore.Query.Direction.DESCENDING).limit(100).get()
                 .addOnSuccessListener(snapshot -> {
                     try {
+                        java.util.List<com.google.firebase.firestore.DocumentSnapshot> docs = snapshot.getDocuments();
                         org.json.JSONArray rows = new org.json.JSONArray();
-                        for (com.google.firebase.firestore.DocumentSnapshot doc : snapshot.getDocuments()) {
+                        if (docs.isEmpty()) {
+                            JSONObject out = new JSONObject(); out.put("ok", true); out.put("threads", rows);
+                            send(callback, out);
+                            return;
+                        }
+                        final int[] completed = {0};
+                        for (com.google.firebase.firestore.DocumentSnapshot doc : docs) {
                             JSONObject row = new JSONObject();
                             row.put("uid", doc.getId());
                             row.put("studentName", doc.getString("studentName") == null ? "Student" : doc.getString("studentName"));
@@ -1084,12 +1111,34 @@ public class MainActivity extends Activity {
                             Object updated = doc.get("updatedAt");
                             row.put("updatedAt", updated instanceof com.google.firebase.Timestamp ? ((com.google.firebase.Timestamp) updated).toDate().getTime() : 0);
                             rows.put(row);
+                            firestore.collection("users").document(doc.getId()).get()
+                                .addOnSuccessListener(profile -> {
+                                    String registeredName = profile.getString("fullName");
+                                    if (registeredName != null && !registeredName.trim().isEmpty()) {
+                                        try { row.put("studentName", registeredName.trim()); } catch (Exception ignored) { }
+                                    }
+                                    String registeredStage = profile.getString("stage");
+                                    if (registeredStage != null && !registeredStage.trim().isEmpty()) {
+                                        try { row.put("className", registeredStage.trim()); } catch (Exception ignored) { }
+                                    }
+                                    finishAdminChatThreads(rows, docs.size(), completed, callback);
+                                })
+                                .addOnFailureListener(e -> finishAdminChatThreads(rows, docs.size(), completed, callback));
                         }
-                        JSONObject out = new JSONObject(); out.put("ok", true); out.put("threads", rows);
-                        send(callback, out);
                     } catch (Exception e) { send(callback, error("Could not prepare administrator chat inbox.")); }
                 })
                 .addOnFailureListener(e -> send(callback, error("Could not load student conversations. Check the latest Firestore rules.")));
+        }
+
+        private void finishAdminChatThreads(org.json.JSONArray rows, int expected,
+                                            int[] completed, String callback) {
+            completed[0]++;
+            if (completed[0] == expected) {
+                try {
+                    JSONObject out = new JSONObject(); out.put("ok", true); out.put("threads", rows);
+                    send(callback, out);
+                } catch (Exception e) { send(callback, error("Could not prepare administrator chat inbox.")); }
+            }
         }
 
         @JavascriptInterface
